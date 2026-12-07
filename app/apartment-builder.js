@@ -241,8 +241,8 @@ export function buildApartment(dimensions = null) {
   placeBox(4.491, 0, 6.716, 4.591, H, 7.950, mats.intWall, group); // East of mk / West of shower
   placeBox(4.050, 0, 7.620, 4.591, H, 7.950, mats.intWall, group); // South of mk
 
-  // South wall of 02 slaapkamer / North wall of 07 shaft & 06 toilet (z=4.700 to 4.800, x=0 to 2.700)
-  placeBox(0, 0, 4.700, 2.700, H, 4.800, mats.intWall, group);
+  // South wall of 02 slaapkamer / North wall of 07 shaft & 06 toilet (z=4.700 to 4.800, x=0 to 3.100)
+  placeBox(0, 0, 4.700, 3.100, H, 4.800, mats.intWall, group);
 
   // Closed shaft in 07: x=[0, 1.580], z=[4.800, 5.300]
   placeBox(0, 0, 4.800, 1.580, H, 5.400, mats.intWall, group);

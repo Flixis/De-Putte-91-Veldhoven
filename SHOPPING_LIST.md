@@ -1,65 +1,83 @@
 # Shopping List — De Putte 91, Veldhoven (Type G1)
 
-All items below are sample placeholders (`is_sample: true`) mapped to `scenes/new-starter.json`.
+All active items below map to `scenes/plan-v1.json` (**Mijn Plan v1**) and `shopping_list.json`. Selectable alternatives (`alternative_group`) can be switched directly in the 3D app's **Boodschappen & Budget** drawer.
 
-## Flooring
+---
 
-| Item | Room(s) | Dimensions (mm) | Cost (€) | Fit Status | Link |
+## Flooring (Actief)
+
+| Item | Room(s) | Dimensions (mm) | Cost (€) | Fit Status | Store |
 | :--- | :--- | :--- | ---: | :--- | :--- |
-| Natural Oak Laminate Flooring (61 m² incl. 10% waste @ €34.95/m²) | 01 woonkamer, 02 slaapkamer, 03 slaapkamer, 04 hal | 193 × 1380 × 8 | €2,131.95 | `fits` | [Store Link](https://example.com/flooring/sample-oak-floor) |
+| Hornbach Klik-PVC Naturel Eiken (~62 m²) | 01 woonkamer, 02 slaapkamer, 03 slaapkamer, 04 hal | 190 × 1220 × 5 | €1,488.00 | `fits` | [Hornbach](https://www.hornbach.nl/) |
 
-**Flooring Subtotal:** €2,131.95
+**Flooring Subtotal:** €1,488.00 *(alternatieven: Warm Gerookt Eiken €1,612.00 / Licht Grijs-Eiken €1,550.00)*
 
-## Kitchen Appliances
+---
 
-| Item | Room | Dimensions (W × D × H mm) | Cost (€) | Fit Status | Link |
-| :--- | :--- | :--- | ---: | :--- | :--- |
-| Freestanding Fridge-Freezer 60 cm (Inox) | 01 woonkamer | 595 × 600 × 1850 | €649.00 | `tight` | [Store Link](https://example.com/appliances/sample-fridge-60) |
-| Under-Counter Dishwasher 60 cm | 01 woonkamer | 598 × 570 × 820 | €499.00 | `fits` | [Store Link](https://example.com/appliances/sample-dishwasher-60) |
-| 4-Zone Induction Cooktop 60 cm (Black Glass) | 01 woonkamer | 590 × 520 × 55 | €379.00 | `fits` | [Store Link](https://example.com/appliances/sample-cooktop-60) |
+## Kitchen Appliances (`01 woonkamer`)
 
-**Kitchen Appliances Subtotal:** €1,527.00
+| Item | Dimensions (W × D × H mm) | Cost (€) | Fit Status | Store |
+| :--- | :--- | ---: | :--- | :--- |
+| Samsung MC28H5015AW Combimagnetron (Wit, 28L, 900W) | 517 × 475 × 310 | €195.00 | `fits` | [Coolblue](https://www.coolblue.nl/product/450254/samsung-mc28h5015aw-wit.html) |
+| Samsung RB34C605CS9/EF Koel-Vriescombinatie (Zilver, 185,3 cm) | 595 × 658 × 1853 | €579.00 | `tight` | [Coolblue](https://www.coolblue.nl/product/927235/samsung-rb34c605cs9-ef.html) |
+| Beko BDFN26440MG Vaatwasser (Manhattan Grey, 44 dB) | 598 × 600 × 820 | €439.00 | `fits` | [Coolblue](https://www.coolblue.nl/product/980568/beko-bdfn26440mg.html) |
+| ETNA KIF360ZT Inductiekookplaat 60 cm (Zwart Glas, Flexzone) | 590 × 520 × 62 | €288.00 | `fits` | [Coolblue](https://www.coolblue.nl/product/954480/etna-kif360zt.html) |
+| HOTTO Quadro 3-in-1 Kokendwaterkraan Chroom + 5L Solo Boiler | 220 × 220 × 370 | €529.00 | `fits` | [HORNBACH](https://www.hornbach.nl/p/hotto-kokendwaterkraan-quadro-3-in-1-chroom-met-5-l-solo-boiler/10153234/) |
 
-## Furniture
+- **Alternatief Kokendwaterkraan (`boiling-water-tap`):** [Howat 3-in-1 Kokendwaterkraan (Mat Zwart) + 2,4L Boiler](https://howat.nl/product/3-in-1-kokend-water-kraan-zwart/) — **€355.00** (`200 × 200 × 270 mm`, `fits`, €174 goedkoper dan HOTTO).
 
-| Item | Room | Dimensions (W × D × H mm) | Cost (€) | Fit Status | Link |
-| :--- | :--- | :--- | ---: | :--- | :--- |
-| 3-Seat Fabric Sofa (Slate Grey) | 01 woonkamer | 2200 × 950 × 820 | €899.00 | `fits` | [Store Link](https://example.com/furniture/sample-sofa-3seat) |
-| Oak Coffee Table 110 × 60 cm | 01 woonkamer | 1100 × 600 × 420 | €199.00 | `fits` | [Store Link](https://example.com/furniture/sample-coffee-table) |
-| Solid Oak Dining Table 160 × 90 cm | 01 woonkamer | 1600 × 900 × 750 | €549.00 | `fits` | [Store Link](https://example.com/furniture/sample-dining-table) |
-| Double Bed Frame 160 × 200 cm (Beige) | 02 slaapkamer | 1700 × 2100 × 950 | €599.00 | `fits` | [Store Link](https://example.com/furniture/sample-bed-160x200) |
-| 200 cm Wardrobe (Matte White) | 02 slaapkamer | 2000 × 600 × 2360 | €649.00 | `fits` | [Store Link](https://example.com/furniture/sample-wardrobe-200) |
-| Home Office Desk 120 × 60 cm (Oak/White) | 03 slaapkamer | 1200 × 600 × 740 | €179.00 | `fits` | [Store Link](https://example.com/furniture/sample-desk-120) |
+**Kitchen Appliances Subtotal:** €2,030.00 *(€1,856.00 met Howat Mat Zwart)*
 
-**Furniture Subtotal:** €3,074.00
+---
 
-## Summary
+## Living Room Furniture (`01 woonkamer`)
+
+| Item | Dimensions (W × D × H mm) | Cost (€) | Fit Status | Store |
+| :--- | :--- | ---: | :--- | :--- |
+| Zwevend Maatwerk Keukeneiland (130 × 80 cm) | 1300 × 800 × 900 | n.t.b. | `estimate` | — |
+| Keukenkolomkast bij wand (60 × 60 × 135 cm) | 600 × 600 × 1350 | n.t.b. | `estimate` | — |
+| 4× Barkruk Keukeneiland (65 cm zithoogte, merkloos) | 420 × 440 × 900 | n.t.b. | `fits` | — |
+| Vloerkleed Woonkamer (190 × 230 cm) | 1900 × 2300 × 15 | n.t.b. | `fits` | — |
+| FRIHETEN Hoekbank Warm Beige | 2300 × 1510 × 660 | €499.00 | `fits` | [IKEA](https://www.ikea.com/nl/nl/) |
+| TV-meubel Zwart Glas & Staal (van ouders, 160 × 40 cm) | 1600 × 400 × 500 | €0.00 | `fits` | Eigen bezit |
+| IKEA STRANDMON Oorfauteuil (Tommaboda bruinrood) | 820 × 960 × 1010 | €229.00 | `fits` | [IKEA](https://www.ikea.com/nl/nl/) |
+| Wand-TV 55 inch (123 cm) | 1230 × 60 × 710 | n.t.b. | `fits` | — |
+| Open Boekenkast 4×4 (KALLAX maat, 147 × 39 × 147 cm) | 1470 × 390 × 1470 | n.t.b. | `fits` | — |
+| Ronde Salontafel (Ø 80 cm, eiken/zwart) | 800 × 800 × 420 | n.t.b. | `fits` | — |
+| IKEA GLADOM Dienbladtafel (Zwart) | 380 × 380 × 520 | €14.99 | `fits` | [IKEA](https://www.ikea.com/nl/nl/) |
+| Vloerleeslamp (matzwart met warme kap) | 320 × 480 × 1580 | n.t.b. | `fits` | — |
+| Grote Kamerplant in Keramieken Pot | 550 × 550 × 1750 | n.t.b. | `fits` | — |
+| Donkerblauwe Gordijnen (van oom) + Rails (260 × 258 cm) | 2600 × 140 × 2580 | €0.00 | `fits` | Eigen bezit (oom) |
+| Groot Ingelijst Schilderij (140 × 90 cm, warme tinten) | 1400 × 35 × 900 | €89.00 | `fits` | — |
+
+**Living Room Priced Subtotal:** €831.99
+
+---
+
+## Master Bedroom (`02 slaapkamer`)
+
+| Item | Dimensions (W × D × H mm) | Cost (€) | Fit Status | Store |
+| :--- | :--- | ---: | :--- | :--- |
+| Tweepersoonsbed 160 × 200 cm (Eigen bezit) | 1700 × 2100 × 950 | €0.00 | `fits` | Eigen bezit |
+| IKEA STORKLINTA Nachtkastje Noord (2 lades, Donkerbruin eikenpatroon) | 400 × 500 × 530 | €49.99 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/storklinta-ladekast-2-lades-donkerbruin-eikenpatroon-60631411/) |
+| IKEA STORKLINTA Nachtkastje Zuid (2 lades, Donkerbruin eikenpatroon) | 400 × 500 × 530 | €49.99 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/storklinta-ladekast-2-lades-donkerbruin-eikenpatroon-60631411/) |
+| IKEA PAX / FORSAND Kledingkast (Wit, 200 × 60 × 236 cm) | 2000 × 600 × 2360 | €549.00 | `fits` | [IKEA](https://www.ikea.com/nl/nl/cat/pax-systeem-19086/) |
+| IKEA STOENSE Vloerkleed Laagpolig (Ecru, 170 × 240 cm) | 1700 × 2400 × 15 | €89.99 | `fits` | [IKEA](https://www.ikea.com/nl/nl/cat/vloerkleden-10653/) |
+
+- **Alternatieven `02 slaapkamer`:**
+  - **Nachtkastjes (`bedroom-nightstand-north` / `south`):** IKEA VIKHAMMER Zwart (€59.99 p.st.)
+  - **Kledingkast (`bedroom-wardrobe`):** IKEA PAX / FORSAND Wit gelazuurd eiken (€569.00) · IKEA PAX / HASVIK Schuifdeurkast Wit (€549.00)
+  - **Vloerkleed (`bedroom-rug`):** IKEA STOENSE Beige 170 × 240 cm (€89.99)
+
+**Master Bedroom Subtotal:** €738.97
+
+---
+
+## Summary (`Mijn Plan v1` Active Priced Total)
 
 | Category | Total (€) |
 | :--- | ---: |
-| Flooring | €2,131.95 |
-| Kitchen Appliances | €1,527.00 |
-| Furniture | €3,074.00 |
-| **Grand Total** | **€6,732.95** |
-
-## Mijn Plan v1
-
-| Item | Room | Dimensions (W × D × H mm) | Cost (€) | Fit Status | Link |
-| :--- | :--- | :--- | ---: | :--- | :--- |
-| Tweepersoonsbed 160 × 200 cm (bestaand) | 02 slaapkamer | 1700 × 2100 × 950 | n.t.b. | `fits` | — |
-| Nachtkastje Noord (45 × 40 cm) | 02 slaapkamer | 450 × 400 × 520 | n.t.b. | `fits` | — |
-| Nachtkastje Zuid (45 × 40 cm) | 02 slaapkamer | 450 × 400 × 520 | n.t.b. | `fits` | — |
-| Kledingkast 200 cm (Mat Wit) | 02 slaapkamer | 2000 × 600 × 2360 | n.t.b. | `fits` | — |
-| Maatwerk Keukeneiland (130 × 80 cm) | 01 woonkamer | 1300 × 800 × 900 | n.t.b. | `estimate` | — |
-| Keukenkolomkast bij wand (60 × 60 × 135 cm) | 01 woonkamer | 600 × 600 × 1350 | n.t.b. | `estimate` | — |
-| Samsung MC28H5015AW Combimagnetron (Wit, 28L, 900W) | 01 woonkamer | 517 × 475 × 310 | €195.00 | `fits` | [Coolblue](https://www.coolblue.nl/product/450254/samsung-mc28h5015aw-wit.html) |
-| Samsung RB34C605CS9/EF Koel-Vriescombinatie (Zilver, 185,3 cm, 35 dB) | 01 woonkamer | 595 × 658 × 1853 | €579.00 | `tight` | [Coolblue](https://www.coolblue.nl/product/927235/samsung-rb34c605cs9-ef.html) |
-| Beko BDFN26440MG Vaatwasser (Manhattan Grey, 44 dB) | 01 woonkamer | 598 × 600 × 820 | €439.00 | `fits` | [Coolblue](https://www.coolblue.nl/product/980568/beko-bdfn26440mg.html) |
-| ETNA KIF360ZT Inductiekookplaat 60 cm (Zwart Glas, Flexzone) | 01 woonkamer | 590 × 520 × 62 | €288.00 | `fits` | [Coolblue](https://www.coolblue.nl/product/954480/etna-kif360zt.html) |
-| HOTTO Quadro 3-in-1 Kokendwaterkraan Chroom + 5L Solo Boiler | 01 woonkamer | 220 × 220 × 370 | €529.00 | `fits` | [HORNBACH](https://www.hornbach.nl/p/hotto-kokendwaterkraan-quadro-3-in-1-chroom-met-5-l-solo-boiler/10153234/) |
-| Barkruk Keukeneiland Noord-West (65 cm zithoogte, merkloos) | 01 woonkamer | 420 × 440 × 900 | n.t.b. | `fits` | — |
-| Barkruk Keukeneiland Noord-Oost (65 cm zithoogte, merkloos) | 01 woonkamer | 420 × 440 × 900 | n.t.b. | `fits` | — |
-| Barkruk Keukeneiland Zuid-West (65 cm zithoogte, merkloos) | 01 woonkamer | 420 × 440 × 900 | n.t.b. | `fits` | — |
-| Barkruk Keukeneiland Zuid-Oost (65 cm zithoogte, merkloos) | 01 woonkamer | 420 × 440 × 900 | n.t.b. | `fits` | — |
-
-**Mijn Plan v1 Subtotal (geprijsde keukenapparatuur):** €2,030.00 *(€1,501.00 excl. kokendwaterkraan; meubels deels n.t.b.)*
+| Flooring | €1,488.00 |
+| Kitchen Appliances | €2,030.00 |
+| Furniture (Living Room + Master Bedroom) | €1,570.96 |
+| **Grand Total (geprijsde items)** | **€5,088.96** |

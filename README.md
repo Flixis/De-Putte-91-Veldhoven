@@ -10,14 +10,18 @@
 ## Repository Structure
 
 - **[index.html](index.html)** — Static ES-module Three.js (`0.170.0`) entry point (no bundler required).
+- **[dev_server.py](dev_server.py)** — Local HTTP server with auto-save endpoints (`POST /api/save-scene`, `POST /api/save-shopping`) for live editing.
 - **[app/](app/)** — 3D Engine & Responsive UI:
   - [app/main.js](app/main.js) — Three.js scene, `Base` ↔ `View New` toggle (`B` hotkey), `3D Dollhouse` / `2D Plan` / `Walkthrough` (`1.70 m` eye level) cameras, Room Jumps, raycast inspector, and `controller` API.
   - [app/apartment-builder.js](app/apartment-builder.js) — Immutable 1:1 `Base` Type G1 generator (all 8 indoor rooms + `09 balkon`, `2.64 m` uniform ceiling, ceiling-high doors with transoms, recessed windows, detailed 3×60 cm south-wall kitchen, bathroom, toilet, and utility room).
-  - [app/additions-builder.js](app/additions-builder.js) — `View New` layer renderer (`flooring`, `kitchen_appliances`, `furniture`).
-  - [app/ui.js](app/ui.js) & [app/style.css](app/style.css) — Translucent HUD, room-jump bar, layer toggles, collapsible **Shopping & Budget** drawer, and **Product Inspector** card.
+  - [app/additions-builder.js](app/additions-builder.js) — `View New` layer renderer (`flooring`, `wall_paint`, `kitchen_appliances`, `furniture`) with procedural 3D models.
+  - [app/interaction-tools.js](app/interaction-tools.js) — Spatial tools: `Raster & Kompas` (`G`), `Prik punt` (`P` / `Shift+Click`), and `Verplaatsen` (`M`) with `90°` rotation (`R`) and arrow-key nudging.
+  - [app/ui.js](app/ui.js) & [app/style.css](app/style.css) — Translucent HUD, NL/EN language switcher (Dutch default), room-jump bar, layer toggles, collapsible **Shopping & Budget** drawer (filters, include/exclude toggles, inline CRUD, and selectable 3D alternatives via `alternative_group`), and **Product Inspector** card.
 - **[scenes/](scenes/)** — Scene definitions:
+  - [scenes/manifest.json](scenes/manifest.json) — Version registry for `View New` presets.
   - [scenes/base.json](scenes/base.json) — Immutable as-delivered apartment specification.
   - [scenes/new-starter.json](scenes/new-starter.json) — Starter `View New` preset (oak laminate flooring, appliances, furniture).
+  - [scenes/plan-v1.json](scenes/plan-v1.json) — Active `Mijn Plan v1` scene with live product additions and `alternative_group` options.
 - **[dimensions.json](dimensions.json)** — Machine-readable room areas, official millimeter dimensions, field measurements, and constraints.
 - **[shopping_list.json](shopping_list.json)** & **[SHOPPING_LIST.md](SHOPPING_LIST.md)** — Structured product specs, EUR prices, fit statuses, and budget summary.
 - **[docs/](docs/)** — Specifications, Plans & Official PDFs:
@@ -48,7 +52,11 @@
 - **GitHub Pages subpath compatibility:** Always use relative paths (`./dimensions.json`, `./scenes/...`, `./app/...`) so the app works under `/De-Putte-91-Veldhoven/`.
 - **Keep shopping data synced:** Every `shopping_item_id` in `scenes/*.json` must exist in `shopping_list.json` and be reflected in `SHOPPING_LIST.md`.
 
-### 3. Visual Inspection & Validation
+### 3. Multi-Agent Orchestration Policy
+- **Always spawn specialized sub-agents** with **one overseeing coordinator agent** managing the overall task.
+- The **coordinator** owns the master plan, enforces invariants (1:1 coordinates, Dutch UI default, shopping/scene/markdown sync, fit checks), splits work into conflict-free parallel sub-agents (e.g., 3D geometry, product/scene data, documentation, visual verification), and performs final integration and validation.
+
+### 4. Visual Inspection & Validation
 - **URL Camera Presets:** Append query parameters when previewing:
   - `?preset=kitchen&mode=base&ui=0` (straight-on kitchen close-up, HUD hidden)
   - `?preset=dollhouse&mode=new` (3D dollhouse in `View New`)
@@ -60,6 +68,6 @@
 - **Live Browser Inspection:** Enable Chrome remote debugging at `chrome://inspect/#remote-debugging` so browser agents can inspect `http://localhost:8080/` interactively.
 - **Quick Validation Commands:**
   ```powershell
-  node --check app/main.js; node --check app/apartment-builder.js; node --check app/additions-builder.js; node --check app/ui.js
-  python -c "import json; b=json.load(open('scenes/base.json')); n=json.load(open('scenes/new-starter.json')); s=json.load(open('shopping_list.json')); ids={i['id'] for i in s['items']}; assert all(i['shopping_item_id'] in ids for i in n['items']); print('OK')"
+  node --check app/main.js; node --check app/apartment-builder.js; node --check app/additions-builder.js; node --check app/interaction-tools.js; node --check app/ui.js
+  python -c "import json; m=json.load(open('scenes/manifest.json')); s=json.load(open('shopping_list.json')); ids={i['id'] for i in s['items']}; [assert_all := all(i['shopping_item_id'] in ids for i in json.load(open(f))['items']) for f in ['scenes/new-starter.json', 'scenes/plan-v1.json']]; print('OK', len(m.get('versions', [])), 'versions')"
   ```

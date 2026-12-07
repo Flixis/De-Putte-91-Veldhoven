@@ -176,63 +176,126 @@
     },
     {
       "id": "plan-bed-160x200",
-      "name": "Tweepersoonsbed 160 × 200 cm (bestaand)",
+      "name": "Tweepersoonsbed 160 × 200 cm (Eigen bezit)",
       "category": "furniture",
       "layer": "furniture",
       "room": "02 slaapkamer",
-      "price_eur": null,
+      "price_eur": 0,
       "dimensions_mm": {
         "w": 1700,
         "d": 2100,
         "h": 950
       },
       "fit_status": "fits",
-      "is_sample": false
+      "is_sample": false,
+      "store": "Eigen bezit",
+      "color_hex": "#d6cfc7",
+      "fit_notes": "Bestaand tweepersoonsbed (160 × 200 cm matras, 170 × 210 cm frame); hoofdbord tegen de westmuur met 88 cm vrije loopruimte aan de oostzijde."
     },
     {
       "id": "plan-nightstand-north",
-      "name": "Nachtkastje Noord (45 × 40 cm)",
+      "name": "IKEA STORKLINTA Nachtkastje Noord (2 lades, Donkerbruin eikenpatroon, 40×50×53 cm)",
       "category": "furniture",
       "layer": "furniture",
       "room": "02 slaapkamer",
-      "price_eur": null,
+      "price_eur": 49.99,
       "dimensions_mm": {
-        "w": 450,
-        "d": 400,
-        "h": 520
+        "w": 400,
+        "d": 500,
+        "h": 530
       },
       "fit_status": "fits",
-      "is_sample": false
+      "is_sample": false,
+      "brand": "IKEA",
+      "store": "IKEA",
+      "color_hex": "#5c4230",
+      "fit_notes": "Past ruim tussen het bed en de noordmuur met 14 cm ruimte voor de gordijnen.",
+      "url": "https://www.ikea.com/nl/nl/p/storklinta-ladekast-2-lades-donkerbruin-eikenpatroon-60631411/",
+      "alternative_group": "bedroom-nightstand-north"
     },
     {
       "id": "plan-nightstand-south",
-      "name": "Nachtkastje Zuid (45 × 40 cm)",
+      "name": "IKEA STORKLINTA Nachtkastje Zuid (2 lades, Donkerbruin eikenpatroon, 40×50×53 cm)",
       "category": "furniture",
       "layer": "furniture",
       "room": "02 slaapkamer",
-      "price_eur": null,
+      "price_eur": 49.99,
       "dimensions_mm": {
-        "w": 450,
-        "d": 400,
-        "h": 520
+        "w": 400,
+        "d": 500,
+        "h": 530
       },
       "fit_status": "fits",
-      "is_sample": false
+      "is_sample": false,
+      "brand": "IKEA",
+      "store": "IKEA",
+      "color_hex": "#5c4230",
+      "fit_notes": "Symmetrisch geplaatst aan de zuidzijde van het bed; laat >1,2 m vrij tot de kledingkast.",
+      "url": "https://www.ikea.com/nl/nl/p/storklinta-ladekast-2-lades-donkerbruin-eikenpatroon-60631411/",
+      "alternative_group": "bedroom-nightstand-south"
+    },
+    {
+      "id": "plan-bedroom-rug",
+      "name": "IKEA STOENSE Vloerkleed Laagpolig (Ecru, 170×240 cm)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "02 slaapkamer",
+      "price_eur": 89.99,
+      "dimensions_mm": {
+        "w": 1700,
+        "d": 2400,
+        "h": 15
+      },
+      "fit_status": "fits",
+      "is_sample": false,
+      "brand": "IKEA",
+      "store": "IKEA",
+      "color_hex": "#e6e0d4",
+      "fit_notes": "Ligt deels onder het bed met zachte uitstap aan beide zijkanten en het voeteneind.",
+      "url": "https://www.ikea.com/nl/nl/cat/vloerkleden-10653/",
+      "alternative_group": "bedroom-rug"
+    },
+    {
+      "id": "ikea-stoense-bedroom-beige",
+      "name": "IKEA STOENSE Vloerkleed Laagpolig (Beige, 170×240 cm)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "02 slaapkamer",
+      "price_eur": 89.99,
+      "dimensions_mm": {
+        "w": 1700,
+        "d": 2400,
+        "h": 15
+      },
+      "fit_status": "fits",
+      "is_sample": false,
+      "brand": "IKEA",
+      "store": "IKEA",
+      "color_hex": "#cfc3b0",
+      "fit_notes": "Ligt deels onder het bed met zachte uitstap aan beide zijkanten en het voeteneind.",
+      "url": "https://www.ikea.com/nl/nl/cat/vloerkleden-10653/",
+      "alternative_group": "bedroom-rug"
     },
     {
       "id": "plan-wardrobe-200",
-      "name": "Kledingkast 200 cm (Mat Wit)",
+      "name": "IKEA PAX / FORSAND Kledingkast (Wit, 200×60×236 cm)",
       "category": "furniture",
       "layer": "furniture",
       "room": "02 slaapkamer",
-      "price_eur": null,
+      "price_eur": 549,
       "dimensions_mm": {
         "w": 2000,
         "d": 600,
         "h": 2360
       },
       "fit_status": "fits",
-      "is_sample": false
+      "is_sample": false,
+      "brand": "IKEA",
+      "store": "IKEA",
+      "color_hex": "#f2f2ef",
+      "fit_notes": "Exact 200 cm breed zoals gemeten op de zuidmuur van 02 slaapkamer; vrij van de naar binnen draaiende slaapkamerdeur.",
+      "url": "https://www.ikea.com/nl/nl/cat/pax-systeem-19086/",
+      "alternative_group": "bedroom-wardrobe"
     },
     {
       "id": "plan-kitchen-island",
@@ -359,7 +422,30 @@
       "fit_notes": "Compacte 5L solo boiler (220 × 220 × 370 mm, 3,8L direct kokend water) past ruim naast de sifon in het 60 cm gootsteenkastje. €580 goedkoper dan de Quooker PRO3.",
       "is_sample": false,
       "store": "HORNBACH",
-      "url": "https://www.hornbach.nl/p/hotto-kokendwaterkraan-quadro-3-in-1-chroom-met-5-l-solo-boiler/10153234/"
+      "url": "https://www.hornbach.nl/p/hotto-kokendwaterkraan-quadro-3-in-1-chroom-met-5-l-solo-boiler/10153234/",
+      "color_hex": "#c8cdd3",
+      "alternative_group": "boiling-water-tap"
+    },
+    {
+      "id": "howat-3in1-zwart",
+      "name": "Howat 3-in-1 Kokendwaterkraan (Mat Zwart) + 2,4L Boiler",
+      "brand": "Howat",
+      "category": "kitchen_appliances",
+      "layer": "kitchen_appliances",
+      "room": "01 woonkamer",
+      "price_eur": 355,
+      "color_hex": "#1f2226",
+      "dimensions_mm": {
+        "w": 200,
+        "d": 200,
+        "h": 270
+      },
+      "fit_status": "fits",
+      "fit_notes": "Zeer compacte 2,4L drukloze boiler (200 × 200 × 270 mm, 1500W/230V, tot 98 °C) + UF-filter (70 × 70 × 230 mm). Past zeer ruim naast de sifon in het 60 cm gootsteenkastje. €174 goedkoper dan de HOTTO Quadro.",
+      "is_sample": false,
+      "store": "Howat",
+      "url": "https://howat.nl/product/3-in-1-kokend-water-kraan-zwart/",
+      "alternative_group": "boiling-water-tap"
     },
     {
       "id": "plan-island-stool-nw",
@@ -1185,6 +1271,87 @@
       },
       "fit_status": "fits",
       "is_sample": false
+    },
+    {
+      "id": "ikea-vikhammer-north",
+      "name": "IKEA VIKHAMMER Nachtkastje (Zwart, 40×39×65 cm)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 59.99,
+      "color_hex": "#23262b",
+      "dimensions_mm": {
+        "w": 400,
+        "d": 390,
+        "h": 650
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "02 slaapkamer",
+      "fit_status": "fits",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/cat/nachtkastjes-20656/",
+      "alternative_group": "bedroom-nightstand-north"
+    },
+    {
+      "id": "ikea-vikhammer-south",
+      "name": "IKEA VIKHAMMER Nachtkastje (Zwart, 40×39×65 cm)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 59.99,
+      "color_hex": "#23262b",
+      "dimensions_mm": {
+        "w": 400,
+        "d": 390,
+        "h": 650
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "02 slaapkamer",
+      "fit_status": "fits",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/cat/nachtkastjes-20656/",
+      "alternative_group": "bedroom-nightstand-south"
+    },
+    {
+      "id": "ikea-pax-eiken-200",
+      "name": "IKEA PAX / FORSAND Kledingkast (Wit gelazuurd eiken, 200×60×236 cm)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 569,
+      "color_hex": "#d2be9e",
+      "dimensions_mm": {
+        "w": 2000,
+        "d": 600,
+        "h": 2360
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "02 slaapkamer",
+      "fit_status": "fits",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/cat/pax-systeem-19086/",
+      "alternative_group": "bedroom-wardrobe"
+    },
+    {
+      "id": "ikea-pax-hasvik-200",
+      "name": "IKEA PAX / HASVIK Schuifdeurkast (Wit, 200×66×236 cm)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 549,
+      "color_hex": "#f2f2ef",
+      "dimensions_mm": {
+        "w": 2000,
+        "d": 660,
+        "h": 2360
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "02 slaapkamer",
+      "fit_status": "fits",
+      "fit_notes": "Schuifdeuren besparen draairuimte in de slaapkamer.",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/cat/pax-systeem-19086/",
+      "alternative_group": "bedroom-wardrobe"
     }
   ]
 }

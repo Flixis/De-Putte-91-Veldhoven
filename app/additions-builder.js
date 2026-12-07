@@ -171,12 +171,21 @@ function createProceduralItemGroup(item, shop) {
     addBox(grp, w, h * 0.58, d * 0.22, 0, h * 0.71, -d * 0.39, mainMat); // backrest
     addBox(grp, w * 0.10, h * 0.34, d, -w * 0.45, h * 0.55, 0, mainMat); // left arm
     addBox(grp, w * 0.10, h * 0.34, d, w * 0.45, h * 0.55, 0, mainMat); // right arm
-  } else if (idLower.includes('bed')) {
+  } else if (/(^|-)bed($|-)/.test(idLower)) {
     addBox(grp, w, h * 0.28, d, 0, h * 0.14, 0, mainMat); // frame
     addBox(grp, w * 0.94, h * 0.20, d * 0.92, 0, h * 0.38, d * 0.02, fabricLight); // mattress
     addBox(grp, w, h, 0.08, 0, h * 0.5, -d * 0.46, mainMat); // headboard
     addBox(grp, w * 0.36, 0.10, 0.38, -w * 0.22, h * 0.53, -d * 0.30, fabricLight); // pillow L
     addBox(grp, w * 0.36, 0.10, 0.38, w * 0.22, h * 0.53, -d * 0.30, fabricLight); // pillow R
+  } else if (idLower.includes('rug') || idLower.includes('carpet') || idLower.includes('vloerkleed')) {
+    const rugMat = new THREE.MeshStandardMaterial({
+      color: new THREE.Color(color),
+      roughness: 0.96,
+      metalness: 0.0,
+    });
+    const rugH = Math.max(0.010, h);
+    // Flooring top surface is at y = 0.008 m, so sit cleanly on top with zero z-fighting
+    addBox(grp, w, rugH, d, 0, 0.008 + rugH / 2, 0, rugMat, false);
   } else if (idLower.includes('wardrobe')) {
     addBox(grp, w, h, d, 0, h / 2, 0, mainMat);
     addBox(grp, 0.006, h * 0.98, 0.008, 0, h / 2, d / 2 + 0.002, darkMat); // center door seam
@@ -652,9 +661,13 @@ function createProceduralItemGroup(item, shop) {
     dial.rotation.x = Math.PI / 2;
     dial.position.set(w * 0.35, footH + bodyH * 0.34, d / 2 + 0.012);
     grp.add(dial);
-  } else if (idLower.includes('boiling-water-tap') || idLower.includes('kokendwater') || idLower.includes('quooker')) {
+  } else if (idLower.includes('boiling-water-tap') || idLower.includes('kokendwater') || idLower.includes('quooker') || idLower.includes('howat')) {
     const boilerY = 0.14;
     const chromeMat = new THREE.MeshStandardMaterial({ color: 0xdbe0e6, roughness: 0.18, metalness: 0.90 });
+    const luma = mainMat.color.r * 0.299 + mainMat.color.g * 0.587 + mainMat.color.b * 0.114;
+    const faucetMat = luma < 0.35
+      ? new THREE.MeshStandardMaterial({ color: mainMat.color, roughness: 0.36, metalness: 0.45 })
+      : chromeMat;
     const brassMat = new THREE.MeshStandardMaterial({ color: 0xc59b38, roughness: 0.35, metalness: 0.80 });
     // Compact under-sink boiler tank sitting on sink cabinet shelf
     addBox(grp, w, h, d, 0, boilerY + h / 2, 0, mainMat);
@@ -667,20 +680,20 @@ function createProceduralItemGroup(item, shop) {
     // 3-in-1 Gooseneck Boiling Water Faucet at countertop level (y = 0.896, z = 7.867 -> local dz = +0.087)
     const tapY = 0.896;
     const tapZ = 0.087;
-    const tapBase = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.025, 0.04, 16), chromeMat);
+    const tapBase = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.025, 0.04, 16), faucetMat);
     tapBase.position.set(0, tapY + 0.02, tapZ);
     grp.add(tapBase);
     const safetyCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.016, 16), darkMat);
     safetyCollar.position.set(0, tapY + 0.048, tapZ);
     grp.add(safetyCollar);
-    const tapStem = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.012, 0.22, 14), chromeMat);
+    const tapStem = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.012, 0.22, 14), faucetMat);
     tapStem.position.set(0, tapY + 0.16, tapZ);
     grp.add(tapStem);
     // Side mixer lever
-    addBox(grp, 0.055, 0.010, 0.010, 0.032, tapY + 0.075, tapZ, chromeMat);
+    addBox(grp, 0.055, 0.010, 0.010, 0.032, tapY + 0.075, tapZ, faucetMat);
     // Curved gooseneck spout reaching forward over sink basin
-    addBox(grp, 0.018, 0.018, 0.14, 0, tapY + 0.265, tapZ - 0.065, chromeMat);
-    addBox(grp, 0.016, 0.035, 0.016, 0, tapY + 0.245, tapZ - 0.130, chromeMat);
+    addBox(grp, 0.018, 0.018, 0.14, 0, tapY + 0.265, tapZ - 0.065, faucetMat);
+    addBox(grp, 0.016, 0.035, 0.016, 0, tapY + 0.245, tapZ - 0.130, faucetMat);
   } else if (idLower.includes('kallax') || idLower.includes('bookshelf')) {
     const outerT = 0.04;
     const innerT = 0.022;
@@ -930,8 +943,8 @@ function createProceduralItemGroup(item, shop) {
     const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.038, 12, 10), bulbMat);
     bulb.position.set(0, 0.11, 0);
     grp.add(bulb);
-  } else if (idLower.includes('table-lamp') || idLower.includes('kallax-lamp')) {
-    const baseMat = new THREE.MeshStandardMaterial({ color: 0xd6c7b4, roughness: 0.78, metalness: 0.04 });
+  } else if (idLower.includes('table-lamp') || idLower.includes('kallax-lamp') || idLower.includes('bedside-lamp')) {
+    const baseMat = new THREE.MeshStandardMaterial({ color: mainMat.color, roughness: 0.78, metalness: 0.04 });
     const shadeMat = new THREE.MeshStandardMaterial({
       color: 0xf2e6d5,
       emissive: 0xffd28a,
@@ -948,6 +961,16 @@ function createProceduralItemGroup(item, shop) {
     shade.position.set(0, 0.24, 0);
     shade.castShadow = true;
     grp.add(shade);
+  } else if (idLower.includes('mirror') || idLower.includes('spiegel')) {
+    const border = 0.032;
+    const mirrorMat = new THREE.MeshStandardMaterial({ color: 0xdce4ec, roughness: 0.06, metalness: 0.92 });
+    // Slim outer frame around perimeter
+    addBox(grp, w, border, d, 0, border / 2, 0, mainMat);
+    addBox(grp, w, border, d, 0, h - border / 2, 0, mainMat);
+    addBox(grp, border, h - 2 * border, d, -w / 2 + border / 2, h / 2, 0, mainMat);
+    addBox(grp, border, h - 2 * border, d, w / 2 - border / 2, h / 2, 0, mainMat);
+    // Reflective mirror glass inner pane slightly recessed inside the frame
+    addBox(grp, w - 2 * border, h - 2 * border, Math.max(0.006, d * 0.45), 0, h / 2, 0, mirrorMat);
   } else {
     addBox(grp, w, h, d, 0, h / 2, 0, mainMat);
   }
@@ -1117,6 +1140,9 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
       } else if (wp.wall === 'west') {
         mesh = new THREE.Mesh(new THREE.BoxGeometry(0.006, h, len), mat);
         mesh.position.set(5.518, h / 2, midZ);
+      } else if (typeof wp.x === 'number') {
+        mesh = new THREE.Mesh(new THREE.BoxGeometry(0.006, h, len), mat);
+        mesh.position.set(wp.x, h / 2, midZ);
       }
       if (mesh) {
         mesh.receiveShadow = true;

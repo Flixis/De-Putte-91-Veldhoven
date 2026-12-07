@@ -1,7 +1,7 @@
 # De Putte 91 — 3D Home Builder & Shopping Planner
 
-> **Status:** Release 1 (Phases 1 + 2) Implemented — PoC Complete; Phases 3 & 4 Next  
-> **First Release Scope:** Phases 1 + 2 together on GitHub Pages, including starter `View New` sample data (`scenes/new-starter.json`, `shopping_list.json`, `SHOPPING_LIST.md`).  
+> **Status:** Phases 1–3 Implemented — Phase 4 Actively Underway (`Mijn Plan v1`: live product additions for kitchen, living room, and master bedroom `02 slaapkamer`)  
+> **Current Scope:** Interactive 3D Home Builder, spatial tools, NL/EN UI (Dutch default), Shopping & Budget drawer with selectable alternatives, and `dev_server.py` auto-save workflow.  
 > **Source of Truth Files:** [APARTMENT_SPEC.md](APARTMENT_SPEC.md), [dimensions.json](../dimensions.json), [woningplattegrond en huurprijs 2 slaapkamers middenhuur-1.pdf](woningplattegrond%20en%20huurprijs%202%20slaapkamers%20middenhuur-1.pdf) (p. 14, Type G1), `photos/` (`01`–`11`), and `media/keyframes/` (`key_01`–`key_32`).
 
 Official plan for building a 1:1 scale, browser-based **3D Home Builder** for **De Putte 91, Veldhoven (`Woning type G1`)**, accessible from any device and designed to compare the **as-delivered (`Base`)** apartment against **planned additions (`View New`)** and real online product links.
@@ -26,15 +26,19 @@ Official plan for building a 1:1 scale, browser-based **3D Home Builder** for **
 ```text
 .
 ├── index.html                # GitHub Pages entry point
+├── dev_server.py             # Local HTTP server with auto-save API endpoints
 ├── app/
 │   ├── main.js               # Three.js engine, camera modes, Base ↔ View New toggle
 │   ├── apartment-builder.js  # 1:1 Type G1 immutable Base generator
-│   ├── additions-builder.js  # Renders flooring, paint, appliances, furniture layers
-│   ├── ui.js                 # Toolbar, room jumps, shopping/budget drawer, ruler
+│   ├── additions-builder.js  # Renders flooring, wall_paint, appliances, furniture layers
+│   ├── interaction-tools.js  # Grid/compass, point-pinning, and move/rotate tools
+│   ├── ui.js                 # Toolbar, NL/EN switcher, room jumps, shopping/budget drawer
 │   └── style.css             # Responsive desktop + mobile UI
 ├── scenes/
+│   ├── manifest.json         # Version registry for View New presets
 │   ├── base.json             # Immutable as-delivered specification
-│   └── new-starter.json      # Starter "View New" preset
+│   ├── new-starter.json      # Starter "View New" preset
+│   └── plan-v1.json          # Active "Mijn Plan v1" scene with live product additions
 ├── shopping_list.json        # Structured product specs, prices, and fit status
 └── SHOPPING_LIST.md          # Human-readable shopping, cost & fit summary
 ```
@@ -186,9 +190,15 @@ Looking at Page 14 of the official floor plan (`X` = left-to-right, `Z` = top-to
 
 ---
 
-## 10. Implemented Architecture & Agent Handoff Notes (Release 1)
+## 10. Implemented Architecture & Agent Handoff Notes
 
+- **Multi-Agent Orchestration Policy:** Always spawn specialized sub-agents with **one overseeing coordinator agent** managing the overall task. The coordinator owns the master plan, enforces invariants (1:1 coordinates, Dutch UI default, shopping/scene/markdown sync, fit checks), splits work into conflict-free parallel sub-agents (e.g., 3D geometry, product/scene data, documentation, visual verification), and performs final integration and validation.
 - **Exact 3D Coordinate Bounds:** `X: [0.000, 8.925 m]` (West → East), `Y: [0.000, 2.640 m]` (Floor → Ceiling), `Z: [0.000, 7.950 m]` (North → South).
-- **Dutch UI Language Rule:** All user-facing text in the web app (`index.html`, `app/ui.js`, 3D labels in `app/apartment-builder.js`, version names in `scenes/manifest.json`) MUST be in **Dutch (Nederlands)**. Code identifiers, JSON keys, and technical docs may remain in English.
+- **NL/EN i18n (Dutch Default):** All user-facing text in the web app (`index.html`, `app/ui.js`, 3D labels in `app/apartment-builder.js`, version names in `scenes/manifest.json`) defaults to **Dutch (Nederlands)** with an in-app NL/EN switcher. Code identifiers, JSON keys, and technical docs may remain in English.
+- **Schema Conventions (`scenes/*.json` & `shopping_list.json`):**
+  - `alternative_group`: Groups mutually exclusive product options (e.g., two sofas or dining tables) so users can switch between selectable 3D alternatives in the Shopping & Budget drawer.
+  - `included`: Boolean flag controlling whether an item is active in the budget total and 3D `View New` scene.
+  - `wall_paint`: Layer type in `app/additions-builder.js` for applying wall colors/finishes per room without altering `Base`.
+- **Auto-Save Workflow (`dev_server.py`):** Run `python dev_server.py` locally to enable live persistence from the UI (`POST /api/save-scene`, `POST /api/save-shopping`) when editing item positions, `included` states, or `alternative_group` selections.
 - **Controller API (`app/main.js` → `app/ui.js`):** `getState()`, `setMode(mode)`, `toggleMode()`, `setCameraMode(mode)`, `setCutaway(bool)`, `setHideCeiling(bool)`, `jumpToRoom(roomId)`, `setLayerVisible(layerName, bool)`, `focusItem(id)`, `clearSelection()`, and `on('statechange' | 'itemselect', handler)`.
 - **URL Camera Presets:** `?mode=base|new`, `?preset=kitchen|dollhouse|plan`, `?ui=0` (hides HUD for clean 3D inspection).

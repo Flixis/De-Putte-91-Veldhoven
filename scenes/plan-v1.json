@@ -9,7 +9,12 @@
   "flooring": {
     "color_hex": "#cca87c",
     "shopping_item_id": "floor-pvc-naturel-eiken",
-    "rooms": ["01 woonkamer", "02 slaapkamer", "03 slaapkamer", "04 hal"]
+    "rooms": [
+      "01 woonkamer",
+      "02 slaapkamer",
+      "03 slaapkamer",
+      "04 hal"
+    ]
   },
   "items": [
     {
@@ -36,17 +41,17 @@
       "shopping_item_id": "plan-nightstand-north",
       "room": "02 slaapkamer",
       "position_m": {
-        "x": 0.22,
+        "x": 0.26,
         "y": 0,
-        "z": 0.33
+        "z": 0.34
       },
       "rotation_deg": 90,
       "size_mm": {
-        "w": 450,
-        "d": 400,
-        "h": 520
+        "w": 400,
+        "d": 500,
+        "h": 530
       },
-      "color_hex": "#c8b59b"
+      "color_hex": "#5c4230"
     },
     {
       "id": "plan-nightstand-south",
@@ -54,17 +59,35 @@
       "shopping_item_id": "plan-nightstand-south",
       "room": "02 slaapkamer",
       "position_m": {
-        "x": 0.22,
+        "x": 0.26,
         "y": 0,
         "z": 2.58
       },
       "rotation_deg": 90,
       "size_mm": {
-        "w": 450,
-        "d": 400,
-        "h": 520
+        "w": 400,
+        "d": 500,
+        "h": 530
       },
-      "color_hex": "#c8b59b"
+      "color_hex": "#5c4230"
+    },
+    {
+      "id": "plan-bedroom-rug",
+      "shopping_item_id": "plan-bedroom-rug",
+      "layer": "furniture",
+      "room": "02 slaapkamer",
+      "position_m": {
+        "x": 1.55,
+        "y": 0,
+        "z": 1.45
+      },
+      "rotation_deg": 0,
+      "size_mm": {
+        "w": 1700,
+        "d": 2400,
+        "h": 15
+      },
+      "color_hex": "#e6e0d4"
     },
     {
       "id": "plan-wardrobe-200",
