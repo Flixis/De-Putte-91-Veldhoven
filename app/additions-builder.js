@@ -108,6 +108,68 @@ function createProceduralItemGroup(item, shop) {
       [-w / 2 + legW, d / 2 - legW],
       [w / 2 - legW, d / 2 - legW],
     ].forEach(([lx, lz]) => addBox(grp, legW, legH, legW, lx, legH / 2, lz, darkMat));
+  } else if (idLower.includes('nightstand')) {
+    const plinthH = 0.06;
+    const bodyH = Math.max(0.1, h - plinthH);
+    addBox(grp, w * 0.9, plinthH, d * 0.9, 0, plinthH / 2, 0, darkMat);
+    addBox(grp, w, bodyH, d, 0, plinthH + bodyH / 2, 0, mainMat);
+    addBox(grp, w * 0.96, 0.006, 0.008, 0, plinthH + bodyH * 0.5, d / 2 + 0.002, darkMat);
+    addBox(grp, w * 0.96, 0.006, 0.008, 0, plinthH + bodyH * 0.96, d / 2 + 0.002, darkMat);
+    addBox(grp, Math.min(0.14, w * 0.28), 0.014, 0.016, 0, plinthH + bodyH * 0.73, d / 2 + 0.01, metalMat);
+    addBox(grp, Math.min(0.14, w * 0.28), 0.014, 0.016, 0, plinthH + bodyH * 0.25, d / 2 + 0.01, metalMat);
+  } else if (idLower.includes('stool') || idLower.includes('chair')) {
+    const seatY = Math.min(h * 0.72, 0.65);
+    const legT = 0.024;
+    const legX = Math.max(0.05, w * 0.42);
+    const legZ = Math.max(0.05, d * 0.38);
+    // 4 slender dark metal legs
+    addBox(grp, legT, seatY, legT, -legX, seatY / 2, -legZ, darkMat);
+    addBox(grp, legT, seatY, legT, legX, seatY / 2, -legZ, darkMat);
+    addBox(grp, legT, seatY, legT, -legX, seatY / 2, legZ, darkMat);
+    addBox(grp, legT, seatY, legT, legX, seatY / 2, legZ, darkMat);
+    // Horizontal footrest bars at y = 0.22
+    const footY = 0.22;
+    addBox(grp, legX * 2, 0.018, 0.018, 0, footY, legZ, darkMat);
+    addBox(grp, legX * 2, 0.018, 0.018, 0, footY, -legZ, darkMat);
+    addBox(grp, 0.018, 0.018, legZ * 2, -legX, footY, 0, darkMat);
+    addBox(grp, 0.018, 0.018, legZ * 2, legX, footY, 0, darkMat);
+    // Upholstered seat cushion
+    addBox(grp, w * 0.92, 0.055, d * 0.88, 0, seatY + 0.0275, 0, mainMat);
+    // Low backrest at local -Z
+    const backH = Math.max(0.08, h - seatY - 0.05);
+    addBox(grp, w * 0.90, backH, 0.045, 0, seatY + (h - seatY) / 2, -d * 0.40, mainMat);
+  } else if (idLower.includes('island')) {
+    const topT = 0.05;
+    const oakMat = new THREE.MeshStandardMaterial({ color: 0x8c8276, roughness: 0.65, metalness: 0.05 });
+    // Grey-oak tabletop
+    addBox(grp, w, topT, d, 0, h - topT / 2, 0, oakMat);
+    // Recessed dark steel under-frame apron
+    const apronW = Math.max(0.2, w - 0.08);
+    const apronD = Math.max(0.2, d - 0.36);
+    addBox(grp, apronW, 0.045, apronD, 0, h - 0.0725, 0, darkMat);
+    // West end U-frame / waterfall support leg
+    const legX = -w / 2 + 0.035;
+    const legH = Math.max(0.1, h - topT);
+    const legZOffset = Math.max(0.05, d / 2 - 0.08);
+    addBox(grp, 0.04, legH, 0.04, legX, legH / 2, legZOffset, darkMat);
+    addBox(grp, 0.04, legH, 0.04, legX, legH / 2, -legZOffset, darkMat);
+    addBox(grp, 0.04, 0.03, Math.max(0.1, d - 0.16), legX, 0.015, 0, darkMat);
+  } else if (idLower.includes('column')) {
+    const plinthH = 0.12;
+    const topT = 0.03;
+    const bodyH = Math.max(0.2, h - plinthH - topT);
+    const oakMat = new THREE.MeshStandardMaterial({ color: 0x8c8276, roughness: 0.65, metalness: 0.05 });
+    addBox(grp, w * 0.92, plinthH, d * 0.92, 0, plinthH / 2, 0, darkMat);
+    addBox(grp, w, bodyH, d, 0, plinthH + bodyH / 2, 0, mainMat);
+    addBox(grp, w, topT, d, 0, h - topT / 2, 0, oakMat);
+    addBox(grp, 0.006, bodyH * 0.96, 0.008, 0, plinthH + bodyH / 2, d / 2 + 0.002, darkMat);
+    addBox(grp, 0.014, 0.22, 0.016, -0.04, plinthH + bodyH * 0.55, d / 2 + 0.01, metalMat);
+  } else if (idLower.includes('microwave')) {
+    const glassMat = new THREE.MeshStandardMaterial({ color: 0x11161d, roughness: 0.15, metalness: 0.5 });
+    addBox(grp, w, h, d, 0, h / 2, 0, darkMat);
+    addBox(grp, w * 0.62, h * 0.72, 0.008, -w * 0.12, h * 0.5, d / 2 + 0.002, glassMat);
+    addBox(grp, w * 0.18, h * 0.72, 0.008, w * 0.34, h * 0.5, d / 2 + 0.002, mainMat);
+    addBox(grp, 0.014, h * 0.56, 0.018, w * 0.22, h * 0.5, d / 2 + 0.012, metalMat);
   } else {
     addBox(grp, w, h, d, 0, h / 2, 0, mainMat);
   }

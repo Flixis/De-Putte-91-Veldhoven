@@ -11,7 +11,11 @@
       "unit_price_eur": 34.95,
       "quantity_m2": 61,
       "net_area_m2": 55.3,
-      "dimensions_mm": { "w": 193, "d": 1380, "h": 8 },
+      "dimensions_mm": {
+        "w": 193,
+        "d": 1380,
+        "h": 8
+      },
       "fit_status": "fits",
       "fit_notes": "Covers ~55.3 m² across living, bedrooms, and hall + 10% cutting waste.",
       "is_sample": true,
@@ -24,7 +28,11 @@
       "layer": "kitchen_appliances",
       "room": "01 woonkamer",
       "price_eur": 649.0,
-      "dimensions_mm": { "w": 595, "d": 600, "h": 1850 },
+      "dimensions_mm": {
+        "w": 595,
+        "d": 600,
+        "h": 1850
+      },
       "fit_status": "tight",
       "fit_notes": "615 mm recess width leaves 10 mm clearance per side for 595 mm fridge.",
       "is_sample": true,
@@ -37,7 +45,11 @@
       "layer": "kitchen_appliances",
       "room": "01 woonkamer",
       "price_eur": 499.0,
-      "dimensions_mm": { "w": 598, "d": 570, "h": 820 },
+      "dimensions_mm": {
+        "w": 598,
+        "d": 570,
+        "h": 820
+      },
       "fit_status": "fits",
       "fit_notes": "Fits cleanly inside the 750 x 850 x 600 mm east kitchen recess.",
       "is_sample": true,
@@ -50,7 +62,11 @@
       "layer": "kitchen_appliances",
       "room": "01 woonkamer",
       "price_eur": 379.0,
-      "dimensions_mm": { "w": 590, "d": 520, "h": 55 },
+      "dimensions_mm": {
+        "w": 590,
+        "d": 520,
+        "h": 55
+      },
       "fit_status": "fits",
       "fit_notes": "Drops into grey-oak countertop above east dishwasher recess.",
       "is_sample": true,
@@ -63,7 +79,11 @@
       "layer": "furniture",
       "room": "01 woonkamer",
       "price_eur": 899.0,
-      "dimensions_mm": { "w": 2200, "d": 950, "h": 820 },
+      "dimensions_mm": {
+        "w": 2200,
+        "d": 950,
+        "h": 820
+      },
       "fit_status": "fits",
       "fit_notes": "Placed along east living wall with clear walkway to balcony door.",
       "is_sample": true,
@@ -76,7 +96,11 @@
       "layer": "furniture",
       "room": "01 woonkamer",
       "price_eur": 199.0,
-      "dimensions_mm": { "w": 1100, "d": 600, "h": 420 },
+      "dimensions_mm": {
+        "w": 1100,
+        "d": 600,
+        "h": 420
+      },
       "fit_status": "fits",
       "fit_notes": "Centered in front of sofa with 450+ mm legroom.",
       "is_sample": true,
@@ -89,7 +113,11 @@
       "layer": "furniture",
       "room": "01 woonkamer",
       "price_eur": 549.0,
-      "dimensions_mm": { "w": 1600, "d": 900, "h": 750 },
+      "dimensions_mm": {
+        "w": 1600,
+        "d": 900,
+        "h": 750
+      },
       "fit_status": "fits",
       "fit_notes": "Positioned in kitchen-dining zone with clearance to kitchen counter.",
       "is_sample": true,
@@ -102,7 +130,11 @@
       "layer": "furniture",
       "room": "02 slaapkamer",
       "price_eur": 599.0,
-      "dimensions_mm": { "w": 1700, "d": 2100, "h": 950 },
+      "dimensions_mm": {
+        "w": 1700,
+        "d": 2100,
+        "h": 950
+      },
       "fit_status": "fits",
       "fit_notes": "Headboard against west wall; leaves >800 mm passage on east side.",
       "is_sample": true,
@@ -115,7 +147,11 @@
       "layer": "furniture",
       "room": "02 slaapkamer",
       "price_eur": 649.0,
-      "dimensions_mm": { "w": 2000, "d": 600, "h": 2360 },
+      "dimensions_mm": {
+        "w": 2000,
+        "d": 600,
+        "h": 2360
+      },
       "fit_status": "fits",
       "fit_notes": "Fits along south wall of 02 slaapkamer without blocking inward door swing.",
       "is_sample": true,
@@ -128,11 +164,229 @@
       "layer": "furniture",
       "room": "03 slaapkamer",
       "price_eur": 179.0,
-      "dimensions_mm": { "w": 1200, "d": 600, "h": 740 },
+      "dimensions_mm": {
+        "w": 1200,
+        "d": 600,
+        "h": 740
+      },
       "fit_status": "fits",
       "fit_notes": "Centered under north window in 03 slaapkamer.",
       "is_sample": true,
       "url": "https://example.com/furniture/sample-desk-120"
+    },
+    {
+      "id": "plan-bed-160x200",
+      "name": "Tweepersoonsbed 160 × 200 cm (bestaand)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "02 slaapkamer",
+      "price_eur": null,
+      "dimensions_mm": {
+        "w": 1700,
+        "d": 2100,
+        "h": 950
+      },
+      "fit_status": "fits",
+      "is_sample": false
+    },
+    {
+      "id": "plan-nightstand-north",
+      "name": "Nachtkastje Noord (45 × 40 cm)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "02 slaapkamer",
+      "price_eur": null,
+      "dimensions_mm": {
+        "w": 450,
+        "d": 400,
+        "h": 520
+      },
+      "fit_status": "fits",
+      "is_sample": false
+    },
+    {
+      "id": "plan-nightstand-south",
+      "name": "Nachtkastje Zuid (45 × 40 cm)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "02 slaapkamer",
+      "price_eur": null,
+      "dimensions_mm": {
+        "w": 450,
+        "d": 400,
+        "h": 520
+      },
+      "fit_status": "fits",
+      "is_sample": false
+    },
+    {
+      "id": "plan-wardrobe-200",
+      "name": "Kledingkast 200 cm (Mat Wit)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "02 slaapkamer",
+      "price_eur": null,
+      "dimensions_mm": {
+        "w": 2000,
+        "d": 600,
+        "h": 2360
+      },
+      "fit_status": "fits",
+      "is_sample": false
+    },
+    {
+      "id": "plan-kitchen-island",
+      "name": "Zwevend Maatwerk Keukeneiland (130 × 80 cm)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": null,
+      "dimensions_mm": {
+        "w": 1300,
+        "d": 800,
+        "h": 900
+      },
+      "fit_status": "estimate",
+      "fit_notes": "Zwevend eiland met overstek voor 2 barkrukken aan de noordzijde en 2 barkrukken aan de zuidzijde.",
+      "is_sample": false
+    },
+    {
+      "id": "plan-kitchen-column",
+      "name": "Keukenkolomkast bij wand (60 × 60 × 135 cm)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": null,
+      "dimensions_mm": {
+        "w": 600,
+        "d": 600,
+        "h": 1350
+      },
+      "fit_status": "estimate",
+      "is_sample": false
+    },
+    {
+      "id": "plan-microwave-1",
+      "name": "Vrijstaande Magnetron (op keukenkolom)",
+      "category": "kitchen_appliances",
+      "layer": "kitchen_appliances",
+      "room": "01 woonkamer",
+      "price_eur": null,
+      "dimensions_mm": {
+        "w": 520,
+        "d": 400,
+        "h": 310
+      },
+      "fit_status": "fits",
+      "is_sample": false
+    },
+    {
+      "id": "plan-fridge-60",
+      "name": "Hoge Koel-Vriescombinatie 60 cm (vriezer onder, merkloos)",
+      "category": "kitchen_appliances",
+      "layer": "kitchen_appliances",
+      "room": "01 woonkamer",
+      "price_eur": null,
+      "dimensions_mm": {
+        "w": 595,
+        "d": 600,
+        "h": 1950
+      },
+      "fit_status": "tight",
+      "fit_notes": "615 mm nisbreedte laat 10 mm speling per zijde voor 595 mm koelkast.",
+      "is_sample": false
+    },
+    {
+      "id": "plan-dishwasher-60",
+      "name": "Onderbouw Vaatwasser 60 cm (merkloos)",
+      "category": "kitchen_appliances",
+      "layer": "kitchen_appliances",
+      "room": "01 woonkamer",
+      "price_eur": null,
+      "dimensions_mm": {
+        "w": 598,
+        "d": 570,
+        "h": 820
+      },
+      "fit_status": "fits",
+      "fit_notes": "Past onder het werkblad in de 750 × 850 × 600 mm oostnis onder de kookplaat.",
+      "is_sample": false
+    },
+    {
+      "id": "plan-cooktop-60",
+      "name": "Elektrische Inductiekookplaat 60 cm (merkloos)",
+      "category": "kitchen_appliances",
+      "layer": "kitchen_appliances",
+      "room": "01 woonkamer",
+      "price_eur": null,
+      "dimensions_mm": {
+        "w": 590,
+        "d": 520,
+        "h": 55
+      },
+      "fit_status": "fits",
+      "fit_notes": "Inbouw in grijs-eiken werkblad direct boven de vaatwasser.",
+      "is_sample": false
+    },
+    {
+      "id": "plan-island-stool-nw",
+      "name": "Barkruk Keukeneiland Noord-West (65 cm zithoogte, merkloos)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": null,
+      "dimensions_mm": {
+        "w": 420,
+        "d": 440,
+        "h": 900
+      },
+      "fit_status": "fits",
+      "is_sample": false
+    },
+    {
+      "id": "plan-island-stool-ne",
+      "name": "Barkruk Keukeneiland Noord-Oost (65 cm zithoogte, merkloos)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": null,
+      "dimensions_mm": {
+        "w": 420,
+        "d": 440,
+        "h": 900
+      },
+      "fit_status": "fits",
+      "is_sample": false
+    },
+    {
+      "id": "plan-island-stool-sw",
+      "name": "Barkruk Keukeneiland Zuid-West (65 cm zithoogte, merkloos)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": null,
+      "dimensions_mm": {
+        "w": 420,
+        "d": 440,
+        "h": 900
+      },
+      "fit_status": "fits",
+      "is_sample": false
+    },
+    {
+      "id": "plan-island-stool-se",
+      "name": "Barkruk Keukeneiland Zuid-Oost (65 cm zithoogte, merkloos)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": null,
+      "dimensions_mm": {
+        "w": 420,
+        "d": 440,
+        "h": 900
+      },
+      "fit_status": "fits",
+      "is_sample": false
     }
   ]
 }

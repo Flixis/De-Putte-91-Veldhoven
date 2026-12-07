@@ -41,3 +41,24 @@ All items below are sample placeholders (`is_sample: true`) mapped to `scenes/ne
 | Kitchen Appliances | €1,527.00 |
 | Furniture | €3,074.00 |
 | **Grand Total** | **€6,732.95** |
+
+## Mijn Plan v1
+
+| Item | Room | Dimensions (W × D × H mm) | Cost (€) | Fit Status |
+| :--- | :--- | :--- | ---: | :--- |
+| Tweepersoonsbed 160 × 200 cm (bestaand) | 02 slaapkamer | 1700 × 2100 × 950 | n.t.b. | `fits` |
+| Nachtkastje Noord (45 × 40 cm) | 02 slaapkamer | 450 × 400 × 520 | n.t.b. | `fits` |
+| Nachtkastje Zuid (45 × 40 cm) | 02 slaapkamer | 450 × 400 × 520 | n.t.b. | `fits` |
+| Kledingkast 200 cm (Mat Wit) | 02 slaapkamer | 2000 × 600 × 2360 | n.t.b. | `fits` |
+| Maatwerk Keukeneiland (130 × 80 cm) | 01 woonkamer | 1300 × 800 × 900 | n.t.b. | `estimate` |
+| Keukenkolomkast bij wand (60 × 60 × 135 cm) | 01 woonkamer | 600 × 600 × 1350 | n.t.b. | `estimate` |
+| Vrijstaande Magnetron (op keukenkolom) | 01 woonkamer | 520 × 400 × 310 | n.t.b. | `fits` |
+| Hoge Koel-Vriescombinatie 60 cm (vriezer onder, merkloos) | 01 woonkamer | 595 × 600 × 1950 | n.t.b. | `tight` |
+| Onderbouw Vaatwasser 60 cm (merkloos) | 01 woonkamer | 598 × 570 × 820 | n.t.b. | `fits` |
+| Elektrische Inductiekookplaat 60 cm (merkloos) | 01 woonkamer | 590 × 520 × 55 | n.t.b. | `fits` |
+| Barkruk Keukeneiland Noord-West (65 cm zithoogte, merkloos) | 01 woonkamer | 420 × 440 × 900 | n.t.b. | `fits` |
+| Barkruk Keukeneiland Noord-Oost (65 cm zithoogte, merkloos) | 01 woonkamer | 420 × 440 × 900 | n.t.b. | `fits` |
+| Barkruk Keukeneiland Zuid-West (65 cm zithoogte, merkloos) | 01 woonkamer | 420 × 440 × 900 | n.t.b. | `fits` |
+| Barkruk Keukeneiland Zuid-Oost (65 cm zithoogte, merkloos) | 01 woonkamer | 420 × 440 × 900 | n.t.b. | `fits` |
+
+**Mijn Plan v1 Subtotal:** n.t.b. (nog geen prijzen/merken gekozen)

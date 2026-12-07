@@ -66,7 +66,11 @@ function getActiveShoppingItems(state) {
 }
 
 function computeTotal(items) {
-  return items.reduce((sum, item) => sum + (Number(item.price_eur ?? item.price) || 0), 0);
+  return items.reduce((sum, item) => {
+    if (item.price_eur == null && item.price == null) return sum;
+    const n = Number(item.price_eur ?? item.price);
+    return Number.isFinite(n) ? sum + n : sum;
+  }, 0);
 }
 
 function formatDimensions(item) {
@@ -280,7 +284,10 @@ export function initUI(controller) {
         const fitStatus = item.fit_status || 'estimate';
         const fitLabel = FIT_LABELS[fitStatus] || fitStatus;
         const isSelected = state.selectedItemId && state.selectedItemId === item.id;
-        const price = formatEuro(item.price_eur ?? item.price);
+        const price =
+          item.price_eur == null && item.price == null
+            ? 'n.t.b.'
+            : formatEuro(item.price_eur ?? item.price);
         return `
           <button type="button" class="hud-shopping-item ${isSelected ? 'is-selected' : ''}" data-item-id="${escapeHtml(
             item.id
@@ -310,7 +317,10 @@ export function initUI(controller) {
     const item = payload.shoppingItem || payload.sceneItem;
     const fitStatus = item.fit_status || 'estimate';
     const fitLabel = FIT_LABELS[fitStatus] || fitStatus;
-    const price = formatEuro(item.price_eur ?? item.price);
+    const price =
+      item.price_eur == null && item.price == null
+        ? 'n.t.b.'
+        : formatEuro(item.price_eur ?? item.price);
     const dims = formatDimensions(item);
     const storeUrl = item.url || item.store_url;
 
