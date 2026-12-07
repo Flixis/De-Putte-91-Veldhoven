@@ -297,8 +297,8 @@
       "to_room": "09 balkon",
       "wall": "north",
       "z": 0.0,
-      "x_min": 5.75,
-      "x_max": 6.7,
+      "x_min": 6.495,
+      "x_max": 7.445,
       "swing": "inward_01"
     }
   ],
@@ -330,8 +330,8 @@
       "room": "01 woonkamer",
       "wall": "north",
       "z": 0.0,
-      "x_min": 5.75,
-      "x_max": 7.8,
+      "x_min": 6.495,
+      "x_max": 8.545,
       "width_m": 2.05,
       "height_m": 2.4,
       "sill_m": 0.05

@@ -181,13 +181,13 @@ export function buildApartment(dimensions = null) {
   placeWallWithOpenings('x', -EXT_T, 8.925 + EXT_T, -EXT_T, 0, H, [
     { min: 0.550, max: 2.380, yMin: 0.800, yMax: 2.470 }, // 02 slaapkamer window (1.83 x 1.67)
     { min: 3.750, max: 4.920, yMin: 0.800, yMax: 2.500 }, // 03 slaapkamer window (1.17 x 1.70)
-    { min: 5.750, max: 7.800, yMin: 0.050, yMax: 2.450 }, // 01 woonkamer balcony/window (2.05 x 2.40)
+    { min: 6.495, max: 8.545, yMin: 0.050, yMax: 2.450 }, // 01 woonkamer balcony/window (2.05 x 2.40)
   ], mats.extWall, group, cutawayWalls);
 
   addWindow('x', 0.550, 2.380, -EXT_T, 0, 0.800, 2.470, mats.windowFrame, mats.glass, group);
   addWindow('x', 3.750, 4.920, -EXT_T, 0, 0.800, 2.500, mats.windowFrame, mats.glass, group);
-  addWindow('x', 6.700, 7.800, -EXT_T, 0, 0.050, 2.450, mats.windowFrame, mats.glass, group);
-  addDoor('x', 5.750, 6.700, -EXT_T, 0, 2.450, 1, mats.windowFrame, mats.glass, group);
+  addWindow('x', 7.445, 8.545, -EXT_T, 0, 0.050, 2.450, mats.windowFrame, mats.glass, group);
+  addDoor('x', 6.495, 7.445, -EXT_T, 0, 2.450, -1, mats.windowFrame, mats.glass, group);
 
   // South wall (z = 7.950 to 8.200)
   placeWallWithOpenings('x', -EXT_T, 8.925 + EXT_T, 7.950, 7.950 + EXT_T, H, [
@@ -495,7 +495,7 @@ export function buildApartment(dimensions = null) {
 
   // Window / Curtain Reveal Badges
   [
-    { pos: [6.78, 1.50, 0.12], title: 'Dagkant 205×240 cm' },
+    { pos: [7.52, 1.50, 0.12], title: 'Dagkant 205×240 cm' },
     { pos: [1.46, 1.65, 0.12], title: 'Dagkant 183×167 cm' },
     { pos: [4.34, 1.65, 0.12], title: 'Dagkant 117×170 cm' },
   ].forEach((w) => {
