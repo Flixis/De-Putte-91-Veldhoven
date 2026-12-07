@@ -58,17 +58,37 @@ function createProceduralItemGroup(item, shop) {
   const idLower = String(item.id || '').toLowerCase();
 
   if (idLower.includes('fridge')) {
-    addBox(grp, w, h, d, 0, h / 2, 0, mainMat);
-    addBox(grp, w * 0.96, 0.012, 0.015, 0, h * 0.38, d / 2 + 0.005, darkMat); // freezer seam
-    addBox(grp, 0.018, 0.28, 0.022, -w * 0.4, h * 0.62, d / 2 + 0.015, metalMat); // upper handle
-    addBox(grp, 0.018, 0.20, 0.022, -w * 0.4, h * 0.22, d / 2 + 0.015, metalMat); // lower handle
+    const bodyMat = new THREE.MeshStandardMaterial({ color: mainMat.color, roughness: 0.30, metalness: 0.55 });
+    const plinthH = 0.035;
+    const bodyH = h - plinthH;
+    const seamY = plinthH + bodyH * 0.38;
+    // Recessed dark base plinth
+    addBox(grp, w - 0.02, plinthH, d - 0.04, 0, plinthH / 2, -0.01, darkMat);
+    // Main cabinet body
+    addBox(grp, w, bodyH, d, 0, plinthH + bodyH / 2, 0, bodyMat);
+    // Crisp beveled gap / recessed pocket handle between freezer and fridge doors
+    addBox(grp, w * 0.98, 0.016, 0.018, 0, seamY, d / 2 - 0.004, darkMat);
+    // Slim dark LED temperature display panel on upper fridge door
+    addBox(grp, 0.09, 0.026, 0.006, 0, plinthH + bodyH * 0.78, d / 2 + 0.002, darkMat);
   } else if (idLower.includes('dishwasher')) {
-    addBox(grp, w, h, d, 0, h / 2, 0, mainMat);
-    addBox(grp, w * 0.96, 0.09, 0.016, 0, h - 0.055, d / 2 + 0.004, darkMat); // control panel
-    addBox(grp, 0.22, 0.018, 0.02, 0, h - 0.13, d / 2 + 0.012, metalMat);
+    const bodyMat = new THREE.MeshStandardMaterial({ color: mainMat.color, roughness: 0.32, metalness: 0.45 });
+    const plinthH = 0.09;
+    const doorH = h - plinthH;
+    // Dark recessed toe-kick plinth
+    addBox(grp, w - 0.02, plinthH, d - 0.05, 0, plinthH / 2, -0.015, darkMat);
+    // Main dishwasher body
+    addBox(grp, w, doorH, d, 0, plinthH + doorH / 2, 0, bodyMat);
+    // Upper control fascia with recessed pocket handle cutout
+    addBox(grp, w * 0.96, 0.105, 0.014, 0, h - 0.058, d / 2 + 0.003, darkMat);
+    addBox(grp, 0.24, 0.022, 0.012, 0, h - 0.095, d / 2 + 0.008, metalMat);
+    // Small digital LED time display
+    addBox(grp, 0.055, 0.020, 0.006, 0, h - 0.042, d / 2 + 0.010, new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
   } else if (idLower.includes('cooktop')) {
-    addBox(grp, w, h, d, 0, h / 2, 0, darkMat);
-    const ringGeo = new THREE.RingGeometry(0.065, 0.082, 24);
+    // Sleek beveled matte-black ceramic glass top
+    const glassTopMat = new THREE.MeshStandardMaterial({ color: 0x111317, roughness: 0.14, metalness: 0.25 });
+    addBox(grp, w, h, d, 0, h / 2, 0, glassTopMat);
+    // 4 crisp induction zone circles
+    const ringGeo = new THREE.RingGeometry(0.068, 0.084, 28);
     ringGeo.rotateX(-Math.PI / 2);
     const ringMat = new THREE.MeshBasicMaterial({ color: 0x9aa4b2 });
     [
@@ -80,6 +100,12 @@ function createProceduralItemGroup(item, shop) {
       const r = new THREE.Mesh(ringGeo, ringMat);
       r.position.set(rx, h + 0.002, rz);
       grp.add(r);
+    });
+    // Front-center touch-slider strip with subtle LED indicator dots
+    addBox(grp, w * 0.44, 0.003, 0.036, 0, h + 0.002, d / 2 - 0.045, darkMat);
+    const ledMat = new THREE.MeshBasicMaterial({ color: 0xef4444 });
+    [-0.08, -0.03, 0.03, 0.08].forEach((lx) => {
+      addBox(grp, 0.008, 0.004, 0.008, lx, h + 0.003, d / 2 - 0.045, ledMat);
     });
   } else if (idLower.includes('corner-couch') || idLower.includes('l-sofa')) {
     const seatD = Math.min(0.85, w * 0.58);
@@ -603,11 +629,58 @@ function createProceduralItemGroup(item, shop) {
     addBox(grp, Math.min(0.22, w * 0.36), 0.014, 0.018, 0, plinthH + lowerH - 0.045, d / 2 + 0.016, metalMat);
     addBox(grp, Math.min(0.22, w * 0.36), 0.014, 0.018, 0, plinthH + lowerH + 0.055, d / 2 + 0.016, metalMat);
   } else if (idLower.includes('microwave')) {
-    const glassMat = new THREE.MeshStandardMaterial({ color: 0x11161d, roughness: 0.15, metalness: 0.5 });
-    addBox(grp, w, h, d, 0, h / 2, 0, darkMat);
-    addBox(grp, w * 0.62, h * 0.72, 0.008, -w * 0.12, h * 0.5, d / 2 + 0.002, glassMat);
-    addBox(grp, w * 0.18, h * 0.72, 0.008, w * 0.34, h * 0.5, d / 2 + 0.002, mainMat);
-    addBox(grp, 0.014, h * 0.56, 0.018, w * 0.22, h * 0.5, d / 2 + 0.012, metalMat);
+    const glassMat = new THREE.MeshStandardMaterial({ color: 0x11161d, roughness: 0.12, metalness: 0.55 });
+    const footH = 0.012;
+    const bodyH = h - footH;
+    // 4 small rubber feet
+    [
+      [-w * 0.42, -d * 0.40],
+      [w * 0.42, -d * 0.40],
+      [-w * 0.42, d * 0.40],
+      [w * 0.42, d * 0.40],
+    ].forEach(([fx, fz]) => addBox(grp, 0.028, footH, 0.028, fx, footH / 2, fz, darkMat));
+    // Outer casing
+    addBox(grp, w, bodyH, d, 0, footH + bodyH / 2, 0, mainMat);
+    // Beveled door with dark glossy viewing glass
+    addBox(grp, w * 0.66, bodyH * 0.80, 0.012, -w * 0.13, footH + bodyH * 0.5, d / 2 + 0.004, glassMat);
+    // Sleek vertical door handle
+    addBox(grp, 0.014, bodyH * 0.64, 0.020, w * 0.18, footH + bodyH * 0.5, d / 2 + 0.016, metalMat);
+    // Right-hand control panel: LED clock display + cylindrical rotary dial + touch buttons
+    addBox(grp, w * 0.20, bodyH * 0.80, 0.008, w * 0.35, footH + bodyH * 0.5, d / 2 + 0.003, darkMat);
+    addBox(grp, w * 0.13, 0.026, 0.006, w * 0.35, footH + bodyH * 0.72, d / 2 + 0.008, new THREE.MeshBasicMaterial({ color: 0x60a5fa }));
+    const dial = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.016, 18), metalMat);
+    dial.rotation.x = Math.PI / 2;
+    dial.position.set(w * 0.35, footH + bodyH * 0.34, d / 2 + 0.012);
+    grp.add(dial);
+  } else if (idLower.includes('boiling-water-tap') || idLower.includes('kokendwater') || idLower.includes('quooker')) {
+    const boilerY = 0.14;
+    const chromeMat = new THREE.MeshStandardMaterial({ color: 0xdbe0e6, roughness: 0.18, metalness: 0.90 });
+    const brassMat = new THREE.MeshStandardMaterial({ color: 0xc59b38, roughness: 0.35, metalness: 0.80 });
+    // Compact under-sink boiler tank sitting on sink cabinet shelf
+    addBox(grp, w, h, d, 0, boilerY + h / 2, 0, mainMat);
+    // Top brass/chrome pipe fittings + 2 slim vertical flex hoses rising up under the sink
+    addBox(grp, 0.024, 0.025, 0.024, -w * 0.22, boilerY + h + 0.012, 0, brassMat);
+    addBox(grp, 0.024, 0.025, 0.024, w * 0.22, boilerY + h + 0.012, 0, brassMat);
+    const hoseH = Math.max(0.15, 0.88 - (boilerY + h + 0.025));
+    addBox(grp, 0.012, hoseH, 0.012, -w * 0.22, boilerY + h + 0.025 + hoseH / 2, 0, chromeMat);
+    addBox(grp, 0.012, hoseH, 0.012, w * 0.22, boilerY + h + 0.025 + hoseH / 2, 0, chromeMat);
+    // 3-in-1 Gooseneck Boiling Water Faucet at countertop level (y = 0.896, z = 7.867 -> local dz = +0.087)
+    const tapY = 0.896;
+    const tapZ = 0.087;
+    const tapBase = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.025, 0.04, 16), chromeMat);
+    tapBase.position.set(0, tapY + 0.02, tapZ);
+    grp.add(tapBase);
+    const safetyCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.016, 16), darkMat);
+    safetyCollar.position.set(0, tapY + 0.048, tapZ);
+    grp.add(safetyCollar);
+    const tapStem = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.012, 0.22, 14), chromeMat);
+    tapStem.position.set(0, tapY + 0.16, tapZ);
+    grp.add(tapStem);
+    // Side mixer lever
+    addBox(grp, 0.055, 0.010, 0.010, 0.032, tapY + 0.075, tapZ, chromeMat);
+    // Curved gooseneck spout reaching forward over sink basin
+    addBox(grp, 0.018, 0.018, 0.14, 0, tapY + 0.265, tapZ - 0.065, chromeMat);
+    addBox(grp, 0.016, 0.035, 0.016, 0, tapY + 0.245, tapZ - 0.130, chromeMat);
   } else if (idLower.includes('kallax') || idLower.includes('bookshelf')) {
     const outerT = 0.04;
     const innerT = 0.022;

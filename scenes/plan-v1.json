@@ -132,11 +132,11 @@
       },
       "rotation_deg": 0,
       "size_mm": {
-        "w": 520,
-        "d": 400,
+        "w": 517,
+        "d": 475,
         "h": 310
       },
-      "color_hex": "#22262c"
+      "color_hex": "#f2f3f5"
     },
     {
       "id": "plan-fridge-60",
@@ -146,15 +146,15 @@
       "position_m": {
         "x": 6.03,
         "y": 0,
-        "z": 7.64
+        "z": 7.61
       },
       "rotation_deg": 180,
       "size_mm": {
         "w": 595,
-        "d": 600,
-        "h": 1950
+        "d": 658,
+        "h": 1853
       },
-      "color_hex": "#d9dde2"
+      "color_hex": "#c8cdd3"
     },
     {
       "id": "plan-dishwasher-60",
@@ -169,10 +169,10 @@
       "rotation_deg": 180,
       "size_mm": {
         "w": 598,
-        "d": 570,
+        "d": 600,
         "h": 820
       },
-      "color_hex": "#e8eaed"
+      "color_hex": "#525862"
     },
     {
       "id": "plan-cooktop-60",
@@ -188,9 +188,27 @@
       "size_mm": {
         "w": 590,
         "d": 520,
-        "h": 55
+        "h": 62
       },
-      "color_hex": "#1f242b"
+      "color_hex": "#111317"
+    },
+    {
+      "id": "plan-boiling-water-tap",
+      "layer": "kitchen_appliances",
+      "shopping_item_id": "plan-boiling-water-tap",
+      "room": "01 woonkamer",
+      "position_m": {
+        "x": 7.24,
+        "y": 0,
+        "z": 7.78
+      },
+      "rotation_deg": 0,
+      "size_mm": {
+        "w": 220,
+        "d": 220,
+        "h": 370
+      },
+      "color_hex": "#c8cdd3"
     },
     {
       "id": "plan-island-stool-nw",

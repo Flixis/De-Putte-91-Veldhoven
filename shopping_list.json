@@ -268,66 +268,98 @@
     },
     {
       "id": "plan-microwave-1",
-      "name": "Vrijstaande Magnetron (op keukenkolom)",
+      "name": "Samsung MC28H5015AW Combimagnetron (Wit, 28L, 900W)",
+      "brand": "Samsung",
       "category": "kitchen_appliances",
       "layer": "kitchen_appliances",
       "room": "01 woonkamer",
-      "price_eur": null,
+      "price_eur": 195,
       "dimensions_mm": {
-        "w": 520,
-        "d": 400,
+        "w": 517,
+        "d": 475,
         "h": 310
       },
       "fit_status": "fits",
-      "is_sample": false
+      "fit_notes": "Past ruim op de 600 × 600 × 1350 mm keukenkolomkast met ~125 mm ventilatieruimte achterin. 900W magnetron + grill + heteluchtoven (vervangt inbouwoven).",
+      "is_sample": false,
+      "store": "Coolblue",
+      "url": "https://www.coolblue.nl/product/450254/samsung-mc28h5015aw-wit.html"
     },
     {
       "id": "plan-fridge-60",
-      "name": "Hoge Koel-Vriescombinatie 60 cm (vriezer onder, merkloos)",
+      "name": "Samsung RB34C605CS9/EF Koel-Vriescombinatie (Zilver, 185,3 cm, 35 dB, NoFrost)",
+      "brand": "Samsung",
       "category": "kitchen_appliances",
       "layer": "kitchen_appliances",
       "room": "01 woonkamer",
-      "price_eur": null,
+      "price_eur": 579,
       "dimensions_mm": {
         "w": 595,
-        "d": 600,
-        "h": 1950
+        "d": 658,
+        "h": 1853
       },
       "fit_status": "tight",
-      "fit_notes": "615 mm nisbreedte laat 10 mm speling per zijde voor 595 mm koelkast.",
-      "is_sample": false
+      "fit_notes": "615 mm nisbreedte laat 10 mm speling per zijde (controleer scharnierruimte/draairichting); 658 mm diepte steekt ~58 mm uit voor het 600 mm werkblad. Energielabel C, 35 dB, NoFrost.",
+      "is_sample": false,
+      "store": "Coolblue",
+      "url": "https://www.coolblue.nl/product/927235/samsung-rb34c605cs9-ef.html"
     },
     {
       "id": "plan-dishwasher-60",
-      "name": "Onderbouw Vaatwasser 60 cm (merkloos)",
+      "name": "Beko BDFN26440MG Vaatwasser (Manhattan Grey, 44 dB)",
+      "brand": "Beko",
       "category": "kitchen_appliances",
       "layer": "kitchen_appliances",
       "room": "01 woonkamer",
-      "price_eur": null,
+      "price_eur": 439,
       "dimensions_mm": {
         "w": 598,
-        "d": 570,
+        "d": 600,
         "h": 820
       },
       "fit_status": "fits",
-      "fit_notes": "Past onder het werkblad in de 750 × 850 × 600 mm oostnis onder de kookplaat.",
-      "is_sample": false
+      "fit_notes": "Vrijstaand met afneembaar bovenblad (850 → ~820 mm) voor de 750 × 850 × 600 mm oostnis onder de kookplaat; laat ~20 mm ventilatieruimte bovenop na klik-PVC. Energielabel C, 44 dB.",
+      "is_sample": false,
+      "store": "Coolblue",
+      "url": "https://www.coolblue.nl/product/980568/beko-bdfn26440mg.html"
     },
     {
       "id": "plan-cooktop-60",
-      "name": "Elektrische Inductiekookplaat 60 cm (merkloos)",
+      "name": "ETNA KIF360ZT Inductiekookplaat 60 cm (Zwart Glas, Flexzone)",
+      "brand": "ETNA",
       "category": "kitchen_appliances",
       "layer": "kitchen_appliances",
       "room": "01 woonkamer",
-      "price_eur": null,
+      "price_eur": 288,
       "dimensions_mm": {
         "w": 590,
         "d": 520,
-        "h": 55
+        "h": 62
       },
       "fit_status": "fits",
-      "fit_notes": "Inbouw in grijs-eiken werkblad direct boven de vaatwasser.",
-      "is_sample": false
+      "fit_notes": "Inbouw (nisbreedte 560 mm) in grijs-eiken werkblad boven de vaatwasser; 4 zones met 1 flexibele kookzone.",
+      "is_sample": false,
+      "store": "Coolblue",
+      "url": "https://www.coolblue.nl/product/954480/etna-kif360zt.html"
+    },
+    {
+      "id": "plan-boiling-water-tap",
+      "name": "HOTTO Quadro 3-in-1 Kokendwaterkraan Chroom + 5L Solo Boiler",
+      "brand": "HOTTO",
+      "category": "kitchen_appliances",
+      "layer": "kitchen_appliances",
+      "room": "01 woonkamer",
+      "price_eur": 529,
+      "dimensions_mm": {
+        "w": 220,
+        "d": 220,
+        "h": 370
+      },
+      "fit_status": "fits",
+      "fit_notes": "Compacte 5L solo boiler (220 × 220 × 370 mm, 3,8L direct kokend water) past ruim naast de sifon in het 60 cm gootsteenkastje. €580 goedkoper dan de Quooker PRO3.",
+      "is_sample": false,
+      "store": "HORNBACH",
+      "url": "https://www.hornbach.nl/p/hotto-kokendwaterkraan-quadro-3-in-1-chroom-met-5-l-solo-boiler/10153234/"
     },
     {
       "id": "plan-island-stool-nw",
