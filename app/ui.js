@@ -50,6 +50,7 @@ const I18N = {
       wall_paint: 'Muurverf',
       kitchen_appliances: 'Keukenapparatuur',
       furniture: 'Meubels',
+      other: 'Overig',
     },
     fit: {
       fits: 'Past',
@@ -76,6 +77,37 @@ const I18N = {
       activeTotal: 'Actief totaal',
       filteredLabel: (f, a) => `Gefilterd (${f} van ${a})`,
       activeTotalSub: (t) => `Actief totaal: ${t}`,
+      addBtn: '+ Item',
+      selectAll: 'Alles aan',
+      selectNone: 'Alles uit',
+      included: 'Meegenomen',
+      excluded: 'Uitgesloten',
+      wishlist: 'Wenslijst',
+      includedCount: (inc, total) => `${inc}/${total} actief`,
+      edit: 'Bewerken',
+      delete: 'Verwijderen',
+      confirmDelete: 'Bevestig',
+      cancel: 'Annuleer',
+      save: 'Opslaan',
+      formTitleAdd: 'Nieuw item toevoegen',
+      formTitleEdit: 'Item bewerken',
+      formTitleAlt: 'Alternatief toevoegen',
+      fieldName: 'Naam *',
+      fieldPrice: 'Prijs (€)',
+      fieldPriceHint: 'Leeg = n.t.b.',
+      fieldColor: 'Kleur (3D)',
+      fieldCategory: 'Categorie',
+      fieldRoom: 'Ruimte',
+      fieldRoomNone: 'Algemeen / geen ruimte',
+      fieldStore: 'Winkel',
+      fieldBrand: 'Merk',
+      fieldUrl: 'Productlink (URL)',
+      fieldFit: 'Pasvorm',
+      fieldNotes: 'Notities',
+      fieldIncluded: 'Meenemen in totaalprijs & 3D',
+      alternatives: 'Alternatieven',
+      addAlternative: '+ Alt',
+      optionsCount: (n) => `${n} opties`,
     },
     inspector: {
       fallbackTitle: 'Geselecteerd item',
@@ -85,6 +117,8 @@ const I18N = {
       copyPos: 'Kopieer positie',
       transformHint: 'Sleep meubel · R = 90° draaien · Pijltjes = 5 cm (Shift = 1 cm)',
       viewInStore: 'Bekijk in winkel',
+      includeInBudget: 'Meenemen in budget',
+      editItem: 'Bewerken',
     },
     pins: {
       copyAll: 'Kopieer alle',
@@ -144,6 +178,7 @@ const I18N = {
       wall_paint: 'Wall Paint',
       kitchen_appliances: 'Kitchen Appliances',
       furniture: 'Furniture',
+      other: 'Other',
     },
     fit: {
       fits: 'Fits',
@@ -170,6 +205,37 @@ const I18N = {
       activeTotal: 'Active total',
       filteredLabel: (f, a) => `Filtered (${f} of ${a})`,
       activeTotalSub: (t) => `Active total: ${t}`,
+      addBtn: '+ Item',
+      selectAll: 'Select all',
+      selectNone: 'Unselect all',
+      included: 'Included',
+      excluded: 'Excluded',
+      wishlist: 'Wishlist',
+      includedCount: (inc, total) => `${inc}/${total} included`,
+      edit: 'Edit',
+      delete: 'Delete',
+      confirmDelete: 'Confirm',
+      cancel: 'Cancel',
+      save: 'Save',
+      formTitleAdd: 'Add new item',
+      formTitleEdit: 'Edit item',
+      formTitleAlt: 'Add alternative',
+      fieldName: 'Name *',
+      fieldPrice: 'Price (€)',
+      fieldPriceHint: 'Empty = TBD',
+      fieldColor: 'Color (3D)',
+      fieldCategory: 'Category',
+      fieldRoom: 'Room',
+      fieldRoomNone: 'General / no room',
+      fieldStore: 'Store',
+      fieldBrand: 'Brand',
+      fieldUrl: 'Product URL',
+      fieldFit: 'Fit status',
+      fieldNotes: 'Notes',
+      fieldIncluded: 'Include in total price & 3D',
+      alternatives: 'Alternatives',
+      addAlternative: '+ Alt',
+      optionsCount: (n) => `${n} options`,
     },
     inspector: {
       fallbackTitle: 'Selected item',
@@ -179,6 +245,8 @@ const I18N = {
       copyPos: 'Copy position',
       transformHint: 'Drag item · R = rotate 90° · Arrows = 5 cm (Shift = 1 cm)',
       viewInStore: 'View in store',
+      includeInBudget: 'Include in budget',
+      editItem: 'Edit',
     },
     pins: {
       copyAll: 'Copy all',
@@ -241,6 +309,13 @@ function formatEuro(amount) {
   })}`;
 }
 
+function getAlternativesForItem(state, item) {
+  if (!item?.alternative_group) return [];
+  const allItems = state?.shoppingData?.items;
+  if (!Array.isArray(allItems)) return [];
+  return allItems.filter((it) => it.alternative_group === item.alternative_group);
+}
+
 function getActiveShoppingItems(state) {
   if (!state || state.activeVersionId === 'base' || !state.activeSceneData) {
     return [];
@@ -258,16 +333,42 @@ function getActiveShoppingItems(state) {
     });
   }
 
+  const referencedGroups = new Set();
+  allItems.forEach((item) => {
+    if (referencedIds.has(item.id) && item.alternative_group) {
+      referencedGroups.add(item.alternative_group);
+    }
+  });
+
+  const standaloneGroupsPicked = new Set();
   const layers = state?.layers || {};
   return allItems.filter((item) => {
-    if (!referencedIds.has(item.id)) return false;
-    if (!item.layer) return true;
-    return layers[item.layer] !== false;
+    const isReferenced = referencedIds.has(item.id);
+    const isCustomForVersion =
+      item.custom === true && (!item.version_id || item.version_id === state.activeVersionId);
+
+    if (!isReferenced) {
+      if (!isCustomForVersion) return false;
+      if (item.alternative_group) {
+        if (referencedGroups.has(item.alternative_group)) return false;
+        if (standaloneGroupsPicked.has(item.alternative_group)) return false;
+        const groupItems = allItems.filter((g) => g.alternative_group === item.alternative_group);
+        const activeInGroup = groupItems.find((g) => g.active_alternative) || groupItems[0];
+        if (activeInGroup && activeInGroup.id !== item.id) return false;
+        standaloneGroupsPicked.add(item.alternative_group);
+      }
+    }
+
+    if (item.layer && Object.prototype.hasOwnProperty.call(layers, item.layer)) {
+      return layers[item.layer] !== false;
+    }
+    return true;
   });
 }
 
 function computeTotal(items) {
   return items.reduce((sum, item) => {
+    if (item.included === false) return sum;
     if (item.price_eur == null && item.price == null) return sum;
     const n = Number(item.price_eur ?? item.price);
     return Number.isFinite(n) ? sum + n : sum;
@@ -298,6 +399,8 @@ export function initUI(controller) {
 
   let drawerOpen = false;
   let currentSelection = null;
+  let formState = null; // null | { mode: 'add' | 'edit' | 'alt', itemId?: string, parentId?: string }
+  let pendingDeleteId = null;
   const shoppingFilter = {
     category: 'all',
     room: 'all',
@@ -369,8 +472,12 @@ export function initUI(controller) {
     <aside class="hud-panel hud-drawer is-collapsed" data-el="drawer" aria-label="Boodschappenlijst en budget">
       <div class="hud-drawer-header">
         <h2 class="hud-drawer-title" data-el="drawer-title">Boodschappen &amp; Budget</h2>
-        <button type="button" class="hud-close-btn" data-action="close-drawer" aria-label="Sluit boodschappenlijst">&times;</button>
+        <div class="hud-drawer-header-actions">
+          <button type="button" class="hud-btn hud-btn-outline hud-btn-sm" data-action="open-add-form">+ Item</button>
+          <button type="button" class="hud-close-btn" data-action="close-drawer" aria-label="Sluit boodschappenlijst">&times;</button>
+        </div>
       </div>
+      <div class="hud-shopping-form-wrap is-hidden" data-el="shopping-form-wrap"></div>
       <div class="hud-drawer-filters is-hidden" data-el="shopping-filters">
         <div class="hud-filter-pills" data-el="filter-categories" role="group" aria-label="Filter op categorie"></div>
         <div class="hud-filter-row">
@@ -379,6 +486,8 @@ export function initUI(controller) {
           </select>
           <select class="hud-filter-select" data-el="filter-status" aria-label="Filter op prijs of status">
             <option value="all">Alle statussen</option>
+            <option value="included">Meegenomen</option>
+            <option value="excluded">Uitgesloten</option>
             <option value="priced">Met prijs</option>
             <option value="tbd">Prijs n.t.b.</option>
             <option value="free">Gratis / Eigen bezit</option>
@@ -392,6 +501,7 @@ export function initUI(controller) {
           <input type="search" class="hud-filter-input" data-el="filter-search" placeholder="Zoek op naam, winkel of categorie…" aria-label="Zoek in boodschappenlijst" />
           <button type="button" class="hud-btn hud-btn-outline hud-btn-sm is-hidden" data-action="reset-filters">Wis</button>
         </div>
+        <div class="hud-bulk-row" data-el="shopping-bulk"></div>
       </div>
       <div class="hud-drawer-body" data-el="shopping-list"></div>
       <div class="hud-drawer-footer" data-el="drawer-footer">
@@ -437,6 +547,8 @@ export function initUI(controller) {
     drawerToggleLabel: root.querySelector('[data-el="drawer-toggle-label"]'),
     langBtns: root.querySelectorAll('[data-lang]'),
     drawerCloseBtn: root.querySelector('[data-action="close-drawer"]'),
+    openAddFormBtn: root.querySelector('[data-action="open-add-form"]'),
+    shoppingFormWrap: root.querySelector('[data-el="shopping-form-wrap"]'),
     drawerTitle: root.querySelector('[data-el="drawer-title"]'),
     topbarTotal: root.querySelector('[data-el="topbar-total"]'),
     roomsTitle: root.querySelector('[data-el="rooms-title"]'),
@@ -452,6 +564,7 @@ export function initUI(controller) {
     compassW: root.querySelector('[data-el="compass-w"]'),
     drawer: root.querySelector('[data-el="drawer"]'),
     shoppingFilters: root.querySelector('[data-el="shopping-filters"]'),
+    shoppingBulk: root.querySelector('[data-el="shopping-bulk"]'),
     filterCategories: root.querySelector('[data-el="filter-categories"]'),
     filterRoom: root.querySelector('[data-el="filter-room"]'),
     filterStatus: root.querySelector('[data-el="filter-status"]'),
@@ -529,7 +642,15 @@ export function initUI(controller) {
     const activeTotalText = formatEuro(activeTotal);
     el.topbarTotal.textContent = activeTotalText;
 
+    if (el.openAddFormBtn) {
+      el.openAddFormBtn.textContent = t.drawer.addBtn;
+      el.openAddFormBtn.classList.toggle('is-hidden', state.activeVersionId === 'base');
+    }
+
     if (state.activeVersionId === 'base') {
+      formState = null;
+      pendingDeleteId = null;
+      renderShoppingForm(state);
       el.shoppingFilters.classList.add('is-hidden');
       el.drawerTotalLabel.textContent = t.drawer.activeTotal;
       el.drawerTotal.textContent = activeTotalText;
@@ -537,6 +658,8 @@ export function initUI(controller) {
       el.shoppingList.innerHTML = `<p class="hud-inspector-notes">${escapeHtml(t.drawer.baseEmpty)}</p>`;
       return;
     }
+
+    renderShoppingForm(state);
 
     if (activeItems.length === 0) {
       el.shoppingFilters.classList.add('is-hidden');
@@ -607,6 +730,8 @@ export function initUI(controller) {
     if (lastStatusLang !== lang) {
       el.filterStatus.innerHTML = [
         `<option value="all">${escapeHtml(t.drawer.allStatuses)}</option>`,
+        `<option value="included">${escapeHtml(t.drawer.included)}</option>`,
+        `<option value="excluded">${escapeHtml(t.drawer.excluded)}</option>`,
         `<option value="priced">${escapeHtml(t.drawer.priced)}</option>`,
         `<option value="tbd">${escapeHtml(t.drawer.tbd)}</option>`,
         `<option value="free">${escapeHtml(t.drawer.free)}</option>`,
@@ -624,6 +749,10 @@ export function initUI(controller) {
       const cat = item.category || item.layer || 'other';
       if (shoppingFilter.category !== 'all' && cat !== shoppingFilter.category) return false;
       if (shoppingFilter.room !== 'all' && !extractRooms(item).includes(shoppingFilter.room)) return false;
+
+      const isIncluded = item.included !== false;
+      if (shoppingFilter.status === 'included' && !isIncluded) return false;
+      if (shoppingFilter.status === 'excluded' && isIncluded) return false;
 
       const rawPrice = item.price_eur ?? item.price;
       const numPrice = rawPrice == null ? null : Number(rawPrice);
@@ -662,13 +791,29 @@ export function initUI(controller) {
 
     el.resetFiltersBtn.classList.toggle('is-hidden', !hasActiveFilter);
 
+    const includedVisibleCount = filteredItems.filter((it) => it.included !== false).length;
+    if (el.shoppingBulk) {
+      el.shoppingBulk.innerHTML = `
+        <span class="hud-bulk-count">${escapeHtml(t.drawer.includedCount(includedVisibleCount, filteredItems.length))}</span>
+        <div class="hud-bulk-actions">
+          <button type="button" class="hud-btn hud-btn-outline hud-btn-sm" data-action="bulk-include">${escapeHtml(t.drawer.selectAll)}</button>
+          <button type="button" class="hud-btn hud-btn-outline hud-btn-sm" data-action="bulk-exclude">${escapeHtml(t.drawer.selectNone)}</button>
+        </div>
+      `;
+    }
+
+    const totalIncludedCount = activeItems.filter((it) => it.included !== false).length;
     if (hasActiveFilter) {
       el.drawerTotalLabel.textContent = t.drawer.filteredLabel(filteredItems.length, activeItems.length);
       el.drawerTotal.textContent = formatEuro(computeTotal(filteredItems));
       el.drawerTotalSub.textContent = t.drawer.activeTotalSub(activeTotalText);
       el.drawerTotalSub.classList.remove('is-hidden');
     } else {
-      el.drawerTotalLabel.textContent = `${t.drawer.activeTotal} (${activeItems.length})`;
+      const countLabel =
+        totalIncludedCount < activeItems.length
+          ? `${totalIncludedCount}/${activeItems.length}`
+          : `${activeItems.length}`;
+      el.drawerTotalLabel.textContent = `${t.drawer.activeTotal} (${countLabel})`;
       el.drawerTotal.textContent = activeTotalText;
       el.drawerTotalSub.classList.add('is-hidden');
     }
@@ -688,28 +833,220 @@ export function initUI(controller) {
         const fitStatus = item.fit_status || 'estimate';
         const fitLabel = t.fit[fitStatus] || fitStatus;
         const isSelected = state.selectedItemId && state.selectedItemId === item.id;
+        const isIncluded = item.included !== false;
         const price =
           item.price_eur == null && item.price == null
             ? t.drawer.priceTbd
             : formatEuro(item.price_eur ?? item.price);
         const catLabel = item.category || item.layer ? formatCategory(item.category || item.layer, lang) : '';
         const roomDisplay = extractRooms(item).map((r) => formatRoomLabel(r, lang)).join(', ');
+        const alts = getAlternativesForItem(state, item);
+        const isConfirmingDelete = pendingDeleteId === item.id;
+
+        const altHtml =
+          alts.length > 1
+            ? `
+          <div class="hud-alt-bar">
+            <div class="hud-alt-chips">
+              ${alts
+                .map((alt) => {
+                  const isActiveAlt = alt.id === item.id;
+                  const altPrice =
+                    alt.price_eur == null && alt.price == null ? t.drawer.priceTbd : formatEuro(alt.price_eur ?? alt.price);
+                  const swatch = alt.color_hex || '#9aa4b2';
+                  return `<button type="button" class="hud-alt-chip ${isActiveAlt ? 'is-active' : ''}" data-action="select-alt-chip" data-current-id="${escapeHtml(
+                    item.id
+                  )}" data-alt-id="${escapeHtml(alt.id)}" title="${escapeHtml(alt.name)} (${escapeHtml(altPrice)})"><span class="hud-alt-swatch" style="background:${escapeHtml(
+                    swatch
+                  )}"></span><span class="hud-alt-chip-price">${escapeHtml(altPrice)}</span></button>`;
+                })
+                .join('')}
+              <button type="button" class="hud-alt-chip hud-alt-chip--add" data-action="add-alt-item" data-item-id="${escapeHtml(
+                item.id
+              )}" title="${escapeHtml(t.drawer.formTitleAlt)}">+</button>
+            </div>
+          </div>`
+            : '';
+
         return `
-          <button type="button" class="hud-shopping-item ${isSelected ? 'is-selected' : ''}" data-item-id="${escapeHtml(
+          <div class="hud-shopping-item ${isSelected ? 'is-selected' : ''} ${!isIncluded ? 'is-excluded' : ''}" data-item-id="${escapeHtml(
             item.id
           )}">
             <div class="hud-item-top">
+              <label class="hud-item-check-wrap" title="${escapeHtml(t.drawer.fieldIncluded)}">
+                <input type="checkbox" class="hud-item-check" data-action="toggle-include" data-item-id="${escapeHtml(
+                  item.id
+                )}" ${isIncluded ? 'checked' : ''} />
+              </label>
               <span class="hud-item-name">${escapeHtml(item.name)}</span>
               <span class="hud-item-price">${escapeHtml(price)}</span>
             </div>
             <div class="hud-item-meta">
-              <span>${escapeHtml(roomDisplay)}${catLabel ? ` · ${escapeHtml(catLabel)}` : ''}</span>
-              <span class="hud-pill hud-pill--${escapeHtml(fitStatus)}">${escapeHtml(fitLabel)}</span>
+              <span>${escapeHtml(roomDisplay)}${catLabel ? `${roomDisplay ? ' · ' : ''}${escapeHtml(catLabel)}` : ''}</span>
+              <div class="hud-item-badges">
+                ${!isIncluded ? `<span class="hud-pill hud-pill--excluded">${escapeHtml(t.drawer.excluded)}</span>` : ''}
+                ${item.custom ? `<span class="hud-pill hud-pill--custom">${escapeHtml(t.drawer.wishlist)}</span>` : ''}
+                <span class="hud-pill hud-pill--${escapeHtml(fitStatus)}">${escapeHtml(fitLabel)}</span>
+              </div>
             </div>
-          </button>
+            ${altHtml}
+            <div class="hud-item-actions">
+              ${
+                isConfirmingDelete
+                  ? `<button type="button" class="hud-icon-btn hud-icon-btn--danger" data-action="confirm-delete-item" data-item-id="${escapeHtml(
+                      item.id
+                    )}">${escapeHtml(t.drawer.confirmDelete)}</button>
+                     <button type="button" class="hud-icon-btn" data-action="cancel-delete-item">${escapeHtml(t.drawer.cancel)}</button>`
+                  : `<button type="button" class="hud-icon-btn" data-action="add-alt-item" data-item-id="${escapeHtml(
+                      item.id
+                    )}">${escapeHtml(t.drawer.addAlternative)}</button>
+                     <button type="button" class="hud-icon-btn" data-action="edit-item" data-item-id="${escapeHtml(
+                       item.id
+                     )}">${escapeHtml(t.drawer.edit)}</button>
+                     <button type="button" class="hud-icon-btn hud-icon-btn--danger" data-action="delete-item" data-item-id="${escapeHtml(
+                       item.id
+                     )}">${escapeHtml(t.drawer.delete)}</button>`
+              }
+            </div>
+          </div>
         `;
       })
       .join('');
+  }
+
+  function renderShoppingForm(state) {
+    if (!el.shoppingFormWrap) return;
+    if (!formState || state.activeVersionId === 'base') {
+      el.shoppingFormWrap.classList.add('is-hidden');
+      el.shoppingFormWrap.innerHTML = '';
+      return;
+    }
+
+    const lang = state.lang === 'en' ? 'en' : 'nl';
+    const t = getDict(lang);
+    const items = state?.shoppingData?.items || [];
+    const editItem = formState.mode === 'edit' ? items.find((it) => it.id === formState.itemId) : null;
+    const parentItem = formState.mode === 'alt' ? items.find((it) => it.id === formState.parentId) : null;
+    const seed = editItem || parentItem || {};
+
+    const title =
+      formState.mode === 'edit'
+        ? t.drawer.formTitleEdit
+        : formState.mode === 'alt'
+        ? `${t.drawer.formTitleAlt}${parentItem ? `: ${parentItem.name}` : ''}`
+        : t.drawer.formTitleAdd;
+
+    const valName = editItem ? editItem.name || '' : '';
+    const valPrice = editItem && editItem.price_eur != null ? editItem.price_eur : '';
+    const valColor = seed.color_hex || '#c8a882';
+    const valCat = seed.category || 'furniture';
+    const valRoom = extractRooms(seed)[0] || '';
+    const valStore = editItem ? editItem.store || '' : '';
+    const valBrand = editItem ? editItem.brand || '' : '';
+    const valUrl = editItem ? editItem.url || '' : '';
+    const valFit = editItem ? editItem.fit_status || 'estimate' : 'estimate';
+    const valNotes = editItem ? editItem.fit_notes || '' : '';
+    const valIncluded = editItem ? editItem.included !== false : true;
+
+    const roomOptions = [
+      `<option value="">${escapeHtml(t.drawer.fieldRoomNone)}</option>`,
+      ...(state.rooms || []).map(
+        (r) =>
+          `<option value="${escapeHtml(r.id)}" ${valRoom === r.id ? 'selected' : ''}>${escapeHtml(
+            formatRoomLabel(r.id, lang)
+          )}</option>`
+      ),
+    ].join('');
+
+    const catOptions = ['furniture', 'kitchen_appliances', 'flooring', 'wall_paint', 'other']
+      .map(
+        (c) =>
+          `<option value="${c}" ${valCat === c ? 'selected' : ''}>${escapeHtml(formatCategory(c, lang))}</option>`
+      )
+      .join('');
+
+    const fitOptions = ['fits', 'tight', 'estimate', 'does_not_fit']
+      .map((f) => `<option value="${f}" ${valFit === f ? 'selected' : ''}>${escapeHtml(t.fit[f])}</option>`)
+      .join('');
+
+    el.shoppingFormWrap.classList.remove('is-hidden');
+    el.shoppingFormWrap.innerHTML = `
+      <form class="hud-shopping-form" data-el="shopping-form">
+        <div class="hud-form-header">
+          <strong>${escapeHtml(title)}</strong>
+          <button type="button" class="hud-close-btn" data-action="close-form" aria-label="${escapeHtml(t.drawer.cancel)}">&times;</button>
+        </div>
+        <div class="hud-form-field">
+          <label>${escapeHtml(t.drawer.fieldName)}</label>
+          <input type="text" name="name" required value="${escapeHtml(valName)}" />
+        </div>
+        <div class="hud-form-grid">
+          <div class="hud-form-field">
+            <label>${escapeHtml(t.drawer.fieldPrice)}</label>
+            <input type="number" name="price_eur" step="0.01" min="0" placeholder="${escapeHtml(t.drawer.fieldPriceHint)}" value="${escapeHtml(valPrice)}" />
+          </div>
+          <div class="hud-form-field">
+            <label>${escapeHtml(t.drawer.fieldColor)}</label>
+            <input type="color" name="color_hex" class="hud-color-input" value="${escapeHtml(valColor)}" />
+          </div>
+        </div>
+        <div class="hud-form-grid">
+          <div class="hud-form-field">
+            <label>${escapeHtml(t.drawer.fieldCategory)}</label>
+            <select name="category">${catOptions}</select>
+          </div>
+          <div class="hud-form-field">
+            <label>${escapeHtml(t.drawer.fieldRoom)}</label>
+            <select name="room">${roomOptions}</select>
+          </div>
+        </div>
+        <div class="hud-form-grid">
+          <div class="hud-form-field">
+            <label>${escapeHtml(t.drawer.fieldStore)}</label>
+            <input type="text" name="store" value="${escapeHtml(valStore)}" />
+          </div>
+          <div class="hud-form-field">
+            <label>${escapeHtml(t.drawer.fieldBrand)}</label>
+            <input type="text" name="brand" value="${escapeHtml(valBrand)}" />
+          </div>
+        </div>
+        <div class="hud-form-grid">
+          <div class="hud-form-field">
+            <label>${escapeHtml(t.drawer.fieldFit)}</label>
+            <select name="fit_status">${fitOptions}</select>
+          </div>
+          <div class="hud-form-field">
+            <label>${escapeHtml(t.drawer.fieldUrl)}</label>
+            <input type="url" name="url" placeholder="https://…" value="${escapeHtml(valUrl)}" />
+          </div>
+        </div>
+        <div class="hud-form-field">
+          <label>${escapeHtml(t.drawer.fieldNotes)}</label>
+          <textarea name="fit_notes" rows="2">${escapeHtml(valNotes)}</textarea>
+        </div>
+        <label class="hud-checkbox-label">
+          <input type="checkbox" name="included" ${valIncluded ? 'checked' : ''} />
+          <span>${escapeHtml(t.drawer.fieldIncluded)}</span>
+        </label>
+        <div class="hud-form-actions">
+          <button type="button" class="hud-btn hud-btn-outline hud-btn-sm" data-action="close-form">${escapeHtml(t.drawer.cancel)}</button>
+          <button type="submit" class="hud-btn hud-btn-sm is-active">${escapeHtml(t.drawer.save)}</button>
+        </div>
+      </form>
+    `;
+  }
+
+  function openForm(mode, id = null) {
+    setDrawerOpen(true);
+    if (mode === 'edit') formState = { mode: 'edit', itemId: id };
+    else if (mode === 'alt') formState = { mode: 'alt', parentId: id };
+    else formState = { mode: 'add' };
+    renderShoppingForm(controller.getState());
+  }
+
+  function closeForm() {
+    formState = null;
+    renderShoppingForm(controller.getState());
   }
 
   function renderInspector(payload) {
@@ -759,6 +1096,61 @@ export function initUI(controller) {
       </div>
 
       ${item.fit_notes ? `<p class="hud-inspector-notes">${escapeHtml(item.fit_notes)}</p>` : ''}
+
+      ${
+        payload.shoppingItem
+          ? (() => {
+              const st = controller.getState();
+              const shop = payload.shoppingItem;
+              const isInc = shop.included !== false;
+              const alts = getAlternativesForItem(st, shop);
+              const altChips =
+                alts.length > 1
+                  ? `<div class="hud-alt-bar">
+                      <span class="hud-inspector-k">${escapeHtml(t.drawer.alternatives)}</span>
+                      <div class="hud-alt-chips">
+                        ${alts
+                          .map((alt) => {
+                            const isActiveAlt = alt.id === shop.id;
+                            const altPrice =
+                              alt.price_eur == null && alt.price == null
+                                ? t.drawer.priceTbd
+                                : formatEuro(alt.price_eur ?? alt.price);
+                            const swatch = alt.color_hex || '#9aa4b2';
+                            return `<button type="button" class="hud-alt-chip ${isActiveAlt ? 'is-active' : ''}" data-action="inspector-select-alt" data-current-id="${escapeHtml(
+                              shop.id
+                            )}" data-alt-id="${escapeHtml(alt.id)}" title="${escapeHtml(alt.name)} (${escapeHtml(
+                              altPrice
+                            )})"><span class="hud-alt-swatch" style="background:${escapeHtml(
+                              swatch
+                            )}"></span><span class="hud-alt-chip-price">${escapeHtml(altPrice)}</span></button>`;
+                          })
+                          .join('')}
+                      </div>
+                    </div>`
+                  : '';
+              return `
+                <div class="hud-inspector-shopping-bar">
+                  <label class="hud-checkbox-label">
+                    <input type="checkbox" data-action="inspector-toggle-include" data-item-id="${escapeHtml(shop.id)}" ${
+                      isInc ? 'checked' : ''
+                    } />
+                    <span>${escapeHtml(t.inspector.includeInBudget)}</span>
+                  </label>
+                  <div class="hud-item-actions">
+                    <button type="button" class="hud-btn hud-btn-outline hud-btn-sm" data-action="inspector-add-alt" data-item-id="${escapeHtml(
+                      shop.id
+                    )}">${escapeHtml(t.drawer.addAlternative)}</button>
+                    <button type="button" class="hud-btn hud-btn-outline hud-btn-sm" data-action="inspector-edit-item" data-item-id="${escapeHtml(
+                      shop.id
+                    )}">${escapeHtml(t.inspector.editItem)}</button>
+                  </div>
+                </div>
+                ${altChips}
+              `;
+            })()
+          : ''
+      }
 
       ${
         payload.sceneItem && payload.sceneItem.id && payload.sceneItem.id !== 'flooring'
@@ -1010,18 +1402,129 @@ export function initUI(controller) {
 
   el.resetFiltersBtn.addEventListener('click', resetFilters);
 
+  if (el.openAddFormBtn) {
+    el.openAddFormBtn.addEventListener('click', () => openForm('add'));
+  }
+
+  if (el.shoppingFormWrap) {
+    el.shoppingFormWrap.addEventListener('click', (e) => {
+      if (e.target.closest('[data-action="close-form"]')) {
+        closeForm();
+      }
+    });
+    el.shoppingFormWrap.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const form = e.target.closest('[data-el="shopping-form"]');
+      if (!form) return;
+      const fd = new FormData(form);
+      const payload = {
+        name: fd.get('name'),
+        price_eur: fd.get('price_eur'),
+        color_hex: fd.get('color_hex'),
+        category: fd.get('category'),
+        room: fd.get('room'),
+        store: fd.get('store'),
+        brand: fd.get('brand'),
+        url: fd.get('url'),
+        fit_status: fd.get('fit_status'),
+        fit_notes: fd.get('fit_notes'),
+        included: form.querySelector('input[name="included"]')?.checked !== false,
+      };
+      if (formState?.mode === 'edit' && formState.itemId) {
+        controller.updateShoppingItem(formState.itemId, payload);
+      } else if (formState?.mode === 'alt' && formState.parentId) {
+        controller.addShoppingItem({ ...payload, alternative_of: formState.parentId, select_immediately: true });
+      } else {
+        controller.addShoppingItem(payload);
+      }
+      closeForm();
+    });
+  }
+
+  if (el.shoppingBulk) {
+    el.shoppingBulk.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const ids = Array.from(el.shoppingList.querySelectorAll('[data-item-id]')).map((n) => n.dataset.itemId);
+      if (btn.dataset.action === 'bulk-include') {
+        controller.setShoppingItemsIncluded(ids, true);
+      } else if (btn.dataset.action === 'bulk-exclude') {
+        controller.setShoppingItemsIncluded(ids, false);
+      }
+    });
+  }
+
+  el.shoppingList.addEventListener('change', (e) => {
+    const chk = e.target.closest('input[data-action="toggle-include"]');
+    if (chk) {
+      controller.setShoppingItemIncluded(chk.dataset.itemId, chk.checked);
+    }
+  });
+
   el.shoppingList.addEventListener('click', (e) => {
     if (e.target.closest('[data-action="reset-filters-empty"]')) {
       resetFilters();
       return;
     }
-    const btn = e.target.closest('[data-item-id]');
-    if (btn) controller.focusItem(btn.dataset.itemId);
+    if (e.target.closest('input[data-action="toggle-include"]') || e.target.closest('.hud-item-check-wrap')) {
+      return;
+    }
+    const altChip = e.target.closest('[data-action="select-alt-chip"]');
+    if (altChip) {
+      e.stopPropagation();
+      controller.selectAlternative(altChip.dataset.currentId, altChip.dataset.altId);
+      return;
+    }
+    const actionBtn = e.target.closest('[data-action]');
+    if (actionBtn) {
+      e.stopPropagation();
+      const action = actionBtn.dataset.action;
+      const itemId = actionBtn.dataset.itemId;
+      if (action === 'edit-item') {
+        openForm('edit', itemId);
+      } else if (action === 'add-alt-item') {
+        openForm('alt', itemId);
+      } else if (action === 'delete-item') {
+        pendingDeleteId = itemId;
+        renderShopping(controller.getState());
+      } else if (action === 'cancel-delete-item') {
+        pendingDeleteId = null;
+        renderShopping(controller.getState());
+      } else if (action === 'confirm-delete-item') {
+        pendingDeleteId = null;
+        controller.deleteShoppingItem(itemId);
+      }
+      return;
+    }
+    const card = e.target.closest('[data-item-id]');
+    if (card) controller.focusItem(card.dataset.itemId);
+  });
+
+  el.inspector.addEventListener('change', (e) => {
+    const chk = e.target.closest('input[data-action="inspector-toggle-include"]');
+    if (chk) {
+      controller.setShoppingItemIncluded(chk.dataset.itemId, chk.checked);
+    }
   });
 
   el.inspector.addEventListener('click', (e) => {
     if (e.target.closest('[data-action="close-inspector"]')) {
       controller.clearSelection();
+      return;
+    }
+    const altChip = e.target.closest('[data-action="inspector-select-alt"]');
+    if (altChip) {
+      controller.selectAlternative(altChip.dataset.currentId, altChip.dataset.altId);
+      return;
+    }
+    const editBtn = e.target.closest('[data-action="inspector-edit-item"]');
+    if (editBtn) {
+      openForm('edit', editBtn.dataset.itemId);
+      return;
+    }
+    const addAltBtn = e.target.closest('[data-action="inspector-add-alt"]');
+    if (addAltBtn) {
+      openForm('alt', addAltBtn.dataset.itemId);
       return;
     }
     const rotBtn = e.target.closest('[data-rotate]');

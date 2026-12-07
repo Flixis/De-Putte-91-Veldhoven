@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const assetVersion = new URL(import.meta.url).search;
+const SHOPPING_STORAGE_KEY = 'deputte91_shopping_list_v1';
 
 const ROOMS = [
   { id: '01 woonkamer', label: '01 woonkamer', center: [7.20, 1.20, 3.60], cam: [6.00, 2.20, 1.20] },
@@ -69,6 +70,17 @@ async function init() {
   ]);
 
   let shoppingData = shoppingDataInitial;
+  if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+    try {
+      const savedShopping = localStorage.getItem(SHOPPING_STORAGE_KEY);
+      if (savedShopping) {
+        const parsed = JSON.parse(savedShopping);
+        if (parsed && Array.isArray(parsed.items)) {
+          shoppingData = parsed;
+        }
+      }
+    } catch {}
+  }
   const versionScenes = {};
   await Promise.all(
     (manifest.versions || []).map(async (v) => {
@@ -227,6 +239,44 @@ async function init() {
     saveTimer = setTimeout(() => {
       controller.saveActiveScene();
     }, 350);
+  }
+
+  async function persistShoppingList() {
+    if (!state.canSave) {
+      try {
+        localStorage.setItem(SHOPPING_STORAGE_KEY, JSON.stringify(shoppingData));
+      } catch {}
+      return;
+    }
+    try {
+      suppressReloadUntil = Date.now() + 3500;
+      const res = await fetch('./api/save-shopping-list', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ data: shoppingData }),
+      });
+      if (!res.ok) throw new Error('Save shopping list failed');
+    } catch {
+      showToast(state.lang === 'en' ? 'Failed to save shopping list' : 'Boodschappenlijst opslaan mislukt');
+    }
+  }
+
+  function syncSceneColorForShoppingItem(itemId, colorHex) {
+    if (!colorHex || !state.activeSceneData) return false;
+    let changed = false;
+    if (state.activeSceneData.flooring?.shopping_item_id === itemId) {
+      state.activeSceneData.flooring.color_hex = colorHex;
+      changed = true;
+    }
+    if (Array.isArray(state.activeSceneData.items)) {
+      state.activeSceneData.items.forEach((it) => {
+        if (it.shopping_item_id === itemId) {
+          it.color_hex = colorHex;
+          changed = true;
+        }
+      });
+    }
+    return changed;
   }
 
   function rebuildActiveAdditions() {
@@ -483,9 +533,12 @@ async function init() {
         let payload = null;
         obj.traverse((child) => {
           if (!payload && child.userData && (child.userData.sceneItem || child.userData.shoppingItem)) {
+            const freshShop = child.userData.shoppingItemId
+              ? (shoppingData?.items || []).find((s) => s.id === child.userData.shoppingItemId) || child.userData.shoppingItem
+              : child.userData.shoppingItem;
             payload = {
               sceneItem: child.userData.sceneItem || null,
-              shoppingItem: child.userData.shoppingItem || null,
+              shoppingItem: freshShop || null,
             };
           }
         });
@@ -501,6 +554,231 @@ async function init() {
       additions.highlightItem(null);
       emit('itemselect', null);
       emit('statechange', controller.getState());
+    },
+    setShoppingItemIncluded(itemId, included) {
+      const item = (shoppingData?.items || []).find((it) => it.id === itemId);
+      if (!item) return;
+      item.included = Boolean(included);
+      additions.setItemVisible(itemId, item.included);
+      if (state.selectedItemId === itemId) {
+        controller.focusItem(itemId);
+      } else {
+        emit('statechange', controller.getState());
+      }
+      persistShoppingList();
+    },
+    setShoppingItemsIncluded(itemIds, included) {
+      const idSet = new Set(itemIds);
+      const flag = Boolean(included);
+      let changed = false;
+      (shoppingData?.items || []).forEach((item) => {
+        if (idSet.has(item.id)) {
+          item.included = flag;
+          additions.setItemVisible(item.id, flag);
+          changed = true;
+        }
+      });
+      if (!changed) return;
+      if (state.selectedItemId && idSet.has(state.selectedItemId)) {
+        controller.focusItem(state.selectedItemId);
+      } else {
+        emit('statechange', controller.getState());
+      }
+      persistShoppingList();
+    },
+    selectAlternative(currentItemId, alternativeItemId) {
+      if (!currentItemId || !alternativeItemId || currentItemId === alternativeItemId) return;
+      const items = shoppingData?.items || [];
+      const currentItem = items.find((it) => it.id === currentItemId);
+      const altItem = items.find((it) => it.id === alternativeItemId);
+      if (!currentItem || !altItem) return;
+
+      altItem.included = currentItem.included !== false;
+
+      let sceneChanged = false;
+      if (state.activeSceneData?.flooring?.shopping_item_id === currentItemId) {
+        state.activeSceneData.flooring.shopping_item_id = alternativeItemId;
+        if (altItem.color_hex) state.activeSceneData.flooring.color_hex = altItem.color_hex;
+        sceneChanged = true;
+      }
+      if (Array.isArray(state.activeSceneData?.items)) {
+        state.activeSceneData.items.forEach((sc) => {
+          if (sc.shopping_item_id === currentItemId) {
+            sc.shopping_item_id = alternativeItemId;
+            if (altItem.color_hex) sc.color_hex = altItem.color_hex;
+            sceneChanged = true;
+          }
+        });
+      }
+
+      if (sceneChanged) {
+        rebuildActiveAdditions();
+        scheduleAutoSave();
+      } else if (altItem.alternative_group) {
+        items.forEach((it) => {
+          if (it.alternative_group === altItem.alternative_group) {
+            it.active_alternative = it.id === alternativeItemId;
+          }
+        });
+      }
+
+      if (state.selectedItemId === currentItemId) {
+        state.selectedItemId = alternativeItemId;
+      }
+      if (state.selectedItemId) {
+        controller.focusItem(state.selectedItemId);
+      } else {
+        emit('statechange', controller.getState());
+      }
+      persistShoppingList();
+      showToast(state.lang === 'en' ? `Switched to ${altItem.name}` : `Gewisseld naar ${altItem.name}`);
+    },
+    addShoppingItem(input) {
+      const name = String(input?.name || '').trim();
+      if (!name) return null;
+      if (!Array.isArray(shoppingData.items)) shoppingData.items = [];
+      const category = input.category || 'furniture';
+      const validLayers = ['flooring', 'wall_paint', 'kitchen_appliances', 'furniture'];
+      const newItem = {
+        id: `custom-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+        name,
+        category,
+        layer: validLayers.includes(category) ? category : 'other',
+        room: String(input.room || '').trim(),
+        price_eur: input.price_eur === '' || input.price_eur == null ? null : Number(input.price_eur),
+        fit_status: input.fit_status || 'estimate',
+        included: input.included !== false,
+        custom: true,
+        version_id: state.activeVersionId,
+        is_sample: false,
+      };
+      if (input.color_hex) newItem.color_hex = String(input.color_hex).trim();
+      if (input.brand) newItem.brand = String(input.brand).trim();
+      if (input.store) newItem.store = String(input.store).trim();
+      if (input.url) newItem.url = String(input.url).trim();
+      if (input.fit_notes) newItem.fit_notes = String(input.fit_notes).trim();
+
+      const parentId = input.alternative_of || null;
+      const parentItem = parentId ? shoppingData.items.find((it) => it.id === parentId) : null;
+      if (parentItem) {
+        if (!parentItem.alternative_group) {
+          parentItem.alternative_group = `alt-${parentItem.id}`;
+        }
+        newItem.alternative_group = parentItem.alternative_group;
+        newItem.layer = parentItem.layer || newItem.layer;
+        newItem.active_alternative = false;
+      }
+
+      shoppingData.items.push(newItem);
+
+      if (parentItem && input.select_immediately !== false) {
+        controller.selectAlternative(parentItem.id, newItem.id);
+      } else {
+        emit('statechange', controller.getState());
+        persistShoppingList();
+        showToast(state.lang === 'en' ? `Added: ${newItem.name}` : `Toegevoegd: ${newItem.name}`);
+      }
+      return newItem;
+    },
+    updateShoppingItem(itemId, patch) {
+      const item = (shoppingData?.items || []).find((it) => it.id === itemId);
+      if (!item) return null;
+      if (patch.name != null) {
+        const trimmed = String(patch.name).trim();
+        if (trimmed) item.name = trimmed;
+      }
+      if (patch.category != null) {
+        item.category = patch.category;
+        if (item.custom) {
+          const validLayers = ['flooring', 'wall_paint', 'kitchen_appliances', 'furniture'];
+          item.layer = validLayers.includes(patch.category) ? patch.category : 'other';
+        }
+      }
+      if (patch.room != null) item.room = String(patch.room).trim();
+      if (patch.price_eur !== undefined) {
+        item.price_eur = patch.price_eur === '' || patch.price_eur == null ? null : Number(patch.price_eur);
+      }
+      if (patch.color_hex !== undefined) {
+        const c = String(patch.color_hex || '').trim();
+        if (c) item.color_hex = c;
+        else delete item.color_hex;
+      }
+      ['brand', 'store', 'url', 'fit_notes'].forEach((k) => {
+        if (patch[k] !== undefined) {
+          const v = String(patch[k] || '').trim();
+          if (v) item[k] = v;
+          else delete item[k];
+        }
+      });
+      if (patch.fit_status != null) item.fit_status = patch.fit_status;
+      if (patch.included !== undefined) item.included = Boolean(patch.included);
+
+      additions.setItemVisible(itemId, item.included !== false);
+      if (patch.color_hex !== undefined && syncSceneColorForShoppingItem(itemId, item.color_hex)) {
+        rebuildActiveAdditions();
+        scheduleAutoSave();
+      }
+      if (state.selectedItemId) {
+        controller.focusItem(state.selectedItemId);
+      } else {
+        emit('statechange', controller.getState());
+      }
+      persistShoppingList();
+      showToast(state.lang === 'en' ? `Updated: ${item.name}` : `Bijgewerkt: ${item.name}`);
+      return item;
+    },
+    deleteShoppingItem(itemId) {
+      const items = shoppingData?.items || [];
+      const item = items.find((it) => it.id === itemId);
+      if (!item) return;
+
+      const siblings = item.alternative_group
+        ? items.filter((it) => it.alternative_group === item.alternative_group && it.id !== itemId)
+        : [];
+
+      const isUsedInActiveScene =
+        state.activeSceneData?.flooring?.shopping_item_id === itemId ||
+        (Array.isArray(state.activeSceneData?.items) &&
+          state.activeSceneData.items.some((sc) => sc.shopping_item_id === itemId));
+
+      if (siblings.length > 0 && (isUsedInActiveScene || item.active_alternative)) {
+        controller.selectAlternative(itemId, siblings[0].id);
+      } else if (isUsedInActiveScene && state.activeSceneData) {
+        let sceneChanged = false;
+        if (state.activeSceneData.flooring?.shopping_item_id === itemId) {
+          delete state.activeSceneData.flooring;
+          sceneChanged = true;
+        }
+        if (Array.isArray(state.activeSceneData.items)) {
+          const before = state.activeSceneData.items.length;
+          state.activeSceneData.items = state.activeSceneData.items.filter(
+            (sc) => sc.shopping_item_id !== itemId
+          );
+          if (state.activeSceneData.items.length !== before) sceneChanged = true;
+        }
+        if (sceneChanged) {
+          rebuildActiveAdditions();
+          scheduleAutoSave();
+        }
+      }
+
+      const usedElsewhere = Object.entries(versionScenes).some(([vid, sc]) => {
+        if (vid === state.activeVersionId || !sc) return false;
+        if (sc.flooring?.shopping_item_id === itemId) return true;
+        return Array.isArray(sc.items) && sc.items.some((it) => it.shopping_item_id === itemId);
+      });
+
+      if (!usedElsewhere) {
+        shoppingData.items = shoppingData.items.filter((it) => it.id !== itemId);
+      }
+
+      if (state.selectedItemId === itemId) {
+        controller.clearSelection();
+      } else {
+        emit('statechange', controller.getState());
+      }
+      persistShoppingList();
+      showToast(state.lang === 'en' ? `Removed: ${item.name}` : `Verwijderd: ${item.name}`);
     },
     on(event, handler) {
       if (listeners[event]) listeners[event].push(handler);
@@ -556,6 +834,15 @@ async function init() {
     raycaster.setFromCamera(pointer, activeCam);
   }
 
+  function isObjectVisible(obj) {
+    let cur = obj;
+    while (cur) {
+      if (cur.visible === false) return false;
+      cur = cur.parent;
+    }
+    return true;
+  }
+
   function isDraggableHit(hit) {
     const id = hit?.object?.userData?.sceneItemId;
     return Boolean(id && id !== 'flooring' && state.activeVersionId !== 'base' && state.cameraMode !== 'walkthrough');
@@ -572,7 +859,7 @@ async function init() {
 
       if (!state.pinMode && !e.shiftKey && state.activeVersionId !== 'base') {
         updatePointer(e);
-        const hits = raycaster.intersectObjects(additions.group.children, true);
+        const hits = raycaster.intersectObjects(additions.group.children, true).filter((h) => isObjectVisible(h.object));
         if (hits.length > 0 && isDraggableHit(hits[0])) {
           const hitId = hits[0].object.userData.sceneItemId;
           if (state.moveMode || hitId === state.selectedItemId) {
@@ -663,7 +950,7 @@ async function init() {
     }
 
     if (state.activeVersionId === 'base') return;
-    const hits = raycaster.intersectObjects(additions.group.children, true);
+    const hits = raycaster.intersectObjects(additions.group.children, true).filter((h) => isObjectVisible(h.object));
     if (hits.length > 0 && hits[0].object.userData?.sceneItemId) {
       controller.focusItem(hits[0].object.userData.sceneItemId);
     } else {

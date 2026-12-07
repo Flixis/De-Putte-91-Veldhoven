@@ -807,3 +807,236 @@
   font-size: 11px;
   color: var(--hud-text-muted);
 }
+
+/* Shopping List Selection, CRUD & Alternatives */
+.hud-drawer-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hud-bulk-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.hud-bulk-count {
+  font-size: 11px;
+  color: var(--hud-text-muted);
+}
+
+.hud-bulk-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.hud-shopping-item.is-excluded {
+  opacity: 0.55;
+}
+
+.hud-shopping-item.is-excluded .hud-item-name,
+.hud-shopping-item.is-excluded .hud-item-price {
+  text-decoration: line-through;
+}
+
+.hud-item-check-wrap {
+  display: inline-flex;
+  align-items: center;
+  padding-top: 2px;
+  cursor: pointer;
+}
+
+.hud-item-check {
+  accent-color: var(--hud-accent);
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+  margin: 0;
+}
+
+.hud-item-top .hud-item-name {
+  flex: 1;
+}
+
+.hud-item-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.hud-pill--excluded {
+  background: rgba(100, 116, 139, 0.25);
+  color: #94a3b8;
+}
+
+.hud-pill--custom {
+  background: rgba(56, 189, 248, 0.16);
+  color: var(--hud-accent-text);
+}
+
+.hud-item-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.hud-icon-btn {
+  appearance: none;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hud-border);
+  color: var(--hud-text-muted);
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 500;
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.hud-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--hud-text);
+}
+
+.hud-icon-btn--danger:hover {
+  background: rgba(239, 68, 68, 0.22);
+  border-color: rgba(239, 68, 68, 0.45);
+  color: #fca5a5;
+}
+
+.hud-alt-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 4px;
+  border-top: 1px dashed var(--hud-border);
+}
+
+.hud-alt-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.hud-alt-chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--hud-border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--hud-text-muted);
+  font-family: inherit;
+  font-size: 10.5px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.hud-alt-chip:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--hud-text);
+}
+
+.hud-alt-chip.is-active {
+  background: var(--hud-accent-bg);
+  border-color: rgba(56, 189, 248, 0.5);
+  color: var(--hud-accent-text);
+  font-weight: 600;
+}
+
+.hud-alt-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  flex-shrink: 0;
+}
+
+.hud-shopping-form-wrap {
+  padding: 10px;
+  border-bottom: 1px solid var(--hud-border);
+  background: rgba(0, 0, 0, 0.28);
+  max-height: 56vh;
+  overflow-y: auto;
+}
+
+.hud-shopping-form-wrap.is-hidden {
+  display: none;
+}
+
+.hud-shopping-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hud-form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+}
+
+.hud-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.hud-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.hud-form-field label {
+  font-size: 10.5px;
+  color: var(--hud-text-muted);
+}
+
+.hud-form-field input,
+.hud-form-field select,
+.hud-form-field textarea {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--hud-border);
+  border-radius: var(--radius-sm);
+  color: var(--hud-text);
+  font-family: inherit;
+  font-size: 11.5px;
+  padding: 5px 7px;
+}
+
+.hud-form-field select option {
+  background: #1a1f28;
+  color: #f3f5f8;
+}
+
+.hud-color-input {
+  height: 28px;
+  padding: 2px !important;
+  cursor: pointer;
+}
+
+.hud-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.hud-inspector-shopping-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--hud-border);
+}

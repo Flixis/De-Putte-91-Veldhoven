@@ -12,6 +12,7 @@ from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent
 SCENES_DIR = (ROOT_DIR / "scenes").resolve()
+SHOPPING_LIST_PATH = (ROOT_DIR / "shopping_list.json").resolve()
 PROTECTED_SCENES = {"base.json", "manifest.json"}
 
 
@@ -39,7 +40,8 @@ class DevHandler(SimpleHTTPRequestHandler):
         super().do_GET()
 
     def do_POST(self):
-        if self.path.split("?")[0] != "/api/save-scene":
+        path = self.path.split("?")[0]
+        if path not in ("/api/save-scene", "/api/save-shopping-list"):
             self._send_json(404, {"ok": False, "error": "Not found"})
             return
 
@@ -49,6 +51,18 @@ class DevHandler(SimpleHTTPRequestHandler):
             body = json.loads(raw.decode("utf-8"))
         except Exception as exc:
             self._send_json(400, {"ok": False, "error": f"Invalid JSON: {exc}"})
+            return
+
+        if path == "/api/save-shopping-list":
+            data = body.get("data")
+            if not isinstance(data, dict) or not isinstance(data.get("items"), list):
+                self._send_json(400, {"ok": False, "error": "Invalid shopping list payload"})
+                return
+            SHOPPING_LIST_PATH.write_text(
+                json.dumps(data, indent=2, ensure_ascii=False) + "\n",
+                encoding="utf-8",
+            )
+            self._send_json(200, {"ok": True, "file": "shopping_list.json"})
             return
 
         rel_file = str(body.get("file", "")).lstrip("./")

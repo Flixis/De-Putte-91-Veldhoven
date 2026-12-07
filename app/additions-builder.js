@@ -1003,6 +1003,15 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
   }
 
   const itemMeshes = new Map();
+  const shoppingItemMeshes = new Map();
+
+  function registerShoppingMesh(shoppingId, obj) {
+    if (!shoppingId || !obj) return;
+    if (!shoppingItemMeshes.has(shoppingId)) {
+      shoppingItemMeshes.set(shoppingId, []);
+    }
+    shoppingItemMeshes.get(shoppingId).push(obj);
+  }
 
   // 1. Render Flooring
   if (sceneData?.flooring) {
@@ -1011,7 +1020,7 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
       ? floorCfg.rooms
       : ['01 woonkamer', '02 slaapkamer', '03 slaapkamer', '04 hal'];
     const floorShop = shoppingMap.get(floorCfg.shopping_item_id) || null;
-    const tex = makeWoodTexture(floorCfg.color_hex || '#c8a97e');
+    const tex = makeWoodTexture(floorCfg.color_hex || floorShop?.color_hex || '#c8a97e');
     const floorMat = new THREE.MeshStandardMaterial({
       map: tex,
       roughness: 0.6,
@@ -1049,8 +1058,12 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
       group.add(layerGroups.flooring);
     }
     layerGroups.flooring.add(floorGroup);
+    if (floorShop && floorShop.included === false) {
+      floorGroup.visible = false;
+    }
     if (floorCfg.shopping_item_id) {
       itemMeshes.set(floorCfg.shopping_item_id, floorGroup);
+      registerShoppingMesh(floorCfg.shopping_item_id, floorGroup);
     }
     itemMeshes.set('flooring', floorGroup);
   }
@@ -1123,10 +1136,16 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
     }
     const shop = (item.shopping_item_id && shoppingMap.get(item.shopping_item_id)) || {};
     const itemGrp = createProceduralItemGroup(item, shop);
+    if (shop && shop.included === false) {
+      itemGrp.visible = false;
+    }
     layerGroups[layerName].add(itemGrp);
     if (item.id) itemMeshes.set(item.id, itemGrp);
-    if (item.shopping_item_id && !itemMeshes.has(item.shopping_item_id)) {
-      itemMeshes.set(item.shopping_item_id, itemGrp);
+    if (item.shopping_item_id) {
+      registerShoppingMesh(item.shopping_item_id, itemGrp);
+      if (!itemMeshes.has(item.shopping_item_id)) {
+        itemMeshes.set(item.shopping_item_id, itemGrp);
+      }
     }
   }
 
@@ -1157,6 +1176,13 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
     }
   }
 
+  function setItemVisible(shoppingItemId, visible) {
+    const list = shoppingItemMeshes.get(shoppingItemId) || [];
+    list.forEach((obj) => {
+      obj.visible = Boolean(visible);
+    });
+  }
+
   function dispose() {
     group.traverse((obj) => {
       if (obj.isMesh) {
@@ -1172,6 +1198,7 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
     layerGroups,
     itemMeshes,
     setLayerVisible,
+    setItemVisible,
     highlightItem,
     dispose,
   };

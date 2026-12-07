@@ -496,7 +496,9 @@
         "h": 15
       },
       "fit_status": "fits",
-      "is_sample": false
+      "is_sample": false,
+      "alternative_group": "living-rug",
+      "color_hex": "#e5dccb"
     },
     {
       "id": "plan-divider-kallax",
@@ -512,7 +514,8 @@
       },
       "color_hex": "#c8a882",
       "fit_status": "fits",
-      "is_sample": false
+      "is_sample": false,
+      "alternative_group": "divider-kallax"
     },
     {
       "id": "plan-coffee-table",
@@ -528,7 +531,8 @@
       },
       "color_hex": "#c8a882",
       "fit_status": "fits",
-      "is_sample": false
+      "is_sample": false,
+      "alternative_group": "coffee-table"
     },
     {
       "id": "plan-side-table",
@@ -544,7 +548,8 @@
       },
       "color_hex": "#c8a882",
       "fit_status": "fits",
-      "is_sample": false
+      "is_sample": false,
+      "alternative_group": "side-table"
     },
     {
       "id": "plan-reading-lamp",
@@ -560,7 +565,8 @@
       },
       "color_hex": "#23262b",
       "fit_status": "fits",
-      "is_sample": false
+      "is_sample": false,
+      "alternative_group": "reading-lamp"
     },
     {
       "id": "plan-tall-plant",
@@ -592,7 +598,8 @@
       },
       "color_hex": "#ebe6dc",
       "fit_status": "fits",
-      "is_sample": false
+      "is_sample": false,
+      "alternative_group": "living-curtains"
     },
     {
       "id": "plan-trash-bin-builtin",
@@ -626,7 +633,8 @@
       "fit_notes": "Bestaande donkerblauwe gordijnen van oom; past op de 260 cm brede raampartij tot plafondhoogte (258 cm).",
       "is_sample": false,
       "store": "Eigen bezit (oom)",
-      "url": "https://www.ikea.com/nl/nl/"
+      "url": "https://www.ikea.com/nl/nl/",
+      "alternative_group": "living-curtains"
     },
     {
       "id": "floor-pvc-naturel-eiken",
@@ -645,7 +653,8 @@
       "fit_notes": "Circa 62 m² klik-PVC incl. snijverlies voor woonkamer, slaapkamers en hal.",
       "is_sample": false,
       "store": "Hornbach",
-      "url": "https://www.hornbach.nl/"
+      "url": "https://www.hornbach.nl/",
+      "alternative_group": "flooring"
     },
     {
       "id": "floor-pvc-warm-eiken",
@@ -664,7 +673,8 @@
       "fit_notes": "Circa 62 m² warm gerookt eiken klik-PVC incl. snijverlies voor woonkamer, slaapkamers en hal.",
       "is_sample": false,
       "store": "Hornbach",
-      "url": "https://www.hornbach.nl/"
+      "url": "https://www.hornbach.nl/",
+      "alternative_group": "flooring"
     },
     {
       "id": "floor-pvc-grijs-eiken",
@@ -683,7 +693,8 @@
       "fit_notes": "Circa 62 m² licht grijs-eiken klik-PVC incl. snijverlies voor woonkamer, slaapkamers en hal.",
       "is_sample": false,
       "store": "Gamma",
-      "url": "https://www.gamma.nl/"
+      "url": "https://www.gamma.nl/",
+      "alternative_group": "flooring"
     },
     {
       "id": "ikea-friheten-lichtgrijs",
@@ -702,7 +713,8 @@
       "fit_notes": "Past ruim in de zithoek met voldoende loopruimte rondom.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/"
+      "url": "https://www.ikea.com/nl/nl/",
+      "alternative_group": "corner-couch"
     },
     {
       "id": "ikea-friheten-donkergrijs",
@@ -721,7 +733,8 @@
       "fit_notes": "Past ruim in de zithoek met voldoende loopruimte rondom.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/"
+      "url": "https://www.ikea.com/nl/nl/",
+      "alternative_group": "corner-couch"
     },
     {
       "id": "ikea-friheten-bruinoranje",
@@ -740,7 +753,8 @@
       "fit_notes": "Past ruim in de zithoek met voldoende loopruimte rondom.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/"
+      "url": "https://www.ikea.com/nl/nl/",
+      "alternative_group": "corner-couch"
     },
     {
       "id": "ikea-strandmon-geel",
@@ -759,7 +773,8 @@
       "fit_notes": "Past goed in de leeshoek bij het raam.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/"
+      "url": "https://www.ikea.com/nl/nl/",
+      "alternative_group": "reading-chair"
     },
     {
       "id": "ikea-strandmon-bruinrood",
@@ -778,7 +793,8 @@
       "fit_notes": "Past goed in de leeshoek bij het raam.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/"
+      "url": "https://www.ikea.com/nl/nl/",
+      "alternative_group": "reading-chair"
     },
     {
       "id": "ikea-strandmon-beige",
@@ -797,7 +813,8 @@
       "fit_notes": "Past goed in de leeshoek bij het raam.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/"
+      "url": "https://www.ikea.com/nl/nl/",
+      "alternative_group": "reading-chair"
     },
     {
       "id": "ikea-kallax-eiken",
@@ -816,7 +833,8 @@
       "fit_notes": "Ideaal als open roomdivider tussen zithoek en eethoek/keuken.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/"
+      "url": "https://www.ikea.com/nl/nl/",
+      "alternative_group": "divider-kallax"
     },
     {
       "id": "ikea-kallax-zwartbruin",
@@ -835,7 +853,8 @@
       "fit_notes": "Ideaal als open roomdivider tussen zithoek en eethoek/keuken.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/"
+      "url": "https://www.ikea.com/nl/nl/",
+      "alternative_group": "divider-kallax"
     },
     {
       "id": "ikea-kallax-wit",
@@ -854,7 +873,8 @@
       "fit_notes": "Ideaal als open roomdivider tussen zithoek en eethoek/keuken.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/"
+      "url": "https://www.ikea.com/nl/nl/",
+      "alternative_group": "divider-kallax"
     },
     {
       "id": "ikea-listerby-eiken",
@@ -873,7 +893,8 @@
       "fit_notes": "Ronde vorm (80 cm) laat voldoende doorloopruimte vrij voor de hoekslaapbank.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/"
+      "url": "https://www.ikea.com/nl/nl/",
+      "alternative_group": "coffee-table"
     },
     {
       "id": "ikea-listerby-donkerbruin",
@@ -892,7 +913,8 @@
       "fit_notes": "Ronde vorm (80 cm) laat voldoende doorloopruimte vrij voor de hoekslaapbank.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/"
+      "url": "https://www.ikea.com/nl/nl/",
+      "alternative_group": "coffee-table"
     },
     {
       "id": "ikea-gladom-zwart",
@@ -911,7 +933,8 @@
       "fit_notes": "Compacte bijzettafel naast de fauteuil of bank.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/"
+      "url": "https://www.ikea.com/nl/nl/",
+      "alternative_group": "side-table"
     },
     {
       "id": "ikea-gladom-groen",
@@ -930,7 +953,8 @@
       "fit_notes": "Compacte bijzettafel naast de fauteuil of bank.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/"
+      "url": "https://www.ikea.com/nl/nl/",
+      "alternative_group": "side-table"
     },
     {
       "id": "ikea-stoense-ecru",
@@ -949,7 +973,8 @@
       "fit_notes": "Past mooi onder de zithoek en verbindt bank en salontafel.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/"
+      "url": "https://www.ikea.com/nl/nl/",
+      "alternative_group": "living-rug"
     },
     {
       "id": "ikea-stoense-beige",
@@ -968,7 +993,8 @@
       "fit_notes": "Past mooi onder de zithoek en verbindt bank en salontafel.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/"
+      "url": "https://www.ikea.com/nl/nl/",
+      "alternative_group": "living-rug"
     },
     {
       "id": "ikea-nymane-antraciet",
@@ -987,7 +1013,8 @@
       "fit_notes": "Slanke staande leeslamp naast de oorfauteuil.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/"
+      "url": "https://www.ikea.com/nl/nl/",
+      "alternative_group": "reading-lamp"
     },
     {
       "id": "ikea-nymane-wit",
@@ -1006,7 +1033,8 @@
       "fit_notes": "Slanke staande leeslamp naast de oorfauteuil.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/"
+      "url": "https://www.ikea.com/nl/nl/",
+      "alternative_group": "reading-lamp"
     },
     {
       "id": "ikea-mosslanda-art",
@@ -1016,7 +1044,11 @@
       "room": "01 woonkamer",
       "price_eur": 49.99,
       "color_hex": "#c8a477",
-      "dimensions_mm": { "w": 1500, "d": 120, "h": 620 },
+      "dimensions_mm": {
+        "w": 1500,
+        "d": 120,
+        "h": 620
+      },
       "fit_status": "fits",
       "fit_notes": "Boven de hoekbank aan de oostmuur.",
       "is_sample": false,
@@ -1031,7 +1063,11 @@
       "room": "01 woonkamer",
       "price_eur": 24.99,
       "color_hex": "#c5a47e",
-      "dimensions_mm": { "w": 1200, "d": 200, "h": 280 },
+      "dimensions_mm": {
+        "w": 1200,
+        "d": 200,
+        "h": 280
+      },
       "fit_status": "fits",
       "fit_notes": "Zwevende wandplank boven het tv-meubel.",
       "is_sample": false,
@@ -1046,7 +1082,11 @@
       "room": "01 woonkamer",
       "price_eur": 139,
       "color_hex": "#b88b5a",
-      "dimensions_mm": { "w": 1800, "d": 26, "h": 2600 },
+      "dimensions_mm": {
+        "w": 1800,
+        "d": 26,
+        "h": 2600
+      },
       "fit_status": "fits",
       "fit_notes": "Achter de tv op de westmuur voor warme akoestiek.",
       "is_sample": false,
@@ -1061,7 +1101,11 @@
       "room": "01 woonkamer",
       "price_eur": 49.99,
       "color_hex": "#f2e6d5",
-      "dimensions_mm": { "w": 440, "d": 440, "h": 720 },
+      "dimensions_mm": {
+        "w": 440,
+        "d": 440,
+        "h": 720
+      },
       "fit_status": "fits",
       "fit_notes": "Warme linnen kap boven het keukeneiland.",
       "is_sample": false,
@@ -1076,7 +1120,11 @@
       "room": "01 woonkamer",
       "price_eur": 24.99,
       "color_hex": "#d6c7b4",
-      "dimensions_mm": { "w": 240, "d": 240, "h": 340 },
+      "dimensions_mm": {
+        "w": 240,
+        "d": 240,
+        "h": 340
+      },
       "fit_status": "fits",
       "fit_notes": "Sfeerlamp op de KALLAX vakkenkast.",
       "is_sample": false,
@@ -1091,12 +1139,17 @@
       "room": "01 woonkamer",
       "price_eur": 499,
       "color_hex": "#cfc2ae",
-      "dimensions_mm": { "w": 2300, "d": 1510, "h": 660 },
+      "dimensions_mm": {
+        "w": 2300,
+        "d": 1510,
+        "h": 660
+      },
       "fit_status": "fits",
       "fit_notes": "Warme beige hoekbank langs de oostmuur.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/"
+      "url": "https://www.ikea.com/nl/nl/",
+      "alternative_group": "corner-couch"
     },
     {
       "id": "ikea-couch-warm-taupe",
@@ -1106,12 +1159,17 @@
       "room": "01 woonkamer",
       "price_eur": 499,
       "color_hex": "#a69888",
-      "dimensions_mm": { "w": 2300, "d": 1510, "h": 660 },
+      "dimensions_mm": {
+        "w": 2300,
+        "d": 1510,
+        "h": 660
+      },
       "fit_status": "fits",
       "fit_notes": "Warme taupe hoekbank langs de oostmuur.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/"
+      "url": "https://www.ikea.com/nl/nl/",
+      "alternative_group": "corner-couch"
     },
     {
       "id": "plan-wall-painting",
@@ -1120,7 +1178,11 @@
       "layer": "furniture",
       "room": "01 woonkamer",
       "price_eur": 89,
-      "dimensions_mm": { "w": 1400, "d": 35, "h": 900 },
+      "dimensions_mm": {
+        "w": 1400,
+        "d": 35,
+        "h": 900
+      },
       "fit_status": "fits",
       "is_sample": false
     }
