@@ -307,6 +307,31 @@ async function init() {
   } catch (err) {
     console.warn('UI initialization skipped or failed:', err);
   }
+
+  // Optional URL query parameters for automated visual inspection
+  const params = new URLSearchParams(window.location.search);
+  const urlMode = params.get('mode');
+  if (urlMode === 'base' || urlMode === 'new') {
+    controller.setMode(urlMode);
+  }
+  const urlPreset = params.get('preset');
+  if (urlPreset === 'kitchen') {
+    controller.setCameraMode('dollhouse');
+    controller.setCutaway(false);
+    controller.setHideCeiling(false);
+    perspCam.position.set(7.25, 1.45, 4.65);
+    controls.target.set(7.25, 1.15, 7.90);
+    controls.update();
+  } else if (urlPreset === 'plan') {
+    controller.setCameraMode('plan');
+  } else if (urlPreset === 'dollhouse') {
+    controller.setCameraMode('dollhouse');
+  }
+  if (params.get('ui') === '0') {
+    const uiRoot = document.getElementById('ui-root');
+    if (uiRoot) uiRoot.style.display = 'none';
+  }
+
   if (loadingOverlay) loadingOverlay.style.display = 'none';
 }
 

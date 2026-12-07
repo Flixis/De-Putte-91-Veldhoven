@@ -281,20 +281,117 @@ export function buildApartment(dimensions = null) {
   }
 
   // 5. Kitchen (South Wall z = 7.950, depth 0.600 m -> z: [7.350, 7.950])
+  const makeTileTexture = () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 256;
+    canvas.height = 256;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#f6f7f5';
+    ctx.fillRect(0, 0, 256, 256);
+    ctx.strokeStyle = '#cfd3d6';
+    ctx.lineWidth = 4;
+    for (let p = 0; p <= 256; p += 64) {
+      ctx.beginPath();
+      ctx.moveTo(p, 0);
+      ctx.lineTo(p, 256);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(0, p);
+      ctx.lineTo(256, p);
+      ctx.stroke();
+    }
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(4, 2.5);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  };
+
+  const makeOakCounterTexture = () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 256;
+    canvas.height = 256;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#9c8368';
+    ctx.fillRect(0, 0, 256, 256);
+    for (let y = 0; y < 256; y += 3) {
+      ctx.fillStyle = y % 6 === 0 ? 'rgba(65, 48, 32, 0.14)' : 'rgba(220, 200, 175, 0.08)';
+      ctx.fillRect(0, y, 256, 2);
+    }
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(3, 1);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  };
+
+  const tileTex = makeTileTexture();
+  const oakTex = makeOakCounterTexture();
+  const matBacksplashTiled = new THREE.MeshStandardMaterial({ map: tileTex, roughness: 0.25, metalness: 0.05 });
+  const matCounterOakTex = new THREE.MeshStandardMaterial({ map: oakTex, roughness: 0.55, metalness: 0.04 });
+  const matCarcassSeam = new THREE.MeshStandardMaterial({ color: 0x2e333a, roughness: 0.7 });
+  const matCabDoor = new THREE.MeshStandardMaterial({ color: 0xf7f8fa, roughness: 0.32, metalness: 0.04 });
+  const matHandle = new THREE.MeshStandardMaterial({ color: 0xc9ced4, roughness: 0.22, metalness: 0.85 });
+  const matSinkBasin = new THREE.MeshStandardMaterial({ color: 0x3b4046, roughness: 0.35, metalness: 0.65 });
+  mats.backsplashTiled = matBacksplashTiled;
+  mats.counterOakTex = matCounterOakTex;
+  mats.carcassSeam = matCarcassSeam;
+  mats.cabDoor = matCabDoor;
+  mats.handle = matHandle;
+  mats.sinkBasin = matSinkBasin;
+
   // Unpainted drywall strip (y: [1.55, 2.64], #b5a97e)
   placeBox(5.725, 1.550, 7.935, 8.925, H, 7.950, mats.drywallRaw, group);
-  // White square backsplash tiles (y: [0, 1.55])
-  placeBox(5.725, 0.000, 7.935, 8.925, 1.550, 7.950, mats.backsplash, group);
-  // 3x600mm white base cabinets x=[6.340, 8.140], y=[0, 0.850]
-  placeBox(6.340, 0.000, 7.380, 8.140, 0.120, 7.950, mats.plinthBlack, group);
-  placeBox(6.340, 0.120, 7.350, 8.140, 0.850, 7.950, mats.cabWhite, group);
+  // White square backsplash tiles (y: [0, 1.55]) on back & both 60cm side returns
+  placeBox(5.725, 0.000, 7.935, 8.925, 1.550, 7.950, matBacksplashTiled, group);
+  placeBox(5.725, 0.000, 7.350, 5.740, 1.550, 7.950, matBacksplashTiled, group);
+  placeBox(8.910, 0.000, 7.350, 8.925, 1.550, 7.950, matBacksplashTiled, group);
+
+  // Double wall outlets on backsplash
+  [6.65, 7.80].forEach((ox) => {
+    placeBox(ox - 0.065, 1.080, 7.925, ox + 0.065, 1.155, 7.935, matCabDoor, group);
+  });
+
+  // Base cabinets x=[6.340, 8.140], y=[0, 0.850]
+  placeBox(6.340, 0.000, 7.410, 8.140, 0.120, 7.950, mats.plinthBlack, group); // recessed toe-kick
+  placeBox(6.340, 0.120, 7.368, 8.140, 0.850, 7.950, matCarcassSeam, group);    // dark seam-reveal carcass
+
+  for (let i = 0; i < 3; i += 1) {
+    const bx0 = 6.340 + i * 0.600;
+    const bx1 = bx0 + 0.600;
+    const midX = (bx0 + bx1) / 2;
+
+    // Top drawer front
+    placeBox(bx0 + 0.004, 0.700, 7.345, bx1 - 0.004, 0.844, 7.368, matCabDoor, group);
+    if (i !== 1) {
+      placeBox(midX - 0.065, 0.766, 7.325, midX + 0.065, 0.778, 7.345, matHandle, group);
+    }
+
+    // Lower door panel
+    placeBox(bx0 + 0.004, 0.124, 7.345, bx1 - 0.004, 0.694, 7.368, matCabDoor, group);
+    placeBox(midX - 0.065, 0.634, 7.325, midX + 0.065, 0.646, 7.345, matHandle, group);
+  }
+
   // Grey-oak countertop x=[6.340, 8.925], y=[0.850, 0.888]
-  placeBox(6.340, 0.850, 7.340, 8.925, 0.888, 7.950, mats.counterOak, group);
-  // Stainless sink in center bay x=[6.940, 7.540]
-  placeBox(6.990, 0.888, 7.430, 7.490, 0.896, 7.830, mats.stainless, group);
-  placeBox(7.225, 0.896, 7.860, 7.255, 1.120, 7.890, mats.stainless, group); // faucet
+  placeBox(6.340, 0.850, 7.335, 8.925, 0.888, 7.950, matCounterOakTex, group);
+
+  // Stainless sink in center bay x=[6.940, 7.540] + recessed basin + curved faucet
+  placeBox(6.980, 0.888, 7.420, 7.500, 0.896, 7.840, mats.stainless, group);
+  placeBox(7.010, 0.892, 7.450, 7.470, 0.898, 7.810, matSinkBasin, group);
+  placeBox(7.228, 0.896, 7.855, 7.252, 1.135, 7.879, mats.stainless, group); // faucet stem
+  placeBox(7.228, 1.115, 7.720, 7.252, 1.135, 7.879, mats.stainless, group); // faucet spout
+
   // 3x600mm upper cabinets x=[6.340, 8.140], y=[1.450, 2.150], z=[7.600, 7.950]
-  placeBox(6.340, 1.450, 7.600, 8.140, 2.150, 7.950, mats.cabWhite, group);
+  placeBox(6.340, 1.450, 7.618, 8.140, 2.150, 7.950, matCarcassSeam, group);
+  for (let i = 0; i < 3; i += 1) {
+    const ux0 = 6.340 + i * 0.600;
+    const ux1 = ux0 + 0.600;
+    const uMidX = (ux0 + ux1) / 2;
+    placeBox(ux0 + 0.004, 1.454, 7.595, ux1 - 0.004, 2.146, 7.618, matCabDoor, group);
+    placeBox(uMidX - 0.065, 1.490, 7.575, uMidX + 0.065, 1.502, 7.595, matHandle, group);
+  }
 
   // 6. Bathroom (05 badk.), Toilet (06), Techniek (07)
   // Sink vanity in 05
