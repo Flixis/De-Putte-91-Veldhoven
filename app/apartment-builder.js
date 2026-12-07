@@ -409,15 +409,116 @@ export function buildApartment(dimensions = null) {
   // 7. Ceiling Slab (toggleable)
   placeBox(-EXT_T, H, -EXT_T, 8.925 + EXT_T, H + 0.120, 7.950 + EXT_T, mats.ceiling, ceilingGroup, false, true);
 
+  // 8. Dimensions Overlay (toggleable)
+  const dimensionsGroup = new THREE.Group();
+  dimensionsGroup.name = 'DimensionsOverlay';
+  dimensionsGroup.visible = false;
+  group.add(dimensionsGroup);
+
+  const dimSprites = [];
+  const makeLabelSprite = (text, subtext = '', scale = 0.85) => {
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = 512;
+    canvas.height = subtext ? 128 : 84;
+
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+    const r = 18;
+    ctx.beginPath();
+    ctx.roundRect(8, 8, canvas.width - 16, canvas.height - 16, r);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '600 32px system-ui, -apple-system, sans-serif';
+    ctx.fillText(text, canvas.width / 2, subtext ? 44 : canvas.height / 2);
+
+    if (subtext) {
+      ctx.fillStyle = '#7dd3fc';
+      ctx.font = '500 24px system-ui, -apple-system, sans-serif';
+      ctx.fillText(subtext, canvas.width / 2, 88);
+    }
+
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const mat = new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true });
+    const sprite = new THREE.Sprite(mat);
+    sprite.scale.set(scale * 2.2, scale * 2.2 * (canvas.height / canvas.width), 1);
+    sprite.renderOrder = 20;
+    dimSprites.push({ tex, mat });
+    return sprite;
+  };
+
+  const dimLineMat = new THREE.LineBasicMaterial({ color: 0x0284c7, depthTest: false, transparent: true, opacity: 0.9 });
+  const addDimLine = (p1, p2, label, scale = 0.65) => {
+    const pts = [new THREE.Vector3(...p1), new THREE.Vector3(...p2)];
+    const geo = new THREE.BufferGeometry().setFromPoints(pts);
+    const line = new THREE.Line(geo, dimLineMat);
+    line.renderOrder = 19;
+    dimensionsGroup.add(line);
+
+    const mid = [(p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2 + 0.08, (p1[2] + p2[2]) / 2];
+    const sp = makeLabelSprite(label, '', scale);
+    sp.position.set(...mid);
+    dimensionsGroup.add(sp);
+  };
+
+  // Overall Exterior Dimensions
+  addDimLine([0, 0.06, -0.55], [8.925, 0.06, -0.55], 'Total Width: 8.93 m', 0.8);
+  addDimLine([9.45, 0.06, 0], [9.45, 0.06, 7.95], 'Total Depth: 7.95 m', 0.8);
+  addDimLine([9.35, 0, -0.35], [9.35, 2.64, -0.35], 'Ceiling: 2.64 m', 0.75);
+
+  // Room Dimension Badges
+  [
+    { pos: [7.20, 0.25, 3.20], title: '01 Woonkamer (26.4 m²)', sub: '7.95 × 3.41 / 3.20 m' },
+    { pos: [1.50, 0.25, 2.35], title: '02 Slaapkamer (14.1 m²)', sub: '4.70 × 3.00 m' },
+    { pos: [4.20, 0.25, 1.75], title: '03 Slaapkamer (7.7 m²)', sub: '3.50 × 2.20 m' },
+    { pos: [3.60, 0.25, 5.20], title: '04 Hal (7.1 m²)', sub: '4.35 × 1.35 / 2.31 m' },
+    { pos: [4.85, 0.25, 5.80], title: '05 Badkamer (3.5 m²)', sub: '3.13 × 1.24 / 0.90 m' },
+    { pos: [2.15, 0.25, 5.44], title: '06 Toilet (1.2 m²)', sub: '1.28 × 0.90 m' },
+    { pos: [1.20, 0.25, 6.80], title: '07/08 Berging (5.8 m²)', sub: '2.60 × 2.55 m' },
+    { pos: [7.20, 0.25, -0.82], title: '09 Balkon (4.4 m²)', sub: '3.41 m wide' },
+  ].forEach((r) => {
+    const sp = makeLabelSprite(r.title, r.sub, 0.85);
+    sp.position.set(...r.pos);
+    dimensionsGroup.add(sp);
+  });
+
+  // Kitchen Recess Lines
+  addDimLine([5.725, 0.96, 7.22], [6.340, 0.96, 7.22], 'Fridge 61.5×60 cm', 0.55);
+  addDimLine([6.340, 0.96, 7.22], [8.140, 0.96, 7.22], 'Cabinets 180 cm', 0.55);
+  addDimLine([8.140, 0.96, 7.22], [8.890, 0.96, 7.22], 'Dishwasher 75×85×60', 0.55);
+
+  // Window / Curtain Reveal Badges
+  [
+    { pos: [6.78, 1.50, 0.12], title: 'Reveal 205×240 cm' },
+    { pos: [1.46, 1.65, 0.12], title: 'Reveal 183×167 cm' },
+    { pos: [4.34, 1.65, 0.12], title: 'Reveal 117×170 cm' },
+  ].forEach((w) => {
+    const sp = makeLabelSprite(w.title, '', 0.6);
+    sp.position.set(...w.pos);
+    dimensionsGroup.add(sp);
+  });
+
   return {
     group,
     ceilingGroup,
+    dimensionsGroup,
     cutawayWalls,
     dispose() {
       group.traverse((obj) => {
-        if (obj.isMesh) {
+        if (obj.isMesh || obj.isLine) {
           obj.geometry?.dispose();
         }
+      });
+      dimLineMat.dispose();
+      dimSprites.forEach(({ tex, mat }) => {
+        tex.dispose();
+        mat.dispose();
       });
       Object.values(mats).forEach((m) => m.dispose());
     },

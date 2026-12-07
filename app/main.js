@@ -142,6 +142,7 @@ async function init() {
     cameraMode: 'dollhouse', // 'dollhouse' | 'plan' | 'walkthrough'
     cutaway: false,
     hideCeiling: true,
+    showDimensions: false,
     layers: deriveLayers(versionScenes[defaultVerId]),
     rooms: ROOMS,
     activeSceneData: versionScenes[defaultVerId] || null,
@@ -261,6 +262,13 @@ async function init() {
       state.hideCeiling = Boolean(bool);
       if (state.cameraMode !== 'plan') {
         apartment.ceilingGroup.visible = !state.hideCeiling;
+      }
+      emit('statechange', controller.getState());
+    },
+    setShowDimensions(bool) {
+      state.showDimensions = Boolean(bool);
+      if (apartment.dimensionsGroup) {
+        apartment.dimensionsGroup.visible = state.showDimensions;
       }
       emit('statechange', controller.getState());
     },
@@ -422,6 +430,9 @@ async function init() {
     controller.setCameraMode('plan');
   } else if (urlPreset === 'dollhouse') {
     controller.setCameraMode('dollhouse');
+  }
+  if (params.get('dims') === '1') {
+    controller.setShowDimensions(true);
   }
   if (params.get('ui') === '0') {
     const uiRoot = document.getElementById('ui-root');

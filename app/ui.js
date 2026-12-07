@@ -116,6 +116,9 @@ export function initUI(controller) {
         <button type="button" class="hud-btn hud-btn-outline" data-toggle="hideCeiling" aria-pressed="false">
           Hide Ceiling
         </button>
+        <button type="button" class="hud-btn hud-btn-outline" data-toggle="showDimensions" aria-pressed="false">
+          Dimensions
+        </button>
 
         <button type="button" class="hud-btn hud-btn-outline" data-action="toggle-drawer" aria-expanded="false">
           Shopping &amp; Budget <span class="hud-budget-pill" data-el="topbar-total">€ 0</span>
@@ -158,6 +161,7 @@ export function initUI(controller) {
     cameraBtns: root.querySelectorAll('[data-camera]'),
     cutawayBtn: root.querySelector('[data-toggle="cutaway"]'),
     ceilingBtn: root.querySelector('[data-toggle="hideCeiling"]'),
+    dimsBtn: root.querySelector('[data-toggle="showDimensions"]'),
     drawerToggleBtn: root.querySelector('[data-action="toggle-drawer"]'),
     drawerCloseBtn: root.querySelector('[data-action="close-drawer"]'),
     drawerTitle: root.querySelector('[data-el="drawer-title"]'),
@@ -342,6 +346,11 @@ export function initUI(controller) {
     el.ceilingBtn.classList.toggle('is-active', Boolean(state.hideCeiling));
     el.ceilingBtn.setAttribute('aria-pressed', String(Boolean(state.hideCeiling)));
 
+    if (el.dimsBtn) {
+      el.dimsBtn.classList.toggle('is-active', Boolean(state.showDimensions));
+      el.dimsBtn.setAttribute('aria-pressed', String(Boolean(state.showDimensions)));
+    }
+
     renderRooms(state.rooms);
     renderLayers(state);
     renderShopping(state);
@@ -366,6 +375,13 @@ export function initUI(controller) {
     const next = !controller.getState().hideCeiling;
     controller.setHideCeiling(next);
   });
+
+  if (el.dimsBtn) {
+    el.dimsBtn.addEventListener('click', () => {
+      const next = !controller.getState().showDimensions;
+      controller.setShowDimensions(next);
+    });
+  }
 
   el.drawerToggleBtn.addEventListener('click', () => setDrawerOpen(!drawerOpen));
   el.drawerCloseBtn.addEventListener('click', () => setDrawerOpen(false));
