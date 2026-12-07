@@ -539,3 +539,23 @@
     bottom: 8px;
   }
 }
+
+.hud-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #15803d;
+  background: rgba(22, 163, 74, 0.12);
+  border: 1px solid rgba(22, 163, 74, 0.28);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.hud-section-hint {
+  margin: 0 0 8px 0;
+  font-size: 11px;
+  color: #64748b;
+  line-height: 1.35;
+}

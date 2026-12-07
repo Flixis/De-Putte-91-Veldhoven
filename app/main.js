@@ -5,20 +5,19 @@ import { buildAdditions } from './additions-builder.js';
 import { initUI } from './ui.js';
 
 const ROOMS = [
-  { id: '01', name: '01 woonkamer', center: [7.20, 1.20, 3.60], cam: [6.00, 2.20, 1.20] },
-  { id: '02', name: '02 slaapkamer', center: [1.50, 1.00, 2.35], cam: [1.50, 2.20, 4.20] },
-  { id: '03', name: '03 slaapkamer', center: [4.20, 1.00, 1.75], cam: [4.20, 2.20, 3.10] },
-  { id: '04', name: '04 hal', center: [3.60, 1.00, 5.20], cam: [3.60, 2.10, 7.20] },
-  { id: '05', name: '05 badk.', center: [4.85, 1.00, 5.80], cam: [4.60, 2.10, 6.40] },
-  { id: '06', name: '06 toilet', center: [2.15, 0.90, 5.44], cam: [2.50, 1.90, 5.50] },
-  { id: '07', name: '07 techniek', center: [0.80, 1.00, 6.60], cam: [1.20, 2.10, 7.20] },
-  { id: '08', name: '08 berging', center: [2.10, 1.00, 7.05], cam: [2.30, 2.10, 7.40] },
-  { id: '09', name: '09 balkon', center: [7.20, 0.80, -0.82], cam: [7.20, 2.20, -2.50] },
+  { id: '01 woonkamer', label: '01 woonkamer', center: [7.20, 1.20, 3.60], cam: [6.00, 2.20, 1.20] },
+  { id: '02 slaapkamer', label: '02 slaapkamer', center: [1.50, 1.00, 2.35], cam: [1.50, 2.20, 4.20] },
+  { id: '03 slaapkamer', label: '03 slaapkamer', center: [4.20, 1.00, 1.75], cam: [4.20, 2.20, 3.10] },
+  { id: '04 hal', label: '04 hal', center: [3.60, 1.00, 5.20], cam: [3.60, 2.10, 7.20] },
+  { id: '05 badk.', label: '05 badk.', center: [4.85, 1.00, 5.80], cam: [4.60, 2.10, 6.40] },
+  { id: '06 toilet', label: '06 toilet', center: [2.15, 0.90, 5.44], cam: [2.50, 1.90, 5.50] },
+  { id: '07 techniek', label: '07 techniek', center: [0.80, 1.00, 6.60], cam: [1.20, 2.10, 7.20] },
+  { id: '08 berging', label: '08 berging', center: [2.10, 1.00, 7.05], cam: [2.30, 2.10, 7.40] },
 ];
 
 async function fetchJSON(url, fallback = null) {
   try {
-    const res = await fetch(url);
+    const res = await fetch(url, { cache: 'no-store' });
     if (!res.ok) return fallback;
     return await res.json();
   } catch {
@@ -26,16 +25,47 @@ async function fetchJSON(url, fallback = null) {
   }
 }
 
+function deriveLayers(sceneData) {
+  const layers = {};
+  if (!sceneData) return layers;
+  if (Array.isArray(sceneData.layers)) {
+    sceneData.layers.forEach((l) => { layers[l] = true; });
+  }
+  if (sceneData.flooring) layers.flooring = true;
+  if (Array.isArray(sceneData.items)) {
+    sceneData.items.forEach((it) => {
+      if (it.layer) layers[it.layer] = true;
+    });
+  }
+  return layers;
+}
+
 async function init() {
   const container = document.getElementById('canvas-container');
   const loadingOverlay = document.getElementById('loading-overlay');
 
-  const [dimensions, baseData, newStarterData, shoppingData] = await Promise.all([
+  const [dimensions, baseData, manifest, shoppingDataInitial] = await Promise.all([
     fetchJSON('./dimensions.json', {}),
     fetchJSON('./scenes/base.json', {}),
-    fetchJSON('./scenes/new-starter.json', { items: [] }),
+    fetchJSON('./scenes/manifest.json', {
+      default_version: 'plan-v1',
+      versions: [
+        { id: 'base', name: 'Base (As-Delivered)', file: null, is_base: true },
+        { id: 'plan-v1', name: 'My Plan v1', file: './scenes/plan-v1.json' },
+      ],
+    }),
     fetchJSON('./shopping_list.json', { items: [] }),
   ]);
+
+  let shoppingData = shoppingDataInitial;
+  const versionScenes = {};
+  await Promise.all(
+    (manifest.versions || []).map(async (v) => {
+      if (v.file) {
+        versionScenes[v.id] = await fetchJSON(v.file, { name: v.name, layers: [], items: [] });
+      }
+    })
+  );
 
   // Renderer
   const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -93,38 +123,52 @@ async function init() {
   fillLight.position.set(-10, 8, 12);
   scene.add(fillLight);
 
-  // Build Apartment & Additions
+  // Build Apartment
   const apartment = buildApartment(dimensions);
   scene.add(apartment.group);
 
-  const additions = buildAdditions(newStarterData, shoppingData);
+  const defaultVerId = manifest.default_version || 'plan-v1';
+  let additions = buildAdditions(versionScenes[defaultVerId], shoppingData, baseData);
   scene.add(additions.group);
+
+  const isLocalhost = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
 
   // State
   const state = {
-    mode: 'new', // 'base' | 'new'
-    cameraMode: 'orbit', // 'orbit' | 'ortho' | 'walk'
+    mode: defaultVerId === 'base' ? 'base' : 'new',
+    activeVersionId: defaultVerId,
+    lastNonBaseVersionId: defaultVerId === 'base' ? 'plan-v1' : defaultVerId,
+    versions: manifest.versions || [],
+    cameraMode: 'dollhouse', // 'dollhouse' | 'plan' | 'walkthrough'
     cutaway: false,
     hideCeiling: true,
-    layers: {
-      flooring: true,
-      curtains: true,
-      appliances: true,
-      furniture: true,
-      lighting: true,
-    },
+    layers: deriveLayers(versionScenes[defaultVerId]),
     rooms: ROOMS,
-    sceneData: { base: baseData, new: newStarterData },
+    activeSceneData: versionScenes[defaultVerId] || null,
+    sceneData: { base: baseData, new: versionScenes[defaultVerId] || null },
     shoppingData,
     selectedItemId: null,
+    liveReload: isLocalhost,
   };
 
   apartment.ceilingGroup.visible = !state.hideCeiling;
+  additions.group.visible = state.activeVersionId !== 'base';
 
-  // Event Emitter
   const listeners = { statechange: [], itemselect: [] };
   function emit(event, payload) {
     (listeners[event] || []).forEach((fn) => fn(payload));
+  }
+
+  function rebuildActiveAdditions() {
+    if (additions) {
+      scene.remove(additions.group);
+      additions.dispose();
+    }
+    const activeScene = state.activeVersionId === 'base' ? null : versionScenes[state.activeVersionId];
+    additions = buildAdditions(activeScene, shoppingData, baseData);
+    additions.group.visible = state.activeVersionId !== 'base';
+    Object.entries(state.layers).forEach(([k, v]) => additions.setLayerVisible(k, v));
+    scene.add(additions.group);
   }
 
   // Walkthrough state
@@ -136,39 +180,70 @@ async function init() {
   // Controller API
   const controller = {
     getState() {
-      return { ...state, layers: { ...state.layers } };
+      return {
+        ...state,
+        layers: { ...state.layers },
+        versions: [...state.versions],
+      };
     },
-    setMode(mode) {
-      state.mode = mode === 'base' ? 'base' : 'new';
-      additions.group.visible = state.mode === 'new';
+    setVersion(versionId) {
+      const ver = state.versions.find((v) => v.id === versionId);
+      if (!ver) return;
+      state.activeVersionId = ver.id;
+      if (ver.id === 'base') {
+        state.mode = 'base';
+        state.activeSceneData = null;
+        state.layers = {};
+      } else {
+        state.mode = 'new';
+        state.lastNonBaseVersionId = ver.id;
+        state.activeSceneData = versionScenes[ver.id] || { name: ver.name, layers: [], items: [] };
+        state.sceneData.new = state.activeSceneData;
+        state.layers = deriveLayers(state.activeSceneData);
+      }
+      state.selectedItemId = null;
+      rebuildActiveAdditions();
+      emit('itemselect', null);
       emit('statechange', controller.getState());
     },
+    setMode(mode) {
+      if (mode === 'base') {
+        controller.setVersion('base');
+      } else {
+        controller.setVersion(state.lastNonBaseVersionId || 'plan-v1');
+      }
+    },
     toggleMode() {
-      controller.setMode(state.mode === 'base' ? 'new' : 'base');
+      controller.setMode(state.activeVersionId === 'base' ? 'new' : 'base');
     },
     setCameraMode(mode) {
       state.cameraMode = mode;
-      if (mode === 'ortho') {
+      if (mode === 'plan') {
         activeCam = orthoCam;
+        controls.enabled = true;
         controls.object = orthoCam;
         orthoCam.position.set(4.46, 18.0, 3.97);
         controls.target.set(4.46, 0, 3.97);
         controls.enableRotate = false;
         controls.update();
-      } else if (mode === 'walk') {
+        apartment.ceilingGroup.visible = false;
+      } else if (mode === 'walkthrough') {
         activeCam = perspCam;
         controls.enabled = false;
-        perspCam.position.set(4.46, 1.70, 5.20);
+        perspCam.position.set(7.00, 1.70, 3.80);
         walkYaw = 0;
         walkPitch = 0;
         perspCam.rotation.order = 'YXZ';
         perspCam.rotation.set(walkPitch, walkYaw, 0);
+        apartment.ceilingGroup.visible = !state.hideCeiling;
       } else {
+        state.cameraMode = 'dollhouse';
         activeCam = perspCam;
         controls.enabled = true;
         controls.object = perspCam;
         controls.enableRotate = true;
         controls.update();
+        apartment.ceilingGroup.visible = !state.hideCeiling;
       }
       emit('statechange', controller.getState());
     },
@@ -176,22 +251,26 @@ async function init() {
       state.cutaway = Boolean(bool);
       apartment.cutawayWalls.forEach((w) => {
         w.scale.y = state.cutaway ? 0.35 : 1.0;
-        w.position.y = state.cutaway ? (w.geometry.parameters.height * 0.35) * 0.5 : w.geometry.parameters.height * 0.5;
+        w.position.y = state.cutaway
+          ? (w.geometry.parameters.height * 0.35) * 0.5
+          : w.geometry.parameters.height * 0.5;
       });
       emit('statechange', controller.getState());
     },
     setHideCeiling(bool) {
       state.hideCeiling = Boolean(bool);
-      apartment.ceilingGroup.visible = !state.hideCeiling;
+      if (state.cameraMode !== 'plan') {
+        apartment.ceilingGroup.visible = !state.hideCeiling;
+      }
       emit('statechange', controller.getState());
     },
     jumpToRoom(roomId) {
       const room = ROOMS.find((r) => r.id === roomId);
       if (!room) return;
-      if (state.cameraMode === 'walk') {
+      if (state.cameraMode === 'walkthrough') {
         perspCam.position.set(room.cam[0], 1.70, room.cam[2]);
       } else {
-        controller.setCameraMode('orbit');
+        controller.setCameraMode('dollhouse');
         perspCam.position.set(...room.cam);
         controls.target.set(...room.center);
         controls.update();
@@ -205,12 +284,29 @@ async function init() {
     focusItem(id) {
       state.selectedItemId = id || null;
       additions.highlightItem(state.selectedItemId);
-      const mesh = additions.itemMeshes.get(id);
-      if (mesh && state.cameraMode === 'orbit') {
-        controls.target.copy(mesh.position);
-        controls.update();
+      const obj = additions.itemMeshes.get(id);
+      if (obj) {
+        if (state.cameraMode === 'dollhouse') {
+          const box = new THREE.Box3().setFromObject(obj);
+          const center = new THREE.Vector3();
+          box.getCenter(center);
+          controls.target.copy(center);
+          controls.update();
+        }
+        let payload = null;
+        obj.traverse((child) => {
+          if (!payload && child.userData && (child.userData.sceneItem || child.userData.shoppingItem)) {
+            payload = {
+              sceneItem: child.userData.sceneItem || null,
+              shoppingItem: child.userData.shoppingItem || null,
+            };
+          }
+        });
+        emit('itemselect', payload);
+      } else {
+        const shopItem = (shoppingData?.items || []).find((s) => s.id === id) || null;
+        emit('itemselect', shopItem ? { sceneItem: null, shoppingItem: shopItem } : null);
       }
-      emit('itemselect', mesh ? mesh.userData.itemData : null);
       emit('statechange', controller.getState());
     },
     clearSelection() {
@@ -240,11 +336,11 @@ async function init() {
 
   renderer.domElement.addEventListener('pointerdown', (e) => {
     pointerDownPos = { x: e.clientX, y: e.clientY };
-    if (state.cameraMode === 'walk') isWalkDragging = true;
+    if (state.cameraMode === 'walkthrough') isWalkDragging = true;
   });
 
   renderer.domElement.addEventListener('pointermove', (e) => {
-    if (state.cameraMode === 'walk' && isWalkDragging) {
+    if (state.cameraMode === 'walkthrough' && isWalkDragging) {
       walkYaw -= e.movementX * 0.003;
       walkPitch = Math.max(-1.2, Math.min(1.2, walkPitch - e.movementY * 0.003));
       perspCam.rotation.set(walkPitch, walkYaw, 0);
@@ -254,14 +350,14 @@ async function init() {
   renderer.domElement.addEventListener('pointerup', (e) => {
     isWalkDragging = false;
     const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
-    if (dist > 5 || state.mode !== 'new') return;
+    if (dist > 5 || state.activeVersionId === 'base') return;
 
     pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
     pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
     raycaster.setFromCamera(pointer, activeCam);
     const hits = raycaster.intersectObjects(additions.group.children, true);
-    if (hits.length > 0 && hits[0].object.userData.itemId) {
-      controller.focusItem(hits[0].object.userData.itemId);
+    if (hits.length > 0 && hits[0].object.userData?.sceneItemId) {
+      controller.focusItem(hits[0].object.userData.sceneItemId);
     } else {
       controller.clearSelection();
     }
@@ -284,7 +380,7 @@ async function init() {
     requestAnimationFrame(animate);
     const dt = Math.min(clock.getDelta(), 0.1);
 
-    if (state.cameraMode === 'walk') {
+    if (state.cameraMode === 'walkthrough') {
       const speed = 2.8 * dt;
       const forward = new THREE.Vector3(0, 0, -1).applyAxisAngle(new THREE.Vector3(0, 1, 0), walkYaw);
       const right = new THREE.Vector3(1, 0, 0).applyAxisAngle(new THREE.Vector3(0, 1, 0), walkYaw);
@@ -308,7 +404,7 @@ async function init() {
     console.warn('UI initialization skipped or failed:', err);
   }
 
-  // Optional URL query parameters for automated visual inspection
+  // Optional URL query parameters
   const params = new URLSearchParams(window.location.search);
   const urlMode = params.get('mode');
   if (urlMode === 'base' || urlMode === 'new') {
@@ -333,6 +429,68 @@ async function init() {
   }
 
   if (loadingOverlay) loadingOverlay.style.display = 'none';
+
+  // Live Auto-Reload on localhost
+  if (isLocalhost) {
+    const stamps = new Map();
+    const codeFiles = ['./app/main.js', './app/apartment-builder.js', './app/additions-builder.js', './app/ui.js', './app/style.css'];
+    const getDataFiles = () => {
+      const files = ['./scenes/manifest.json', './shopping_list.json'];
+      const ver = state.versions.find((v) => v.id === state.activeVersionId);
+      if (ver?.file) files.push(ver.file);
+      return files;
+    };
+
+    const checkStamp = async (url) => {
+      try {
+        const res = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+        if (!res.ok) return null;
+        return `${res.headers.get('etag') || ''}-${res.headers.get('last-modified') || ''}-${res.headers.get('content-length') || ''}`;
+      } catch {
+        return null;
+      }
+    };
+
+    setInterval(async () => {
+      for (const f of codeFiles) {
+        const s = await checkStamp(f);
+        if (!s) continue;
+        if (stamps.has(f) && stamps.get(f) !== s) {
+          window.location.reload();
+          return;
+        }
+        stamps.set(f, s);
+      }
+
+      let dataChanged = false;
+      for (const f of getDataFiles()) {
+        const s = await checkStamp(f);
+        if (!s) continue;
+        if (stamps.has(f) && stamps.get(f) !== s) {
+          dataChanged = true;
+        }
+        stamps.set(f, s);
+      }
+
+      if (dataChanged) {
+        const [newManifest, newShopping] = await Promise.all([
+          fetchJSON('./scenes/manifest.json', manifest),
+          fetchJSON('./shopping_list.json', shoppingData),
+        ]);
+        shoppingData = newShopping;
+        state.shoppingData = newShopping;
+        state.versions = newManifest.versions || state.versions;
+        const ver = state.versions.find((v) => v.id === state.activeVersionId);
+        if (ver?.file) {
+          versionScenes[ver.id] = await fetchJSON(ver.file, versionScenes[ver.id]);
+          state.activeSceneData = versionScenes[ver.id];
+          state.layers = deriveLayers(state.activeSceneData);
+        }
+        rebuildActiveAdditions();
+        emit('statechange', controller.getState());
+      }
+    }, 2500);
+  }
 }
 
 init();

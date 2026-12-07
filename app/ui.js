@@ -41,10 +41,25 @@ function formatEuro(amount) {
 }
 
 function getActiveShoppingItems(state) {
-  const items = state?.shoppingData?.items;
-  if (!Array.isArray(items)) return [];
+  if (!state || state.activeVersionId === 'base' || !state.activeSceneData) {
+    return [];
+  }
+  const allItems = state?.shoppingData?.items;
+  if (!Array.isArray(allItems)) return [];
+
+  const referencedIds = new Set();
+  if (state.activeSceneData.flooring?.shopping_item_id) {
+    referencedIds.add(state.activeSceneData.flooring.shopping_item_id);
+  }
+  if (Array.isArray(state.activeSceneData.items)) {
+    state.activeSceneData.items.forEach((it) => {
+      if (it.shopping_item_id) referencedIds.add(it.shopping_item_id);
+    });
+  }
+
   const layers = state?.layers || {};
-  return items.filter((item) => {
+  return allItems.filter((item) => {
+    if (!referencedIds.has(item.id)) return false;
     if (!item.layer) return true;
     return layers[item.layer] !== false;
   });
@@ -83,12 +98,8 @@ export function initUI(controller) {
     <header class="hud-panel hud-topbar" aria-label="Primary Controls">
       <div class="hud-brand">
         <h1 class="hud-title">De Putte 91 — Type G1</h1>
-        <div class="hud-segmented" role="group" aria-label="View Mode">
-          <button type="button" class="hud-btn" data-mode="base">Base (As-Delivered)</button>
-          <button type="button" class="hud-btn" data-mode="new">
-            View New <kbd class="hud-kbd">B</kbd>
-          </button>
-        </div>
+        <span class="hud-live-pill is-hidden" data-el="live-pill" title="Auto-reloads when files change on localhost">● Live</span>
+        <div class="hud-segmented" role="group" aria-label="Plan Versions" data-el="version-list"></div>
       </div>
 
       <div class="hud-controls-group">
@@ -120,13 +131,14 @@ export function initUI(controller) {
 
       <section class="hud-panel hud-section hud-layers-panel" data-el="layers-panel">
         <h2 class="hud-section-title">View New Layers</h2>
+        <p class="hud-section-hint">Toggle layers to compare layout &amp; budget</p>
         <div class="hud-layer-list" data-el="layer-list"></div>
       </section>
     </aside>
 
     <aside class="hud-panel hud-drawer is-collapsed" data-el="drawer" aria-label="Shopping List and Budget">
       <div class="hud-drawer-header">
-        <h2 class="hud-drawer-title">Shopping &amp; Budget</h2>
+        <h2 class="hud-drawer-title" data-el="drawer-title">Shopping &amp; Budget</h2>
         <button type="button" class="hud-close-btn" data-action="close-drawer" aria-label="Close Shopping Drawer">&times;</button>
       </div>
       <div class="hud-drawer-body" data-el="shopping-list"></div>
@@ -141,12 +153,14 @@ export function initUI(controller) {
   `;
 
   const el = {
-    modeBtns: root.querySelectorAll('[data-mode]'),
+    versionList: root.querySelector('[data-el="version-list"]'),
+    livePill: root.querySelector('[data-el="live-pill"]'),
     cameraBtns: root.querySelectorAll('[data-camera]'),
     cutawayBtn: root.querySelector('[data-toggle="cutaway"]'),
     ceilingBtn: root.querySelector('[data-toggle="hideCeiling"]'),
     drawerToggleBtn: root.querySelector('[data-action="toggle-drawer"]'),
     drawerCloseBtn: root.querySelector('[data-action="close-drawer"]'),
+    drawerTitle: root.querySelector('[data-el="drawer-title"]'),
     topbarTotal: root.querySelector('[data-el="topbar-total"]'),
     roomList: root.querySelector('[data-el="room-list"]'),
     layersPanel: root.querySelector('[data-el="layers-panel"]'),
@@ -179,11 +193,11 @@ export function initUI(controller) {
   }
 
   function renderLayers(state) {
-    const isNew = state.mode === 'new';
-    el.layersPanel.classList.toggle('is-hidden', !isNew);
     const layers = state.layers || {};
     const keys = Object.keys(layers);
-    if (keys.length === 0) {
+    const showLayers = state.activeVersionId !== 'base' && keys.length > 0;
+    el.layersPanel.classList.toggle('is-hidden', !showLayers);
+    if (!showLayers) {
       el.layerList.innerHTML = '';
       return;
     }
@@ -202,14 +216,27 @@ export function initUI(controller) {
   }
 
   function renderShopping(state) {
+    const activeVer = (state.versions || []).find((v) => v.id === state.activeVersionId);
+    if (el.drawerTitle) {
+      el.drawerTitle.textContent = activeVer
+        ? `Shopping & Budget — ${activeVer.name}`
+        : 'Shopping & Budget';
+    }
+
     const activeItems = getActiveShoppingItems(state);
     const totalText = formatEuro(computeTotal(activeItems));
     el.topbarTotal.textContent = totalText;
     el.drawerTotal.textContent = totalText;
 
+    if (state.activeVersionId === 'base') {
+      el.shoppingList.innerHTML =
+        '<p class="hud-inspector-notes">Viewing Base (As-Delivered). Switch to a plan version to view its shopping list &amp; budget.</p>';
+      return;
+    }
+
     if (activeItems.length === 0) {
       el.shoppingList.innerHTML =
-        '<p class="hud-inspector-notes">No active items for the selected layers.</p>';
+        '<p class="hud-inspector-notes">No items in this version yet. Share a product link to add items here.</p>';
       return;
     }
 
@@ -289,9 +316,21 @@ export function initUI(controller) {
   }
 
   function renderState(state) {
-    el.modeBtns.forEach((btn) => {
-      btn.classList.toggle('is-active', btn.dataset.mode === state.mode);
-    });
+    if (el.livePill) {
+      el.livePill.classList.toggle('is-hidden', !state.liveReload);
+    }
+
+    if (el.versionList && Array.isArray(state.versions)) {
+      el.versionList.innerHTML = state.versions
+        .map((v) => {
+          const isActive = v.id === state.activeVersionId;
+          const kbd = v.id === 'base' ? ' <kbd class="hud-kbd">B</kbd>' : '';
+          return `<button type="button" class="hud-btn ${isActive ? 'is-active' : ''}" data-version-id="${escapeHtml(
+            v.id
+          )}">${escapeHtml(v.name)}${kbd}</button>`;
+        })
+        .join('');
+    }
 
     el.cameraBtns.forEach((btn) => {
       btn.classList.toggle('is-active', btn.dataset.camera === state.cameraMode);
@@ -309,8 +348,9 @@ export function initUI(controller) {
   }
 
   // Event bindings
-  el.modeBtns.forEach((btn) => {
-    btn.addEventListener('click', () => controller.setMode(btn.dataset.mode));
+  el.versionList.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-version-id]');
+    if (btn) controller.setVersion(btn.dataset.versionId);
   });
 
   el.cameraBtns.forEach((btn) => {
