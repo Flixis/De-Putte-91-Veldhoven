@@ -12,6 +12,13 @@
     "total_area_m2": 68.3,
     "indoor_area_sum_m2": 65.8,
     "balcony_area_m2": 4.4,
+    "ceiling_height_mm": 2640,
+    "interior_doors": {
+      "leaf_height_mm": 2315,
+      "frame_height_mm": 2640,
+      "transom_approx_mm": 325,
+      "standard": "Dutch Bouwbesluit/Bbl ceiling-high frame with bovenlicht"
+    },
     "technical": {
       "gasless": true,
       "heating": "vloerverwarming (underfloor heating throughout except under kitchen setup)",
@@ -83,7 +90,8 @@
     "kitchen": {
       "right_wall_to_countertop_cm": 61.5,
       "countertop_depth_cm": 60.0,
-      "left_overhang_width_cm_min": 70.0,
+      "countertop_depth_confirmed_cm": 60.0,
+      "left_overhang_width_cm": 75.0,
       "left_overhang_depth_cm_min": 53.5,
       "fridge_recess_right_cm": { "width": 60, "depth": 60 },
       "cooktop_max_cm": { "width": 60, "depth": 60 },
@@ -99,12 +107,14 @@
     "master_bedroom": {
       "length_m": 4.70,
       "width_m": 3.00,
+      "height_m": 2.64,
       "wardrobe_width_m": 2.0,
       "curtain_reveal_cm": { "height": 167, "width": 183, "depth": 11 }
     },
     "second_bedroom": {
       "length_m": 3.50,
       "width_m": 2.20,
+      "height_m": 2.64,
       "curtain_reveal_cm": { "height": 170, "width": 117 }
     },
     "hallway": {
@@ -126,12 +136,11 @@
       "underfloor_heating_compatible": true
     },
     "missing_measurements": [
-      "Exact kitchen left overhang width past 700 mm",
-      "Master bedroom ceiling height (likely 2.64 m)",
-      "Balcony depth",
-      "Interior door heights",
-      "Window sill heights from floor",
-      "Wall thicknesses"
+      "Window sill heights from floor (estimated ~750-850 mm in bedrooms; living room reveal is 2400 mm tall)"
+    ],
+    "out_of_scope": [
+      "Balcony depth (deferred)",
+      "Wall thicknesses (not relevant; use nominal values if needed)"
     ]
   }
 }
