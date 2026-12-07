@@ -1,6 +1,9 @@
 {
   "name": "Mijn Plan v1",
-  "layers": ["furniture", "kitchen_appliances"],
+  "layers": [
+    "furniture",
+    "kitchen_appliances"
+  ],
   "flooring": null,
   "items": [
     {
@@ -8,9 +11,17 @@
       "layer": "furniture",
       "shopping_item_id": "plan-bed-160x200",
       "room": "02 slaapkamer",
-      "position_m": { "x": 1.07, "y": 0.0, "z": 1.45 },
+      "position_m": {
+        "x": 1.07,
+        "y": 0,
+        "z": 1.45
+      },
       "rotation_deg": 90,
-      "size_mm": { "w": 1700, "d": 2100, "h": 950 },
+      "size_mm": {
+        "w": 1700,
+        "d": 2100,
+        "h": 950
+      },
       "color_hex": "#d6cfc7"
     },
     {
@@ -18,9 +29,17 @@
       "layer": "furniture",
       "shopping_item_id": "plan-nightstand-north",
       "room": "02 slaapkamer",
-      "position_m": { "x": 0.22, "y": 0.0, "z": 0.33 },
+      "position_m": {
+        "x": 0.22,
+        "y": 0,
+        "z": 0.33
+      },
       "rotation_deg": 90,
-      "size_mm": { "w": 450, "d": 400, "h": 520 },
+      "size_mm": {
+        "w": 450,
+        "d": 400,
+        "h": 520
+      },
       "color_hex": "#c8b59b"
     },
     {
@@ -28,9 +47,17 @@
       "layer": "furniture",
       "shopping_item_id": "plan-nightstand-south",
       "room": "02 slaapkamer",
-      "position_m": { "x": 0.22, "y": 0.0, "z": 2.58 },
+      "position_m": {
+        "x": 0.22,
+        "y": 0,
+        "z": 2.58
+      },
       "rotation_deg": 90,
-      "size_mm": { "w": 450, "d": 400, "h": 520 },
+      "size_mm": {
+        "w": 450,
+        "d": 400,
+        "h": 520
+      },
       "color_hex": "#c8b59b"
     },
     {
@@ -38,9 +65,17 @@
       "layer": "furniture",
       "shopping_item_id": "plan-wardrobe-200",
       "room": "02 slaapkamer",
-      "position_m": { "x": 1.05, "y": 0.0, "z": 4.38 },
+      "position_m": {
+        "x": 1.05,
+        "y": 0,
+        "z": 4.38
+      },
       "rotation_deg": 180,
-      "size_mm": { "w": 2000, "d": 600, "h": 2360 },
+      "size_mm": {
+        "w": 2000,
+        "d": 600,
+        "h": 2360
+      },
       "color_hex": "#f2f2ef"
     },
     {
@@ -48,9 +83,17 @@
       "layer": "furniture",
       "shopping_item_id": "plan-kitchen-island",
       "room": "01 woonkamer",
-      "position_m": { "x": 7.675, "y": 0.0, "z": 5.87 },
+      "position_m": {
+        "x": 7.675,
+        "y": 0,
+        "z": 5.67
+      },
       "rotation_deg": 0,
-      "size_mm": { "w": 1300, "d": 800, "h": 900 },
+      "size_mm": {
+        "w": 1300,
+        "d": 800,
+        "h": 900
+      },
       "color_hex": "#f4f4f2"
     },
     {
@@ -58,9 +101,17 @@
       "layer": "furniture",
       "shopping_item_id": "plan-kitchen-column",
       "room": "01 woonkamer",
-      "position_m": { "x": 8.625, "y": 0.0, "z": 5.97 },
+      "position_m": {
+        "x": 8.625,
+        "y": 0,
+        "z": 5.77
+      },
       "rotation_deg": 0,
-      "size_mm": { "w": 600, "d": 600, "h": 1350 },
+      "size_mm": {
+        "w": 600,
+        "d": 600,
+        "h": 1350
+      },
       "color_hex": "#f4f4f2"
     },
     {
@@ -68,9 +119,17 @@
       "layer": "kitchen_appliances",
       "shopping_item_id": "plan-microwave-1",
       "room": "01 woonkamer",
-      "position_m": { "x": 8.625, "y": 1.35, "z": 5.97 },
+      "position_m": {
+        "x": 8.625,
+        "y": 1.35,
+        "z": 5.77
+      },
       "rotation_deg": 0,
-      "size_mm": { "w": 520, "d": 400, "h": 310 },
+      "size_mm": {
+        "w": 520,
+        "d": 400,
+        "h": 310
+      },
       "color_hex": "#22262c"
     },
     {
@@ -78,9 +137,17 @@
       "layer": "kitchen_appliances",
       "shopping_item_id": "plan-fridge-60",
       "room": "01 woonkamer",
-      "position_m": { "x": 6.03, "y": 0.0, "z": 7.64 },
+      "position_m": {
+        "x": 6.03,
+        "y": 0,
+        "z": 7.64
+      },
       "rotation_deg": 180,
-      "size_mm": { "w": 595, "d": 600, "h": 1950 },
+      "size_mm": {
+        "w": 595,
+        "d": 600,
+        "h": 1950
+      },
       "color_hex": "#d9dde2"
     },
     {
@@ -88,9 +155,17 @@
       "layer": "kitchen_appliances",
       "shopping_item_id": "plan-dishwasher-60",
       "room": "01 woonkamer",
-      "position_m": { "x": 8.51, "y": 0.0, "z": 7.64 },
+      "position_m": {
+        "x": 8.51,
+        "y": 0,
+        "z": 7.64
+      },
       "rotation_deg": 180,
-      "size_mm": { "w": 598, "d": 570, "h": 820 },
+      "size_mm": {
+        "w": 598,
+        "d": 570,
+        "h": 820
+      },
       "color_hex": "#e8eaed"
     },
     {
@@ -98,9 +173,17 @@
       "layer": "kitchen_appliances",
       "shopping_item_id": "plan-cooktop-60",
       "room": "01 woonkamer",
-      "position_m": { "x": 8.51, "y": 0.888, "z": 7.64 },
+      "position_m": {
+        "x": 8.51,
+        "y": 0.888,
+        "z": 7.64
+      },
       "rotation_deg": 180,
-      "size_mm": { "w": 590, "d": 520, "h": 55 },
+      "size_mm": {
+        "w": 590,
+        "d": 520,
+        "h": 55
+      },
       "color_hex": "#1f242b"
     },
     {
@@ -108,9 +191,17 @@
       "layer": "furniture",
       "shopping_item_id": "plan-island-stool-nw",
       "room": "01 woonkamer",
-      "position_m": { "x": 7.38, "y": 0.0, "z": 5.33 },
+      "position_m": {
+        "x": 7.38,
+        "y": 0,
+        "z": 5.13
+      },
       "rotation_deg": 0,
-      "size_mm": { "w": 420, "d": 440, "h": 900 },
+      "size_mm": {
+        "w": 420,
+        "d": 440,
+        "h": 900
+      },
       "color_hex": "#4b5563"
     },
     {
@@ -118,9 +209,17 @@
       "layer": "furniture",
       "shopping_item_id": "plan-island-stool-ne",
       "room": "01 woonkamer",
-      "position_m": { "x": 7.98, "y": 0.0, "z": 5.33 },
+      "position_m": {
+        "x": 7.98,
+        "y": 0,
+        "z": 5.13
+      },
       "rotation_deg": 0,
-      "size_mm": { "w": 420, "d": 440, "h": 900 },
+      "size_mm": {
+        "w": 420,
+        "d": 440,
+        "h": 900
+      },
       "color_hex": "#4b5563"
     },
     {
@@ -128,9 +227,17 @@
       "layer": "furniture",
       "shopping_item_id": "plan-island-stool-sw",
       "room": "01 woonkamer",
-      "position_m": { "x": 7.38, "y": 0.0, "z": 6.41 },
+      "position_m": {
+        "x": 7.38,
+        "y": 0,
+        "z": 6.21
+      },
       "rotation_deg": 180,
-      "size_mm": { "w": 420, "d": 440, "h": 900 },
+      "size_mm": {
+        "w": 420,
+        "d": 440,
+        "h": 900
+      },
       "color_hex": "#4b5563"
     },
     {
@@ -138,10 +245,216 @@
       "layer": "furniture",
       "shopping_item_id": "plan-island-stool-se",
       "room": "01 woonkamer",
-      "position_m": { "x": 7.98, "y": 0.0, "z": 6.41 },
+      "position_m": {
+        "x": 7.98,
+        "y": 0,
+        "z": 6.21
+      },
       "rotation_deg": 180,
-      "size_mm": { "w": 420, "d": 440, "h": 900 },
+      "size_mm": {
+        "w": 420,
+        "d": 440,
+        "h": 900
+      },
       "color_hex": "#4b5563"
+    },
+    {
+      "id": "plan-living-rug",
+      "layer": "furniture",
+      "shopping_item_id": "plan-living-rug",
+      "room": "01 woonkamer",
+      "position_m": {
+        "x": 7.2,
+        "y": 0,
+        "z": 2.55
+      },
+      "rotation_deg": 0,
+      "size_mm": {
+        "w": 1900,
+        "d": 2300,
+        "h": 15
+      },
+      "color_hex": "#d8d1c5"
+    },
+    {
+      "id": "plan-corner-couch",
+      "layer": "furniture",
+      "shopping_item_id": "plan-corner-couch",
+      "room": "01 woonkamer",
+      "position_m": {
+        "x": 8.15,
+        "y": 0,
+        "z": 2.55
+      },
+      "rotation_deg": 0,
+      "size_mm": {
+        "w": 1510,
+        "d": 2300,
+        "h": 860
+      },
+      "color_hex": "#7c848e"
+    },
+    {
+      "id": "plan-tv-stand",
+      "layer": "furniture",
+      "shopping_item_id": "plan-tv-stand",
+      "room": "01 woonkamer",
+      "position_m": {
+        "x": 5.72,
+        "y": 0,
+        "z": 2.55
+      },
+      "rotation_deg": 90,
+      "size_mm": {
+        "w": 1600,
+        "d": 400,
+        "h": 500
+      },
+      "color_hex": "#111317"
+    },
+    {
+      "id": "plan-reading-chair",
+      "layer": "furniture",
+      "shopping_item_id": "plan-reading-chair",
+      "room": "01 woonkamer",
+      "position_m": {
+        "x": 8.25,
+        "y": 0,
+        "z": 0.68
+      },
+      "rotation_deg": -55,
+      "size_mm": {
+        "w": 820,
+        "d": 960,
+        "h": 1010
+      },
+      "color_hex": "#a86f49"
+    },
+    {
+      "id": "plan-tv-f-wall",
+      "layer": "furniture",
+      "shopping_item_id": "plan-tv-f-wall",
+      "room": "01 woonkamer",
+      "position_m": {
+        "x": 5.55,
+        "y": 1.05,
+        "z": 2.55
+      },
+      "rotation_deg": 90,
+      "size_mm": {
+        "w": 1230,
+        "d": 60,
+        "h": 710
+      },
+      "color_hex": "#181a1f"
+    },
+    {
+      "id": "plan-divider-kallax",
+      "shopping_item_id": "plan-divider-kallax",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "position_m": {
+        "x": 8.15,
+        "y": 0,
+        "z": 4.02
+      },
+      "rotation_deg": 0,
+      "size_mm": {
+        "w": 1470,
+        "d": 390,
+        "h": 1470
+      },
+      "color_hex": "#c8a882"
+    },
+    {
+      "id": "plan-coffee-table",
+      "layer": "furniture",
+      "shopping_item_id": "plan-coffee-table",
+      "room": "01 woonkamer",
+      "position_m": {
+        "x": 7.05,
+        "y": 0.0,
+        "z": 2.15
+      },
+      "rotation_deg": 0,
+      "size_mm": {
+        "w": 800,
+        "d": 800,
+        "h": 420
+      },
+      "color_hex": "#c8a882"
+    },
+    {
+      "id": "plan-side-table",
+      "layer": "furniture",
+      "shopping_item_id": "plan-side-table",
+      "room": "01 woonkamer",
+      "position_m": {
+        "x": 7.62,
+        "y": 0.0,
+        "z": 1.32
+      },
+      "rotation_deg": 0,
+      "size_mm": {
+        "w": 380,
+        "d": 380,
+        "h": 520
+      },
+      "color_hex": "#c8a882"
+    },
+    {
+      "id": "plan-reading-lamp",
+      "layer": "furniture",
+      "shopping_item_id": "plan-reading-lamp",
+      "room": "01 woonkamer",
+      "position_m": {
+        "x": 8.76,
+        "y": 0.0,
+        "z": 0.22
+      },
+      "rotation_deg": -55,
+      "size_mm": {
+        "w": 320,
+        "d": 480,
+        "h": 1580
+      },
+      "color_hex": "#23262b"
+    },
+    {
+      "id": "plan-tall-plant",
+      "layer": "furniture",
+      "shopping_item_id": "plan-tall-plant",
+      "room": "01 woonkamer",
+      "position_m": {
+        "x": 5.88,
+        "y": 0.0,
+        "z": 0.50
+      },
+      "rotation_deg": 0,
+      "size_mm": {
+        "w": 550,
+        "d": 550,
+        "h": 1750
+      },
+      "color_hex": "#d9cfc1"
+    },
+    {
+      "id": "plan-living-curtains",
+      "layer": "furniture",
+      "shopping_item_id": "plan-living-curtains",
+      "room": "01 woonkamer",
+      "position_m": {
+        "x": 7.52,
+        "y": 0.0,
+        "z": 0.08
+      },
+      "rotation_deg": 0,
+      "size_mm": {
+        "w": 2600,
+        "d": 140,
+        "h": 2580
+      },
+      "color_hex": "#ebe6dc"
     }
   ]
 }

@@ -27,7 +27,7 @@
       "category": "kitchen_appliances",
       "layer": "kitchen_appliances",
       "room": "01 woonkamer",
-      "price_eur": 649.0,
+      "price_eur": 649,
       "dimensions_mm": {
         "w": 595,
         "d": 600,
@@ -44,7 +44,7 @@
       "category": "kitchen_appliances",
       "layer": "kitchen_appliances",
       "room": "01 woonkamer",
-      "price_eur": 499.0,
+      "price_eur": 499,
       "dimensions_mm": {
         "w": 598,
         "d": 570,
@@ -61,7 +61,7 @@
       "category": "kitchen_appliances",
       "layer": "kitchen_appliances",
       "room": "01 woonkamer",
-      "price_eur": 379.0,
+      "price_eur": 379,
       "dimensions_mm": {
         "w": 590,
         "d": 520,
@@ -78,7 +78,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 899.0,
+      "price_eur": 899,
       "dimensions_mm": {
         "w": 2200,
         "d": 950,
@@ -95,7 +95,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 199.0,
+      "price_eur": 199,
       "dimensions_mm": {
         "w": 1100,
         "d": 600,
@@ -112,7 +112,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 549.0,
+      "price_eur": 549,
       "dimensions_mm": {
         "w": 1600,
         "d": 900,
@@ -129,7 +129,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "02 slaapkamer",
-      "price_eur": 599.0,
+      "price_eur": 599,
       "dimensions_mm": {
         "w": 1700,
         "d": 2100,
@@ -146,7 +146,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "02 slaapkamer",
-      "price_eur": 649.0,
+      "price_eur": 649,
       "dimensions_mm": {
         "w": 2000,
         "d": 600,
@@ -163,7 +163,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "03 slaapkamer",
-      "price_eur": 179.0,
+      "price_eur": 179,
       "dimensions_mm": {
         "w": 1200,
         "d": 600,
@@ -263,6 +263,7 @@
         "h": 1350
       },
       "fit_status": "estimate",
+      "fit_notes": "Omhult de uittrekbare inbouwprullenbak voor afvalscheiding onder de magnetron.",
       "is_sample": false
     },
     {
@@ -384,6 +385,194 @@
         "w": 420,
         "d": 440,
         "h": 900
+      },
+      "fit_status": "fits",
+      "is_sample": false
+    },
+    {
+      "id": "plan-corner-couch",
+      "name": "Hoekbank (IKEA FRIHETEN maat, 151×230 cm)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": null,
+      "dimensions_mm": {
+        "w": 1510,
+        "d": 2300,
+        "h": 860
+      },
+      "fit_status": "fits",
+      "fit_notes": "Echte IKEA FRIHETEN afmeting (151×230 cm); alternatief: IKEA LINANÄS (197×145 cm).",
+      "is_sample": false
+    },
+    {
+      "id": "plan-tv-stand",
+      "name": "TV-meubel Zwart Glas & Staal (van ouders, 160×40 cm)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 0,
+      "dimensions_mm": {
+        "w": 1600,
+        "d": 400,
+        "h": 500
+      },
+      "color_hex": "#111317",
+      "fit_status": "fits",
+      "is_sample": false
+    },
+    {
+      "id": "plan-tv-f-wall",
+      "name": "Wand-TV 55 inch (123 cm)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": null,
+      "dimensions_mm": {
+        "w": 1230,
+        "d": 60,
+        "h": 710
+      },
+      "fit_status": "fits",
+      "is_sample": false
+    },
+    {
+      "id": "plan-reading-chair",
+      "name": "Oorfauteuil / Leesstoel (IKEA STRANDMON maat, 82×96 cm)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": null,
+      "dimensions_mm": {
+        "w": 820,
+        "d": 960,
+        "h": 1010
+      },
+      "fit_status": "fits",
+      "is_sample": false
+    },
+    {
+      "id": "plan-living-rug",
+      "name": "Vloerkleed Woonkamer (190×230 cm)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": null,
+      "dimensions_mm": {
+        "w": 1900,
+        "d": 2300,
+        "h": 15
+      },
+      "fit_status": "fits",
+      "is_sample": false
+    },
+    {
+      "id": "plan-divider-kallax",
+      "name": "Open Boekenkast 4×4 (KALLAX maat, 147×39×147 cm)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": null,
+      "dimensions_mm": {
+        "w": 1470,
+        "d": 390,
+        "h": 1470
+      },
+      "color_hex": "#c8a882",
+      "fit_status": "fits",
+      "is_sample": false
+    },
+    {
+      "id": "plan-coffee-table",
+      "name": "Ronde Salontafel (Ø 80 cm, eiken/zwart)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": null,
+      "dimensions_mm": {
+        "w": 800,
+        "d": 800,
+        "h": 420
+      },
+      "color_hex": "#c8a882",
+      "fit_status": "fits",
+      "is_sample": false
+    },
+    {
+      "id": "plan-side-table",
+      "name": "Ronde Bijzettafel (Ø 38 cm, eiken/zwart)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": null,
+      "dimensions_mm": {
+        "w": 380,
+        "d": 380,
+        "h": 520
+      },
+      "color_hex": "#c8a882",
+      "fit_status": "fits",
+      "is_sample": false
+    },
+    {
+      "id": "plan-reading-lamp",
+      "name": "Vloerleeslamp (matzwart met warme kap)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": null,
+      "dimensions_mm": {
+        "w": 320,
+        "d": 480,
+        "h": 1580
+      },
+      "color_hex": "#23262b",
+      "fit_status": "fits",
+      "is_sample": false
+    },
+    {
+      "id": "plan-tall-plant",
+      "name": "Grote Kamerplant in Keramieken Pot",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": null,
+      "dimensions_mm": {
+        "w": 550,
+        "d": 550,
+        "h": 1750
+      },
+      "color_hex": "#d9cfc1",
+      "fit_status": "fits",
+      "is_sample": false
+    },
+    {
+      "id": "plan-living-curtains",
+      "name": "Linnen Gordijnen + Matzwarte Rail (260 cm)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": null,
+      "dimensions_mm": {
+        "w": 2600,
+        "d": 140,
+        "h": 2580
+      },
+      "color_hex": "#ebe6dc",
+      "fit_status": "fits",
+      "is_sample": false
+    },
+    {
+      "id": "plan-trash-bin-builtin",
+      "name": "Inbouw Prullenbak / Afvalscheiding (2×20L, in magnetronkast)",
+      "category": "kitchen_appliances",
+      "layer": "kitchen_appliances",
+      "room": "01 woonkamer",
+      "price_eur": null,
+      "dimensions_mm": {
+        "w": 500,
+        "d": 450,
+        "h": 540
       },
       "fit_status": "fits",
       "is_sample": false

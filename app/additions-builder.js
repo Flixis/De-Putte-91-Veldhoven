@@ -81,6 +81,65 @@ function createProceduralItemGroup(item, shop) {
       r.position.set(rx, h + 0.002, rz);
       grp.add(r);
     });
+  } else if (idLower.includes('corner-couch') || idLower.includes('l-sofa')) {
+    const seatD = Math.min(0.85, w * 0.58);
+    const chaiseD = Math.min(0.85, d * 0.42);
+    const legH = 0.06;
+    const seatH = Math.min(0.42, h * 0.54);
+    const backT = 0.20;
+    const armT = 0.16;
+    const armH = Math.min(0.60, h * 0.78);
+    const baseH = seatH - legH;
+    const trimH = 0.04;
+    const cushionH = Math.max(0.08, baseH - trimH);
+
+    // 6 short dark legs under the corners of the L-footprint
+    const legPts = [
+      [w / 2 - 0.05, -d / 2 + 0.05],
+      [w / 2 - seatD + 0.05, -d / 2 + 0.05],
+      [w / 2 - 0.05, d / 2 - 0.05],
+      [w / 2 - seatD + 0.05, d / 2 - chaiseD + 0.05],
+      [-w / 2 + 0.05, d / 2 - chaiseD + 0.05],
+      [-w / 2 + 0.05, d / 2 - 0.05],
+    ];
+    legPts.forEach(([lx, lz]) => addBox(grp, 0.05, legH, 0.05, lx, legH / 2, lz, darkMat));
+
+    // Main sofa base trim + seat cushions (x: [w/2 - seatD, w/2], z: [-d/2, d/2])
+    const mainX = w / 2 - seatD / 2;
+    addBox(grp, seatD, trimH, d, mainX, legH + trimH / 2, 0, darkMat);
+    const mainCushionD = (d - 0.04) / 3;
+    for (let i = 0; i < 3; i++) {
+      const cz = -d / 2 + 0.02 + mainCushionD * (i + 0.5);
+      addBox(grp, seatD - 0.02, cushionH, mainCushionD - 0.015, mainX, legH + trimH + cushionH / 2, cz, mainMat);
+    }
+
+    // South chaise/return base trim + seat (x: [-w/2, w/2 - seatD], z: [d/2 - chaiseD, d/2])
+    const chaiseW = w - seatD;
+    if (chaiseW > 0.05) {
+      const chaiseX = -w / 2 + chaiseW / 2;
+      const chaiseZ = d / 2 - chaiseD / 2;
+      addBox(grp, chaiseW, trimH, chaiseD, chaiseX, legH + trimH / 2, chaiseZ, darkMat);
+      addBox(grp, chaiseW - 0.015, cushionH, chaiseD - 0.02, chaiseX, legH + trimH + cushionH / 2, chaiseZ, mainMat);
+    }
+
+    // East backrest (x: [w/2 - backT, w/2], z: [-d/2, d/2], y: [seatH, h])
+    const backH = Math.max(0.15, h - seatH);
+    addBox(grp, backT, backH, d, w / 2 - backT / 2, seatH + backH / 2, 0, darkMat);
+    for (let i = 0; i < 3; i++) {
+      const cz = -d / 2 + 0.04 + ((d - 0.08) / 3) * (i + 0.5);
+      addBox(grp, 0.10, backH * 0.86, (d - 0.12) / 3, w / 2 - backT - 0.04, seatH + backH * 0.45, cz, mainMat);
+    }
+
+    // South backrest (x: [-w/2, w/2 - backT], z: [d/2 - backT, d/2], y: [seatH, h])
+    const southBackW = w - backT;
+    if (southBackW > 0.05) {
+      addBox(grp, southBackW, backH, backT, -w / 2 + southBackW / 2, seatH + backH / 2, d / 2 - backT / 2, darkMat);
+      addBox(grp, southBackW * 0.88, backH * 0.86, 0.10, -w / 2 + southBackW / 2, seatH + backH * 0.45, d / 2 - backT - 0.04, mainMat);
+    }
+
+    // North armrest (x: [w/2 - seatD, w/2], z: [-d/2, -d/2 + armT], y: [seatH, armH])
+    const armHActual = Math.max(0.10, armH - seatH);
+    addBox(grp, seatD, armHActual, armT, mainX, seatH + armHActual / 2, -d / 2 + armT / 2, mainMat);
   } else if (idLower.includes('sofa')) {
     addBox(grp, w, h * 0.42, d, 0, h * 0.21, 0, mainMat); // seat base
     addBox(grp, w, h * 0.58, d * 0.22, 0, h * 0.71, -d * 0.39, mainMat); // backrest
@@ -97,6 +156,248 @@ function createProceduralItemGroup(item, shop) {
     addBox(grp, 0.006, h * 0.98, 0.008, 0, h / 2, d / 2 + 0.002, darkMat); // center door seam
     addBox(grp, 0.015, 0.24, 0.018, -0.04, h * 0.48, d / 2 + 0.012, metalMat);
     addBox(grp, 0.015, 0.24, 0.018, 0.04, h * 0.48, d / 2 + 0.012, metalMat);
+  } else if (idLower.includes('tv-stand') || idLower.includes('media-console') || idLower.includes('lowboard')) {
+    const glossGlass = new THREE.MeshPhysicalMaterial({
+      color: 0x0b0c0e,
+      roughness: 0.06,
+      metalness: 0.15,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.05,
+    });
+    const glossBody = new THREE.MeshPhysicalMaterial({
+      color: 0x111317,
+      roughness: 0.14,
+      metalness: 0.10,
+      clearcoat: 0.85,
+      clearcoatRoughness: 0.10,
+    });
+    const chromeSteel = new THREE.MeshStandardMaterial({
+      color: 0xd8dde3,
+      roughness: 0.18,
+      metalness: 0.92,
+    });
+
+    const footH = 0.04;
+    const midY = h * 0.56;
+    const glassT = 0.016;
+    const drawerUnitH = Math.max(0.12, midY - footH);
+
+    // 4 short feet (y: 0..0.04) inset 0.06 m from corners
+    [
+      [-w / 2 + 0.06, -d / 2 + 0.06],
+      [w / 2 - 0.06, -d / 2 + 0.06],
+      [-w / 2 + 0.06, d / 2 - 0.06],
+      [w / 2 - 0.06, d / 2 - 0.06],
+    ].forEach(([lx, lz]) => addBox(grp, 0.04, footH, 0.04, lx, footH / 2, lz, chromeSteel));
+
+    // Lower drawer unit (y: 0.04..h * 0.56): glossy black cabinet carcass + 3 pull-out drawer fronts
+    addBox(grp, w - 0.02, drawerUnitH, d - 0.02, 0, footH + drawerUnitH / 2, 0, glossBody);
+    const panelW = (w - 0.04) / 3;
+    for (let i = 0; i < 3; i++) {
+      const px = -w / 2 + 0.02 + panelW * (i + 0.5);
+      addBox(grp, panelW - 0.012, drawerUnitH * 0.86, 0.014, px, footH + drawerUnitH / 2, (d - 0.02) / 2 + 0.005, glossBody);
+      // Horizontal chrome bar pull handle
+      addBox(grp, Math.min(0.16, panelW * 0.36), 0.012, 0.018, px, footH + drawerUnitH * 0.72, (d - 0.02) / 2 + 0.018, chromeSteel);
+      if (i < 2) {
+        addBox(grp, 0.006, drawerUnitH * 0.92, 0.010, -w / 2 + 0.02 + panelW * (i + 1), footH + drawerUnitH / 2, (d - 0.02) / 2 + 0.004, darkMat);
+      }
+    }
+
+    // Middle glossy black glass slab (y: h * 0.56 .. h * 0.56 + 0.016)
+    addBox(grp, w, glassT, d, 0, midY + glassT / 2, 0, glossGlass);
+
+    // 6 cylindrical chrome steel pillars between middle glass and top glass
+    const topGlassBottom = h - glassT;
+    const midGlassTop = midY + glassT;
+    const pillarH = Math.max(0.04, topGlassBottom - midGlassTop);
+    const pillarGeo = new THREE.CylinderGeometry(0.018, 0.018, pillarH, 16);
+    const xCoords = [-w / 2 + 0.07, 0, w / 2 - 0.07];
+    const zCoords = [-d / 2 + 0.06, d / 2 - 0.06];
+    for (const px of xCoords) {
+      for (const pz of zCoords) {
+        const pillar = new THREE.Mesh(pillarGeo, chromeSteel);
+        pillar.position.set(px, midGlassTop + pillarH / 2, pz);
+        pillar.castShadow = true;
+        pillar.receiveShadow = true;
+        grp.add(pillar);
+      }
+    }
+
+    // Top glossy black glass slab (y: h - 0.016 .. h)
+    addBox(grp, w, glassT, d, 0, h - glassT / 2, 0, glossGlass);
+  } else if (idLower.includes('tv-') || idLower.endsWith('-tv')) {
+    const screenMat = new THREE.MeshStandardMaterial({ color: 0x10141a, roughness: 0.12, metalness: 0.45 });
+    addBox(grp, w, h, d, 0, h / 2, 0, darkMat);
+    addBox(grp, Math.max(0.1, w - 0.03), Math.max(0.1, h - 0.03), 0.006, 0, h / 2, d / 2 + 0.002, screenMat);
+    addBox(grp, Math.max(0.1, w - 0.03), Math.max(0.1, h - 0.03), 0.006, 0, h / 2, -d / 2 - 0.002, screenMat);
+  } else if (idLower.includes('coffee-table') || idLower.includes('side-table')) {
+    const r = Math.min(w, d) / 2;
+    const topT = 0.032;
+    const topMesh = new THREE.Mesh(new THREE.CylinderGeometry(r, r, topT, 28), mainMat);
+    topMesh.position.set(0, h - topT / 2, 0);
+    topMesh.castShadow = true;
+    topMesh.receiveShadow = true;
+    grp.add(topMesh);
+
+    const legCount = idLower.includes('coffee-table') ? 4 : 3;
+    const legH = Math.max(0.05, h - topT);
+    const legGeo = new THREE.CylinderGeometry(0.014, 0.011, legH, 10);
+    const legRadius = r * 0.72;
+    for (let i = 0; i < legCount; i++) {
+      const angle = (i / legCount) * Math.PI * 2 + Math.PI / 4;
+      const leg = new THREE.Mesh(legGeo, darkMat);
+      leg.position.set(Math.cos(angle) * legRadius, legH / 2, Math.sin(angle) * legRadius);
+      // Slight outward splay
+      leg.rotation.z = -Math.cos(angle) * 0.08;
+      leg.rotation.x = Math.sin(angle) * 0.08;
+      leg.castShadow = true;
+      grp.add(leg);
+    }
+
+    if (idLower.includes('coffee-table')) {
+      const shelfMesh = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.74, r * 0.74, 0.018, 24), mainMat);
+      shelfMesh.position.set(0, 0.14, 0);
+      shelfMesh.castShadow = true;
+      shelfMesh.receiveShadow = true;
+      grp.add(shelfMesh);
+    }
+  } else if (idLower.includes('reading-lamp') || idLower.includes('floor-lamp')) {
+    const baseH = 0.025;
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.15, baseH, 20), darkMat);
+    base.position.set(0, baseH / 2, 0);
+    base.castShadow = true;
+    base.receiveShadow = true;
+    grp.add(base);
+
+    const poleH = Math.max(0.4, h * 0.88 - baseH);
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, poleH, 12), darkMat);
+    pole.position.set(0, baseH + poleH / 2, -0.05);
+    pole.castShadow = true;
+    grp.add(pole);
+
+    const armLen = 0.24;
+    const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, armLen, 10), darkMat);
+    arm.position.set(0, h * 0.88 + 0.04, 0.05);
+    arm.rotation.x = Math.PI / 3;
+    arm.castShadow = true;
+    grp.add(arm);
+
+    const shadeMat = new THREE.MeshStandardMaterial({
+      color: 0xf4ead8,
+      roughness: 0.85,
+      emissive: 0xffd28a,
+      emissiveIntensity: 0.55,
+      side: THREE.DoubleSide,
+    });
+    const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.15, 0.18, 20, 1, true), shadeMat);
+    shade.position.set(0, h * 0.88 - 0.01, 0.15);
+    shade.castShadow = true;
+    grp.add(shade);
+
+    const bulbMat = new THREE.MeshStandardMaterial({
+      color: 0xfff3d6,
+      emissive: 0xffd28a,
+      emissiveIntensity: 0.9,
+      roughness: 0.2,
+    });
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.032, 12, 12), bulbMat);
+    bulb.position.set(0, h * 0.88 - 0.02, 0.15);
+    grp.add(bulb);
+  } else if (idLower.includes('tall-plant') || idLower.includes('floor-plant')) {
+    const potH = 0.36;
+    const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.13, potH, 20), mainMat);
+    pot.position.set(0, potH / 2, 0);
+    pot.castShadow = true;
+    pot.receiveShadow = true;
+    grp.add(pot);
+
+    const soilMat = new THREE.MeshStandardMaterial({ color: 0x2f241c, roughness: 0.95 });
+    const soil = new THREE.Mesh(new THREE.CylinderGeometry(0.165, 0.165, 0.02, 18), soilMat);
+    soil.position.set(0, potH - 0.02, 0);
+    grp.add(soil);
+
+    const stemMat = new THREE.MeshStandardMaterial({ color: 0x5c4632, roughness: 0.88 });
+    const leafMat1 = new THREE.MeshStandardMaterial({ color: 0x3b6e3c, roughness: 0.75 });
+    const leafMat2 = new THREE.MeshStandardMaterial({ color: 0x4c8549, roughness: 0.72 });
+
+    const stemTopY = h * 0.85;
+    const stemH = Math.max(0.3, stemTopY - 0.34);
+    const stemSpecs = [
+      { x: -0.03, z: 0.02, rx: 0.07, rz: 0.06, scale: 1.0 },
+      { x: 0.04, z: -0.02, rx: -0.06, rz: -0.07, scale: 0.88 },
+      { x: 0.0, z: 0.04, rx: 0.08, rz: -0.04, scale: 0.78 },
+    ];
+    stemSpecs.forEach((st, idx) => {
+      const sh = stemH * st.scale;
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.018, sh, 8), stemMat);
+      stem.position.set(st.x, 0.34 + sh / 2, st.z);
+      stem.rotation.set(st.rx, 0, st.rz);
+      stem.castShadow = true;
+      grp.add(stem);
+
+      const clusterY = 0.34 + sh;
+      const cluster = new THREE.Mesh(
+        new THREE.DodecahedronGeometry(0.16 * st.scale, 1),
+        idx % 2 === 0 ? leafMat1 : leafMat2
+      );
+      cluster.position.set(st.x * 2.2, Math.min(h - 0.12, clusterY), st.z * 2.2);
+      cluster.scale.set(1.15, 0.85, 1.15);
+      cluster.castShadow = true;
+      grp.add(cluster);
+
+      const upperCluster = new THREE.Mesh(
+        new THREE.DodecahedronGeometry(0.12 * st.scale, 1),
+        idx % 2 === 0 ? leafMat2 : leafMat1
+      );
+      upperCluster.position.set(st.x * 1.4, Math.min(h - 0.06, clusterY + 0.14 * st.scale), st.z * 1.4);
+      upperCluster.castShadow = true;
+      grp.add(upperCluster);
+    });
+  } else if (idLower.includes('curtain')) {
+    const railY = h - 0.02;
+    const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, w, 12), darkMat);
+    rail.rotation.z = Math.PI / 2;
+    rail.position.set(0, railY, 0);
+    rail.castShadow = true;
+    grp.add(rail);
+
+    // 2 end finials
+    [-w / 2 - 0.02, w / 2 + 0.02].forEach((fx) => {
+      const finial = new THREE.Mesh(new THREE.SphereGeometry(0.022, 12, 12), darkMat);
+      finial.position.set(fx, railY, 0);
+      grp.add(finial);
+    });
+
+    // 3 wall brackets toward -Z
+    [-w * 0.42, 0, w * 0.42].forEach((bx) => {
+      addBox(grp, 0.018, 0.024, 0.07, bx, railY, -0.035, darkMat);
+    });
+
+    const linenMat = new THREE.MeshStandardMaterial({
+      color: new THREE.Color(color),
+      roughness: 0.92,
+      metalness: 0.02,
+    });
+    const drapeH = Math.max(0.2, h - 0.05);
+    const drapeY = 0.02 + drapeH / 2;
+    const pleats = 5;
+    const stackW = 0.34;
+    const pleatW = stackW / pleats;
+
+    // Left and right open-stacked pleated curtain drapes
+    [-1, 1].forEach((side) => {
+      for (let i = 0; i < pleats; i++) {
+        const px = side < 0
+          ? -w / 2 + (i + 0.5) * pleatW
+          : w / 2 - (i + 0.5) * pleatW;
+        const pz = (i % 2 === 0 ? 0.012 : -0.012);
+        const pleat = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.036, drapeH, 12), linenMat);
+        pleat.position.set(px, drapeY, pz);
+        pleat.castShadow = true;
+        pleat.receiveShadow = true;
+        grp.add(pleat);
+      }
+    });
   } else if (idLower.includes('table') || idLower.includes('desk')) {
     const topT = 0.04;
     addBox(grp, w, topT, d, 0, h - topT / 2, 0, mainMat);
@@ -117,6 +418,86 @@ function createProceduralItemGroup(item, shop) {
     addBox(grp, w * 0.96, 0.006, 0.008, 0, plinthH + bodyH * 0.96, d / 2 + 0.002, darkMat);
     addBox(grp, Math.min(0.14, w * 0.28), 0.014, 0.016, 0, plinthH + bodyH * 0.73, d / 2 + 0.01, metalMat);
     addBox(grp, Math.min(0.14, w * 0.28), 0.014, 0.016, 0, plinthH + bodyH * 0.25, d / 2 + 0.01, metalMat);
+  } else if (idLower.includes('reading-chair') || idLower.includes('armchair') || idLower.includes('lounge-chair')) {
+    const walnutMat = new THREE.MeshStandardMaterial({ color: 0x3b2618, roughness: 0.52 });
+    const legH = 0.22;
+    const armW = 0.11;
+
+    // 4 splayed dark walnut wooden legs (CylinderGeometry(0.024, 0.015, 0.22, 12), slightly angled outward)
+    const legGeo = new THREE.CylinderGeometry(0.024, 0.015, legH, 12);
+    [
+      [-w / 2 + 0.09, -d / 2 + 0.11, 0.10, -0.10],
+      [w / 2 - 0.09, -d / 2 + 0.11, -0.10, -0.10],
+      [-w / 2 + 0.09, d / 2 - 0.11, 0.10, 0.10],
+      [w / 2 - 0.09, d / 2 - 0.11, -0.10, 0.10],
+    ].forEach(([lx, lz, rz, rx]) => {
+      const leg = new THREE.Mesh(legGeo, walnutMat);
+      leg.position.set(lx, legH / 2, lz);
+      leg.rotation.set(rx, 0, rz);
+      leg.castShadow = true;
+      leg.receiveShadow = true;
+      grp.add(leg);
+    });
+
+    // Upholstered seat base (y: 0.22..0.34)
+    addBox(grp, w - 0.04, 0.12, d * 0.86, 0, 0.28, -0.02, mainMat);
+
+    // Plump rounded-front seat cushion (y: 0.34..0.46, narrower between arms, protruding forward)
+    const cushionW = Math.max(0.2, w - armW * 2 - 0.02);
+    const cushionD = d * 0.72;
+    addBox(grp, cushionW, 0.12, cushionD, 0, 0.40, 0.05, mainMat);
+    const frontBolsterGeo = new THREE.CylinderGeometry(0.06, 0.06, cushionW, 16);
+    frontBolsterGeo.rotateZ(Math.PI / 2);
+    const frontBolster = new THREE.Mesh(frontBolsterGeo, mainMat);
+    frontBolster.position.set(0, 0.40, 0.05 + cushionD / 2);
+    frontBolster.castShadow = true;
+    frontBolster.receiveShadow = true;
+    grp.add(frontBolster);
+
+    // Reclined high backrest (rotation.x = -0.22, rising from y = 0.42 to y = h)
+    const backH = Math.max(0.25, h - 0.42);
+    const backPivot = new THREE.Group();
+    backPivot.position.set(0, 0.42, -d / 2 + 0.16);
+    backPivot.rotation.x = -0.22;
+    addBox(backPivot, w - 0.04, backH, 0.14, 0, backH / 2, 0, mainMat);
+    // Upper headrest / lumbar cushion detail
+    addBox(backPivot, w - 0.18, backH * 0.34, 0.06, 0, backH * 0.76, 0.08, mainMat);
+    addBox(backPivot, w - 0.22, backH * 0.28, 0.05, 0, backH * 0.32, 0.08, mainMat);
+
+    // Signature wingback "ears" (oorfauteuil side wings) on left and right of upper backrest
+    const wingH = Math.max(0.18, h - 0.65);
+    const wingY = (0.62 - 0.42) + wingH / 2;
+    const leftWing = new THREE.Mesh(new THREE.BoxGeometry(0.07, wingH, 0.24), mainMat);
+    leftWing.position.set(-w / 2 + 0.05, wingY, 0.12);
+    leftWing.rotation.y = -0.18;
+    leftWing.castShadow = true;
+    leftWing.receiveShadow = true;
+    backPivot.add(leftWing);
+
+    const rightWing = new THREE.Mesh(new THREE.BoxGeometry(0.07, wingH, 0.24), mainMat);
+    rightWing.position.set(w / 2 - 0.05, wingY, 0.12);
+    rightWing.rotation.y = 0.18;
+    rightWing.castShadow = true;
+    rightWing.receiveShadow = true;
+    backPivot.add(rightWing);
+
+    grp.add(backPivot);
+
+    // Sloped armrests (y: 0.44..0.63) with rounded cylindrical rolled tops along left and right edges
+    const armLen = d * 0.74;
+    const armZ = 0.02;
+    addBox(grp, armW, 0.15, armLen, -w / 2 + armW / 2, 0.515, armZ, mainMat);
+    addBox(grp, armW, 0.15, armLen, w / 2 - armW / 2, 0.515, armZ, mainMat);
+
+    const rollGeo = new THREE.CylinderGeometry(armW * 0.52, armW * 0.52, armLen, 16);
+    rollGeo.rotateX(Math.PI / 2);
+    [-w / 2 + armW / 2, w / 2 - armW / 2].forEach((ax) => {
+      const roll = new THREE.Mesh(rollGeo, mainMat);
+      roll.position.set(ax, 0.59, armZ);
+      roll.castShadow = true;
+      roll.receiveShadow = true;
+      grp.add(roll);
+    });
   } else if (idLower.includes('stool') || idLower.includes('chair')) {
     const seatY = Math.min(h * 0.72, 0.65);
     const legT = 0.024;
@@ -162,14 +543,158 @@ function createProceduralItemGroup(item, shop) {
     addBox(grp, w * 0.92, plinthH, d * 0.92, 0, plinthH / 2, 0, darkMat);
     addBox(grp, w, bodyH, d, 0, plinthH + bodyH / 2, 0, mainMat);
     addBox(grp, w, topT, d, 0, h - topT / 2, 0, oakMat);
-    addBox(grp, 0.006, bodyH * 0.96, 0.008, 0, plinthH + bodyH / 2, d / 2 + 0.002, darkMat);
-    addBox(grp, 0.014, 0.22, 0.016, -0.04, plinthH + bodyH * 0.55, d / 2 + 0.01, metalMat);
+    // 2-tier cabinet door / pull-out waste drawer front panels on +Z face
+    const lowerH = bodyH * 0.54;
+    const upperH = bodyH * 0.42;
+    addBox(grp, w * 0.94, lowerH, 0.012, 0, plinthH + lowerH / 2 + 0.008, d / 2 + 0.004, mainMat);
+    addBox(grp, w * 0.94, upperH, 0.012, 0, plinthH + lowerH + upperH / 2 + 0.016, d / 2 + 0.004, mainMat);
+    // Horizontal seam between lower pull-out waste drawer and upper door
+    addBox(grp, w * 0.96, 0.008, 0.014, 0, plinthH + lowerH + 0.012, d / 2 + 0.005, darkMat);
+    // Horizontal bar handles for pull-out waste drawer & upper door
+    addBox(grp, Math.min(0.22, w * 0.36), 0.014, 0.018, 0, plinthH + lowerH - 0.045, d / 2 + 0.016, metalMat);
+    addBox(grp, Math.min(0.22, w * 0.36), 0.014, 0.018, 0, plinthH + lowerH + 0.055, d / 2 + 0.016, metalMat);
   } else if (idLower.includes('microwave')) {
     const glassMat = new THREE.MeshStandardMaterial({ color: 0x11161d, roughness: 0.15, metalness: 0.5 });
     addBox(grp, w, h, d, 0, h / 2, 0, darkMat);
     addBox(grp, w * 0.62, h * 0.72, 0.008, -w * 0.12, h * 0.5, d / 2 + 0.002, glassMat);
     addBox(grp, w * 0.18, h * 0.72, 0.008, w * 0.34, h * 0.5, d / 2 + 0.002, mainMat);
     addBox(grp, 0.014, h * 0.56, 0.018, w * 0.22, h * 0.5, d / 2 + 0.012, metalMat);
+  } else if (idLower.includes('kallax') || idLower.includes('bookshelf')) {
+    const outerT = 0.04;
+    const innerT = 0.022;
+    const cols = 4;
+    const rows = 4;
+    const innerW = w - 2 * outerT;
+    const innerH = h - 2 * outerT;
+    const cellW = (innerW - (cols - 1) * innerT) / cols;
+    const cellH = (innerH - (rows - 1) * innerT) / rows;
+
+    // Outer frame (no back panel)
+    addBox(grp, w, outerT, d, 0, outerT / 2, 0, mainMat);
+    addBox(grp, w, outerT, d, 0, h - outerT / 2, 0, mainMat);
+    addBox(grp, outerT, innerH, d, -w / 2 + outerT / 2, h / 2, 0, mainMat);
+    addBox(grp, outerT, innerH, d, w / 2 - outerT / 2, h / 2, 0, mainMat);
+
+    // Inner grid dividers
+    for (let c = 1; c < cols; c++) {
+      const cx = -innerW / 2 + c * cellW + (c - 0.5) * innerT;
+      addBox(grp, innerT, innerH, d - 0.004, cx, h / 2, 0, mainMat);
+    }
+    for (let r = 1; r < rows; r++) {
+      const ry = outerT + r * cellH + (r - 0.5) * innerT;
+      addBox(grp, innerW, innerT, d - 0.004, 0, ry, 0, mainMat);
+    }
+
+    const cubbyCenter = (col, row) => ({
+      x: -innerW / 2 + (col + 0.5) * cellW + col * innerT,
+      y: outerT + row * (cellH + innerT),
+    });
+
+    // Small decorative book stacks in 5 cubbies
+    const bookColors = [0x3b4d63, 0x8c4a3e, 0x566b52, 0xd4c8b4, 0x2c3038];
+    const bookMats = bookColors.map((c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.75 }));
+    [
+      [0, 1],
+      [2, 2],
+      [1, 3],
+      [3, 0],
+      [0, 2],
+    ].forEach(([col, row], idx) => {
+      const { x, y } = cubbyCenter(col, row);
+      const bCount = 3 + (idx % 2);
+      for (let b = 0; b < bCount; b++) {
+        const bw = 0.026;
+        const bh = Math.min(cellH * 0.72, 0.19 + (b % 3) * 0.025);
+        const bx = x - cellW * 0.25 + b * (bw + 0.005);
+        addBox(grp, bw, bh, d * 0.62, bx, y + bh / 2, 0, bookMats[(idx + b) % bookMats.length]);
+      }
+    });
+
+    // Small ceramic pot + green foliage ball in 1 upper cubby
+    const potCell = cubbyCenter(2, 3);
+    const potMat = new THREE.MeshStandardMaterial({ color: 0xe6e0d4, roughness: 0.65 });
+    const leafMat = new THREE.MeshStandardMaterial({ color: 0x3b6e3c, roughness: 0.75 });
+    const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.042, 0.09, 14), potMat);
+    pot.position.set(potCell.x, potCell.y + 0.045, 0);
+    grp.add(pot);
+    const foliage = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 10), leafMat);
+    foliage.position.set(potCell.x, potCell.y + 0.13, 0);
+    grp.add(foliage);
+  } else if (idLower.includes('slatwall') || idLower.includes('lattenwand')) {
+    const railH = 0.04;
+    const slatW = 0.045;
+    const slatD = Math.min(d, 0.095);
+    const step = 0.10;
+    const slatH = Math.max(0.1, h - 2 * railH);
+    const railMat = new THREE.MeshStandardMaterial({ color: 0x181a1e, roughness: 0.5, metalness: 0.35 });
+
+    // Matte-black slim top/bottom rails
+    addBox(grp, w, railH, slatD + 0.01, 0, railH / 2, 0, railMat);
+    addBox(grp, w, railH, slatD + 0.01, 0, h - railH / 2, 0, railMat);
+
+    // Vertical warm-oak slats spaced every 0.10 m across w
+    const count = Math.max(2, Math.floor((w - slatW) / step) + 1);
+    const span = (count - 1) * step;
+    for (let i = 0; i < count; i++) {
+      const sx = -span / 2 + i * step;
+      addBox(grp, slatW, slatH, slatD, sx, railH + slatH / 2, 0, mainMat);
+    }
+  } else if (idLower.includes('plant-sideboard') || idLower.includes('sideboard-plants')) {
+    const legH = 0.14;
+    const cabTop = 0.82;
+    const cabH = cabTop - legH;
+    const legMat = new THREE.MeshStandardMaterial({ color: 0x181a1e, roughness: 0.45, metalness: 0.4 });
+    const potMat = new THREE.MeshStandardMaterial({ color: 0xe3ddd2, roughness: 0.65 });
+    const leafMat = new THREE.MeshStandardMaterial({ color: 0x3a6b3b, roughness: 0.78 });
+    const leafLightMat = new THREE.MeshStandardMaterial({ color: 0x4e8548, roughness: 0.75 });
+
+    // 4 slender black metal legs (0..0.14 m)
+    [
+      [-w / 2 + 0.05, -d / 2 + 0.05],
+      [w / 2 - 0.05, -d / 2 + 0.05],
+      [-w / 2 + 0.05, d / 2 - 0.05],
+      [w / 2 - 0.05, d / 2 - 0.05],
+    ].forEach(([lx, lz]) => addBox(grp, 0.028, legH, 0.028, lx, legH / 2, lz, legMat));
+
+    // Oak cabinet carcass (0.14..0.82 m)
+    addBox(grp, w, cabH, d, 0, legH + cabH / 2, 0, mainMat);
+
+    // 3 front doors/drawers + dark seam lines and slim black handles on both +Z and -Z
+    const doorW = w / 3;
+    for (const side of [1, -1]) {
+      const zFace = side * (d / 2 + 0.004);
+      const zHandle = side * (d / 2 + 0.014);
+      for (let i = 1; i < 3; i++) {
+        addBox(grp, 0.008, cabH - 0.02, 0.006, -w / 2 + i * doorW, legH + cabH / 2, zFace, darkMat);
+      }
+      for (let i = 0; i < 3; i++) {
+        const hx = -w / 2 + (i + 0.5) * doorW + (i === 0 ? 0.12 : -0.12);
+        addBox(grp, 0.014, 0.14, 0.014, hx, legH + cabH * 0.58, zHandle, legMat);
+      }
+    }
+
+    // 3 ceramic pots at x = -w*0.32, 0, +w*0.32 holding lush multi-sphere green plant foliage (0.82..h)
+    const plantH = Math.max(0.25, h - cabTop);
+    [-w * 0.32, 0, w * 0.32].forEach((px, idx) => {
+      const potH = Math.min(0.22, plantH * 0.34);
+      const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.085, potH, 16), potMat);
+      pot.position.set(px, cabTop + potH / 2, 0);
+      grp.add(pot);
+
+      const baseLeafY = cabTop + potH;
+      const rMain = Math.min(0.16, (plantH - potH) * 0.42);
+      const spheres = [
+        [0, rMain * 0.85, 0, rMain, leafMat],
+        [-rMain * 0.6, rMain * 0.55, rMain * 0.3, rMain * 0.72, leafLightMat],
+        [rMain * 0.62, rMain * 0.65, -rMain * 0.25, rMain * 0.7, leafMat],
+        [0, rMain * 1.45, idx === 1 ? 0.02 : -0.02, rMain * 0.68, leafLightMat],
+      ];
+      spheres.forEach(([ox, oy, oz, rad, mat]) => {
+        const sp = new THREE.Mesh(new THREE.SphereGeometry(rad, 12, 10), mat);
+        sp.position.set(px + ox, baseLeafY + oy, oz);
+        grp.add(sp);
+      });
+    });
   } else {
     addBox(grp, w, h, d, 0, h / 2, 0, mainMat);
   }
