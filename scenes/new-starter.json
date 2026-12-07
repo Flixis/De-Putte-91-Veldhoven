@@ -1,5 +1,5 @@
 {
-  "name": "Starter View New (Sample)",
+  "name": "Voorbeeld Demo",
   "layers": ["flooring", "kitchen_appliances", "furniture"],
   "flooring": {
     "shopping_item_id": "sample-oak-floor",

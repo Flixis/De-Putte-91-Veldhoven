@@ -43,6 +43,7 @@
   - Dishwasher recess (east): `x: [8.140, 8.890]` (`750 × 850 × 600 mm`)
 
 ### 2. Core Invariants
+- **Dutch UI Language:** All user-facing text in the web app (`index.html`, `app/ui.js`, 3D labels in `app/apartment-builder.js`, version names in `scenes/manifest.json`) MUST be in **Dutch (Nederlands)**. Code identifiers, JSON keys, and technical documentation may remain in English.
 - **Never alter `Base` for additions:** All flooring, appliances, and furniture belong in `scenes/*.json` and `shopping_list.json`.
 - **GitHub Pages subpath compatibility:** Always use relative paths (`./dimensions.json`, `./scenes/...`, `./app/...`) so the app works under `/De-Putte-91-Veldhoven/`.
 - **Keep shopping data synced:** Every `shopping_item_id` in `scenes/*.json` must exist in `shopping_list.json` and be reflected in `SHOPPING_LIST.md`.

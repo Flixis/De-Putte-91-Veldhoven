@@ -189,5 +189,6 @@ Looking at Page 14 of the official floor plan (`X` = left-to-right, `Z` = top-to
 ## 10. Implemented Architecture & Agent Handoff Notes (Release 1)
 
 - **Exact 3D Coordinate Bounds:** `X: [0.000, 8.925 m]` (West → East), `Y: [0.000, 2.640 m]` (Floor → Ceiling), `Z: [0.000, 7.950 m]` (North → South).
+- **Dutch UI Language Rule:** All user-facing text in the web app (`index.html`, `app/ui.js`, 3D labels in `app/apartment-builder.js`, version names in `scenes/manifest.json`) MUST be in **Dutch (Nederlands)**. Code identifiers, JSON keys, and technical docs may remain in English.
 - **Controller API (`app/main.js` → `app/ui.js`):** `getState()`, `setMode(mode)`, `toggleMode()`, `setCameraMode(mode)`, `setCutaway(bool)`, `setHideCeiling(bool)`, `jumpToRoom(roomId)`, `setLayerVisible(layerName, bool)`, `focusItem(id)`, `clearSelection()`, and `on('statechange' | 'itemselect', handler)`.
 - **URL Camera Presets:** `?mode=base|new`, `?preset=kitchen|dollhouse|plan`, `?ui=0` (hides HUD for clean 3D inspection).

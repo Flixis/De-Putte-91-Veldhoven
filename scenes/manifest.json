@@ -1,8 +1,8 @@
 {
   "default_version": "plan-v1",
   "versions": [
-    { "id": "base", "name": "Base (As-Delivered)", "file": null, "is_base": true },
-    { "id": "plan-v1", "name": "My Plan v1", "file": "./scenes/plan-v1.json" },
-    { "id": "sample-demo", "name": "Sample Demo", "file": "./scenes/new-starter.json", "is_sample": true }
+    { "id": "base", "name": "Basis (Opgeleverd)", "file": null, "is_base": true },
+    { "id": "plan-v1", "name": "Mijn Plan v1", "file": "./scenes/plan-v1.json" },
+    { "id": "sample-demo", "name": "Voorbeeld Demo", "file": "./scenes/new-starter.json", "is_sample": true }
   ]
 }

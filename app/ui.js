@@ -4,22 +4,22 @@
  */
 
 const LAYER_LABELS = {
-  flooring: 'Flooring',
-  kitchen_appliances: 'Kitchen Appliances',
-  furniture: 'Furniture',
+  flooring: 'Vloer',
+  kitchen_appliances: 'Keukenapparatuur',
+  furniture: 'Meubels',
 };
 
 const CAMERA_MODES = [
-  { id: 'dollhouse', label: '3D Dollhouse' },
-  { id: 'plan', label: '2D Plan' },
-  { id: 'walkthrough', label: 'Walkthrough' },
+  { id: 'dollhouse', label: '3D Overzicht' },
+  { id: 'plan', label: '2D Plattegrond' },
+  { id: 'walkthrough', label: 'Rondlopen' },
 ];
 
 const FIT_LABELS = {
-  fits: 'Fits',
-  tight: 'Tight',
-  estimate: 'Estimate',
-  does_not_fit: 'Does Not Fit',
+  fits: 'Past',
+  tight: 'Krap',
+  estimate: 'Schatting',
+  does_not_fit: 'Past niet',
 };
 
 function escapeHtml(value) {
@@ -95,15 +95,15 @@ export function initUI(controller) {
   let currentSelection = null;
 
   root.innerHTML = `
-    <header class="hud-panel hud-topbar" aria-label="Primary Controls">
+    <header class="hud-panel hud-topbar" aria-label="Hoofdbediening">
       <div class="hud-brand">
         <h1 class="hud-title">De Putte 91 — Type G1</h1>
-        <span class="hud-live-pill is-hidden" data-el="live-pill" title="Auto-reloads when files change on localhost">● Live</span>
-        <div class="hud-segmented" role="group" aria-label="Plan Versions" data-el="version-list"></div>
+        <span class="hud-live-pill is-hidden" data-el="live-pill" title="Automatisch bijwerken bij wijzigingen op localhost">● Live</span>
+        <div class="hud-segmented" role="group" aria-label="Ontwerpversies" data-el="version-list"></div>
       </div>
 
       <div class="hud-controls-group">
-        <div class="hud-segmented" role="group" aria-label="Camera Mode">
+        <div class="hud-segmented" role="group" aria-label="Cameramodus">
           ${CAMERA_MODES.map(
             (m) =>
               `<button type="button" class="hud-btn" data-camera="${m.id}">${m.label}</button>`
@@ -111,47 +111,47 @@ export function initUI(controller) {
         </div>
 
         <button type="button" class="hud-btn hud-btn-outline" data-toggle="cutaway" aria-pressed="false">
-          Cutaway Walls
+          Muren verlagen
         </button>
         <button type="button" class="hud-btn hud-btn-outline" data-toggle="hideCeiling" aria-pressed="false">
-          Hide Ceiling
+          Plafond verbergen
         </button>
         <button type="button" class="hud-btn hud-btn-outline" data-toggle="showDimensions" aria-pressed="false">
-          Dimensions
+          Afmetingen
         </button>
 
         <button type="button" class="hud-btn hud-btn-outline" data-action="toggle-drawer" aria-expanded="false">
-          Shopping &amp; Budget <span class="hud-budget-pill" data-el="topbar-total">€ 0</span>
+          Boodschappen &amp; Budget <span class="hud-budget-pill" data-el="topbar-total">€ 0</span>
         </button>
       </div>
     </header>
 
-    <aside class="hud-left-rail" aria-label="Rooms and Layers">
+    <aside class="hud-left-rail" aria-label="Ruimtes en lagen">
       <section class="hud-panel hud-section">
-        <h2 class="hud-section-title">Rooms</h2>
+        <h2 class="hud-section-title">Ruimtes</h2>
         <div class="hud-room-list" data-el="room-list"></div>
       </section>
 
       <section class="hud-panel hud-section hud-layers-panel" data-el="layers-panel">
-        <h2 class="hud-section-title">View New Layers</h2>
-        <p class="hud-section-hint">Toggle layers to compare layout &amp; budget</p>
+        <h2 class="hud-section-title">Lagen</h2>
+        <p class="hud-section-hint">Schakel lagen aan/uit om indeling en budget te vergelijken</p>
         <div class="hud-layer-list" data-el="layer-list"></div>
       </section>
     </aside>
 
-    <aside class="hud-panel hud-drawer is-collapsed" data-el="drawer" aria-label="Shopping List and Budget">
+    <aside class="hud-panel hud-drawer is-collapsed" data-el="drawer" aria-label="Boodschappenlijst en budget">
       <div class="hud-drawer-header">
-        <h2 class="hud-drawer-title" data-el="drawer-title">Shopping &amp; Budget</h2>
-        <button type="button" class="hud-close-btn" data-action="close-drawer" aria-label="Close Shopping Drawer">&times;</button>
+        <h2 class="hud-drawer-title" data-el="drawer-title">Boodschappen &amp; Budget</h2>
+        <button type="button" class="hud-close-btn" data-action="close-drawer" aria-label="Sluit boodschappenlijst">&times;</button>
       </div>
       <div class="hud-drawer-body" data-el="shopping-list"></div>
       <div class="hud-drawer-footer">
-        <span>Active Total</span>
+        <span>Actief totaal</span>
         <span data-el="drawer-total">€ 0</span>
       </div>
     </aside>
 
-    <section class="hud-panel hud-inspector is-hidden" data-el="inspector" aria-live="polite" aria-label="Product Inspector">
+    <section class="hud-panel hud-inspector is-hidden" data-el="inspector" aria-live="polite" aria-label="Productdetails">
     </section>
   `;
 
@@ -183,7 +183,7 @@ export function initUI(controller) {
 
   function renderRooms(rooms) {
     if (!Array.isArray(rooms) || rooms.length === 0) {
-      el.roomList.innerHTML = '<span class="hud-text-muted">No rooms</span>';
+      el.roomList.innerHTML = '<span class="hud-text-muted">Geen ruimtes</span>';
       return;
     }
     el.roomList.innerHTML = rooms
@@ -223,8 +223,8 @@ export function initUI(controller) {
     const activeVer = (state.versions || []).find((v) => v.id === state.activeVersionId);
     if (el.drawerTitle) {
       el.drawerTitle.textContent = activeVer
-        ? `Shopping & Budget — ${activeVer.name}`
-        : 'Shopping & Budget';
+        ? `Boodschappen & Budget — ${activeVer.name}`
+        : 'Boodschappen & Budget';
     }
 
     const activeItems = getActiveShoppingItems(state);
@@ -234,13 +234,13 @@ export function initUI(controller) {
 
     if (state.activeVersionId === 'base') {
       el.shoppingList.innerHTML =
-        '<p class="hud-inspector-notes">Viewing Base (As-Delivered). Switch to a plan version to view its shopping list &amp; budget.</p>';
+        '<p class="hud-inspector-notes">Je bekijkt Basis (Opgeleverd). Kies een ontwerpversie om de boodschappenlijst en het budget te zien.</p>';
       return;
     }
 
     if (activeItems.length === 0) {
       el.shoppingList.innerHTML =
-        '<p class="hud-inspector-notes">No items in this version yet. Share a product link to add items here.</p>';
+        '<p class="hud-inspector-notes">Nog geen producten in deze versie. Deel een productlink om items toe te voegen.</p>';
       return;
     }
 
@@ -287,33 +287,33 @@ export function initUI(controller) {
     el.inspector.innerHTML = `
       <div class="hud-inspector-header">
         <div>
-          <h3 class="hud-inspector-title">${escapeHtml(item.name || item.label || 'Selected Item')}</h3>
+          <h3 class="hud-inspector-title">${escapeHtml(item.name || item.label || 'Geselecteerd item')}</h3>
           ${item.brand ? `<div class="hud-inspector-brand">${escapeHtml(item.brand)}</div>` : ''}
         </div>
-        <button type="button" class="hud-close-btn" data-action="close-inspector" aria-label="Close Inspector">&times;</button>
+        <button type="button" class="hud-close-btn" data-action="close-inspector" aria-label="Sluit productdetails">&times;</button>
       </div>
 
       <div class="hud-inspector-grid">
         <div class="hud-inspector-kv">
-          <span class="hud-inspector-k">Dimensions (W × D × H)</span>
+          <span class="hud-inspector-k">Afmetingen (B × D × H)</span>
           <span class="hud-inspector-v">${escapeHtml(dims)}</span>
         </div>
         <div class="hud-inspector-kv">
-          <span class="hud-inspector-k">Price</span>
+          <span class="hud-inspector-k">Prijs</span>
           <span class="hud-inspector-v">${escapeHtml(price)}</span>
         </div>
       </div>
 
       <div class="hud-inspector-badges">
         <span class="hud-pill hud-pill--${escapeHtml(fitStatus)}">${escapeHtml(fitLabel)}</span>
-        ${item.is_sample ? '<span class="hud-pill hud-pill--sample">Sample</span>' : ''}
+        ${item.is_sample ? '<span class="hud-pill hud-pill--sample">Voorbeeld</span>' : ''}
       </div>
 
       ${item.fit_notes ? `<p class="hud-inspector-notes">${escapeHtml(item.fit_notes)}</p>` : ''}
 
       ${
         storeUrl
-          ? `<a class="hud-store-link" href="${escapeHtml(storeUrl)}" target="_blank" rel="noopener">View in Store</a>`
+          ? `<a class="hud-store-link" href="${escapeHtml(storeUrl)}" target="_blank" rel="noopener">Bekijk in winkel</a>`
           : ''
       }
     `;

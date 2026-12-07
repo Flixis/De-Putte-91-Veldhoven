@@ -50,8 +50,8 @@ async function init() {
     fetchJSON('./scenes/manifest.json', {
       default_version: 'plan-v1',
       versions: [
-        { id: 'base', name: 'Base (As-Delivered)', file: null, is_base: true },
-        { id: 'plan-v1', name: 'My Plan v1', file: './scenes/plan-v1.json' },
+        { id: 'base', name: 'Basis (Opgeleverd)', file: null, is_base: true },
+        { id: 'plan-v1', name: 'Mijn Plan v1', file: './scenes/plan-v1.json' },
       ],
     }),
     fetchJSON('./shopping_list.json', { items: [] }),
