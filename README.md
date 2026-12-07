@@ -3,7 +3,7 @@
 1:1 millimeter-accurate **3D Home Builder & Shopping Planner** for **De Putte 91, Veldhoven** (Complex *Land van Djept*, Building *Blok 3 – Rana*, 2nd floor, **Type G1**, ~68.3 m²).
 
 - **Live App (GitHub Pages):** `https://flixis.github.io/De-Putte-91-Veldhoven/`
-- **Local Preview:** Run `python -m http.server 8080` from repo root and open `http://localhost:8080/`
+- **Local Preview (Recommended with Auto-Save):** Run `python dev_server.py` from repo root and open `http://localhost:8080/` (or `python -m http.server 8080` for read-only preview).
 
 ---
 
@@ -53,6 +53,10 @@
   - `?preset=kitchen&mode=base&ui=0` (straight-on kitchen close-up, HUD hidden)
   - `?preset=dollhouse&mode=new` (3D dollhouse in `View New`)
   - `?preset=plan` (2D top-down plan)
+- **Interactive Spatial Tools & Hotkeys:**
+  - `G` — Toggle `Raster & Kompas` (0.5 m / 1 m `A–I` / `1–8` grid + N/O/Z/W compass)
+  - `P` or `Shift + Click` — `Prik punt` (drop numbered pin `P1`, `P2`, ... and copy room + grid + wall distances to clipboard)
+  - `M` — `Verplaatsen` (drag furniture/appliances on the floor; `R` rotates 90°, Arrow keys nudge 5 cm / `Shift+Arrow` 1 cm)
 - **Live Browser Inspection:** Enable Chrome remote debugging at `chrome://inspect/#remote-debugging` so browser agents can inspect `http://localhost:8080/` interactively.
 - **Quick Validation Commands:**
   ```powershell

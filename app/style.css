@@ -559,3 +559,143 @@
   color: #64748b;
   line-height: 1.35;
 }
+
+/* Spatial Interaction Tools: Compass, Pins, Transform Bar, Toast */
+.hud-btn-sm {
+  padding: 4px 8px;
+  font-size: 11px;
+}
+
+.hud-compass {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  z-index: 15;
+}
+
+.hud-compass-dial {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 1px solid var(--hud-border-strong);
+  transition: transform 0.06s linear;
+}
+
+.hud-compass-dial span {
+  position: absolute;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--hud-text-muted);
+}
+
+.hud-compass-n {
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--hud-accent) !important;
+}
+
+.hud-compass-z {
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.hud-compass-o {
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.hud-compass-w {
+  left: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.hud-pin-bar {
+  position: fixed;
+  top: 68px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  max-width: min(720px, calc(100vw - 24px));
+  z-index: 25;
+}
+
+.hud-pin-bar.is-hidden {
+  display: none;
+}
+
+.hud-pin-summary {
+  font-size: 11.5px;
+  color: var(--hud-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hud-pin-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.hud-toast {
+  position: fixed;
+  top: 68px;
+  right: 14px;
+  background: rgba(15, 23, 42, 0.94);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: var(--hud-accent-text);
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: var(--shadow-hud);
+  z-index: 40;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.hud-toast.is-hidden {
+  display: none;
+}
+
+.hud-transform-bar {
+  border-top: 1px solid var(--hud-border);
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hud-transform-coords {
+  font-size: 11.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--hud-accent-text);
+}
+
+.hud-transform-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.hud-transform-hint {
+  margin: 0;
+  font-size: 11px;
+  color: var(--hud-text-muted);
+}

@@ -119,6 +119,18 @@ export function initUI(controller) {
         <button type="button" class="hud-btn hud-btn-outline" data-toggle="showDimensions" aria-pressed="false">
           Afmetingen
         </button>
+        <button type="button" class="hud-btn hud-btn-outline" data-toggle="showGrid" aria-pressed="true" title="Toon/verberg vloerraster (A-I, 1-8) en kompas">
+          Raster &amp; Kompas <kbd class="hud-kbd">G</kbd>
+        </button>
+        <button type="button" class="hud-btn hud-btn-outline" data-toggle="pinMode" aria-pressed="false" title="Klik of Shift+Klik op de vloer om een locatie te kopiëren">
+          Prik punt <kbd class="hud-kbd">P</kbd>
+        </button>
+        <button type="button" class="hud-btn hud-btn-outline" data-toggle="moveMode" aria-pressed="false" title="Sleep meubels over de vloer of druk op R om te draaien">
+          Verplaatsen <kbd class="hud-kbd">M</kbd>
+        </button>
+        <button type="button" class="hud-btn hud-btn-outline is-hidden" data-action="save-scene">
+          Opslaan
+        </button>
 
         <button type="button" class="hud-btn hud-btn-outline" data-action="toggle-drawer" aria-expanded="false">
           Boodschappen &amp; Budget <span class="hud-budget-pill" data-el="topbar-total">€ 0</span>
@@ -153,6 +165,18 @@ export function initUI(controller) {
 
     <section class="hud-panel hud-inspector is-hidden" data-el="inspector" aria-live="polite" aria-label="Productdetails">
     </section>
+
+    <div class="hud-panel hud-pin-bar is-hidden" data-el="pin-bar" aria-label="Geprikte punten"></div>
+    <div class="hud-toast is-hidden" data-el="toast" role="status" aria-live="polite"></div>
+
+    <div class="hud-panel hud-compass" aria-label="Kompas" title="Noord = Balkonzijde">
+      <div class="hud-compass-dial" data-el="compass-dial">
+        <span class="hud-compass-n">N</span>
+        <span class="hud-compass-o">O</span>
+        <span class="hud-compass-z">Z</span>
+        <span class="hud-compass-w">W</span>
+      </div>
+    </div>
   `;
 
   const el = {
@@ -162,6 +186,13 @@ export function initUI(controller) {
     cutawayBtn: root.querySelector('[data-toggle="cutaway"]'),
     ceilingBtn: root.querySelector('[data-toggle="hideCeiling"]'),
     dimsBtn: root.querySelector('[data-toggle="showDimensions"]'),
+    gridBtn: root.querySelector('[data-toggle="showGrid"]'),
+    pinBtn: root.querySelector('[data-toggle="pinMode"]'),
+    moveBtn: root.querySelector('[data-toggle="moveMode"]'),
+    saveBtn: root.querySelector('[data-action="save-scene"]'),
+    pinBar: root.querySelector('[data-el="pin-bar"]'),
+    toast: root.querySelector('[data-el="toast"]'),
+    compassDial: root.querySelector('[data-el="compass-dial"]'),
     drawerToggleBtn: root.querySelector('[data-action="toggle-drawer"]'),
     drawerCloseBtn: root.querySelector('[data-action="close-drawer"]'),
     drawerTitle: root.querySelector('[data-el="drawer-title"]'),
@@ -312,6 +343,26 @@ export function initUI(controller) {
       ${item.fit_notes ? `<p class="hud-inspector-notes">${escapeHtml(item.fit_notes)}</p>` : ''}
 
       ${
+        payload.sceneItem && payload.sceneItem.id && payload.sceneItem.id !== 'flooring'
+          ? `
+        <div class="hud-transform-bar">
+          <div class="hud-transform-coords">
+            <span>x: ${(payload.sceneItem.position_m?.x ?? 0).toFixed(2)} m · z: ${(payload.sceneItem.position_m?.z ?? 0).toFixed(2)} m · ${Math.round(payload.sceneItem.rotation_deg || 0)}°</span>
+          </div>
+          <div class="hud-transform-actions">
+            <button type="button" class="hud-btn hud-btn-outline hud-btn-sm" data-rotate="-90" title="Draai 90° linksom">↺ 90°</button>
+            <button type="button" class="hud-btn hud-btn-outline hud-btn-sm" data-rotate="90" title="Draai 90° rechtsom">↻ 90°</button>
+            <button type="button" class="hud-btn hud-btn-outline hud-btn-sm" data-rotate="-15" title="Draai 15° linksom">↺ 15°</button>
+            <button type="button" class="hud-btn hud-btn-outline hud-btn-sm" data-rotate="15" title="Draai 15° rechtsom">↻ 15°</button>
+            <button type="button" class="hud-btn hud-btn-outline hud-btn-sm" data-action="copy-pos">Kopieer positie</button>
+          </div>
+          <p class="hud-transform-hint">Sleep meubel · R = 90° draaien · Pijltjes = 5 cm (Shift = 1 cm)</p>
+        </div>
+      `
+          : ''
+      }
+
+      ${
         storeUrl
           ? `<a class="hud-store-link" href="${escapeHtml(storeUrl)}" target="_blank" rel="noopener">Bekijk in winkel</a>`
           : ''
@@ -351,6 +402,50 @@ export function initUI(controller) {
       el.dimsBtn.setAttribute('aria-pressed', String(Boolean(state.showDimensions)));
     }
 
+    if (el.gridBtn) {
+      el.gridBtn.classList.toggle('is-active', Boolean(state.showGrid));
+      el.gridBtn.setAttribute('aria-pressed', String(Boolean(state.showGrid)));
+    }
+    if (el.pinBtn) {
+      el.pinBtn.classList.toggle('is-active', Boolean(state.pinMode));
+      el.pinBtn.setAttribute('aria-pressed', String(Boolean(state.pinMode)));
+    }
+    if (el.moveBtn) {
+      el.moveBtn.classList.toggle('is-active', Boolean(state.moveMode));
+      el.moveBtn.setAttribute('aria-pressed', String(Boolean(state.moveMode)));
+    }
+    if (el.saveBtn) {
+      const showSave = state.activeVersionId !== 'base' && (state.hasUnsavedChanges || state.moveMode || state.saveStatus === 'saved');
+      el.saveBtn.classList.toggle('is-hidden', !showSave);
+      if (state.canSave) {
+        el.saveBtn.textContent =
+          state.saveStatus === 'saving'
+            ? 'Opslaan…'
+            : state.saveStatus === 'saved' && !state.hasUnsavedChanges
+            ? 'Opgeslagen ✓'
+            : 'Opslaan';
+      } else {
+        el.saveBtn.textContent = 'Kopieer JSON';
+      }
+    }
+
+    if (el.pinBar) {
+      const pins = state.pins || [];
+      el.pinBar.classList.toggle('is-hidden', pins.length === 0);
+      if (pins.length > 0) {
+        const latest = pins[pins.length - 1];
+        el.pinBar.innerHTML = `
+          <span class="hud-pin-summary"><strong>${pins.length}×</strong> ${escapeHtml(latest.text)}</span>
+          <div class="hud-pin-actions">
+            <button type="button" class="hud-btn hud-btn-outline hud-btn-sm" data-action="copy-pins">Kopieer alle</button>
+            <button type="button" class="hud-btn hud-btn-outline hud-btn-sm" data-action="clear-pins">Wis punten</button>
+          </div>
+        `;
+      } else {
+        el.pinBar.innerHTML = '';
+      }
+    }
+
     renderRooms(state.rooms);
     renderLayers(state);
     renderShopping(state);
@@ -383,6 +478,37 @@ export function initUI(controller) {
     });
   }
 
+  if (el.gridBtn) {
+    el.gridBtn.addEventListener('click', () => {
+      controller.setShowGrid(!controller.getState().showGrid);
+    });
+  }
+  if (el.pinBtn) {
+    el.pinBtn.addEventListener('click', () => {
+      controller.setPinMode(!controller.getState().pinMode);
+    });
+  }
+  if (el.moveBtn) {
+    el.moveBtn.addEventListener('click', () => {
+      controller.setMoveMode(!controller.getState().moveMode);
+    });
+  }
+  if (el.saveBtn) {
+    el.saveBtn.addEventListener('click', () => {
+      if (controller.getState().canSave) {
+        controller.saveActiveScene();
+      } else {
+        controller.copyActiveSceneJson();
+      }
+    });
+  }
+  if (el.pinBar) {
+    el.pinBar.addEventListener('click', (e) => {
+      if (e.target.closest('[data-action="copy-pins"]')) controller.copyAllPins();
+      if (e.target.closest('[data-action="clear-pins"]')) controller.clearPins();
+    });
+  }
+
   el.drawerToggleBtn.addEventListener('click', () => setDrawerOpen(!drawerOpen));
   el.drawerCloseBtn.addEventListener('click', () => setDrawerOpen(false));
 
@@ -404,6 +530,32 @@ export function initUI(controller) {
   el.inspector.addEventListener('click', (e) => {
     if (e.target.closest('[data-action="close-inspector"]')) {
       controller.clearSelection();
+      return;
+    }
+    const rotBtn = e.target.closest('[data-rotate]');
+    if (rotBtn) {
+      controller.rotateSelectedItem(Number(rotBtn.dataset.rotate));
+      return;
+    }
+    if (e.target.closest('[data-action="copy-pos"]')) {
+      controller.copySelectedPosition();
+    }
+  });
+
+  let toastTimer = null;
+  controller.on('toast', ({ message }) => {
+    if (!el.toast) return;
+    el.toast.textContent = message;
+    el.toast.classList.remove('is-hidden');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      el.toast.classList.add('is-hidden');
+    }, 3200);
+  });
+
+  controller.on('compass', (deg) => {
+    if (el.compassDial) {
+      el.compassDial.style.transform = `rotate(${deg.toFixed(1)}deg)`;
     }
   });
 

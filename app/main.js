@@ -3,6 +3,12 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { buildApartment } from './apartment-builder.js';
 import { buildAdditions } from './additions-builder.js';
 import { initUI } from './ui.js';
+import {
+  buildGridAndCompassOverlay,
+  createPinManager,
+  findRoomAndWallDistances,
+  formatPinText,
+} from './interaction-tools.js';
 
 const ROOMS = [
   { id: '01 woonkamer', label: '01 woonkamer', center: [7.20, 1.20, 3.60], cam: [6.00, 2.20, 1.20] },
@@ -131,6 +137,10 @@ async function init() {
   let additions = buildAdditions(versionScenes[defaultVerId], shoppingData, baseData);
   scene.add(additions.group);
 
+  const gridOverlay = buildGridAndCompassOverlay();
+  scene.add(gridOverlay.group);
+  const pinManager = createPinManager(scene);
+
   const isLocalhost = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
 
   // State
@@ -143,6 +153,13 @@ async function init() {
     cutaway: false,
     hideCeiling: true,
     showDimensions: false,
+    showGrid: true,
+    pinMode: false,
+    moveMode: false,
+    pins: [],
+    canSave: false,
+    hasUnsavedChanges: false,
+    saveStatus: null,
     layers: deriveLayers(versionScenes[defaultVerId]),
     rooms: ROOMS,
     activeSceneData: versionScenes[defaultVerId] || null,
@@ -154,10 +171,41 @@ async function init() {
 
   apartment.ceilingGroup.visible = !state.hideCeiling;
   additions.group.visible = state.activeVersionId !== 'base';
+  gridOverlay.setVisible(state.showGrid);
 
-  const listeners = { statechange: [], itemselect: [] };
+  const listeners = { statechange: [], itemselect: [], toast: [], compass: [] };
   function emit(event, payload) {
     (listeners[event] || []).forEach((fn) => fn(payload));
+  }
+
+  function showToast(message) {
+    emit('toast', { message });
+  }
+
+  function copyToClipboard(text, toastMsg) {
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(text).then(
+        () => showToast(toastMsg || 'Gekopieerd naar klembord'),
+        () => showToast('Kopiëren mislukt')
+      );
+    } else {
+      showToast(toastMsg || 'Gekopieerd');
+    }
+  }
+
+  function getSelectedSceneItem() {
+    if (!state.selectedItemId || !state.activeSceneData?.items) return null;
+    return state.activeSceneData.items.find((it) => it.id === state.selectedItemId) || null;
+  }
+
+  let suppressReloadUntil = 0;
+  let saveTimer = null;
+  function scheduleAutoSave() {
+    if (!state.canSave) return;
+    if (saveTimer) clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      controller.saveActiveScene();
+    }, 350);
   }
 
   function rebuildActiveAdditions() {
@@ -272,6 +320,103 @@ async function init() {
       }
       emit('statechange', controller.getState());
     },
+    setShowGrid(bool) {
+      state.showGrid = Boolean(bool);
+      gridOverlay.setVisible(state.showGrid);
+      emit('statechange', controller.getState());
+    },
+    setPinMode(bool) {
+      state.pinMode = Boolean(bool);
+      if (state.pinMode) state.moveMode = false;
+      renderer.domElement.style.cursor = state.pinMode ? 'crosshair' : '';
+      emit('statechange', controller.getState());
+    },
+    setMoveMode(bool) {
+      state.moveMode = Boolean(bool);
+      if (state.moveMode) state.pinMode = false;
+      renderer.domElement.style.cursor = state.moveMode ? 'grab' : '';
+      emit('statechange', controller.getState());
+    },
+    clearPins() {
+      pinManager.clearPins();
+      state.pins = [];
+      emit('statechange', controller.getState());
+    },
+    copyAllPins() {
+      if (state.pins.length === 0) return;
+      const text = state.pins.map((p) => p.text).join('\n');
+      copyToClipboard(text, `${state.pins.length} punt(en) gekopieerd`);
+    },
+    rotateSelectedItem(deltaDeg) {
+      if (state.activeVersionId === 'base') return;
+      const item = getSelectedSceneItem();
+      const obj = additions.itemMeshes.get(state.selectedItemId);
+      if (!item || !obj) return;
+      const nextDeg = (((item.rotation_deg || 0) + deltaDeg) % 360 + 360) % 360;
+      item.rotation_deg = Math.round(nextDeg * 10) / 10;
+      obj.rotation.y = (item.rotation_deg * Math.PI) / 180;
+      state.hasUnsavedChanges = true;
+      state.saveStatus = null;
+      controller.focusItem(item.id);
+      scheduleAutoSave();
+    },
+    nudgeSelectedItem(dx, dz) {
+      if (state.activeVersionId === 'base') return;
+      const item = getSelectedSceneItem();
+      const obj = additions.itemMeshes.get(state.selectedItemId);
+      if (!item || !obj) return;
+      const pos = item.position_m || { x: 0, y: 0, z: 0 };
+      const nx = Math.round(((pos.x || 0) + dx) * 100) / 100;
+      const nz = Math.round(((pos.z || 0) + dz) * 100) / 100;
+      item.position_m = { x: nx, y: pos.y || 0, z: nz };
+      obj.position.set(nx, pos.y || 0, nz);
+      state.hasUnsavedChanges = true;
+      state.saveStatus = null;
+      controller.focusItem(item.id);
+      scheduleAutoSave();
+    },
+    copySelectedPosition() {
+      const item = getSelectedSceneItem();
+      if (!item) return;
+      const pos = item.position_m || { x: 0, y: 0, z: 0 };
+      const info = findRoomAndWallDistances(pos.x || 0, pos.z || 0, baseData);
+      const text = formatPinText({
+        label: item.id,
+        x: pos.x || 0,
+        z: pos.z || 0,
+        room: info.room,
+        cell: info.cell,
+        walls: info.walls,
+      }) + ` | rotatie: ${item.rotation_deg || 0}°`;
+      copyToClipboard(text, `Positie van ${item.id} gekopieerd`);
+    },
+    copyActiveSceneJson() {
+      if (state.activeVersionId === 'base' || !state.activeSceneData) return;
+      copyToClipboard(JSON.stringify(state.activeSceneData, null, 2), 'Scene JSON gekopieerd');
+    },
+    async saveActiveScene() {
+      if (state.activeVersionId === 'base' || !state.activeSceneData) return;
+      const ver = state.versions.find((v) => v.id === state.activeVersionId);
+      if (!ver?.file) return;
+      state.saveStatus = 'saving';
+      emit('statechange', controller.getState());
+      try {
+        suppressReloadUntil = Date.now() + 3500;
+        const res = await fetch('./api/save-scene', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ file: ver.file, data: state.activeSceneData }),
+        });
+        if (!res.ok) throw new Error('Save failed');
+        state.hasUnsavedChanges = false;
+        state.saveStatus = 'saved';
+        showToast(`Opgeslagen in ${ver.file}`);
+      } catch {
+        state.saveStatus = 'error';
+        showToast('Opslaan mislukt — gebruik Kopieer JSON');
+      }
+      emit('statechange', controller.getState());
+    },
     jumpToRoom(roomId) {
       const room = ROOMS.find((r) => r.id === roomId);
       if (!room) return;
@@ -331,38 +476,159 @@ async function init() {
   // Keyboard & Pointer Events
   window.addEventListener('keydown', (e) => {
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-    if (e.key === 'b' || e.key === 'B') {
+    const key = e.key.toLowerCase();
+    if (key === 'b') {
       controller.toggleMode();
+    } else if (key === 'g') {
+      controller.setShowGrid(!state.showGrid);
+    } else if (key === 'p') {
+      controller.setPinMode(!state.pinMode);
+    } else if (key === 'm') {
+      controller.setMoveMode(!state.moveMode);
+    } else if (key === 'r' && state.selectedItemId && state.activeVersionId !== 'base') {
+      controller.rotateSelectedItem(e.shiftKey ? -90 : 90);
+    } else if (key === 'escape') {
+      controller.setPinMode(false);
+      controller.setMoveMode(false);
+      controller.clearSelection();
+    } else if (
+      state.selectedItemId &&
+      state.activeVersionId !== 'base' &&
+      state.cameraMode !== 'walkthrough' &&
+      ['arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(key)
+    ) {
+      e.preventDefault();
+      const step = e.shiftKey ? 0.01 : 0.05;
+      if (key === 'arrowup') controller.nudgeSelectedItem(0, -step);
+      if (key === 'arrowdown') controller.nudgeSelectedItem(0, step);
+      if (key === 'arrowleft') controller.nudgeSelectedItem(-step, 0);
+      if (key === 'arrowright') controller.nudgeSelectedItem(step, 0);
     }
-    walkKeys.add(e.key.toLowerCase());
+    walkKeys.add(key);
   });
   window.addEventListener('keyup', (e) => walkKeys.delete(e.key.toLowerCase()));
 
   let pointerDownPos = { x: 0, y: 0 };
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
+  const floorPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+  const floorHit = new THREE.Vector3();
 
-  renderer.domElement.addEventListener('pointerdown', (e) => {
-    pointerDownPos = { x: e.clientX, y: e.clientY };
-    if (state.cameraMode === 'walkthrough') isWalkDragging = true;
-  });
+  let dragState = null;
+
+  function updatePointer(e) {
+    pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+    pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+    raycaster.setFromCamera(pointer, activeCam);
+  }
+
+  function isDraggableHit(hit) {
+    const id = hit?.object?.userData?.sceneItemId;
+    return Boolean(id && id !== 'flooring' && state.activeVersionId !== 'base' && state.cameraMode !== 'walkthrough');
+  }
+
+  renderer.domElement.addEventListener(
+    'pointerdown',
+    (e) => {
+      pointerDownPos = { x: e.clientX, y: e.clientY };
+      if (state.cameraMode === 'walkthrough') {
+        isWalkDragging = true;
+        return;
+      }
+
+      if (!state.pinMode && !e.shiftKey && state.activeVersionId !== 'base') {
+        updatePointer(e);
+        const hits = raycaster.intersectObjects(additions.group.children, true);
+        if (hits.length > 0 && isDraggableHit(hits[0])) {
+          const hitId = hits[0].object.userData.sceneItemId;
+          if (state.moveMode || hitId === state.selectedItemId) {
+            const obj = additions.itemMeshes.get(hitId);
+            const sceneItem = state.activeSceneData?.items?.find((it) => it.id === hitId);
+            if (obj && sceneItem && raycaster.ray.intersectPlane(floorPlane, floorHit)) {
+              dragState = {
+                id: hitId,
+                obj,
+                sceneItem,
+                offsetX: obj.position.x - floorHit.x,
+                offsetZ: obj.position.z - floorHit.z,
+                moved: false,
+              };
+              controls.enabled = false;
+              renderer.domElement.style.cursor = 'grabbing';
+              e.stopPropagation();
+            }
+          }
+        }
+      }
+    },
+    { capture: true }
+  );
 
   renderer.domElement.addEventListener('pointermove', (e) => {
     if (state.cameraMode === 'walkthrough' && isWalkDragging) {
       walkYaw -= e.movementX * 0.003;
       walkPitch = Math.max(-1.2, Math.min(1.2, walkPitch - e.movementY * 0.003));
       perspCam.rotation.set(walkPitch, walkYaw, 0);
+      return;
+    }
+
+    if (dragState) {
+      updatePointer(e);
+      if (raycaster.ray.intersectPlane(floorPlane, floorHit)) {
+        const snap = e.altKey ? 0.01 : 0.05;
+        const nx = Math.round((floorHit.x + dragState.offsetX) / snap) * snap;
+        const nz = Math.round((floorHit.z + dragState.offsetZ) / snap) * snap;
+        const rx = Math.round(nx * 100) / 100;
+        const rz = Math.round(nz * 100) / 100;
+        const y = dragState.sceneItem.position_m?.y || 0;
+        dragState.obj.position.set(rx, y, rz);
+        dragState.sceneItem.position_m = { x: rx, y, z: rz };
+        dragState.moved = true;
+        if (state.selectedItemId !== dragState.id) {
+          controller.focusItem(dragState.id);
+        } else {
+          emit('itemselect', {
+            sceneItem: dragState.sceneItem,
+            shoppingItem: (shoppingData?.items || []).find((s) => s.id === dragState.sceneItem.shopping_item_id) || null,
+          });
+        }
+      }
     }
   });
 
   renderer.domElement.addEventListener('pointerup', (e) => {
     isWalkDragging = false;
-    const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
-    if (dist > 5 || state.activeVersionId === 'base') return;
+    if (dragState) {
+      const finished = dragState;
+      dragState = null;
+      controls.enabled = true;
+      renderer.domElement.style.cursor = state.moveMode ? 'grab' : '';
+      if (finished.moved) {
+        state.hasUnsavedChanges = true;
+        state.saveStatus = null;
+        controller.focusItem(finished.id);
+        scheduleAutoSave();
+      }
+      return;
+    }
 
-    pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
-    pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
-    raycaster.setFromCamera(pointer, activeCam);
+    const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+    if (dist > 5) return;
+
+    updatePointer(e);
+
+    // Pin placement: Shift+Click anytime, or normal click in pinMode
+    if (state.pinMode || e.shiftKey) {
+      if (raycaster.ray.intersectPlane(floorPlane, floorHit)) {
+        const pin = pinManager.addPin(floorHit.x, floorHit.z, baseData);
+        state.pins = pinManager.getPins();
+        copyToClipboard(pin.text, `Gekopieerd: ${pin.label} — ${pin.room} (${pin.cell})`);
+        emit('statechange', controller.getState());
+      }
+      return;
+    }
+
+    if (state.activeVersionId === 'base') return;
     const hits = raycaster.intersectObjects(additions.group.children, true);
     if (hits.length > 0 && hits[0].object.userData?.sceneItemId) {
       controller.focusItem(hits[0].object.userData.sceneItemId);
@@ -401,6 +667,15 @@ async function init() {
       controls.update();
     }
 
+    // Update HUD compass heading
+    let headingDeg = 0;
+    if (state.cameraMode !== 'plan') {
+      const dir = new THREE.Vector3();
+      activeCam.getWorldDirection(dir);
+      headingDeg = (Math.atan2(dir.x, -dir.z) * 180) / Math.PI;
+    }
+    emit('compass', -headingDeg);
+
     renderer.render(scene, activeCam);
   }
   animate();
@@ -437,14 +712,37 @@ async function init() {
   if (params.get('ui') === '0') {
     const uiRoot = document.getElementById('ui-root');
     if (uiRoot) uiRoot.style.display = 'none';
+    if (params.get('grid') !== '1') {
+      controller.setShowGrid(false);
+    }
   }
 
   if (loadingOverlay) loadingOverlay.style.display = 'none';
 
+  // Detect local auto-save server
+  if (isLocalhost) {
+    fetch('./api/health', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d?.can_save) {
+          state.canSave = true;
+          emit('statechange', controller.getState());
+        }
+      })
+      .catch(() => {});
+  }
+
   // Live Auto-Reload on localhost
   if (isLocalhost) {
     const stamps = new Map();
-    const codeFiles = ['./app/main.js', './app/apartment-builder.js', './app/additions-builder.js', './app/ui.js', './app/style.css'];
+    const codeFiles = [
+      './app/main.js',
+      './app/apartment-builder.js',
+      './app/additions-builder.js',
+      './app/interaction-tools.js',
+      './app/ui.js',
+      './app/style.css',
+    ];
     const getDataFiles = () => {
       const files = ['./scenes/manifest.json', './shopping_list.json'];
       const ver = state.versions.find((v) => v.id === state.activeVersionId);
@@ -484,6 +782,7 @@ async function init() {
       }
 
       if (dataChanged) {
+        if (Date.now() < suppressReloadUntil) return;
         const [newManifest, newShopping] = await Promise.all([
           fetchJSON('./scenes/manifest.json', manifest),
           fetchJSON('./shopping_list.json', shoppingData),
