@@ -1,0 +1,541 @@
+/* De Putte 91 — Type G1 Architectural HUD Styles */
+
+:root {
+  --hud-bg: rgba(20, 24, 30, 0.78);
+  --hud-bg-elevated: rgba(28, 33, 42, 0.88);
+  --hud-border: rgba(255, 255, 255, 0.12);
+  --hud-border-strong: rgba(255, 255, 255, 0.22);
+  --hud-text: #f3f5f8;
+  --hud-text-muted: #9aa4b2;
+  --hud-accent: #38bdf8;
+  --hud-accent-bg: rgba(56, 189, 248, 0.18);
+  --hud-accent-text: #e0f2fe;
+
+  --status-fits-bg: rgba(34, 197, 94, 0.18);
+  --status-fits-text: #86efac;
+  --status-tight-bg: rgba(245, 158, 11, 0.2);
+  --status-tight-text: #fcd34d;
+  --status-estimate-bg: rgba(148, 163, 184, 0.22);
+  --status-estimate-text: #cbd5e1;
+  --status-dnf-bg: rgba(239, 68, 68, 0.22);
+  --status-dnf-text: #fca5a5;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-hud: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+#ui-root {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  font-family: var(--font-sans);
+  color: var(--hud-text);
+  font-size: 13px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+#ui-root *,
+#ui-root *::before,
+#ui-root *::after {
+  box-sizing: border-box;
+}
+
+.hud-panel {
+  pointer-events: auto;
+  background: var(--hud-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--hud-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-hud);
+}
+
+/* Top Bar */
+.hud-topbar {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  flex-wrap: wrap;
+}
+
+.hud-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hud-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.hud-controls-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hud-segmented {
+  display: inline-flex;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--hud-border);
+  border-radius: var(--radius-md);
+  padding: 2px;
+  gap: 2px;
+}
+
+.hud-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--hud-text-muted);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
+}
+
+.hud-btn:hover {
+  color: var(--hud-text);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.hud-btn:focus-visible {
+  outline: 2px solid var(--hud-accent);
+  outline-offset: 1px;
+}
+
+.hud-btn.is-active {
+  background: var(--hud-accent-bg);
+  color: var(--hud-accent-text);
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.hud-btn-outline {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--hud-border);
+  color: var(--hud-text);
+}
+
+.hud-kbd {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--hud-text-muted);
+}
+
+.hud-budget-pill {
+  font-weight: 600;
+  color: var(--hud-accent-text);
+  background: var(--hud-accent-bg);
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+}
+
+/* Left / Bottom Room Jump & Layer Bar */
+.hud-left-rail {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 260px;
+  max-height: calc(100vh - 92px);
+}
+
+.hud-section {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hud-section-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--hud-text-muted);
+  margin: 0;
+}
+
+.hud-room-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.hud-room-btn {
+  padding: 5px 8px;
+  font-size: 11.5px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--hud-border);
+  color: var(--hud-text);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.hud-room-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--hud-border-strong);
+}
+
+.hud-layer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hud-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 12.5px;
+  color: var(--hud-text);
+  user-select: none;
+}
+
+.hud-checkbox-label input[type='checkbox'] {
+  accent-color: var(--hud-accent);
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+.hud-layers-panel.is-hidden {
+  display: none;
+}
+
+/* Right Shopping & Budget Drawer */
+.hud-drawer {
+  position: fixed;
+  top: 72px;
+  right: 12px;
+  bottom: 12px;
+  width: 340px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+
+.hud-drawer.is-collapsed {
+  transform: translateX(calc(100% + 24px));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hud-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--hud-border);
+}
+
+.hud-drawer-title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.hud-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hud-shopping-item {
+  width: 100%;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--hud-border);
+  border-radius: var(--radius-md);
+  padding: 10px;
+  color: var(--hud-text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.hud-shopping-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--hud-border-strong);
+}
+
+.hud-shopping-item.is-selected {
+  border-color: var(--hud-accent);
+  background: var(--hud-accent-bg);
+}
+
+.hud-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.hud-item-name {
+  font-weight: 600;
+  font-size: 12.5px;
+}
+
+.hud-item-price {
+  font-weight: 600;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.hud-item-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--hud-text-muted);
+}
+
+.hud-drawer-footer {
+  padding: 12px 14px;
+  border-top: 1px solid var(--hud-border);
+  background: var(--hud-bg-elevated);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 13.5px;
+}
+
+/* Status Pills */
+.hud-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.hud-pill--fits {
+  background: var(--status-fits-bg);
+  color: var(--status-fits-text);
+}
+
+.hud-pill--tight {
+  background: var(--status-tight-bg);
+  color: var(--status-tight-text);
+}
+
+.hud-pill--estimate {
+  background: var(--status-estimate-bg);
+  color: var(--status-estimate-text);
+}
+
+.hud-pill--does_not_fit {
+  background: var(--status-dnf-bg);
+  color: var(--status-dnf-text);
+}
+
+.hud-pill--sample {
+  background: rgba(168, 85, 247, 0.22);
+  color: #e9d5ff;
+}
+
+/* Floating Product Inspector Card */
+.hud-inspector {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(380px, calc(100vw - 24px));
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 30;
+}
+
+.hud-inspector.is-hidden {
+  display: none;
+}
+
+.hud-inspector-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.hud-inspector-title {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.hud-inspector-brand {
+  font-size: 12px;
+  color: var(--hud-text-muted);
+}
+
+.hud-close-btn {
+  appearance: none;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--hud-border);
+  color: var(--hud-text);
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.hud-close-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.hud-inspector-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.hud-inspector-kv {
+  background: rgba(255, 255, 255, 0.04);
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+}
+
+.hud-inspector-k {
+  display: block;
+  font-size: 10.5px;
+  color: var(--hud-text-muted);
+}
+
+.hud-inspector-v {
+  font-weight: 600;
+}
+
+.hud-inspector-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.hud-inspector-notes {
+  margin: 0;
+  font-size: 12px;
+  color: var(--hud-text-muted);
+}
+
+.hud-store-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--hud-accent-bg);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: var(--hud-accent-text);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 12.5px;
+}
+
+.hud-store-link:hover {
+  background: rgba(56, 189, 248, 0.28);
+}
+
+/* Mobile Responsive Layout */
+@media (max-width: 768px) {
+  .hud-topbar {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .hud-controls-group {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 2px;
+  }
+
+  .hud-left-rail {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    max-width: none;
+    max-height: 34vh;
+  }
+
+  .hud-room-list {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+
+  .hud-room-btn {
+    white-space: nowrap;
+  }
+
+  .hud-drawer {
+    top: auto;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    width: auto;
+    max-height: 62vh;
+  }
+
+  .hud-drawer.is-collapsed {
+    transform: translateY(calc(100% + 24px));
+  }
+
+  .hud-inspector {
+    bottom: 8px;
+  }
+}

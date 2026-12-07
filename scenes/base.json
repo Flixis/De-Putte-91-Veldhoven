@@ -1,0 +1,340 @@
+{
+  "apartment": {
+    "name": "De Putte 91, Veldhoven",
+    "type": "Woning type G1 (non-mirrored)",
+    "coordinate_system": "Three.js right-handed (meters), X: West(0) -> East(8.925), Y: Floor(0) -> Ceiling(2.640), Z: North(0) -> South(7.950)",
+    "ceiling_height_m": 2.64,
+    "total_width_m": 8.925,
+    "total_depth_m": 7.95,
+    "wall_thickness_interior_m": 0.1,
+    "wall_thickness_exterior_m": 0.25
+  },
+  "rooms": [
+    {
+      "id": "01 woonkamer",
+      "label": "01 woonkamer",
+      "area_m2": 26.46,
+      "bounds": [
+        { "x_min": 5.514, "x_max": 8.925, "z_min": 0.0, "z_max": 4.82 },
+        { "x_min": 5.725, "x_max": 8.925, "z_min": 4.82, "z_max": 7.95 }
+      ],
+      "camera_target": { "x": 7.3, "y": 1.0, "z": 3.8 },
+      "floor_material": "concrete_screed"
+    },
+    {
+      "id": "02 slaapkamer",
+      "label": "02 slaapkamer",
+      "area_m2": 14.1,
+      "bounds": [
+        { "x_min": 0.0, "x_max": 3.0, "z_min": 0.0, "z_max": 4.7 }
+      ],
+      "camera_target": { "x": 1.5, "y": 1.0, "z": 2.35 },
+      "floor_material": "concrete_screed"
+    },
+    {
+      "id": "03 slaapkamer",
+      "label": "03 slaapkamer",
+      "area_m2": 7.7,
+      "bounds": [
+        { "x_min": 3.1, "x_max": 5.3, "z_min": 0.0, "z_max": 3.5 }
+      ],
+      "camera_target": { "x": 4.2, "y": 1.0, "z": 1.75 },
+      "floor_material": "concrete_screed"
+    },
+    {
+      "id": "04 hal",
+      "label": "04 hal",
+      "area_m2": 7.0,
+      "bounds": [
+        { "x_min": 3.1, "x_max": 5.414, "z_min": 3.6, "z_max": 4.72 },
+        { "x_min": 2.7, "x_max": 4.05, "z_min": 4.72, "z_max": 7.95 }
+      ],
+      "camera_target": { "x": 3.6, "y": 1.0, "z": 5.2 },
+      "floor_material": "concrete_screed"
+    },
+    {
+      "id": "05 badk.",
+      "label": "05 badk.",
+      "area_m2": 3.46,
+      "bounds": [
+        { "x_min": 4.25, "x_max": 5.491, "z_min": 4.82, "z_max": 6.716 },
+        { "x_min": 4.591, "x_max": 5.491, "z_min": 6.716, "z_max": 7.95 }
+      ],
+      "camera_target": { "x": 4.9, "y": 1.0, "z": 6.1 },
+      "floor_material": "tile_grey"
+    },
+    {
+      "id": "06 toilet",
+      "label": "06 toilet",
+      "area_m2": 1.15,
+      "bounds": [
+        { "x_min": 1.7, "x_max": 2.6, "z_min": 4.8, "z_max": 6.08 }
+      ],
+      "camera_target": { "x": 2.15, "y": 1.0, "z": 5.44 },
+      "floor_material": "tile_grey"
+    },
+    {
+      "id": "07 techniek",
+      "label": "07 techniek",
+      "area_m2": 4.03,
+      "bounds": [
+        { "x_min": 0.0, "x_max": 1.58, "z_min": 5.4, "z_max": 7.95 }
+      ],
+      "camera_target": { "x": 0.79, "y": 1.0, "z": 6.67 },
+      "floor_material": "concrete_screed"
+    },
+    {
+      "id": "08 berging",
+      "label": "08 berging",
+      "area_m2": 1.79,
+      "bounds": [
+        { "x_min": 1.58, "x_max": 2.6, "z_min": 6.2, "z_max": 7.95 }
+      ],
+      "camera_target": { "x": 2.09, "y": 1.0, "z": 7.07 },
+      "floor_material": "concrete_screed"
+    },
+    {
+      "id": "09 balkon",
+      "label": "09 balkon",
+      "area_m2": 3.92,
+      "bounds": [
+        { "x_min": 5.514, "x_max": 8.925, "z_min": -1.4, "z_max": -0.25 }
+      ],
+      "camera_target": { "x": 7.22, "y": 1.0, "z": -0.825 },
+      "floor_material": "balcony_concrete",
+      "railing_color_hex": "#7d907b"
+    }
+  ],
+  "kitchen": {
+    "room": "01 woonkamer",
+    "wall": "south",
+    "z_min": 7.35,
+    "z_max": 7.95,
+    "fridge_recess": {
+      "x_min": 5.725,
+      "x_max": 6.34,
+      "y_min": 0.0,
+      "y_max": 2.64,
+      "z_min": 7.35,
+      "z_max": 7.95,
+      "width_mm": 615,
+      "depth_mm": 600
+    },
+    "base_cabinets": {
+      "x_min": 6.34,
+      "x_max": 8.14,
+      "y_min": 0.0,
+      "y_max": 0.85,
+      "z_min": 7.35,
+      "z_max": 7.95,
+      "count": 3,
+      "bay_width_mm": 600,
+      "plinth_height_m": 0.12,
+      "sink_bay_x": [6.94, 7.54],
+      "color_hex": "#f4f4f2"
+    },
+    "dishwasher_recess": {
+      "x_min": 8.14,
+      "x_max": 8.89,
+      "y_min": 0.0,
+      "y_max": 0.85,
+      "z_min": 7.35,
+      "z_max": 7.95,
+      "width_mm": 750,
+      "height_mm": 850,
+      "depth_mm": 600
+    },
+    "countertop": {
+      "x_min": 6.34,
+      "x_max": 8.925,
+      "y_min": 0.85,
+      "y_max": 0.888,
+      "z_min": 7.35,
+      "z_max": 7.95,
+      "material": "grey_oak",
+      "color_hex": "#8c8276"
+    },
+    "upper_cabinets": {
+      "x_min": 6.34,
+      "x_max": 8.14,
+      "y_min": 1.45,
+      "y_max": 2.15,
+      "z_min": 7.6,
+      "z_max": 7.95,
+      "count": 3,
+      "bay_width_mm": 600,
+      "color_hex": "#f4f4f2"
+    }
+  },
+  "fixtures": [
+    {
+      "id": "mk",
+      "room": "04 hal",
+      "label": "Meter cupboard (mk)",
+      "bounds": { "x_min": 4.15, "x_max": 4.491, "z_min": 6.716, "z_max": 7.62 },
+      "facing": "west"
+    },
+    {
+      "id": "badk-sink",
+      "room": "05 badk.",
+      "label": "Bathroom sink",
+      "wall": "north",
+      "z": 4.82,
+      "x_center": 4.87
+    },
+    {
+      "id": "badk-shower",
+      "room": "05 badk.",
+      "label": "Shower zone",
+      "bounds": { "x_min": 4.591, "x_max": 5.491, "z_min": 6.716, "z_max": 7.95 }
+    },
+    {
+      "id": "toilet-cistern",
+      "room": "06 toilet",
+      "label": "Geberit boxed cistern",
+      "wall": "north",
+      "z": 4.8
+    },
+    {
+      "id": "toilet-handbasin",
+      "room": "06 toilet",
+      "label": "Handbasin",
+      "wall": "west",
+      "x": 1.7
+    },
+    {
+      "id": "tech-shaft",
+      "room": "07 techniek",
+      "label": "Closed technical shaft",
+      "bounds": { "x_min": 0.0, "x_max": 1.58, "z_min": 4.8, "z_max": 5.3 }
+    },
+    {
+      "id": "heat-pump-wtw",
+      "room": "07 techniek",
+      "label": "Heat pump + WTW",
+      "bounds": { "x_min": 0.05, "x_max": 1.5, "z_min": 5.45, "z_max": 6.1 }
+    },
+    {
+      "id": "wm-connection",
+      "room": "07 techniek",
+      "label": "Washing machine (wm)",
+      "bounds": { "x_min": 0.05, "x_max": 0.65, "z_min": 7.3, "z_max": 7.9 }
+    }
+  ],
+  "doors": [
+    {
+      "id": "door-front",
+      "room": "04 hal",
+      "wall": "south",
+      "z": 7.95,
+      "x_min": 2.8,
+      "x_max": 3.7,
+      "swing": "inward_north"
+    },
+    {
+      "id": "door-01",
+      "room": "01 woonkamer",
+      "from_room": "04 hal",
+      "wall": "west",
+      "x": 5.514,
+      "z_min": 3.75,
+      "z_max": 4.6,
+      "swing": "inward_01"
+    },
+    {
+      "id": "door-02",
+      "room": "02 slaapkamer",
+      "from_room": "04 hal",
+      "wall": "east",
+      "x": 3.0,
+      "z_min": 3.7,
+      "z_max": 4.55,
+      "swing": "inward_02"
+    },
+    {
+      "id": "door-03",
+      "room": "03 slaapkamer",
+      "from_room": "04 hal",
+      "wall": "south",
+      "z": 3.5,
+      "x_min": 3.15,
+      "x_max": 4.0,
+      "swing": "inward_03"
+    },
+    {
+      "id": "door-05",
+      "room": "05 badk.",
+      "from_room": "04 hal",
+      "wall": "west",
+      "x": 4.15,
+      "z_min": 5.55,
+      "z_max": 6.4,
+      "swing": "inward_05"
+    },
+    {
+      "id": "door-06",
+      "room": "06 toilet",
+      "to_room": "04 hal",
+      "wall": "east",
+      "x": 2.6,
+      "z_min": 5.15,
+      "z_max": 5.95,
+      "swing": "outward_04"
+    },
+    {
+      "id": "door-08",
+      "room": "08 berging",
+      "to_room": "04 hal",
+      "wall": "east",
+      "x": 2.6,
+      "z_min": 6.25,
+      "z_max": 7.1,
+      "swing": "outward_04"
+    },
+    {
+      "id": "door-balcony",
+      "room": "01 woonkamer",
+      "to_room": "09 balkon",
+      "wall": "north",
+      "z": 0.0,
+      "x_min": 5.75,
+      "x_max": 6.7,
+      "swing": "inward_01"
+    }
+  ],
+  "windows": [
+    {
+      "id": "win-02",
+      "room": "02 slaapkamer",
+      "wall": "north",
+      "z": 0.0,
+      "x_min": 0.55,
+      "x_max": 2.38,
+      "width_m": 1.83,
+      "height_m": 1.67,
+      "sill_m": 0.8
+    },
+    {
+      "id": "win-03",
+      "room": "03 slaapkamer",
+      "wall": "north",
+      "z": 0.0,
+      "x_min": 3.75,
+      "x_max": 4.92,
+      "width_m": 1.17,
+      "height_m": 1.7,
+      "sill_m": 0.8
+    },
+    {
+      "id": "win-01-balcony",
+      "room": "01 woonkamer",
+      "wall": "north",
+      "z": 0.0,
+      "x_min": 5.75,
+      "x_max": 7.8,
+      "width_m": 2.05,
+      "height_m": 2.4,
+      "sill_m": 0.05
+    }
+  ]
+}

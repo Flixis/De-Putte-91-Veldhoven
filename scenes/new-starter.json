@@ -1,0 +1,102 @@
+{
+  "name": "Starter View New (Sample)",
+  "layers": ["flooring", "kitchen_appliances", "furniture"],
+  "flooring": {
+    "shopping_item_id": "sample-oak-floor",
+    "rooms": ["01 woonkamer", "02 slaapkamer", "03 slaapkamer", "04 hal"],
+    "color_hex": "#c8a97e",
+    "material": "oak_laminate"
+  },
+  "items": [
+    {
+      "id": "fridge-1",
+      "layer": "kitchen_appliances",
+      "shopping_item_id": "sample-fridge-60",
+      "room": "01 woonkamer",
+      "position_m": { "x": 6.03, "y": 0.0, "z": 7.64 },
+      "rotation_deg": 180,
+      "size_mm": { "w": 595, "d": 600, "h": 1850 },
+      "color_hex": "#d9dde2"
+    },
+    {
+      "id": "dishwasher-1",
+      "layer": "kitchen_appliances",
+      "shopping_item_id": "sample-dishwasher-60",
+      "room": "01 woonkamer",
+      "position_m": { "x": 8.51, "y": 0.0, "z": 7.64 },
+      "rotation_deg": 180,
+      "size_mm": { "w": 598, "d": 570, "h": 820 },
+      "color_hex": "#e8eaed"
+    },
+    {
+      "id": "cooktop-1",
+      "layer": "kitchen_appliances",
+      "shopping_item_id": "sample-cooktop-60",
+      "room": "01 woonkamer",
+      "position_m": { "x": 8.51, "y": 0.888, "z": 7.64 },
+      "rotation_deg": 180,
+      "size_mm": { "w": 590, "d": 520, "h": 55 },
+      "color_hex": "#1f242b"
+    },
+    {
+      "id": "sofa-1",
+      "layer": "furniture",
+      "shopping_item_id": "sample-sofa-3seat",
+      "room": "01 woonkamer",
+      "position_m": { "x": 8.35, "y": 0.0, "z": 2.15 },
+      "rotation_deg": 270,
+      "size_mm": { "w": 2200, "d": 950, "h": 820 },
+      "color_hex": "#6e7b85"
+    },
+    {
+      "id": "coffee-table-1",
+      "layer": "furniture",
+      "shopping_item_id": "sample-coffee-table",
+      "room": "01 woonkamer",
+      "position_m": { "x": 7.1, "y": 0.0, "z": 2.15 },
+      "rotation_deg": 0,
+      "size_mm": { "w": 1100, "d": 600, "h": 420 },
+      "color_hex": "#8b6b4a"
+    },
+    {
+      "id": "dining-table-1",
+      "layer": "furniture",
+      "shopping_item_id": "sample-dining-table",
+      "room": "01 woonkamer",
+      "position_m": { "x": 7.9, "y": 0.0, "z": 5.75 },
+      "rotation_deg": 0,
+      "size_mm": { "w": 1600, "d": 900, "h": 750 },
+      "color_hex": "#9e7b56"
+    },
+    {
+      "id": "bed-master-1",
+      "layer": "furniture",
+      "shopping_item_id": "sample-bed-160x200",
+      "room": "02 slaapkamer",
+      "position_m": { "x": 1.1, "y": 0.0, "z": 1.95 },
+      "rotation_deg": 90,
+      "size_mm": { "w": 1700, "d": 2100, "h": 950 },
+      "color_hex": "#d6cfc7"
+    },
+    {
+      "id": "wardrobe-master-1",
+      "layer": "furniture",
+      "shopping_item_id": "sample-wardrobe-200",
+      "room": "02 slaapkamer",
+      "position_m": { "x": 1.1, "y": 0.0, "z": 4.35 },
+      "rotation_deg": 0,
+      "size_mm": { "w": 2000, "d": 600, "h": 2360 },
+      "color_hex": "#f2f2ef"
+    },
+    {
+      "id": "desk-1",
+      "layer": "furniture",
+      "shopping_item_id": "sample-desk-120",
+      "room": "03 slaapkamer",
+      "position_m": { "x": 4.2, "y": 0.0, "z": 0.55 },
+      "rotation_deg": 0,
+      "size_mm": { "w": 1200, "d": 600, "h": 740 },
+      "color_hex": "#d8c3a5"
+    }
+  ]
+}
