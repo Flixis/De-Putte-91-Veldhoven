@@ -334,10 +334,118 @@
   border-top: 1px solid var(--hud-border);
   background: var(--hud-bg-elevated);
   display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hud-drawer-footer-main {
+  display: flex;
   align-items: center;
   justify-content: space-between;
   font-weight: 600;
   font-size: 13.5px;
+}
+
+.hud-drawer-footer-sub {
+  font-size: 11px;
+  color: var(--hud-text-muted);
+  text-align: right;
+}
+
+.hud-drawer-footer-sub.is-hidden {
+  display: none;
+}
+
+/* Shopping & Budget Filters */
+.hud-drawer-filters {
+  padding: 10px 10px 8px;
+  border-bottom: 1px solid var(--hud-border);
+  background: rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.hud-drawer-filters.is-hidden {
+  display: none;
+}
+
+.hud-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.hud-filter-pill {
+  appearance: none;
+  border: 1px solid var(--hud-border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--hud-text-muted);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.hud-filter-pill:hover {
+  color: var(--hud-text);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.hud-filter-pill.is-active {
+  background: var(--hud-accent-bg);
+  color: var(--hud-accent-text);
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+.hud-filter-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.hud-filter-select,
+.hud-filter-input {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--hud-border);
+  border-radius: var(--radius-sm);
+  color: var(--hud-text);
+  font-family: inherit;
+  font-size: 11.5px;
+  padding: 5px 8px;
+}
+
+.hud-filter-select:focus,
+.hud-filter-input:focus {
+  outline: none;
+  border-color: rgba(56, 189, 248, 0.55);
+}
+
+.hud-filter-select option {
+  background: #1a1f28;
+  color: #f3f5f8;
+}
+
+.hud-filter-search-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hud-filter-search-row .hud-btn.is-hidden {
+  display: none;
+}
+
+.hud-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 2px;
 }
 
 /* Status Pills */

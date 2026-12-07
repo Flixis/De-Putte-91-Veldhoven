@@ -8,7 +8,8 @@
   ],
   "flooring": {
     "color_hex": "#cca87c",
-    "shopping_item_id": "floor-pvc-naturel-eiken"
+    "shopping_item_id": "floor-pvc-naturel-eiken",
+    "rooms": ["01 woonkamer", "02 slaapkamer", "03 slaapkamer", "04 hal"]
   },
   "items": [
     {

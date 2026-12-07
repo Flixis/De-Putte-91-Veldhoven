@@ -932,8 +932,11 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
   const itemMeshes = new Map();
 
   // 1. Render Flooring
-  if (sceneData?.flooring && Array.isArray(sceneData.flooring.rooms)) {
+  if (sceneData?.flooring) {
     const floorCfg = sceneData.flooring;
+    const floorRooms = Array.isArray(floorCfg.rooms)
+      ? floorCfg.rooms
+      : ['01 woonkamer', '02 slaapkamer', '03 slaapkamer', '04 hal'];
     const floorShop = shoppingMap.get(floorCfg.shopping_item_id) || null;
     const tex = makeWoodTexture(floorCfg.color_hex || '#c8a97e');
     const floorMat = new THREE.MeshStandardMaterial({
@@ -944,7 +947,7 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
     const floorGroup = new THREE.Group();
     const baseRooms = Array.isArray(baseData?.rooms) ? baseData.rooms : [];
 
-    for (const roomId of floorCfg.rooms) {
+    for (const roomId of floorRooms) {
       const roomDef = baseRooms.find((r) => r.id === roomId);
       const rects = Array.isArray(roomDef?.bounds) ? roomDef.bounds : [];
       for (const rect of rects) {

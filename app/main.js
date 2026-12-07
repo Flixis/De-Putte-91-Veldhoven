@@ -1,14 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { buildApartment } from './apartment-builder.js';
-import { buildAdditions } from './additions-builder.js';
-import { initUI } from './ui.js';
-import {
-  buildGridAndCompassOverlay,
-  createPinManager,
-  findRoomAndWallDistances,
-  formatPinText,
-} from './interaction-tools.js';
+
+const assetVersion = new URL(import.meta.url).search;
 
 const ROOMS = [
   { id: '01 woonkamer', label: '01 woonkamer', center: [7.20, 1.20, 3.60], cam: [6.00, 2.20, 1.20] },
@@ -47,6 +40,18 @@ function deriveLayers(sceneData) {
 }
 
 async function init() {
+  const [
+    { buildApartment },
+    { buildAdditions },
+    { initUI },
+    { buildGridAndCompassOverlay, createPinManager, findRoomAndWallDistances, formatPinText },
+  ] = await Promise.all([
+    import(`./apartment-builder.js${assetVersion}`),
+    import(`./additions-builder.js${assetVersion}`),
+    import(`./ui.js${assetVersion}`),
+    import(`./interaction-tools.js${assetVersion}`),
+  ]);
+
   const container = document.getElementById('canvas-container');
   const loadingOverlay = document.getElementById('loading-overlay');
 
@@ -142,9 +147,25 @@ async function init() {
   const pinManager = createPinManager(scene);
 
   const isLocalhost = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  const urlParamsInit = new URLSearchParams(window.location.search);
+  const urlLang = urlParamsInit.get('lang');
+  const storedLang = (() => {
+    try {
+      return localStorage.getItem('deputte91_lang');
+    } catch {
+      return null;
+    }
+  })();
+  const initialLang = urlLang === 'en' || urlLang === 'nl'
+    ? urlLang
+    : storedLang === 'en' || storedLang === 'nl'
+    ? storedLang
+    : 'nl';
+  document.documentElement.lang = initialLang;
 
   // State
   const state = {
+    lang: initialLang,
     mode: defaultVerId === 'base' ? 'base' : 'new',
     activeVersionId: defaultVerId,
     lastNonBaseVersionId: defaultVerId === 'base' ? 'plan-v1' : defaultVerId,
@@ -234,6 +255,19 @@ async function init() {
         layers: { ...state.layers },
         versions: [...state.versions],
       };
+    },
+    setLang(lang) {
+      const next = lang === 'en' ? 'en' : 'nl';
+      if (state.lang === next) return;
+      state.lang = next;
+      document.documentElement.lang = next;
+      try {
+        localStorage.setItem('deputte91_lang', next);
+      } catch {}
+      emit('statechange', controller.getState());
+      if (state.selectedItemId) {
+        controller.focusItem(state.selectedItemId);
+      }
     },
     setVersion(versionId) {
       const ver = state.versions.find((v) => v.id === versionId);
@@ -475,7 +509,7 @@ async function init() {
 
   // Keyboard & Pointer Events
   window.addEventListener('keydown', (e) => {
-    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
     const key = e.key.toLowerCase();
     if (key === 'b') {
       controller.toggleMode();
