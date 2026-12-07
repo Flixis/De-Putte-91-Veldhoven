@@ -1,15 +1,60 @@
 # De Putte 91, Veldhoven (`Woning type G1`)
 
-Planning, measurements, and reference media for moving into **De Putte 91, Veldhoven** (Complex *Land van Djept*, Building *Blok 3 – Rana*, 2nd floor, **Type G1**, ~68.3 m²).
+1:1 millimeter-accurate **3D Home Builder & Shopping Planner** for **De Putte 91, Veldhoven** (Complex *Land van Djept*, Building *Blok 3 – Rana*, 2nd floor, **Type G1**, ~68.3 m²).
 
-## Repository Contents
+- **Live App (GitHub Pages):** `https://flixis.github.io/De-Putte-91-Veldhoven/`
+- **Local Preview:** Run `python -m http.server 8080` from repo root and open `http://localhost:8080/`
 
-- **[APARTMENT_SPEC.md](APARTMENT_SPEC.md)** — Master specification document combining official floor plan dimensions, technical/flooring rules, today's field measurements, room-by-room visual notes, and 3D-modeling readiness.
-- **[dimensions.json](dimensions.json)** — Machine-readable JSON of room areas, official millimeter dimensions, field measurements, and constraints.
-- **[docs/](docs/)** — Official PDFs & Plans:
-  - [HOME_BUILDER_PLAN.md](docs/HOME_BUILDER_PLAN.md) — Official plan for the 3D Home Builder (`Base` ↔ `View New`) and product-link/budget tracker
-  - [Djept-verhuurbrochure.pdf](docs/Djept-verhuurbrochure.pdf)
-  - [Instructie aanbrengen vloerafwerking ivm geluid.pdf](docs/Instructie%20aanbrengen%20vloerafwerking%20ivm%20geluid.pdf)
-  - [woningplattegrond en huurprijs 2 slaapkamers middenhuur-1.pdf](docs/woningplattegrond%20en%20huurprijs%202%20slaapkamers%20middenhuur-1.pdf)
+---
+
+## Repository Structure
+
+- **[index.html](index.html)** — Static ES-module Three.js (`0.170.0`) entry point (no bundler required).
+- **[app/](app/)** — 3D Engine & Responsive UI:
+  - [app/main.js](app/main.js) — Three.js scene, `Base` ↔ `View New` toggle (`B` hotkey), `3D Dollhouse` / `2D Plan` / `Walkthrough` (`1.70 m` eye level) cameras, Room Jumps, raycast inspector, and `controller` API.
+  - [app/apartment-builder.js](app/apartment-builder.js) — Immutable 1:1 `Base` Type G1 generator (all 8 indoor rooms + `09 balkon`, `2.64 m` uniform ceiling, ceiling-high doors with transoms, recessed windows, detailed 3×60 cm south-wall kitchen, bathroom, toilet, and utility room).
+  - [app/additions-builder.js](app/additions-builder.js) — `View New` layer renderer (`flooring`, `kitchen_appliances`, `furniture`).
+  - [app/ui.js](app/ui.js) & [app/style.css](app/style.css) — Translucent HUD, room-jump bar, layer toggles, collapsible **Shopping & Budget** drawer, and **Product Inspector** card.
+- **[scenes/](scenes/)** — Scene definitions:
+  - [scenes/base.json](scenes/base.json) — Immutable as-delivered apartment specification.
+  - [scenes/new-starter.json](scenes/new-starter.json) — Starter `View New` preset (oak laminate flooring, appliances, furniture).
+- **[dimensions.json](dimensions.json)** — Machine-readable room areas, official millimeter dimensions, field measurements, and constraints.
+- **[shopping_list.json](shopping_list.json)** & **[SHOPPING_LIST.md](SHOPPING_LIST.md)** — Structured product specs, EUR prices, fit statuses, and budget summary.
+- **[docs/](docs/)** — Specifications, Plans & Official PDFs:
+  - [docs/APARTMENT_SPEC.md](docs/APARTMENT_SPEC.md) — Master specification combining official floor plan, technical/flooring rules, field measurements, and 3D modeling notes.
+  - [docs/HOME_BUILDER_PLAN.md](docs/HOME_BUILDER_PLAN.md) — Architecture, roadmap, schemas, and agent handoff notes.
+  - [docs/Djept-verhuurbrochure.pdf](docs/Djept-verhuurbrochure.pdf)
+  - [docs/Instructie aanbrengen vloerafwerking ivm geluid.pdf](docs/Instructie%20aanbrengen%20vloerafwerking%20ivm%20geluid.pdf)
+  - [docs/woningplattegrond en huurprijs 2 slaapkamers middenhuur-1.pdf](docs/woningplattegrond%20en%20huurprijs%202%20slaapkamers%20middenhuur-1.pdf)
 - **[photos/](photos/)** — 11 measurement & kitchen photos taken on 2026-12-07 (`01_kitchen_overview.jpeg` – `11_notes_washok_berging.jpeg`).
 - **[media/](media/)** — Walkthrough video ([media/walkthrough.mp4](media/walkthrough.mp4)) and 32 deduplicated keyframes ([media/keyframes/](media/keyframes/)).
+
+---
+
+## For AI Agents & Contributors
+
+### 1. 1:1 Three.js Coordinate Contract (Non-Mirrored Type G1)
+- `X`: West (`0.000`) → East (`8.925 m`)
+- `Y`: Floor (`0.000`) → Ceiling (`2.640 m` uniform)
+- `Z`: North exterior wall (`0.000`) → South wall (`7.950 m`)
+- **Kitchen (South Wall of `01 woonkamer`, `z = 7.950`, depth `0.600 m`):**
+  - Fridge recess (west): `x: [5.725, 6.340]` (`615 × 600 mm`)
+  - 3 × 600 mm base & upper cabinets: `x: [6.340, 8.140]` (sink in center bay `x: [6.940, 7.540]`)
+  - Dishwasher recess (east): `x: [8.140, 8.890]` (`750 × 850 × 600 mm`)
+
+### 2. Core Invariants
+- **Never alter `Base` for additions:** All flooring, appliances, and furniture belong in `scenes/*.json` and `shopping_list.json`.
+- **GitHub Pages subpath compatibility:** Always use relative paths (`./dimensions.json`, `./scenes/...`, `./app/...`) so the app works under `/De-Putte-91-Veldhoven/`.
+- **Keep shopping data synced:** Every `shopping_item_id` in `scenes/*.json` must exist in `shopping_list.json` and be reflected in `SHOPPING_LIST.md`.
+
+### 3. Visual Inspection & Validation
+- **URL Camera Presets:** Append query parameters when previewing:
+  - `?preset=kitchen&mode=base&ui=0` (straight-on kitchen close-up, HUD hidden)
+  - `?preset=dollhouse&mode=new` (3D dollhouse in `View New`)
+  - `?preset=plan` (2D top-down plan)
+- **Live Browser Inspection:** Enable Chrome remote debugging at `chrome://inspect/#remote-debugging` so browser agents can inspect `http://localhost:8080/` interactively.
+- **Quick Validation Commands:**
+  ```powershell
+  node --check app/main.js; node --check app/apartment-builder.js; node --check app/additions-builder.js; node --check app/ui.js
+  python -c "import json; b=json.load(open('scenes/base.json')); n=json.load(open('scenes/new-starter.json')); s=json.load(open('shopping_list.json')); ids={i['id'] for i in s['items']}; assert all(i['shopping_item_id'] in ids for i in n['items']); print('OK')"
+  ```

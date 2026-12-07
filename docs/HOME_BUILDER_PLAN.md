@@ -1,8 +1,8 @@
 # De Putte 91 — 3D Home Builder & Shopping Planner
 
-> **Status:** Finalized — Ready for Implementation  
+> **Status:** Release 1 (Phases 1 + 2) Implemented — PoC Complete; Phases 3 & 4 Next  
 > **First Release Scope:** Phases 1 + 2 together on GitHub Pages, including starter `View New` sample data (`scenes/new-starter.json`, `shopping_list.json`, `SHOPPING_LIST.md`).  
-> **Source of Truth Files:** [APARTMENT_SPEC.md](../APARTMENT_SPEC.md), [dimensions.json](../dimensions.json), [woningplattegrond en huurprijs 2 slaapkamers middenhuur-1.pdf](woningplattegrond%20en%20huurprijs%202%20slaapkamers%20middenhuur-1.pdf) (p. 14, Type G1), `photos/` (`01`–`11`), and `media/keyframes/` (`key_01`–`key_32`).
+> **Source of Truth Files:** [APARTMENT_SPEC.md](APARTMENT_SPEC.md), [dimensions.json](../dimensions.json), [woningplattegrond en huurprijs 2 slaapkamers middenhuur-1.pdf](woningplattegrond%20en%20huurprijs%202%20slaapkamers%20middenhuur-1.pdf) (p. 14, Type G1), `photos/` (`01`–`11`), and `media/keyframes/` (`key_01`–`key_32`).
 
 Official plan for building a 1:1 scale, browser-based **3D Home Builder** for **De Putte 91, Veldhoven (`Woning type G1`)**, accessible from any device and designed to compare the **as-delivered (`Base`)** apartment against **planned additions (`View New`)** and real online product links.
 
@@ -10,7 +10,7 @@ Official plan for building a 1:1 scale, browser-based **3D Home Builder** for **
 
 ## 1. Vision & Goals
 
-- **1:1 Millimeter-Accurate `Base` Model:** Represent the apartment exactly as delivered (`2.64 m` uniform ceiling height, all rooms, kitchen, fixtures, doors, and windows) based on [APARTMENT_SPEC.md](../APARTMENT_SPEC.md) and [dimensions.json](../dimensions.json).
+- **1:1 Millimeter-Accurate `Base` Model:** Represent the apartment exactly as delivered (`2.64 m` uniform ceiling height, all rooms, kitchen, fixtures, doors, and windows) based on [APARTMENT_SPEC.md](APARTMENT_SPEC.md) and [dimensions.json](../dimensions.json).
 - **Accessible Everywhere:** Static web app hosted directly from this repository via **GitHub Pages** (`https://flixis.github.io/De-Putte-91-Veldhoven/`), working on desktop, tablet, and phone without a backend or build step.
 - **Non-Destructive `Base` ↔ `View New` Workflow:** Always keep the delivered state locked as `Base` so you can toggle instantaneously between `Base` and `View New` from the exact same camera angle.
 - **Link-to-3D & Shopping/Budget Tracker:** Paste any online product URL (appliances, flooring, paint, curtains, furniture) to extract specs, check dimensional & technical fit against apartment rules, apply it visually to the 3D model, and track cost and fit status in a structured list.
@@ -77,7 +77,7 @@ Looking at Page 14 of the official floor plan (`X` = left-to-right, `Z` = top-to
    - **Cost:** Unit price (€) — plus estimated total cost for area-based items like flooring/paint (using exact room m² + ~10% cutting waste).
    - **Dimensions & Appearance:** Exact `W × D × H` (mm), color, finish, and material.
    - **Technical Specs:** Power/voltage, thermal resistance ($R_c$ / $R_m$) for underfloor heating, etc.
-3. **Automated Fit & Constraint Checks** against [dimensions.json](../dimensions.json) & [APARTMENT_SPEC.md](../APARTMENT_SPEC.md):
+3. **Automated Fit & Constraint Checks** against [dimensions.json](../dimensions.json) & [APARTMENT_SPEC.md](APARTMENT_SPEC.md):
    - **Dimensional fit:** Fridge vs `615 × 600 mm` right recess; dishwasher vs `750 × 850 × 600 mm` left recess; cooktop vs `600 × 600 mm` max; wardrobe vs `2000 mm` wall space; curtains vs `dagkant` reveals.
    - **Apartment rules:** `vloerverwarming` compatibility + acoustic underlayment + `1 cm` perimeter gap for flooring; 2×230V / max 7,200 W for cooktop; recirculation-only extractor hood; condenser/heat-pump-only dryer.
 4. **Fit Status Labels:**
@@ -183,3 +183,11 @@ Looking at Page 14 of the official floor plan (`X` = left-to-right, `Z` = top-to
 - **Camera Modes & Room Jumps:** 3D Dollhouse/Orbit (with Cutaway Walls & Hide Ceiling), 2D Top-Down Plan, and Walkthrough (`1.70 m` eye level) + room-jump buttons all work smoothly.
 - **Product Inspector & Budget Drawer:** Clicking any added 3D item opens its spec/price/fit card; budget drawer total matches the sum of active items in `shopping_list.json`.
 - **Responsive Layout:** Usable on both desktop and mobile viewports.
+
+---
+
+## 10. Implemented Architecture & Agent Handoff Notes (Release 1)
+
+- **Exact 3D Coordinate Bounds:** `X: [0.000, 8.925 m]` (West → East), `Y: [0.000, 2.640 m]` (Floor → Ceiling), `Z: [0.000, 7.950 m]` (North → South).
+- **Controller API (`app/main.js` → `app/ui.js`):** `getState()`, `setMode(mode)`, `toggleMode()`, `setCameraMode(mode)`, `setCutaway(bool)`, `setHideCeiling(bool)`, `jumpToRoom(roomId)`, `setLayerVisible(layerName, bool)`, `focusItem(id)`, `clearSelection()`, and `on('statechange' | 'itemselect', handler)`.
+- **URL Camera Presets:** `?mode=base|new`, `?preset=kitchen|dollhouse|plan`, `?ui=0` (hides HUD for clean 3D inspection).
