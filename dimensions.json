@@ -1,0 +1,137 @@
+{
+  "apartment": {
+    "address": "De Putte 91, Veldhoven",
+    "short_address": "Putte 91",
+    "complex": "Land van Djept",
+    "ensemble": "N – De Wilde Weide (Noord)",
+    "building": "Blok 3 – Rana",
+    "floor": "2e verdieping",
+    "type": "Woning type G1",
+    "category": "2-bedroom / 3-kamerappartement middenhuur",
+    "base_rent_eur_2026": 1117.63,
+    "total_area_m2": 68.3,
+    "indoor_area_sum_m2": 65.8,
+    "balcony_area_m2": 4.4,
+    "technical": {
+      "gasless": true,
+      "heating": "vloerverwarming (underfloor heating throughout except under kitchen setup)",
+      "heat_pump_and_wtw_location": "07 techniek",
+      "summer_cooling": "~3°C below outside (not AC)",
+      "solar_panels": 1,
+      "fiber_entry": "mk",
+      "fiber_points": ["01 woonkamer", "02 slaapkamer"]
+    }
+  },
+  "rooms": [
+    {
+      "id": "01 woonkamer",
+      "area_m2": 26.4,
+      "official_mm": { "length": 7950, "width_living": 3411, "width_kitchen": 3200 },
+      "features": ["inward door from 04 hal", "inward balcony door", "large window + balcony door on top exterior wall", "open kitchen"]
+    },
+    {
+      "id": "02 slaapkamer",
+      "area_m2": 14.1,
+      "official_mm": { "length": 4700, "width": 3000 },
+      "features": ["inward door from 04 hal", "top exterior window", "TV/internet point"]
+    },
+    {
+      "id": "03 slaapkamer",
+      "area_m2": 7.7,
+      "official_mm": { "length": 3500, "width": 2200 },
+      "features": ["inward door from 04 hal", "top exterior window"]
+    },
+    {
+      "id": "04 hal",
+      "area_m2": 7.1,
+      "official_mm": { "length_right": 4350, "length_left": 3150, "width_entry": 1350, "width_top": 2314 },
+      "features": ["inward front door", "mk on right wall"]
+    },
+    {
+      "id": "05 badk.",
+      "area_m2": 3.5,
+      "official_mm": { "length_total": 3130, "length_sink_zone": 1896, "width_sink": 1241, "width_shower": 900 },
+      "features": ["inward door from 04 hal", "shower", "sink"]
+    },
+    {
+      "id": "06 toilet",
+      "area_m2": 1.2,
+      "official_mm": { "length": 1280, "width": 900 },
+      "features": ["inward door from 04 hal", "separate toilet", "handbasin"]
+    },
+    {
+      "id": "07 techniek",
+      "area_m2": 1.1,
+      "official_mm": { "length": 2550, "width": 1580 },
+      "features": ["open-plan with 08 berging", "no separate door", "heat pump", "WTW unit"]
+    },
+    {
+      "id": "08 berging",
+      "area_m2": 4.7,
+      "official_mm": { "length": 2600, "width": 1750 },
+      "features": ["inward door from 04 hal", "wm in bottom-left"]
+    },
+    {
+      "id": "09 balkon",
+      "area_m2": 4.4,
+      "official_mm": { "width": 3411, "depth": null },
+      "features": ["accessed from 01 woonkamer", "sage-green vertical bar railing"]
+    }
+  ],
+  "field_measurements": {
+    "date": "2026-12-07",
+    "kitchen": {
+      "right_wall_to_countertop_cm": 61.5,
+      "countertop_depth_cm": 60.0,
+      "left_overhang_width_cm_min": 70.0,
+      "left_overhang_depth_cm_min": 53.5,
+      "fridge_recess_right_cm": { "width": 60, "depth": 60 },
+      "cooktop_max_cm": { "width": 60, "depth": 60 },
+      "dishwasher_recess_cm": { "width": 75, "height": 85, "depth": 60 },
+      "extractor_hood": "electric"
+    },
+    "living_room": {
+      "length_m": 8.10,
+      "width_m": 3.40,
+      "height_m": 2.64,
+      "curtain_reveal_cm": { "height": 240, "width": 205, "depth": 17 }
+    },
+    "master_bedroom": {
+      "length_m": 4.70,
+      "width_m": 3.00,
+      "wardrobe_width_m": 2.0,
+      "curtain_reveal_cm": { "height": 167, "width": 183, "depth": 11 }
+    },
+    "second_bedroom": {
+      "length_m": 3.50,
+      "width_m": 2.20,
+      "curtain_reveal_cm": { "height": 170, "width": 117 }
+    },
+    "hallway": {
+      "top_narrow_width_m": 1.05,
+      "right_long_wall_m": 4.40,
+      "bottom_wide_width_m": 3.00,
+      "left_short_leg_m": 1.10
+    },
+    "washok_berging": {
+      "length_m": 2.70,
+      "width_m": 2.55
+    }
+  },
+  "constraints": {
+    "flooring_and_acoustics": {
+      "perimeter_gap_cm": 1.0,
+      "plint_attachment": "wall_only_with_small_gap",
+      "insulation_strip_required": true,
+      "underfloor_heating_compatible": true
+    },
+    "missing_measurements": [
+      "Exact kitchen left overhang width past 700 mm",
+      "Master bedroom ceiling height (likely 2.64 m)",
+      "Balcony depth",
+      "Interior door heights",
+      "Window sill heights from floor",
+      "Wall thicknesses"
+    ]
+  }
+}
