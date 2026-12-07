@@ -225,11 +225,60 @@ function createProceduralItemGroup(item, shop) {
 
     // Top glossy black glass slab (y: h - 0.016 .. h)
     addBox(grp, w, glassT, d, 0, h - glassT / 2, 0, glossGlass);
-  } else if (idLower.includes('tv-') || idLower.endsWith('-tv')) {
+  } else if (idLower.includes('tv-f-wall') || idLower.endsWith('-tv')) {
     const screenMat = new THREE.MeshStandardMaterial({ color: 0x10141a, roughness: 0.12, metalness: 0.45 });
     addBox(grp, w, h, d, 0, h / 2, 0, darkMat);
     addBox(grp, Math.max(0.1, w - 0.03), Math.max(0.1, h - 0.03), 0.006, 0, h / 2, d / 2 + 0.002, screenMat);
     addBox(grp, Math.max(0.1, w - 0.03), Math.max(0.1, h - 0.03), 0.006, 0, h / 2, -d / 2 - 0.002, screenMat);
+  } else if (idLower.includes('painting') || idLower.includes('wall-art')) {
+    const border = 0.035;
+    const frameMat = new THREE.MeshStandardMaterial({ color: 0xc8a882, roughness: 0.55, metalness: 0.05 });
+    const backingMat = new THREE.MeshStandardMaterial({ color: 0x3b2f26, roughness: 0.85, metalness: 0.02 });
+    // Outer warm oak frame (4 bars)
+    addBox(grp, w, border, d, 0, h - border / 2, 0, frameMat);
+    addBox(grp, w, border, d, 0, border / 2, 0, frameMat);
+    addBox(grp, border, Math.max(0.05, h - border * 2), d, -w / 2 + border / 2, h / 2, 0, frameMat);
+    addBox(grp, border, Math.max(0.05, h - border * 2), d, w / 2 - border / 2, h / 2, 0, frameMat);
+    // Backing board
+    const innerW = Math.max(0.05, w - border * 2);
+    const innerH = Math.max(0.05, h - border * 2);
+    addBox(grp, innerW, innerH, Math.max(0.006, d * 0.4), 0, h / 2, -d * 0.15, backingMat);
+
+    // Procedural warm abstract CanvasTexture
+    const canvas = document.createElement('canvas');
+    canvas.width = 512;
+    canvas.height = 384;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#f2e8d8';
+    ctx.fillRect(0, 0, 512, 384);
+    // Organic terracotta & ochre brushstrokes / arches
+    ctx.fillStyle = '#c96f4b';
+    ctx.beginPath();
+    ctx.arc(165, 290, 120, Math.PI, 0);
+    ctx.fill();
+    ctx.fillStyle = '#d9a441';
+    ctx.beginPath();
+    ctx.arc(335, 260, 95, Math.PI * 0.9, Math.PI * 0.05);
+    ctx.fill();
+    ctx.strokeStyle = '#b55436';
+    ctx.lineWidth = 18;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(70, 120);
+    ctx.quadraticCurveTo(220, 45, 360, 140);
+    ctx.stroke();
+    // Subtle deep navy accent
+    ctx.strokeStyle = '#233447';
+    ctx.lineWidth = 8;
+    ctx.beginPath();
+    ctx.moveTo(280, 90);
+    ctx.quadraticCurveTo(370, 165, 435, 110);
+    ctx.stroke();
+
+    const artTex = new THREE.CanvasTexture(canvas);
+    artTex.colorSpace = THREE.SRGBColorSpace;
+    const artMat = new THREE.MeshStandardMaterial({ map: artTex, roughness: 0.72, metalness: 0.02 });
+    addBox(grp, innerW, innerH, 0.008, 0, h / 2, d * 0.15, artMat);
   } else if (idLower.includes('coffee-table') || idLower.includes('side-table')) {
     const r = Math.min(w, d) / 2;
     const topT = 0.032;
@@ -695,6 +744,137 @@ function createProceduralItemGroup(item, shop) {
         grp.add(sp);
       });
     });
+  } else if (idLower.includes('mosslanda') || idLower.includes('picture-ledge')) {
+    const oakMat = new THREE.MeshStandardMaterial({ color: 0xc8a477, roughness: 0.72, metalness: 0.03 });
+    const frameMat = new THREE.MeshStandardMaterial({ color: 0xc29b6c, roughness: 0.7, metalness: 0.03 });
+    const matteMat = new THREE.MeshStandardMaterial({ color: 0xf4efe6, roughness: 0.9, metalness: 0.0 });
+    // Slim oak ledge
+    addBox(grp, w, 0.06, d, 0, 0.03, 0, oakMat);
+    // 3 framed art prints leaning on the ledge (y = 0.06..0.60, widths ~0.36-0.44m)
+    const artSpecs = [
+      { x: -w * 0.30, aw: 0.38, ah: 0.48, c1: '#d4b499', c2: '#b35c44', c3: '#26384d' },
+      { x: 0, aw: 0.44, ah: 0.54, c1: '#e6d8c5', c2: '#c98a3b', c3: '#8c5a3c' },
+      { x: w * 0.31, aw: 0.36, ah: 0.44, c1: '#cbb49d', c2: '#9a533b', c3: '#d4a238' },
+    ];
+    for (const spec of artSpecs) {
+      const fGroup = new THREE.Group();
+      const fw = spec.aw;
+      const fh = spec.ah;
+      const fd = 0.022;
+      addBox(fGroup, fw, fh, fd, 0, fh / 2, 0, frameMat);
+      addBox(fGroup, fw - 0.03, fh - 0.03, 0.004, 0, fh / 2, fd / 2 + 0.001, matteMat);
+      const canvas = document.createElement('canvas');
+      canvas.width = 128;
+      canvas.height = 160;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = spec.c1;
+      ctx.fillRect(0, 0, 128, 160);
+      ctx.fillStyle = spec.c2;
+      ctx.beginPath();
+      ctx.arc(64, 70, 38, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = spec.c3;
+      ctx.fillRect(24, 108, 80, 24);
+      const tex = new THREE.CanvasTexture(canvas);
+      const artMat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85, metalness: 0.0 });
+      addBox(fGroup, fw - 0.08, fh - 0.08, 0.003, 0, fh / 2, fd / 2 + 0.004, artMat);
+      fGroup.position.set(spec.x, 0.06, 0.005);
+      fGroup.rotation.x = -0.06;
+      grp.add(fGroup);
+    }
+  } else if (idLower.includes('acoustic-panel')) {
+    const feltMat = new THREE.MeshStandardMaterial({ color: 0x26282b, roughness: 0.95, metalness: 0.0 });
+    const slatMat = new THREE.MeshStandardMaterial({ color: 0xb88b5a, roughness: 0.72, metalness: 0.04 });
+    // Dark charcoal felt backing
+    addBox(grp, w, h, 0.012, 0, h / 2, -0.006, feltMat);
+    // Vertical warm-oak slats spaced every 0.048 m
+    const slatW = 0.028;
+    const step = 0.048;
+    const count = Math.floor(w / step);
+    const startX = -((count - 1) * step) / 2;
+    for (let i = 0; i < count; i++) {
+      addBox(grp, slatW, h, 0.014, startX + i * step, h / 2, 0.007, slatMat);
+    }
+  } else if (idLower.includes('wall-shelf')) {
+    const oakMat = new THREE.MeshStandardMaterial({ color: 0xc5a47e, roughness: 0.72, metalness: 0.03 });
+    addBox(grp, w, 0.04, d, 0, 0.02, 0, oakMat);
+    // 2 warm ceramic vases
+    const vaseMat1 = new THREE.MeshStandardMaterial({ color: 0xd8cab8, roughness: 0.8, metalness: 0.02 });
+    const vaseMat2 = new THREE.MeshStandardMaterial({ color: 0xa66b4c, roughness: 0.75, metalness: 0.02 });
+    const vase1 = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.05, 0.16, 16), vaseMat1);
+    vase1.position.set(-w * 0.25, 0.12, 0);
+    vase1.castShadow = true;
+    grp.add(vase1);
+    const vase2 = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.04, 0.11, 16), vaseMat2);
+    vase2.position.set(-w * 0.12, 0.095, 0.02);
+    vase2.castShadow = true;
+    grp.add(vase2);
+    // Small trailing green plant
+    const potMat = new THREE.MeshStandardMaterial({ color: 0xc8b9a6, roughness: 0.85, metalness: 0.0 });
+    const leafMat = new THREE.MeshStandardMaterial({ color: 0x4f7348, roughness: 0.8, metalness: 0.0 });
+    const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.042, 0.10, 14), potMat);
+    pot.position.set(w * 0.28, 0.09, 0);
+    pot.castShadow = true;
+    grp.add(pot);
+    const leafOffsets = [
+      [0, 0.16, 0, 0.05],
+      [0.04, 0.14, 0.03, 0.04],
+      [-0.03, 0.13, 0.04, 0.035],
+      [0.02, 0.08, 0.07, 0.03],
+    ];
+    for (const [lx, ly, lz, lr] of leafOffsets) {
+      const leaf = new THREE.Mesh(new THREE.SphereGeometry(lr, 10, 8), leafMat);
+      leaf.position.set(w * 0.28 + lx, ly, lz);
+      grp.add(leaf);
+    }
+  } else if (idLower.includes('pendant-lamp') || idLower.includes('pendant-island')) {
+    const cordMat = new THREE.MeshStandardMaterial({ color: 0x1e2022, roughness: 0.5, metalness: 0.2 });
+    const shadeMat = new THREE.MeshStandardMaterial({
+      color: 0xf2e6d5,
+      emissive: 0xffd28a,
+      emissiveIntensity: 0.55,
+      roughness: 0.85,
+      metalness: 0.0,
+      side: THREE.DoubleSide,
+    });
+    const bulbMat = new THREE.MeshStandardMaterial({
+      color: 0xfff3d6,
+      emissive: 0xffd28a,
+      emissiveIntensity: 0.9,
+      roughness: 0.2,
+    });
+    const mount = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.025, 16), cordMat);
+    mount.position.set(0, h - 0.0125, 0);
+    grp.add(mount);
+    const cordLen = Math.max(0.1, h - 0.22);
+    const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.005, cordLen, 8), cordMat);
+    cord.position.set(0, 0.22 + cordLen / 2, 0);
+    grp.add(cord);
+    const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 0.22, 24, 1, true), shadeMat);
+    shade.position.set(0, 0.11, 0);
+    shade.castShadow = true;
+    grp.add(shade);
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.038, 12, 10), bulbMat);
+    bulb.position.set(0, 0.11, 0);
+    grp.add(bulb);
+  } else if (idLower.includes('table-lamp') || idLower.includes('kallax-lamp')) {
+    const baseMat = new THREE.MeshStandardMaterial({ color: 0xd6c7b4, roughness: 0.78, metalness: 0.04 });
+    const shadeMat = new THREE.MeshStandardMaterial({
+      color: 0xf2e6d5,
+      emissive: 0xffd28a,
+      emissiveIntensity: 0.6,
+      roughness: 0.85,
+      metalness: 0.0,
+      side: THREE.DoubleSide,
+    });
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 0.16, 16), baseMat);
+    base.position.set(0, 0.08, 0);
+    base.castShadow = true;
+    grp.add(base);
+    const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.12, 0.16, 20), shadeMat);
+    shade.position.set(0, 0.24, 0);
+    shade.castShadow = true;
+    grp.add(shade);
   } else {
     addBox(grp, w, h, d, 0, h / 2, 0, mainMat);
   }
@@ -768,11 +948,15 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
       const roomDef = baseRooms.find((r) => r.id === roomId);
       const rects = Array.isArray(roomDef?.bounds) ? roomDef.bounds : [];
       for (const rect of rects) {
-        const rw = rect.xMax - rect.xMin;
-        const rd = rect.zMax - rect.zMin;
-        if (rw <= 0 || rd <= 0) continue;
+        const xMin = rect.x_min ?? rect.xMin;
+        const xMax = rect.x_max ?? rect.xMax;
+        const zMin = rect.z_min ?? rect.zMin;
+        const zMax = rect.z_max ?? rect.zMax;
+        const rw = xMax - xMin;
+        const rd = zMax - zMin;
+        if (!Number.isFinite(rw) || !Number.isFinite(rd) || rw <= 0 || rd <= 0) continue;
         const mesh = new THREE.Mesh(new THREE.BoxGeometry(rw, 0.008, rd), floorMat);
-        mesh.position.set((rect.xMin + rect.xMax) / 2, 0.004, (rect.zMin + rect.zMax) / 2);
+        mesh.position.set((xMin + xMax) / 2, 0.004, (zMin + zMax) / 2);
         mesh.receiveShadow = true;
         mesh.userData = {
           sceneItemId: 'flooring',
@@ -793,6 +977,63 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
       itemMeshes.set(floorCfg.shopping_item_id, floorGroup);
     }
     itemMeshes.set('flooring', floorGroup);
+  }
+
+  // 1b. Render Wall Paint / Wallpaper (behang)
+  if (Array.isArray(sceneData?.wall_paint)) {
+    if (!layerGroups.wall_paint) {
+      layerGroups.wall_paint = new THREE.Group();
+      layerGroups.wall_paint.name = 'Layer_wall_paint';
+      group.add(layerGroups.wall_paint);
+    }
+    const h = 2.64;
+    for (const wp of sceneData.wall_paint) {
+      const matOpts = {
+        color: new THREE.Color(wp.color_hex || '#e5d9c8'),
+        roughness: 0.92,
+        metalness: 0.02,
+      };
+      if (wp.textured) {
+        const canvas = document.createElement('canvas');
+        canvas.width = 128;
+        canvas.height = 128;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, 128, 128);
+        ctx.strokeStyle = 'rgba(130, 110, 88, 0.10)';
+        ctx.lineWidth = 1;
+        for (let i = 0; i < 128; i += 4) {
+          ctx.beginPath();
+          ctx.moveTo(i, 0);
+          ctx.lineTo(i, 128);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(0, i);
+          ctx.lineTo(128, i);
+          ctx.stroke();
+        }
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(8, 5);
+        matOpts.map = tex;
+      }
+      const mat = new THREE.MeshStandardMaterial(matOpts);
+      const len = wp.z_max - wp.z_min;
+      const midZ = (wp.z_min + wp.z_max) / 2;
+      let mesh = null;
+      if (wp.wall === 'east') {
+        mesh = new THREE.Mesh(new THREE.BoxGeometry(0.006, h, len), mat);
+        mesh.position.set(8.921, h / 2, midZ);
+      } else if (wp.wall === 'west') {
+        mesh = new THREE.Mesh(new THREE.BoxGeometry(0.006, h, len), mat);
+        mesh.position.set(5.518, h / 2, midZ);
+      }
+      if (mesh) {
+        mesh.receiveShadow = true;
+        layerGroups.wall_paint.add(mesh);
+      }
+    }
   }
 
   // 2. Render Items

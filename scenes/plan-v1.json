@@ -1,10 +1,15 @@
 {
   "name": "Mijn Plan v1",
   "layers": [
+    "flooring",
+    "wall_paint",
     "furniture",
     "kitchen_appliances"
   ],
-  "flooring": null,
+  "flooring": {
+    "color_hex": "#cca87c",
+    "shopping_item_id": "floor-pvc-naturel-eiken"
+  },
   "items": [
     {
       "id": "plan-bed-160x200",
@@ -274,12 +279,12 @@
         "d": 2300,
         "h": 15
       },
-      "color_hex": "#d8d1c5"
+      "color_hex": "#e5dccb"
     },
     {
       "id": "plan-corner-couch",
       "layer": "furniture",
-      "shopping_item_id": "plan-corner-couch",
+      "shopping_item_id": "ikea-couch-warm-beige",
       "room": "01 woonkamer",
       "position_m": {
         "x": 8.15,
@@ -292,7 +297,7 @@
         "d": 2300,
         "h": 860
       },
-      "color_hex": "#7c848e"
+      "color_hex": "#cfc2ae"
     },
     {
       "id": "plan-tv-stand",
@@ -315,7 +320,7 @@
     {
       "id": "plan-reading-chair",
       "layer": "furniture",
-      "shopping_item_id": "plan-reading-chair",
+      "shopping_item_id": "ikea-strandmon-bruinrood",
       "room": "01 woonkamer",
       "position_m": {
         "x": 8.25,
@@ -328,7 +333,7 @@
         "d": 960,
         "h": 1010
       },
-      "color_hex": "#a86f49"
+      "color_hex": "#9a533b"
     },
     {
       "id": "plan-tv-f-wall",
@@ -373,7 +378,7 @@
       "room": "01 woonkamer",
       "position_m": {
         "x": 7.05,
-        "y": 0.0,
+        "y": 0,
         "z": 2.15
       },
       "rotation_deg": 0,
@@ -382,16 +387,16 @@
         "d": 800,
         "h": 420
       },
-      "color_hex": "#c8a882"
+      "color_hex": "#c5a47e"
     },
     {
       "id": "plan-side-table",
       "layer": "furniture",
-      "shopping_item_id": "plan-side-table",
+      "shopping_item_id": "ikea-gladom-zwart",
       "room": "01 woonkamer",
       "position_m": {
         "x": 7.62,
-        "y": 0.0,
+        "y": 0,
         "z": 1.32
       },
       "rotation_deg": 0,
@@ -400,7 +405,7 @@
         "d": 380,
         "h": 520
       },
-      "color_hex": "#c8a882"
+      "color_hex": "#1f2226"
     },
     {
       "id": "plan-reading-lamp",
@@ -409,7 +414,7 @@
       "room": "01 woonkamer",
       "position_m": {
         "x": 8.76,
-        "y": 0.0,
+        "y": 0,
         "z": 0.22
       },
       "rotation_deg": -55,
@@ -427,8 +432,8 @@
       "room": "01 woonkamer",
       "position_m": {
         "x": 5.88,
-        "y": 0.0,
-        "z": 0.50
+        "y": 0,
+        "z": 0.5
       },
       "rotation_deg": 0,
       "size_mm": {
@@ -441,11 +446,11 @@
     {
       "id": "plan-living-curtains",
       "layer": "furniture",
-      "shopping_item_id": "plan-living-curtains",
+      "shopping_item_id": "uncle-curtains-navy",
       "room": "01 woonkamer",
       "position_m": {
         "x": 7.52,
-        "y": 0.0,
+        "y": 0,
         "z": 0.08
       },
       "rotation_deg": 0,
@@ -454,7 +459,39 @@
         "d": 140,
         "h": 2580
       },
-      "color_hex": "#ebe6dc"
+      "color_hex": "#1e3148"
+    },
+    {
+      "id": "plan-wall-painting",
+      "layer": "furniture",
+      "shopping_item_id": "plan-wall-painting",
+      "room": "01 woonkamer",
+      "position_m": {
+        "x": 8.9,
+        "y": 1.28,
+        "z": 2.55
+      },
+      "rotation_deg": 270,
+      "size_mm": {
+        "w": 1400,
+        "d": 35,
+        "h": 900
+      },
+      "color_hex": "#c8a882"
+    }
+  ],
+  "wall_paint": [
+    {
+      "wall": "east",
+      "z_min": 0,
+      "z_max": 4.82,
+      "color_hex": "#cbb49d"
+    },
+    {
+      "wall": "west",
+      "z_min": 0,
+      "z_max": 3.6,
+      "color_hex": "#e5d9c8"
     }
   ]
 }
