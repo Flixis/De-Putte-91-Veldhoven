@@ -526,13 +526,53 @@
     {
       "wall": "east",
       "z_min": 0,
-      "z_max": 4.82,
+      "z_max": 7.35,
+      "color_hex": "#cbb49d"
+    },
+    {
+      "wall": "east",
+      "z_min": 7.35,
+      "z_max": 7.935,
+      "y_min": 1.55,
+      "y_max": 2.64,
       "color_hex": "#cbb49d"
     },
     {
       "wall": "west",
       "z_min": 0,
       "z_max": 3.6,
+      "color_hex": "#e5d9c8"
+    },
+    {
+      "wall": "north",
+      "x_min": 5.514,
+      "x_max": 5.725,
+      "z": 4.816,
+      "color_hex": "#e5d9c8"
+    },
+    {
+      "wall": "west",
+      "x": 5.729,
+      "z_min": 4.82,
+      "z_max": 7.35,
+      "color_hex": "#e5d9c8"
+    },
+    {
+      "wall": "west",
+      "x": 5.729,
+      "z_min": 7.35,
+      "z_max": 7.935,
+      "y_min": 1.55,
+      "y_max": 2.64,
+      "color_hex": "#e5d9c8"
+    },
+    {
+      "wall": "south",
+      "x_min": 5.732,
+      "x_max": 8.918,
+      "y_min": 1.55,
+      "y_max": 2.64,
+      "z": 7.931,
       "color_hex": "#e5d9c8"
     }
   ]

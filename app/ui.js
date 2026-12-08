@@ -15,6 +15,18 @@ const I18N = {
       plan: '2D Plattegrond',
       walkthrough: 'Rondlopen',
     },
+    lightingModes: {
+      day: 'Daglicht',
+      golden: 'Avondzon',
+      evening: 'Avond',
+    },
+    photoViewsTitle: 'Foto-standpunten',
+    photoViews: {
+      'living-north': 'Woonkamer → Balkon',
+      'living-south': 'Woonkamer → Keuken',
+      kitchen: 'Keuken & Eiland',
+      bedroom: 'Slaapkamer',
+    },
     toggles: {
       cutaway: 'Muren verlagen',
       hideCeiling: 'Plafond verbergen',
@@ -25,6 +37,8 @@ const I18N = {
       pinModeTitle: 'Klik of Shift+Klik op de vloer om een locatie te kopiëren',
       moveMode: 'Verplaatsen',
       moveModeTitle: 'Sleep meubels over de vloer of druk op R om te draaien',
+      snapshot: 'Foto (PNG)',
+      snapshotTitle: 'Download huidige 3D-weergave als PNG-afbeelding',
       save: 'Opslaan',
       saving: 'Opslaan…',
       saved: 'Opgeslagen ✓',
@@ -143,6 +157,18 @@ const I18N = {
       plan: '2D Floor Plan',
       walkthrough: 'Walkthrough',
     },
+    lightingModes: {
+      day: 'Daylight',
+      golden: 'Golden Hour',
+      evening: 'Evening',
+    },
+    photoViewsTitle: 'Photo Views',
+    photoViews: {
+      'living-north': 'Living → Balcony',
+      'living-south': 'Living → Kitchen',
+      kitchen: 'Kitchen & Island',
+      bedroom: 'Bedroom',
+    },
     toggles: {
       cutaway: 'Lower Walls',
       hideCeiling: 'Hide Ceiling',
@@ -153,6 +179,8 @@ const I18N = {
       pinModeTitle: 'Click or Shift+Click the floor to copy a location',
       moveMode: 'Move',
       moveModeTitle: 'Drag furniture on the floor or press R to rotate',
+      snapshot: 'Photo (PNG)',
+      snapshotTitle: 'Download current 3D view as a PNG image',
       save: 'Save',
       saving: 'Saving…',
       saved: 'Saved ✓',
@@ -266,6 +294,12 @@ const CAMERA_MODES = [
   { id: 'dollhouse', label: '3D Overzicht' },
   { id: 'plan', label: '2D Plattegrond' },
   { id: 'walkthrough', label: 'Rondlopen' },
+];
+
+const LIGHTING_MODES = [
+  { id: 'day', label: 'Daglicht' },
+  { id: 'golden', label: 'Avondzon' },
+  { id: 'evening', label: 'Avond' },
 ];
 
 const CATEGORY_ORDER = ['kitchen_appliances', 'furniture', 'flooring', 'wall_paint'];
@@ -424,6 +458,17 @@ export function initUI(controller) {
           ).join('')}
         </div>
 
+        <div class="hud-segmented" role="group" aria-label="Licht &amp; Sfeer">
+          ${LIGHTING_MODES.map(
+            (m) =>
+              `<button type="button" class="hud-btn" data-light="${m.id}">${m.label}</button>`
+          ).join('')}
+        </div>
+
+        <button type="button" class="hud-btn hud-btn-outline" data-action="snapshot" title="Download huidige 3D-weergave als PNG-afbeelding">
+          Foto (PNG)
+        </button>
+
         <button type="button" class="hud-btn hud-btn-outline" data-toggle="cutaway" aria-pressed="false">
           Muren verlagen
         </button>
@@ -457,6 +502,11 @@ export function initUI(controller) {
     </header>
 
     <aside class="hud-left-rail" aria-label="Ruimtes en lagen">
+      <section class="hud-panel hud-section">
+        <h2 class="hud-section-title" data-el="photo-views-title">Foto-standpunten</h2>
+        <div class="hud-room-list" data-el="photo-view-list"></div>
+      </section>
+
       <section class="hud-panel hud-section">
         <h2 class="hud-section-title" data-el="rooms-title">Ruimtes</h2>
         <div class="hud-room-list" data-el="room-list"></div>
@@ -533,6 +583,10 @@ export function initUI(controller) {
     versionList: root.querySelector('[data-el="version-list"]'),
     livePill: root.querySelector('[data-el="live-pill"]'),
     cameraBtns: root.querySelectorAll('[data-camera]'),
+    lightBtns: root.querySelectorAll('[data-light]'),
+    snapshotBtn: root.querySelector('[data-action="snapshot"]'),
+    photoViewsTitle: root.querySelector('[data-el="photo-views-title"]'),
+    photoViewList: root.querySelector('[data-el="photo-view-list"]'),
     cutawayBtn: root.querySelector('[data-toggle="cutaway"]'),
     ceilingBtn: root.querySelector('[data-toggle="hideCeiling"]'),
     dimsBtn: root.querySelector('[data-toggle="showDimensions"]'),
@@ -1208,8 +1262,31 @@ export function initUI(controller) {
 
     el.cameraBtns.forEach((btn) => {
       btn.textContent = t.cameraModes[btn.dataset.camera] || btn.textContent;
-      btn.classList.toggle('is-active', btn.dataset.camera === state.cameraMode);
+      btn.classList.toggle('is-active', !state.activePhotoView && btn.dataset.camera === state.cameraMode);
     });
+
+    el.lightBtns.forEach((btn) => {
+      btn.textContent = t.lightingModes[btn.dataset.light] || btn.textContent;
+      btn.classList.toggle('is-active', btn.dataset.light === (state.lightingMood || 'day'));
+    });
+
+    if (el.snapshotBtn) {
+      el.snapshotBtn.textContent = t.toggles.snapshot;
+      el.snapshotBtn.title = t.toggles.snapshotTitle;
+    }
+
+    if (el.photoViewsTitle) {
+      el.photoViewsTitle.textContent = t.photoViewsTitle;
+    }
+    if (el.photoViewList && Array.isArray(state.photoViews)) {
+      el.photoViewList.innerHTML = state.photoViews
+        .map((v) => {
+          const active = state.activePhotoView === v.id ? 'is-active' : '';
+          const label = t.photoViews[v.id] || v.id;
+          return `<button type="button" class="hud-room-btn ${active}" data-photo-view="${escapeHtml(v.id)}">${escapeHtml(label)}</button>`;
+        })
+        .join('');
+    }
 
     el.cutawayBtn.textContent = t.toggles.cutaway;
     el.cutawayBtn.classList.toggle('is-active', Boolean(state.cutaway));
@@ -1305,6 +1382,21 @@ export function initUI(controller) {
   el.cameraBtns.forEach((btn) => {
     btn.addEventListener('click', () => controller.setCameraMode(btn.dataset.camera));
   });
+
+  el.lightBtns.forEach((btn) => {
+    btn.addEventListener('click', () => controller.setLightingMood(btn.dataset.light));
+  });
+
+  if (el.snapshotBtn) {
+    el.snapshotBtn.addEventListener('click', () => controller.captureSnapshot());
+  }
+
+  if (el.photoViewList) {
+    el.photoViewList.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-photo-view]');
+      if (btn) controller.setPhotoView(btn.dataset.photoView);
+    });
+  }
 
   el.cutawayBtn.addEventListener('click', () => {
     const next = !controller.getState().cutaway;

@@ -15,6 +15,64 @@ const ROOMS = [
   { id: '08 berging', label: '08 berging', center: [2.10, 1.00, 7.05], cam: [2.30, 2.10, 7.40] },
 ];
 
+const PHOTO_VIEWS = [
+  { id: 'living-north', cam: [6.65, 1.38, 4.15], target: [7.38, 1.18, 0.15], fov: 54 },
+  { id: 'living-south', cam: [6.72, 1.42, 0.72], target: [7.28, 1.18, 6.20], fov: 56 },
+  { id: 'kitchen', cam: [6.62, 1.52, 4.55], target: [7.55, 1.05, 7.65], fov: 52 },
+  { id: 'bedroom', cam: [2.62, 1.40, 3.85], target: [1.10, 0.95, 1.35], fov: 54 },
+];
+
+const LIGHTING_PRESETS = {
+  day: {
+    bg: 0xdbe7f3,
+    exposure: 0.98,
+    envIntensity: 0.60,
+    hemiSky: 0xf4f8ff,
+    hemiGround: 0xeceae5,
+    hemiInt: 0.68,
+    sunColor: 0xfff6e8,
+    sunInt: 1.65,
+    sunPos: [11.5, 11.0, -10.5],
+    fillColor: 0xd8e8ff,
+    fillInt: 0.36,
+    fillPos: [-4.0, 6.5, -10.0],
+    loungeGlow: 0.18,
+    kitchenGlow: 0.16,
+  },
+  golden: {
+    bg: 0xebd3b6,
+    exposure: 1.00,
+    envIntensity: 0.62,
+    hemiSky: 0xffe6c7,
+    hemiGround: 0xdccbb8,
+    hemiInt: 0.58,
+    sunColor: 0xffcb88,
+    sunInt: 2.15,
+    sunPos: [14.5, 5.2, -11.0],
+    fillColor: 0xb9d1f2,
+    fillInt: 0.28,
+    fillPos: [-4.0, 6.0, -9.0],
+    loungeGlow: 0.58,
+    kitchenGlow: 0.50,
+  },
+  evening: {
+    bg: 0x182235,
+    exposure: 1.12,
+    envIntensity: 0.45,
+    hemiSky: 0x3b4f73,
+    hemiGround: 0x382c22,
+    hemiInt: 0.34,
+    sunColor: 0x7394c9,
+    sunInt: 0.28,
+    sunPos: [10.0, 12.0, -10.0],
+    fillColor: 0x45608a,
+    fillInt: 0.18,
+    fillPos: [-5.0, 7.0, -8.0],
+    loungeGlow: 1.55,
+    kitchenGlow: 1.40,
+  },
+};
+
 async function fetchJSON(url, fallback = null) {
   try {
     const res = await fetch(url, { cache: 'no-store' });
@@ -46,11 +104,13 @@ async function init() {
     { buildAdditions },
     { initUI },
     { buildGridAndCompassOverlay, createPinManager, findRoomAndWallDistances, formatPinText },
+    { createApartmentEnvMap },
   ] = await Promise.all([
     import(`./apartment-builder.js${assetVersion}`),
     import(`./additions-builder.js${assetVersion}`),
     import(`./ui.js${assetVersion}`),
     import(`./interaction-tools.js${assetVersion}`),
+    import(`./materials.js${assetVersion}`),
   ]);
 
   const container = document.getElementById('canvas-container');
@@ -91,22 +151,23 @@ async function init() {
   );
 
   // Renderer
-  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 1.06;
   container.appendChild(renderer.domElement);
 
   // Scene
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0xeef1f5);
+  scene.background = new THREE.Color(LIGHTING_PRESETS.day.bg);
 
   // Cameras
   const aspect = window.innerWidth / window.innerHeight;
-  const perspCam = new THREE.PerspectiveCamera(50, aspect, 0.05, 100);
+  const perspCam = new THREE.PerspectiveCamera(50, aspect, 0.05, 120);
   perspCam.position.set(12.5, 9.5, 12.0);
 
   const orthoSize = 6.5;
@@ -125,26 +186,47 @@ async function init() {
   controls.target.set(4.46, 1.0, 3.97);
   controls.maxPolarAngle = Math.PI * 0.495;
 
-  // Lighting
-  const hemi = new THREE.HemisphereLight(0xffffff, 0xc9c3b8, 0.85);
+  // Lighting & PMREM Environment
+  const hemi = new THREE.HemisphereLight(0xf0f6ff, 0xcab79e, 0.82);
   scene.add(hemi);
 
-  const dirLight = new THREE.DirectionalLight(0xfff9ee, 1.35);
-  dirLight.position.set(14, 18, -8);
+  const dirLight = new THREE.DirectionalLight(0xfff7ea, 1.85);
+  dirLight.position.set(11.5, 11.0, -10.5);
+  dirLight.target.position.set(4.5, 1.0, 4.0);
   dirLight.castShadow = true;
   dirLight.shadow.mapSize.set(2048, 2048);
-  dirLight.shadow.camera.near = 1;
-  dirLight.shadow.camera.far = 45;
-  dirLight.shadow.camera.left = -10;
-  dirLight.shadow.camera.right = 10;
-  dirLight.shadow.camera.top = 10;
-  dirLight.shadow.camera.bottom = -10;
-  dirLight.shadow.bias = -0.0005;
+  dirLight.shadow.camera.near = 2;
+  dirLight.shadow.camera.far = 36;
+  dirLight.shadow.camera.left = -6.8;
+  dirLight.shadow.camera.right = 6.8;
+  dirLight.shadow.camera.top = 6.8;
+  dirLight.shadow.camera.bottom = -6.8;
+  dirLight.shadow.bias = -0.0003;
+  dirLight.shadow.normalBias = 0.018;
   scene.add(dirLight);
+  scene.add(dirLight.target);
 
-  const fillLight = new THREE.DirectionalLight(0xdce8ff, 0.4);
-  fillLight.position.set(-10, 8, 12);
+  const fillLight = new THREE.DirectionalLight(0xd6e8ff, 0.45);
+  fillLight.position.set(-4.0, 6.5, -10.0);
   scene.add(fillLight);
+
+  const loungeBounceLight = new THREE.PointLight(0xffe0b2, 0.22, 9.0, 1.6);
+  loungeBounceLight.position.set(7.2, 2.38, 2.6);
+  scene.add(loungeBounceLight);
+
+  const kitchenBounceLight = new THREE.PointLight(0xffe4bc, 0.20, 7.5, 1.6);
+  kitchenBounceLight.position.set(7.35, 2.38, 6.2);
+  scene.add(kitchenBounceLight);
+
+  let envHandle = null;
+  function updateEnvironment(mood) {
+    if (envHandle) {
+      envHandle.dispose();
+      envHandle = null;
+    }
+    envHandle = createApartmentEnvMap(renderer, mood);
+    scene.environment = envHandle.envMap;
+  }
 
   // Build Apartment
   const apartment = buildApartment(dimensions);
@@ -183,6 +265,9 @@ async function init() {
     lastNonBaseVersionId: defaultVerId === 'base' ? 'plan-v1' : defaultVerId,
     versions: manifest.versions || [],
     cameraMode: 'dollhouse', // 'dollhouse' | 'plan' | 'walkthrough'
+    lightingMood: 'day', // 'day' | 'golden' | 'evening'
+    activePhotoView: null,
+    photoViews: PHOTO_VIEWS,
     cutaway: false,
     hideCeiling: true,
     showDimensions: false,
@@ -202,6 +287,32 @@ async function init() {
     liveReload: isLocalhost,
   };
 
+  function applyLightingMood(mood) {
+    const key = LIGHTING_PRESETS[mood] ? mood : 'day';
+    const p = LIGHTING_PRESETS[key];
+    state.lightingMood = key;
+    scene.background.setHex(p.bg);
+    renderer.toneMappingExposure = p.exposure;
+    if ('environmentIntensity' in scene) {
+      scene.environmentIntensity = p.envIntensity;
+    }
+    hemi.color.setHex(p.hemiSky);
+    hemi.groundColor.setHex(p.hemiGround);
+    hemi.intensity = p.hemiInt;
+    dirLight.color.setHex(p.sunColor);
+    dirLight.intensity = p.sunInt;
+    dirLight.position.set(...p.sunPos);
+    fillLight.color.setHex(p.fillColor);
+    fillLight.intensity = p.fillInt;
+    fillLight.position.set(...p.fillPos);
+    loungeBounceLight.intensity = p.loungeGlow;
+    kitchenBounceLight.intensity = p.kitchenGlow;
+    updateEnvironment(key);
+    apartment.setLightingMood?.(key);
+    additions.setLightingMood?.(key);
+  }
+
+  applyLightingMood(state.lightingMood);
   apartment.ceilingGroup.visible = !state.hideCeiling;
   additions.group.visible = state.activeVersionId !== 'base';
   gridOverlay.setVisible(state.showGrid);
@@ -288,6 +399,7 @@ async function init() {
     additions = buildAdditions(activeScene, shoppingData, baseData);
     additions.group.visible = state.activeVersionId !== 'base';
     Object.entries(state.layers).forEach(([k, v]) => additions.setLayerVisible(k, v));
+    additions.setLightingMood?.(state.lightingMood);
     scene.add(additions.group);
   }
 
@@ -351,6 +463,7 @@ async function init() {
     },
     setCameraMode(mode) {
       state.cameraMode = mode;
+      state.activePhotoView = null;
       if (mode === 'plan') {
         activeCam = orthoCam;
         controls.enabled = true;
@@ -360,8 +473,11 @@ async function init() {
         controls.enableRotate = false;
         controls.update();
         apartment.ceilingGroup.visible = false;
+        if (apartment.exteriorGroup) apartment.exteriorGroup.visible = false;
       } else if (mode === 'walkthrough') {
         activeCam = perspCam;
+        perspCam.fov = 52;
+        perspCam.updateProjectionMatrix();
         controls.enabled = false;
         perspCam.position.set(7.00, 1.70, 3.80);
         walkYaw = 0;
@@ -369,16 +485,59 @@ async function init() {
         perspCam.rotation.order = 'YXZ';
         perspCam.rotation.set(walkPitch, walkYaw, 0);
         apartment.ceilingGroup.visible = !state.hideCeiling;
+        if (apartment.exteriorGroup) apartment.exteriorGroup.visible = true;
       } else {
         state.cameraMode = 'dollhouse';
         activeCam = perspCam;
+        perspCam.fov = 50;
+        perspCam.updateProjectionMatrix();
         controls.enabled = true;
         controls.object = perspCam;
         controls.enableRotate = true;
         controls.update();
         apartment.ceilingGroup.visible = !state.hideCeiling;
+        if (apartment.exteriorGroup) apartment.exteriorGroup.visible = true;
       }
       emit('statechange', controller.getState());
+    },
+    setLightingMood(mood) {
+      applyLightingMood(mood);
+      emit('statechange', controller.getState());
+    },
+    setPhotoView(viewId) {
+      const view = PHOTO_VIEWS.find((v) => v.id === viewId);
+      if (!view) return;
+      state.cameraMode = 'dollhouse';
+      state.activePhotoView = view.id;
+      activeCam = perspCam;
+      perspCam.fov = view.fov || 52;
+      perspCam.updateProjectionMatrix();
+      controls.enabled = true;
+      controls.object = perspCam;
+      controls.enableRotate = true;
+      if (state.cutaway) controller.setCutaway(false);
+      state.hideCeiling = false;
+      apartment.ceilingGroup.visible = true;
+      if (apartment.exteriorGroup) apartment.exteriorGroup.visible = true;
+      state.showGrid = false;
+      gridOverlay.setVisible(false);
+      perspCam.position.set(...view.cam);
+      controls.target.set(...view.target);
+      controls.update();
+      emit('statechange', controller.getState());
+    },
+    captureSnapshot() {
+      const prevGrid = state.showGrid;
+      if (prevGrid) gridOverlay.setVisible(false);
+      renderer.render(scene, activeCam);
+      const dataUrl = renderer.domElement.toDataURL('image/png');
+      if (prevGrid) gridOverlay.setVisible(true);
+      const link = document.createElement('a');
+      const viewTag = state.activePhotoView || state.cameraMode || '3d';
+      link.download = `de-putte-91-${viewTag}-${state.lightingMood}.png`;
+      link.href = dataUrl;
+      link.click();
+      showToast(state.lang === 'en' ? '3D render saved as PNG' : '3D-render opgeslagen als PNG');
     },
     setCutaway(bool) {
       state.cutaway = Boolean(bool);
@@ -1014,14 +1173,13 @@ async function init() {
   if (urlMode === 'base' || urlMode === 'new') {
     controller.setMode(urlMode);
   }
+  const urlLight = params.get('light');
+  if (urlLight && LIGHTING_PRESETS[urlLight]) {
+    controller.setLightingMood(urlLight);
+  }
   const urlPreset = params.get('preset');
-  if (urlPreset === 'kitchen') {
-    controller.setCameraMode('dollhouse');
-    controller.setCutaway(false);
-    controller.setHideCeiling(false);
-    perspCam.position.set(7.25, 1.45, 4.65);
-    controls.target.set(7.25, 1.15, 7.90);
-    controls.update();
+  if (PHOTO_VIEWS.some((v) => v.id === urlPreset)) {
+    controller.setPhotoView(urlPreset);
   } else if (urlPreset === 'plan') {
     controller.setCameraMode('plan');
   } else if (urlPreset === 'dollhouse') {
@@ -1058,6 +1216,7 @@ async function init() {
     const stamps = new Map();
     const codeFiles = [
       './app/main.js',
+      './app/materials.js',
       './app/apartment-builder.js',
       './app/additions-builder.js',
       './app/interaction-tools.js',

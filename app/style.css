@@ -208,6 +208,12 @@
   border-color: var(--hud-border-strong);
 }
 
+.hud-room-btn.is-active {
+  background: var(--hud-accent-bg);
+  color: var(--hud-accent-text);
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
 .hud-layer-list {
   display: flex;
   flex-direction: column;
