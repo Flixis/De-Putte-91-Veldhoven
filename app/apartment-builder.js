@@ -6,6 +6,7 @@ import {
   createWoodFurnitureMaterial,
   createBrushedMetalMaterial,
   createBrickMaterial,
+  createFabricMaterial,
   disposeMaterial,
 } from './materials.js';
 
@@ -448,12 +449,175 @@ function addFrontDoor(min, max, c0, c1, yMax, mats, parent) {
 }
 
 /**
- * Adds a 3D brushed stainless steel bar handle with 2 cylindrical standoff posts
- * facing -Z (toward living room from south kitchen cabinets).
+ * Places a tiled box whose UVs are projected in world meters onto a 4x4 tile texture
+ * (repeat [1, 1]) so every tile has exact, unstretched physical dimensions and
+ * aligned grout lines across corners and narrow strips.
  */
-function addCabinetHandle(cx, cy, frontZ, width, mat, parent) {
+function placeTiledBox(
+  x0, y0, z0, x1, y1, z1,
+  material, parent,
+  tileW, tileH, tileD = tileW,
+  origin = [0, 0, 0],
+  castShadow = false, receiveShadow = true
+) {
+  const w = Math.abs(x1 - x0);
+  const h = Math.abs(y1 - y0);
+  const d = Math.abs(z1 - z0);
+  if (w < 1e-4 || h < 1e-4 || d < 1e-4) return null;
+
+  const cx = (x0 + x1) * 0.5;
+  const cy = (y0 + y1) * 0.5;
+  const cz = (z0 + z1) * 0.5;
+
+  const geo = new THREE.BoxGeometry(w, h, d);
+  const pos = geo.attributes.position;
+  const norm = geo.attributes.normal;
+  const uv = geo.attributes.uv;
+  const [ox, oy, oz] = origin;
+
+  for (let i = 0; i < pos.count; i += 1) {
+    const wx = cx + pos.getX(i);
+    const wy = cy + pos.getY(i);
+    const wz = cz + pos.getZ(i);
+    const nx = Math.abs(norm.getX(i));
+    const ny = Math.abs(norm.getY(i));
+    if (nx > 0.5) {
+      uv.setXY(i, (wz - oz) / (4 * tileW), (wy - oy) / (4 * tileH));
+    } else if (ny > 0.5) {
+      uv.setXY(i, (wx - ox) / (4 * tileW), (wz - oz) / (4 * tileD));
+    } else {
+      uv.setXY(i, (wx - ox) / (4 * tileW), (wy - oy) / (4 * tileH));
+    }
+  }
+  uv.needsUpdate = true;
+
+  const mesh = new THREE.Mesh(geo, material);
+  mesh.position.set(cx, cy, cz);
+  mesh.castShadow = castShadow;
+  mesh.receiveShadow = receiveShadow;
+  parent.add(mesh);
+  return mesh;
+}
+
+/**
+ * Places a floor slab whose top-face UVs are normalized to a shared room reference
+ * bounding box so split L-shaped floor slabs share one tile material seamlessly.
+ */
+function placeNormalizedFloorBox(
+  x0, y0, z0, x1, y1, z1,
+  refX0, refX1, refZ0, refZ1,
+  material, parent
+) {
+  const w = Math.abs(x1 - x0);
+  const h = Math.abs(y1 - y0);
+  const d = Math.abs(z1 - z0);
+  if (w < 1e-4 || h < 1e-4 || d < 1e-4) return null;
+
+  const cx = (x0 + x1) * 0.5;
+  const cy = (y0 + y1) * 0.5;
+  const cz = (z0 + z1) * 0.5;
+  const spanX = Math.max(1e-4, refX1 - refX0);
+  const spanZ = Math.max(1e-4, refZ1 - refZ0);
+
+  const geo = new THREE.BoxGeometry(w, h, d);
+  const pos = geo.attributes.position;
+  const norm = geo.attributes.normal;
+  const uv = geo.attributes.uv;
+
+  for (let i = 0; i < pos.count; i += 1) {
+    if (Math.abs(norm.getY(i)) > 0.5) {
+      const wx = cx + pos.getX(i);
+      const wz = cz + pos.getZ(i);
+      uv.setXY(i, (wx - refX0) / spanX, (wz - refZ0) / spanZ);
+    }
+  }
+  uv.needsUpdate = true;
+
+  const mesh = new THREE.Mesh(geo, material);
+  mesh.position.set(cx, cy, cz);
+  mesh.castShadow = false;
+  mesh.receiveShadow = true;
+  parent.add(mesh);
+  return mesh;
+}
+
+/**
+ * Creates an extruded D-shaped geometry centered in X, flush at Z=0 extending along +Z,
+ * and sitting cleanly on Y=0 extending upward along +Y (used for sculpted wall-hung WC).
+ */
+function createDShapeGeometry(width, depth, height, bevelSize = 0.008, bevelThickness = 0.008, bevelSegments = 4) {
+  const halfW = Math.max(0.02, width * 0.5 - bevelSize);
+  const innerDepth = Math.max(halfW + 0.01, depth - bevelSize * 2);
+  const straightLen = Math.max(0.01, innerDepth - halfW);
+  const innerHeight = Math.max(0.004, height - bevelThickness * 2);
+
+  const shape = new THREE.Shape();
+  shape.moveTo(-halfW, 0);
+  shape.lineTo(halfW, 0);
+  shape.lineTo(halfW, straightLen);
+  shape.absarc(0, straightLen, halfW, 0, Math.PI, false);
+  shape.lineTo(-halfW, 0);
+
+  const geo = new THREE.ExtrudeGeometry(shape, {
+    depth: innerHeight,
+    curveSegments: 24,
+    bevelEnabled: bevelSize > 0 && bevelThickness > 0,
+    bevelSize,
+    bevelThickness,
+    bevelSegments,
+  });
+  geo.rotateX(Math.PI * 0.5);
+  geo.computeBoundingBox();
+  geo.translate(0, -geo.boundingBox.min.y, -geo.boundingBox.min.z);
+  geo.computeVertexNormals();
+  return geo;
+}
+
+/**
+ * Creates a soft feathered warm-2700K wall-wash halo texture for backlit bathroom mirrors.
+ * Owned by the material (not shared) so disposeMaterial() cleans it up automatically.
+ */
+function createBacklightHaloTexture() {
+  const size = 128;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  const img = ctx.createImageData(size, size);
+  const data = img.data;
+
+  const pad = 0.16;
+  for (let y = 0; y < size; y += 1) {
+    const v = y / (size - 1);
+    const dy = Math.max(0, pad - v, v - (1 - pad));
+    for (let x = 0; x < size; x += 1) {
+      const u = x / (size - 1);
+      const dx = Math.max(0, pad - u, u - (1 - pad));
+      const d = Math.hypot(dx, dy);
+      const t = Math.max(0, 1 - d / pad);
+      const falloff = t * t * (3 - 2 * t);
+      const idx = (y * size + x) << 2;
+      data[idx] = 255;
+      data[idx + 1] = 196;
+      data[idx + 2] = 118;
+      data[idx + 3] = Math.round(falloff * 235);
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+/**
+ * Adds a 3D brushed stainless steel bar handle with 2 cylindrical standoff posts.
+ * Default dir = -1 faces -Z (living room from south kitchen cabinets); pass +1 for +Z (north vanity).
+ */
+function addCabinetHandle(cx, cy, frontZ, width, mat, parent, dir = -1) {
   const standoffLen = 0.024;
-  const barZ = frontZ - standoffLen;
+  const barZ = frontZ + dir * standoffLen;
   const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.0055, 0.0055, width, 12), mat);
   bar.rotation.z = Math.PI * 0.5;
   bar.position.set(cx, cy, barZ);
@@ -465,7 +629,7 @@ function addCabinetHandle(cx, cy, frontZ, width, mat, parent) {
   postGeo.rotateX(Math.PI * 0.5);
   [-width * 0.36, width * 0.36].forEach((dx) => {
     const post = new THREE.Mesh(postGeo, mat);
-    post.position.set(cx + dx, cy, frontZ - standoffLen * 0.5);
+    post.position.set(cx + dx, cy, frontZ + dir * standoffLen * 0.5);
     parent.add(post);
   });
 }
@@ -736,7 +900,16 @@ function buildExteriorCourtyard(mats) {
 
   function setLightingMood(mood) {
     const key = String(mood || 'day').toLowerCase();
-    if (key === 'evening' || key === 'night') {
+    if (key === 'night') {
+      mats.neighborWindowLit.color.setHex(0xffd291);
+      mats.neighborWindowLit.emissive.setHex(0xff9a38);
+      mats.neighborWindowLit.emissiveIntensity = 1.25;
+      mats.neighborWindowDim.color.setHex(0x0b111d);
+      mats.neighborWindowDim.emissive.setHex(0x080d18);
+      mats.neighborWindowDim.emissiveIntensity = 0.06;
+      mats.glass.color.setHex(0x6c84a4);
+      mats.glass.opacity = 0.32;
+    } else if (key === 'evening') {
       mats.neighborWindowLit.color.setHex(0xffdfa8);
       mats.neighborWindowLit.emissive.setHex(0xffa947);
       mats.neighborWindowLit.emissiveIntensity = 0.95;
@@ -787,7 +960,11 @@ export function buildApartment(dimensions = null) {
   const mats = {
     concreteFloor: createConcreteMaterial('#9c9b97', { repeat: [5, 4.5] }),
     balconySlab: createConcreteMaterial('#919490', { repeat: [2.2, 1.0] }),
-    tileFloor: createTileMaterial({ isFloor: true, hexColor: '#d8d5ce', groutColor: '#9ea2a6', repeat: [2.0, 3.5] }),
+    // Wet-room warm anthracite/slate porcelain floor tiles & glossy warm-white rectangular wall tiles
+    bathFloor: createTileMaterial({ hexColor: '#6c7075', groutColor: '#4a4e53', isFloor: true, repeat: [2.2, 5.2] }),
+    toiletFloor: createTileMaterial({ hexColor: '#6c7075', groutColor: '#4a4e53', isFloor: true, repeat: [1.6, 2.2] }),
+    bathWallTile: createTileMaterial({ hexColor: '#f5f5f2', groutColor: '#c9ced3', repeat: [1, 1] }),
+    toiletWallTile: createTileMaterial({ hexColor: '#f5f5f2', groutColor: '#c9ced3', repeat: [1, 1] }),
     extWall: createPlasterMaterial('#e8e4dc', { repeat: [4, 2] }),
     intWall: createPlasterMaterial('#f2efe9', { repeat: [4, 2] }),
     drywallRaw: createPlasterMaterial('#b5a97e', { repeat: [2.5, 1.2], roughness: 0.92 }),
@@ -854,6 +1031,100 @@ export function buildApartment(dimensions = null) {
     ceramic: new THREE.MeshStandardMaterial({ color: 0xfcfcfc, roughness: 0.18, metalness: 0.04, envMapIntensity: 0.85 }),
     appliance: new THREE.MeshStandardMaterial({ color: 0xdadce0, roughness: 0.35, metalness: 0.30, envMapIntensity: 0.7 }),
 
+    // Wet-room fixtures, porcelain, polished chrome, mirror, shower glass, cotton towels & 2700K LEDs
+    porcelain: new THREE.MeshPhysicalMaterial({
+      color: 0xfdfdfb,
+      roughness: 0.10,
+      metalness: 0.02,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.05,
+      envMapIntensity: 1.05,
+    }),
+    chrome: new THREE.MeshStandardMaterial({
+      color: 0xe8ecf0,
+      metalness: 0.96,
+      roughness: 0.09,
+      envMapIntensity: 1.38,
+    }),
+    mirrorGlass: new THREE.MeshPhysicalMaterial({
+      color: 0xeaf0f5,
+      metalness: 0.96,
+      roughness: 0.025,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.02,
+      envMapIntensity: 1.45,
+    }),
+    mirrorLedStrip: new THREE.MeshStandardMaterial({
+      color: 0xfff3dc,
+      emissive: 0xffb35c,
+      emissiveIntensity: 0.55,
+      roughness: 0.25,
+      metalness: 0.0,
+      toneMapped: false,
+    }),
+    mirrorLedHalo: new THREE.MeshBasicMaterial({
+      color: 0xffb35c,
+      map: createBacklightHaloTexture(),
+      transparent: true,
+      opacity: 0.10,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    }),
+    showerGlass: new THREE.MeshPhysicalMaterial({
+      color: 0xe2f2f0,
+      transparent: true,
+      opacity: 0.22,
+      roughness: 0.04,
+      metalness: 0.04,
+      reflectivity: 0.92,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.03,
+      envMapIntensity: 1.25,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+    }),
+    showerGlassEdge: new THREE.MeshPhysicalMaterial({
+      color: 0x9ac6be,
+      transparent: true,
+      opacity: 0.50,
+      roughness: 0.08,
+      metalness: 0.08,
+      clearcoat: 1.0,
+      envMapIntensity: 1.0,
+      depthWrite: false,
+    }),
+    radiatorWhite: new THREE.MeshStandardMaterial({
+      color: 0xf7f7f5,
+      roughness: 0.28,
+      metalness: 0.12,
+      envMapIntensity: 0.65,
+    }),
+    towelFabric: createFabricMaterial('#d6cab9', { repeat: [4, 4], bumpScale: 0.015, roughness: 0.93, sheen: 0.48 }),
+    towelTrim: createFabricMaterial('#bfb19c', { repeat: [4, 2], bumpScale: 0.012, roughness: 0.93, sheen: 0.42 }),
+    siliconeNozzle: new THREE.MeshStandardMaterial({ color: 0x7e8389, roughness: 0.82, metalness: 0.04, envMapIntensity: 0.25 }),
+    amberGlass: new THREE.MeshPhysicalMaterial({
+      color: 0x8f4c14,
+      transparent: true,
+      opacity: 0.84,
+      roughness: 0.12,
+      metalness: 0.02,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.06,
+      envMapIntensity: 1.05,
+    }),
+    ceramicStone: new THREE.MeshStandardMaterial({ color: 0xe6dfd3, roughness: 0.58, metalness: 0.02, envMapIntensity: 0.45 }),
+    matteBlack: new THREE.MeshStandardMaterial({ color: 0x202327, roughness: 0.52, metalness: 0.12, envMapIntensity: 0.35 }),
+    tissuePaper: new THREE.MeshStandardMaterial({ color: 0xfaf9f6, roughness: 0.94, metalness: 0.0, envMapIntensity: 0.18 }),
+    cardboardCore: new THREE.MeshStandardMaterial({ color: 0x9b866d, roughness: 0.92, metalness: 0.0, envMapIntensity: 0.15 }),
+    wetDownlightLens: new THREE.MeshStandardMaterial({
+      color: 0xfff5e4,
+      emissive: 0xffba6b,
+      emissiveIntensity: 0.65,
+      roughness: 0.25,
+      metalness: 0.0,
+      toneMapped: false,
+    }),
+
     // Exterior courtyard & opposite Land van Djept building materials
     neighborBrick: createBrickMaterial({ repeat: [14, 11] }),
     neighborConcrete: createConcreteMaterial('#d4d5d0', { repeat: [2, 1] }),
@@ -872,11 +1143,11 @@ export function buildApartment(dimensions = null) {
   // 1. Floor Slabs (1:1 exact footprint X: [0, 8.925], Z: [0, 7.950])
   // =========================================================================
   placeBox(0, -0.150, 0, 8.925, 0, 7.950, mats.concreteFloor, group, false, true);
-  // Bathroom (05 badk.) tiled floor (split cleanly around meterkast)
-  placeBox(4.250, 0.001, 4.820, 5.491, 0.006, 6.716, mats.tileFloor, group, false, true);
-  placeBox(4.591, 0.001, 6.716, 5.491, 0.006, 7.950, mats.tileFloor, group, false, true);
-  // Toilet (06 toilet) tiled floor
-  placeBox(1.700, 0.001, 4.800, 2.600, 0.006, 6.080, mats.tileFloor, group, false, true);
+  // Bathroom (05 badk.) warm anthracite/slate porcelain tiled floor (L-shaped around meterkast with seamless aligned UVs)
+  placeNormalizedFloorBox(4.250, 0.001, 4.820, 5.491, 0.006, 6.716, 4.250, 5.491, 4.820, 7.950, mats.bathFloor, group);
+  placeNormalizedFloorBox(4.591, 0.001, 6.716, 5.491, 0.006, 7.950, 4.250, 5.491, 4.820, 7.950, mats.bathFloor, group);
+  // Toilet (06 toilet) warm anthracite/slate porcelain tiled floor
+  placeBox(1.700, 0.001, 4.800, 2.600, 0.006, 6.080, mats.toiletFloor, group, false, true);
 
   // =========================================================================
   // 2. Exterior Walls (extruded outward outside [0, 8.925] x [0, 7.950])
@@ -1167,21 +1438,686 @@ export function buildApartment(dimensions = null) {
   }
 
   // =========================================================================
-  // 6. Bathroom (05 badk.), Toilet (06), Techniek (07) Base Fixtures
+  // 6. Bathroom (05 badk.), Toilet (06), Techniek (07) Wet-Room Architecture & Fixtures
   // =========================================================================
-  // Sink vanity in 05
-  placeBox(4.300, 0.520, 4.830, 5.050, 0.850, 5.280, mats.cabWhite, group);
-  placeBox(4.320, 0.850, 4.840, 5.030, 0.885, 5.260, mats.ceramic, group);
-  // Bathroom mirror above sink
-  placeBox(4.350, 1.120, 4.824, 5.000, 1.880, 4.838, mats.handleMetal, group, false, true);
-  // Shower glass screen + brushed chrome wall rail in 05
-  placeBox(4.591, 0.000, 6.716, 4.614, 2.000, 6.742, mats.handleMetal, group);
-  placeBox(4.594, 0.000, 6.742, 4.610, 2.000, 7.600, mats.glass, group, false, false);
-  // Toilet in 06 (Geberit cistern + wall-hung ceramic bowl + handbasin)
-  placeBox(1.700, 0.006, 4.800, 2.600, 1.180, 4.980, mats.intWall, group); // Geberit boxed cistern
-  placeBox(2.060, 0.980, 4.980, 2.260, 1.100, 4.992, mats.outletWhite, group, false, true); // flush plate
-  placeBox(1.980, 0.140, 4.980, 2.340, 0.420, 5.420, mats.ceramic, group); // toilet bowl
-  placeBox(1.705, 0.780, 5.560, 1.920, 0.870, 5.880, mats.ceramic, group); // small handbasin (fontein)
+
+  // --- 6a. 05 badk. Full-Height Glossy Warm-White Rectangular Wall Tiling (25x40 cm, y: 0.006..2.638) ---
+  // Offset 4-5 mm inward from structural walls with 1 mm clearance behind so zero z-fighting,
+  // leaving door-05 opening (x = 4.250, z: [5.550, 6.400]) completely clear.
+  const bathTileOrigin = [4.255, 0.006, 4.825];
+  const bathTileW = 0.400; // 40 cm horizontal large-format pitch
+  const bathTileH = 0.250; // 25 cm vertical course height
+  // North wall (z = 4.820 -> tile face z = 4.825)
+  placeTiledBox(4.255, 0.006, 4.821, 5.486, 2.638, 4.825, mats.bathWallTile, group, bathTileW, bathTileH, bathTileW, bathTileOrigin);
+  // East wall (x = 5.491 -> tile face x = 5.486)
+  placeTiledBox(5.486, 0.006, 4.821, 5.490, 2.638, 7.949, mats.bathWallTile, group, bathTileW, bathTileH, bathTileW, bathTileOrigin);
+  // South wall (z = 7.950 -> tile face z = 7.945)
+  placeTiledBox(4.596, 0.006, 7.945, 5.486, 2.638, 7.949, mats.bathWallTile, group, bathTileW, bathTileH, bathTileW, bathTileOrigin);
+  // West shower / mk wall (x = 4.591 -> tile face x = 4.596)
+  placeTiledBox(4.592, 0.006, 6.716, 4.596, 2.638, 7.945, mats.bathWallTile, group, bathTileW, bathTileH, bathTileW, bathTileOrigin);
+  // North return of mk wall (z = 6.716 -> tile face z = 6.711)
+  placeTiledBox(4.255, 0.006, 6.711, 4.596, 2.638, 6.715, mats.bathWallTile, group, bathTileW, bathTileH, bathTileW, bathTileOrigin);
+  // West wall strips around door-05 (x = 4.250 -> tile face x = 4.255), clear of z:[5.550, 6.400]
+  placeTiledBox(4.251, 0.006, 4.821, 4.255, 2.638, 5.548, mats.bathWallTile, group, bathTileW, bathTileH, bathTileW, bathTileOrigin);
+  placeTiledBox(4.251, 0.006, 6.402, 4.255, 2.638, 6.711, mats.bathWallTile, group, bathTileW, bathTileH, bathTileW, bathTileOrigin);
+  // Slim brushed-chrome corner tile edge trim (tegelprofiel) along mk external corner (x = 4.591, z = 6.716)
+  placeBox(4.591, 0.006, 6.709, 4.599, 2.638, 6.717, mats.handleMetal, group, false, true);
+
+  // --- 6b. 05 badk. Floating Vanity & Sculpted 3D Recessed Porcelain Washbasin (x: 4.32..5.04, z: 4.83..5.28) ---
+  // Carcass recessed cleanly beneath basin bowl (y: 0.462..0.782 inside cutout, perimeter rails up to 0.828)
+  placeBox(4.324, 0.462, 4.828, 5.036, 0.782, 5.250, mats.carcassSeam, group);
+  placeBox(4.324, 0.782, 4.828, 5.036, 0.828, 4.946, mats.carcassSeam, group); // rear rail behind bowl
+  placeBox(4.324, 0.782, 5.218, 5.036, 0.828, 5.250, mats.carcassSeam, group); // front rail behind upper drawer
+  placeBox(4.324, 0.782, 4.946, 4.412, 0.828, 5.218, mats.carcassSeam, group); // left cheek
+  placeBox(4.948, 0.782, 4.946, 5.036, 0.828, 5.218, mats.carcassSeam, group); // right cheek
+  // Matte-white vanity outer side & bottom panels
+  placeBox(4.320, 0.460, 4.828, 4.336, 0.830, 5.252, mats.cabDoor, group);
+  placeBox(5.024, 0.460, 4.828, 5.040, 0.830, 5.252, mats.cabDoor, group);
+  placeBox(4.320, 0.460, 4.828, 5.040, 0.474, 5.252, mats.cabDoor, group);
+  // 2 matte-white drawer fronts with crisp 6 mm dark reveal line & brushed-chrome bar handles facing +Z
+  placeBox(4.323, 0.464, 5.250, 5.037, 0.642, 5.272, mats.cabDoor, group); // lower drawer
+  placeBox(4.323, 0.648, 5.250, 5.037, 0.826, 5.272, mats.cabDoor, group); // upper drawer
+  addCabinetHandle(4.680, 0.602, 5.272, 0.240, mats.handleMetal, group, +1);
+  addCabinetHandle(4.680, 0.785, 5.272, 0.240, mats.handleMetal, group, +1);
+
+  // Sculpted glossy white porcelain washbasin (y: 0.830..0.892) with real 3D recessed bowl
+  placeBox(4.315, 0.830, 4.826, 5.045, 0.892, 4.950, mats.porcelain, group); // back tap deck
+  placeBox(4.315, 0.830, 5.215, 5.045, 0.892, 5.282, mats.porcelain, group); // front rim
+  placeBox(4.315, 0.830, 4.950, 4.415, 0.892, 5.215, mats.porcelain, group); // left deck
+  placeBox(4.945, 0.830, 4.950, 5.045, 0.892, 5.215, mats.porcelain, group); // right deck
+  // Recessed basin floor (y: 0.782..0.790) + 4 gently sloped porcelain inner walls
+  placeBox(4.412, 0.782, 4.948, 4.948, 0.790, 5.217, mats.porcelain, group, false, true);
+  const basinBackSlope = new THREE.Mesh(new THREE.BoxGeometry(0.530, 0.106, 0.012), mats.porcelain);
+  basinBackSlope.position.set(4.680, 0.839, 4.960);
+  basinBackSlope.rotation.x = -0.18;
+  basinBackSlope.receiveShadow = true;
+  group.add(basinBackSlope);
+  const basinFrontSlope = new THREE.Mesh(new THREE.BoxGeometry(0.530, 0.106, 0.012), mats.porcelain);
+  basinFrontSlope.position.set(4.680, 0.839, 5.205);
+  basinFrontSlope.rotation.x = 0.18;
+  basinFrontSlope.receiveShadow = true;
+  group.add(basinFrontSlope);
+  const basinLeftSlope = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.106, 0.265), mats.porcelain);
+  basinLeftSlope.position.set(4.426, 0.839, 5.0825);
+  basinLeftSlope.rotation.z = 0.20;
+  basinLeftSlope.receiveShadow = true;
+  group.add(basinLeftSlope);
+  const basinRightSlope = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.106, 0.265), mats.porcelain);
+  basinRightSlope.position.set(4.934, 0.839, 5.0825);
+  basinRightSlope.rotation.z = -0.20;
+  basinRightSlope.receiveShadow = true;
+  group.add(basinRightSlope);
+  // Chrome pop-up drain cap & overflow ring inside basin
+  const bathDrainWell = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.003, 20), mats.thresholdDark);
+  bathDrainWell.position.set(4.680, 0.7915, 5.075);
+  group.add(bathDrainWell);
+  const bathDrainCap = new THREE.Mesh(new THREE.CylinderGeometry(0.020, 0.020, 0.005, 20), mats.chrome);
+  bathDrainCap.position.set(4.680, 0.7945, 5.075);
+  group.add(bathDrainCap);
+  const bathOverflowRing = new THREE.Mesh(new THREE.TorusGeometry(0.0095, 0.0022, 10, 20), mats.chrome);
+  bathOverflowRing.position.set(4.680, 0.858, 4.9645);
+  bathOverflowRing.rotation.x = -0.18;
+  group.add(bathOverflowRing);
+  const bathOverflowCore = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.004, 14), mats.thresholdDark);
+  bathOverflowCore.rotation.x = Math.PI * 0.5 - 0.18;
+  bathOverflowCore.position.set(4.680, 0.858, 4.963);
+  group.add(bathOverflowCore);
+
+  // Sleek chrome single-lever basin mixer tap (curved spout + side lever)
+  const bTapCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.024, 0.010, 20), mats.chrome);
+  bTapCollar.position.set(4.680, 0.897, 4.892);
+  group.add(bTapCollar);
+  const bTapBody = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.018, 0.132, 20), mats.chrome);
+  bTapBody.position.set(4.680, 0.964, 4.892);
+  bTapBody.castShadow = true;
+  group.add(bTapBody);
+  const bSpoutCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(4.680, 1.005, 4.892),
+    new THREE.Vector3(4.680, 1.022, 4.948),
+    new THREE.Vector3(4.680, 1.018, 5.002),
+    new THREE.Vector3(4.680, 1.000, 5.020),
+  ]);
+  const bSpout = new THREE.Mesh(new THREE.TubeGeometry(bSpoutCurve, 16, 0.0085, 12, false), mats.chrome);
+  bSpout.castShadow = true;
+  group.add(bSpout);
+  // Top cap & side single-lever mixer paddle
+  const bTapTop = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.010, 18), mats.chrome);
+  bTapTop.position.set(4.680, 1.035, 4.892);
+  group.add(bTapTop);
+  const bTapLever = new THREE.Mesh(new THREE.CylinderGeometry(0.0042, 0.0048, 0.068, 10), mats.chrome);
+  bTapLever.rotation.z = Math.PI * 0.5;
+  bTapLever.rotation.y = -0.18;
+  bTapLever.position.set(4.716, 1.024, 4.896);
+  group.add(bTapLever);
+
+  // Frosted ceramic soap pump (right deck) & toothbrush tumbler (left deck)
+  const soapBody = new THREE.Mesh(new THREE.CylinderGeometry(0.030, 0.032, 0.104, 20), mats.ceramicStone);
+  soapBody.position.set(4.988, 0.944, 4.910);
+  soapBody.castShadow = true;
+  group.add(soapBody);
+  const soapNeck = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.016, 0.016, 16), mats.chrome);
+  soapNeck.position.set(4.988, 1.002, 4.910);
+  group.add(soapNeck);
+  const soapStem = new THREE.Mesh(new THREE.CylinderGeometry(0.0045, 0.0045, 0.024, 10), mats.chrome);
+  soapStem.position.set(4.988, 1.020, 4.910);
+  group.add(soapStem);
+  const soapNozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.0038, 0.0048, 0.038, 10), mats.chrome);
+  soapNozzle.rotation.x = Math.PI * 0.5;
+  soapNozzle.position.set(4.988, 1.030, 4.926);
+  group.add(soapNozzle);
+
+  const tumbler = new THREE.Mesh(new THREE.CylinderGeometry(0.031, 0.027, 0.094, 20), mats.ceramicStone);
+  tumbler.position.set(4.374, 0.939, 4.910);
+  tumbler.castShadow = true;
+  group.add(tumbler);
+  const tumblerInner = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.004, 18), mats.carcassSeam);
+  tumblerInner.position.set(4.374, 0.985, 4.910);
+  group.add(tumblerInner);
+  // Two subtle angled toothbrushes inside tumbler
+  [
+    { ox: -0.007, oz: 0.003, rz: 0.14, rx: 0.06, mat: mats.counterOakTex },
+    { ox: 0.008, oz: -0.004, rz: -0.16, rx: -0.05, mat: mats.outletWhite },
+  ].forEach((tb) => {
+    const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.0032, 0.0035, 0.125, 8), tb.mat);
+    stick.position.set(4.374 + tb.ox, 0.998, 4.910 + tb.oz);
+    stick.rotation.set(tb.rx, 0, tb.rz);
+    group.add(stick);
+  });
+
+  // --- 6c. 05 badk. Backlit 2700K LED Bathroom Mirror (x: 4.35..5.01, y: 1.06..1.86, z = 4.842) ---
+  // Soft feathered warm-2700K wall-wash halo plane slightly in front of North wall tiles
+  const mirrorHaloMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.840, 1.000), mats.mirrorLedHalo);
+  mirrorHaloMesh.position.set(4.680, 1.460, 4.8268);
+  group.add(mirrorHaloMesh);
+  // Slim beveled aluminum subframe + 4 recessed perimeter 2700K LED strips
+  placeBox(4.376, 1.086, 4.826, 4.984, 1.834, 4.840, mats.handleMetal, group, false, true);
+  placeBox(4.358, 1.068, 4.829, 5.002, 1.084, 4.838, mats.mirrorLedStrip, group, false, false); // bottom LED
+  placeBox(4.358, 1.836, 4.829, 5.002, 1.852, 4.838, mats.mirrorLedStrip, group, false, false); // top LED
+  placeBox(4.358, 1.084, 4.829, 4.374, 1.836, 4.838, mats.mirrorLedStrip, group, false, false); // left LED
+  placeBox(4.986, 1.084, 4.829, 5.002, 1.836, 4.838, mats.mirrorLedStrip, group, false, false); // right LED
+  // Slim beveled brushed-aluminum perimeter frame & real reflective mirror pane at z = 4.842
+  placeBox(4.348, 1.058, 4.838, 5.012, 1.862, 4.842, mats.handleMetal, group, false, true);
+  placeBox(4.352, 1.062, 4.842, 5.008, 1.858, 4.846, mats.mirrorGlass, group, false, false);
+  // Subtle circular backlit touch switch ring at lower mirror center
+  const mirrorTouchRing = new THREE.Mesh(new THREE.TorusGeometry(0.011, 0.0014, 8, 20), mats.mirrorLedStrip);
+  mirrorTouchRing.position.set(4.680, 1.118, 4.847);
+  group.add(mirrorTouchRing);
+
+  // --- 6d. 05 badk. Vertical White Ladder Towel Radiator (East wall x = 5.45, y: 0.72..1.90, z: 5.42..5.96) ---
+  const radX = 5.425;
+  const radZ0 = 5.420;
+  const radZ1 = 5.960;
+  // 2 vertical white collector tubes with domed caps
+  [radZ0, radZ1].forEach((cz) => {
+    const col = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 1.180, 16), mats.radiatorWhite);
+    col.position.set(radX, 1.310, cz);
+    col.castShadow = true;
+    col.receiveShadow = true;
+    group.add(col);
+    const capTop = new THREE.Mesh(new THREE.SphereGeometry(0.016, 14, 10), mats.radiatorWhite);
+    capTop.position.set(radX, 1.900, cz);
+    group.add(capTop);
+    const capBot = new THREE.Mesh(new THREE.SphereGeometry(0.016, 14, 10), mats.radiatorWhite);
+    capBot.position.set(radX, 0.720, cz);
+    group.add(capBot);
+    // 2 wall mounting brackets per collector anchoring to East tiled wall (x = 5.486)
+    [0.840, 1.780].forEach((by) => {
+      const brk = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.062, 12), mats.radiatorWhite);
+      brk.rotation.z = Math.PI * 0.5;
+      brk.position.set(5.455, by, cz);
+      group.add(brk);
+      const flange = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.006, 14), mats.radiatorWhite);
+      flange.rotation.z = Math.PI * 0.5;
+      flange.position.set(5.483, by, cz);
+      group.add(flange);
+    });
+    // Bottom chrome supply valve & wall return stub
+    const vDrop = new THREE.Mesh(new THREE.CylinderGeometry(0.0085, 0.0085, 0.052, 12), mats.chrome);
+    vDrop.position.set(radX, 0.692, cz);
+    group.add(vDrop);
+    const vStub = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.062, 12), mats.chrome);
+    vStub.rotation.z = Math.PI * 0.5;
+    vStub.position.set(5.455, 0.668, cz);
+    group.add(vStub);
+    const vRos = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.006, 14), mats.chrome);
+    vRos.rotation.z = Math.PI * 0.5;
+    vRos.position.set(5.483, 0.668, cz);
+    group.add(vRos);
+  });
+  // White thermostatic radiator dial on front collector valve
+  const radThermoDial = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.016, 0.056, 16), mats.radiatorWhite);
+  radThermoDial.rotation.z = Math.PI * 0.5;
+  radThermoDial.position.set(radX - 0.032, 0.668, radZ0);
+  group.add(radThermoDial);
+  // 14 horizontal white heated rungs grouped in 3 clean Dutch designer banks (4 + 5 + 5)
+  const rungYs = [
+    0.74, 0.80, 0.86, 0.92,
+    1.24, 1.30, 1.36, 1.42, 1.48,
+    1.60, 1.66, 1.72, 1.78, 1.84,
+  ];
+  const rungGeo = new THREE.CylinderGeometry(0.010, 0.010, radZ1 - radZ0, 14);
+  rungGeo.rotateX(Math.PI * 0.5);
+  rungYs.forEach((ry) => {
+    const rung = new THREE.Mesh(rungGeo, mats.radiatorWhite);
+    rung.position.set(radX - 0.010, ry, (radZ0 + radZ1) * 0.5);
+    rung.castShadow = true;
+    rung.receiveShadow = true;
+    group.add(rung);
+  });
+
+  // Softly draped warm-beige waffle cotton bath towel folded cleanly over rung y = 1.24 (hanging in open bay 0.92..1.24)
+  {
+    const towelShape = new THREE.Shape();
+    towelShape.moveTo(-0.023, -0.305);
+    towelShape.quadraticCurveTo(-0.026, -0.150, -0.022, 0.000);
+    towelShape.absarc(0, 0, 0.022, Math.PI, 0, true);
+    towelShape.quadraticCurveTo(0.024, -0.125, 0.021, -0.255);
+    towelShape.lineTo(0.012, -0.255);
+    towelShape.quadraticCurveTo(0.014, -0.125, 0.012, 0.000);
+    towelShape.absarc(0, 0, 0.012, 0, Math.PI, false);
+    towelShape.quadraticCurveTo(-0.015, -0.150, -0.012, -0.305);
+    towelShape.closePath();
+
+    const towelW = 0.340;
+    const towelGeo = new THREE.ExtrudeGeometry(towelShape, {
+      depth: towelW,
+      curveSegments: 16,
+      bevelEnabled: true,
+      bevelThickness: 0.004,
+      bevelSize: 0.003,
+      bevelSegments: 3,
+    });
+    // Normalize fabric UVs for crisp unstretched waffle weave
+    const tPos = towelGeo.attributes.position;
+    const tUv = towelGeo.attributes.uv;
+    for (let i = 0; i < tPos.count; i += 1) {
+      tUv.setXY(i, tPos.getZ(i) / 0.28, (tPos.getY(i) + 0.35) / 0.28);
+    }
+    tUv.needsUpdate = true;
+    const towelMesh = new THREE.Mesh(towelGeo, mats.towelFabric);
+    towelMesh.position.set(radX - 0.010, 1.240, 5.520);
+    towelMesh.castShadow = true;
+    towelMesh.receiveShadow = true;
+    group.add(towelMesh);
+    // Subtle woven decorative hem stripe along bottom of front drape
+    placeBox(radX - 0.0385, 0.968, 5.516, radX - 0.0345, 0.996, 5.864, mats.towelTrim, group, false, true);
+  }
+
+  // --- 6e. 05 badk. Walk-In Frameless Glass Shower (x: [4.591, 5.491], z: [6.716, 7.950]) ---
+  // Vertical brushed-chrome wall U-channel (z = 6.72) & floor trim strip (clear of wall tile x = 4.596)
+  placeBox(4.597, 0.006, 6.716, 4.618, 2.042, 6.738, mats.handleMetal, group, true, true);
+  placeBox(4.597, 0.006, 6.716, 4.618, 0.022, 7.622, mats.handleMetal, group, false, true);
+  // Frameless clear tempered glass screen (x = 4.60, z: 6.72..7.62, y: 0.01..2.04) + polished green-glass edges
+  placeBox(4.603, 0.020, 6.736, 4.611, 2.040, 7.620, mats.showerGlass, group, false, false);
+  placeBox(4.602, 0.020, 7.615, 4.612, 2.040, 7.622, mats.showerGlassEdge, group, false, false); // front edge
+  placeBox(4.602, 2.036, 6.736, 4.612, 2.042, 7.622, mats.showerGlassEdge, group, false, false); // top edge
+  // Horizontal brushed-chrome overhead stabilizer bar (y = 2.02, z = 7.56, x: 4.60..5.485) bracing to East wall
+  placeBox(4.596, 1.998, 7.542, 4.622, 2.042, 7.578, mats.handleMetal, group, true, true); // glass clamp bracket
+  const stabBar = new THREE.Mesh(new THREE.CylinderGeometry(0.010, 0.010, 0.870, 14), mats.handleMetal);
+  stabBar.rotation.z = Math.PI * 0.5;
+  stabBar.position.set(5.050, 2.020, 7.560);
+  stabBar.castShadow = true;
+  group.add(stabBar);
+  const stabWallFlange = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.010, 18), mats.handleMetal);
+  stabWallFlange.rotation.z = Math.PI * 0.5;
+  stabWallFlange.position.set(5.481, 2.020, 7.560);
+  group.add(stabWallFlange);
+
+  // Brushed-stainless linear shower floor drain (douchedrain) flush at (5.04, 0.008, 7.76, width: 0.68 m)
+  placeBox(4.700, 0.006, 7.724, 5.380, 0.0086, 7.796, mats.handleMetal, group, false, true);
+  placeBox(4.708, 0.0065, 7.731, 5.372, 0.0094, 7.789, mats.thresholdDark, group, false, false);
+  placeBox(4.715, 0.007, 7.738, 5.365, 0.0104, 7.782, mats.handleMetal, group, false, true);
+
+  // Complete Chrome Thermostatic Rain Shower Column on South shower wall (x = 5.04, z = 7.935)
+  // 1) Horizontal thermostatic mixer valve bar (y = 1.06) + dual 150 mm HOH wall escutcheons & end dials
+  [4.965, 5.115].forEach((ex) => {
+    const esc = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.016, 22), mats.chrome);
+    esc.rotation.x = Math.PI * 0.5;
+    esc.position.set(ex, 1.060, 7.937);
+    group.add(esc);
+    const union = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.016, 0.062, 16), mats.chrome);
+    union.rotation.x = Math.PI * 0.5;
+    union.position.set(ex, 1.060, 7.905);
+    group.add(union);
+  });
+  const thermoBar = new THREE.Mesh(new THREE.CylinderGeometry(0.020, 0.020, 0.256, 22), mats.chrome);
+  thermoBar.rotation.z = Math.PI * 0.5;
+  thermoBar.position.set(5.040, 1.060, 7.875);
+  thermoBar.castShadow = true;
+  group.add(thermoBar);
+  [-0.145, 0.145].forEach((dx) => {
+    const dial = new THREE.Mesh(new THREE.CylinderGeometry(0.021, 0.021, 0.034, 22), mats.chrome);
+    dial.rotation.z = Math.PI * 0.5;
+    dial.position.set(5.040 + dx, 1.060, 7.875);
+    group.add(dial);
+    const dialRing = new THREE.Mesh(new THREE.CylinderGeometry(0.0218, 0.0218, 0.005, 22), mats.matteBlack);
+    dialRing.rotation.z = Math.PI * 0.5;
+    dialRing.position.set(5.040 + dx * 0.89, 1.060, 7.875);
+    group.add(dialRing);
+  });
+  const hoseOutlet = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.032, 14), mats.chrome);
+  hoseOutlet.position.set(5.040, 1.030, 7.875);
+  group.add(hoseOutlet);
+
+  // 2) Vertical chrome riser pipe curving smoothly forward to 24 cm overhead rain shower head (5.04, 2.16, 7.62)
+  const riserCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(5.040, 1.080, 7.875),
+    new THREE.Vector3(5.040, 1.560, 7.875),
+    new THREE.Vector3(5.040, 2.140, 7.875),
+    new THREE.Vector3(5.040, 2.222, 7.845),
+    new THREE.Vector3(5.040, 2.235, 7.735),
+    new THREE.Vector3(5.040, 2.212, 7.642),
+    new THREE.Vector3(5.040, 2.172, 7.620),
+  ]);
+  const riserTube = new THREE.Mesh(new THREE.TubeGeometry(riserCurve, 44, 0.011, 14, false), mats.chrome);
+  riserTube.castShadow = true;
+  group.add(riserTube);
+  // Upper chrome wall standoff bracket clamping riser to South wall
+  const riserBracket = new THREE.Mesh(new THREE.CylinderGeometry(0.0085, 0.0085, 0.072, 12), mats.chrome);
+  riserBracket.rotation.x = Math.PI * 0.5;
+  riserBracket.position.set(5.040, 2.020, 7.910);
+  group.add(riserBracket);
+  const riserWallCap = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.008, 16), mats.chrome);
+  riserWallCap.rotation.x = Math.PI * 0.5;
+  riserWallCap.position.set(5.040, 2.020, 7.941);
+  group.add(riserWallCap);
+  // Wide 24 cm chrome overhead rain shower head (regendouche) with matte-grey silicone nozzle disc
+  const rainJoint = new THREE.Mesh(new THREE.SphereGeometry(0.016, 14, 12), mats.chrome);
+  rainJoint.position.set(5.040, 2.172, 7.620);
+  group.add(rainJoint);
+  const rainHead = new THREE.Mesh(new THREE.CylinderGeometry(0.120, 0.120, 0.012, 32), mats.chrome);
+  rainHead.position.set(5.040, 2.160, 7.620);
+  rainHead.castShadow = true;
+  group.add(rainHead);
+  const rainNozzleDisc = new THREE.Mesh(new THREE.CylinderGeometry(0.111, 0.111, 0.003, 32), mats.siliconeNozzle);
+  rainNozzleDisc.position.set(5.040, 2.153, 7.620);
+  group.add(rainNozzleDisc);
+
+  // 3) Adjustable rail bracket, handheld shower wand (handdouche) & curved braided stainless hose
+  const railSlider = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.044, 16), mats.chrome);
+  railSlider.position.set(5.040, 1.500, 7.875);
+  group.add(railSlider);
+  const cradleArm = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.056, 12), mats.chrome);
+  cradleArm.rotation.z = Math.PI * 0.5;
+  cradleArm.rotation.y = 0.45;
+  cradleArm.position.set(5.064, 1.500, 7.862);
+  group.add(cradleArm);
+  const wandGroup = new THREE.Group();
+  wandGroup.position.set(5.086, 1.505, 7.846);
+  wandGroup.rotation.set(0.28, -0.15, -0.10);
+  const wandHandle = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.010, 0.140, 16), mats.chrome);
+  wandHandle.position.set(0, -0.010, 0);
+  wandHandle.castShadow = true;
+  wandGroup.add(wandHandle);
+  const wandHead = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.045, 0.014, 24), mats.chrome);
+  wandHead.rotation.x = Math.PI * 0.5 - 0.18;
+  wandHead.position.set(0, 0.088, -0.012);
+  wandHead.castShadow = true;
+  wandGroup.add(wandHead);
+  const wandFace = new THREE.Mesh(new THREE.CylinderGeometry(0.041, 0.041, 0.003, 24), mats.siliconeNozzle);
+  wandFace.rotation.x = Math.PI * 0.5 - 0.18;
+  wandFace.position.set(0, 0.087, -0.019);
+  wandGroup.add(wandFace);
+  group.add(wandGroup);
+  const showerHoseCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(5.040, 1.018, 7.875),
+    new THREE.Vector3(5.055, 0.780, 7.868),
+    new THREE.Vector3(5.105, 0.665, 7.852),
+    new THREE.Vector3(5.138, 0.790, 7.848),
+    new THREE.Vector3(5.118, 1.160, 7.845),
+    new THREE.Vector3(5.078, 1.428, 7.824),
+  ]);
+  const showerHose = new THREE.Mesh(new THREE.TubeGeometry(showerHoseCurve, 32, 0.0072, 10, false), mats.handleMetal);
+  showerHose.castShadow = true;
+  group.add(showerHose);
+
+  // 4) Brushed-chrome wall-mounted shower caddy shelf (x = 5.43, y = 1.24, z = 7.38) + amber & matte-white pump bottles
+  placeBox(5.375, 1.234, 7.220, 5.485, 1.246, 7.540, mats.handleMetal, group, true, true); // shelf tray
+  placeBox(5.479, 1.234, 7.220, 5.486, 1.284, 7.540, mats.handleMetal, group, false, true); // wall mount bar
+  // Slim perimeter retention rail
+  placeBox(5.375, 1.274, 7.220, 5.383, 1.281, 7.540, mats.handleMetal, group, false, true);
+  placeBox(5.375, 1.274, 7.220, 5.485, 1.281, 7.227, mats.handleMetal, group, false, true);
+  placeBox(5.375, 1.274, 7.533, 5.485, 1.281, 7.540, mats.handleMetal, group, false, true);
+  [7.224, 7.536].forEach((cz) => {
+    placeBox(5.375, 1.246, cz - 0.0035, 5.383, 1.274, cz + 0.0035, mats.handleMetal, group, false, true);
+  });
+  // Amber-glass shampoo bottle & matte-white conditioner bottle
+  const addPumpBottle = (bx, by, bz, r, h, bodyMat, labelMat) => {
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 20), bodyMat);
+    body.position.set(bx, by + h * 0.5, bz);
+    body.castShadow = true;
+    group.add(body);
+    const label = new THREE.Mesh(new THREE.CylinderGeometry(r + 0.0008, r + 0.0008, h * 0.44, 20), labelMat);
+    label.position.set(bx, by + h * 0.48, bz);
+    group.add(label);
+    const shoulder = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.44, r * 0.96, 0.016, 18), bodyMat);
+    shoulder.position.set(bx, by + h + 0.008, bz);
+    group.add(shoulder);
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.46, r * 0.46, 0.016, 16), mats.matteBlack);
+    cap.position.set(bx, by + h + 0.022, bz);
+    group.add(cap);
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.018, 10), mats.matteBlack);
+    stem.position.set(bx, by + h + 0.036, bz);
+    group.add(stem);
+    const spout = new THREE.Mesh(new THREE.CylinderGeometry(0.0036, 0.0044, 0.034, 10), mats.matteBlack);
+    spout.rotation.z = Math.PI * 0.5;
+    spout.position.set(bx - 0.014, by + h + 0.044, bz);
+    group.add(spout);
+  };
+  addPumpBottle(5.428, 1.246, 7.310, 0.030, 0.132, mats.amberGlass, mats.ceramicStone);
+  addPumpBottle(5.428, 1.246, 7.435, 0.028, 0.118, mats.outletWhite, mats.matteBlack);
+
+  // --- 6f. 06 toilet Half-Height Glossy White Rectangular Wall Tiling (y: 0.006..1.450, smooth plaster above) ---
+  // Exact match to key_04_frame_03814.png: 4 crisp vertical courses of ~25x36 cm glossy white tiles,
+  // brushed-chrome horizontal trim strip at y = 1.450, door-06 opening (x = 2.600, z: [5.150, 5.950]) clear.
+  const wcTileOrigin = [1.705, 0.006, 4.805];
+  const wcTileW = 0.250; // 25 cm horizontal tile width
+  const wcTileH = 0.361; // 4 exact courses = 1.444 m (0.006..1.450)
+  // North wall above cistern ledge (y: 1.180..1.450)
+  placeTiledBox(1.705, 1.180, 4.801, 2.595, 1.450, 4.805, mats.toiletWallTile, group, wcTileW, wcTileH, wcTileW, wcTileOrigin);
+  // South wall (z = 6.080 -> tile face z = 6.075)
+  placeTiledBox(1.705, 0.006, 6.075, 2.595, 1.450, 6.079, mats.toiletWallTile, group, wcTileW, wcTileH, wcTileW, wcTileOrigin);
+  // West wall (x = 1.700 -> tile face x = 1.705), cleanly split around cistern box
+  placeTiledBox(1.701, 0.006, 4.980, 1.705, 1.180, 6.079, mats.toiletWallTile, group, wcTileW, wcTileH, wcTileW, wcTileOrigin);
+  placeTiledBox(1.701, 1.180, 4.801, 1.705, 1.450, 6.079, mats.toiletWallTile, group, wcTileW, wcTileH, wcTileW, wcTileOrigin);
+  // East wall strips around door-06 (x = 2.600 -> tile face x = 2.595), clear of z:[5.150, 5.950]
+  placeTiledBox(2.595, 0.006, 4.980, 2.599, 1.180, 5.148, mats.toiletWallTile, group, wcTileW, wcTileH, wcTileW, wcTileOrigin);
+  placeTiledBox(2.595, 1.180, 4.801, 2.599, 1.450, 5.148, mats.toiletWallTile, group, wcTileW, wcTileH, wcTileW, wcTileOrigin);
+  placeTiledBox(2.595, 0.006, 5.952, 2.599, 1.450, 6.079, mats.toiletWallTile, group, wcTileW, wcTileH, wcTileW, wcTileOrigin);
+  // Crisp brushed-chrome horizontal trim strip at y = 1.450 around all 4 toilet walls
+  placeBox(1.701, 1.450, 4.800, 2.599, 1.458, 4.807, mats.handleMetal, group, false, true); // North
+  placeBox(1.701, 1.450, 6.073, 2.599, 1.458, 6.080, mats.handleMetal, group, false, true); // South
+  placeBox(1.700, 1.450, 4.800, 1.707, 1.458, 6.080, mats.handleMetal, group, false, true); // West
+  placeBox(2.593, 1.450, 4.800, 2.600, 1.458, 5.148, mats.handleMetal, group, false, true); // East north
+  placeBox(2.593, 1.450, 5.952, 2.600, 1.458, 6.080, mats.handleMetal, group, false, true); // East south
+
+  // --- 6g. 06 toilet Geberit Boxed Cistern, Reed Diffuser & Geberit Sigma Dual-Flush Plate ---
+  // Structural core slightly recessed inside tile cladding (x:[1.704, 2.596], z:[4.804, 4.980], y:[0.006, 1.180])
+  placeBox(1.702, 0.006, 4.801, 2.598, 1.174, 4.974, mats.intWall, group);
+  // Tiled front face (z = 4.980) & tiled top shelf (y = 1.180) with crisp beveled chrome trim edge
+  placeTiledBox(1.705, 0.006, 4.974, 2.595, 1.175, 4.980, mats.toiletWallTile, group, wcTileW, wcTileH, wcTileW, wcTileOrigin);
+  placeTiledBox(1.705, 1.174, 4.805, 2.595, 1.180, 4.975, mats.toiletWallTile, group, wcTileW, wcTileH, 0.250, wcTileOrigin);
+  placeBox(1.705, 1.174, 4.975, 2.595, 1.183, 4.984, mats.handleMetal, group, false, true);
+  const cisternEdgeBead = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.890, 12), mats.chrome);
+  cisternEdgeBead.rotation.z = Math.PI * 0.5;
+  cisternEdgeBead.position.set(2.150, 1.179, 4.982);
+  group.add(cisternEdgeBead);
+
+  // Small decorative ceramic reed diffuser bottle with thin wooden reeds on cistern shelf
+  const diffBase = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.030, 0.072, 20), mats.ceramicStone);
+  diffBase.position.set(1.845, 1.216, 4.892);
+  diffBase.castShadow = true;
+  group.add(diffBase);
+  const diffNeck = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.022, 0.022, 18), mats.ceramicStone);
+  diffNeck.position.set(1.845, 1.262, 4.892);
+  group.add(diffNeck);
+  const diffCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.008, 16), mats.matteBlack);
+  diffCollar.position.set(1.845, 1.275, 4.892);
+  group.add(diffCollar);
+  [
+    [-0.14, 0.08], [0.16, 0.06], [0.02, -0.15], [-0.11, -0.11], [0.12, -0.09],
+  ].forEach(([rx, rz]) => {
+    const reed = new THREE.Mesh(new THREE.CylinderGeometry(0.0018, 0.0018, 0.175, 6), mats.counterOakTex);
+    reed.position.set(1.845 + rz * -0.04, 1.335, 4.892 + rx * 0.04);
+    reed.rotation.set(rx, 0, rz);
+    group.add(reed);
+  });
+
+  // Authentic Geberit Sigma dual-flush plate (drukplaat) at (2.15, 1.03, 4.985)
+  placeBox(2.032, 0.954, 4.980, 2.268, 1.106, 4.990, mats.handleMetal, group, false, true); // brushed-chrome bezel
+  placeBox(2.039, 0.961, 4.987, 2.261, 1.099, 4.993, mats.outletWhite, group, false, true); // crisp inner faceplate
+  // Large flush button (left) & smaller water-saving flush button (right) with chrome accent rings
+  const flushLargeRing = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.005, 24), mats.chrome);
+  flushLargeRing.rotation.x = Math.PI * 0.5;
+  flushLargeRing.position.set(2.106, 1.030, 4.993);
+  group.add(flushLargeRing);
+  const flushLargeBtn = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.005, 24), mats.outletWhite);
+  flushLargeBtn.rotation.x = Math.PI * 0.5;
+  flushLargeBtn.position.set(2.106, 1.030, 4.995);
+  group.add(flushLargeBtn);
+  const flushSmallRing = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.005, 24), mats.chrome);
+  flushSmallRing.rotation.x = Math.PI * 0.5;
+  flushSmallRing.position.set(2.198, 1.030, 4.993);
+  group.add(flushSmallRing);
+  const flushSmallBtn = new THREE.Mesh(new THREE.CylinderGeometry(0.0215, 0.0215, 0.005, 24), mats.outletWhite);
+  flushSmallBtn.rotation.x = Math.PI * 0.5;
+  flushSmallBtn.position.set(2.198, 1.030, 4.995);
+  group.add(flushSmallBtn);
+
+  // --- 6h. 06 toilet Sculpted Wall-Hung Porcelain Toilet Bowl (x = 2.15, z: 4.98..5.50) ---
+  // Multi-part contoured D-shaped ceramic underbody + rounded upper rim + seat ring + soft-close lid + chrome hinges
+  const wcLowerBody = new THREE.Mesh(createDShapeGeometry(0.268, 0.415, 0.145, 0.026, 0.024, 5), mats.porcelain);
+  wcLowerBody.position.set(2.150, 0.130, 4.9805);
+  wcLowerBody.castShadow = true;
+  wcLowerBody.receiveShadow = true;
+  group.add(wcLowerBody);
+  const wcMidTaper = new THREE.Mesh(createDShapeGeometry(0.324, 0.472, 0.115, 0.022, 0.018, 5), mats.porcelain);
+  wcMidTaper.position.set(2.150, 0.215, 4.9805);
+  wcMidTaper.castShadow = true;
+  wcMidTaper.receiveShadow = true;
+  group.add(wcMidTaper);
+  const wcUpperRim = new THREE.Mesh(createDShapeGeometry(0.358, 0.518, 0.105, 0.014, 0.012, 5), mats.porcelain);
+  wcUpperRim.position.set(2.150, 0.294, 4.9805);
+  wcUpperRim.castShadow = true;
+  wcUpperRim.receiveShadow = true;
+  group.add(wcUpperRim);
+  // Subtle rubber-bumper reveal gap, then contoured rounded seat ring & closed soft-close lid
+  const wcSeat = new THREE.Mesh(createDShapeGeometry(0.362, 0.490, 0.017, 0.006, 0.005, 4), mats.porcelain);
+  wcSeat.position.set(2.150, 0.402, 5.010);
+  wcSeat.castShadow = true;
+  wcSeat.receiveShadow = true;
+  group.add(wcSeat);
+  const wcLid = new THREE.Mesh(createDShapeGeometry(0.364, 0.494, 0.018, 0.007, 0.006, 4), mats.porcelain);
+  wcLid.position.set(2.150, 0.420, 5.008);
+  wcLid.castShadow = true;
+  wcLid.receiveShadow = true;
+  group.add(wcLid);
+  // Twin chrome hinge caps & slim rear hinge pin
+  [2.075, 2.225].forEach((hx) => {
+    const hCap = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.022, 16), mats.chrome);
+    hCap.position.set(hx, 0.413, 5.020);
+    group.add(hCap);
+  });
+  const hPin = new THREE.Mesh(new THREE.CylinderGeometry(0.0045, 0.0045, 0.150, 10), mats.chrome);
+  hPin.rotation.z = Math.PI * 0.5;
+  hPin.position.set(2.150, 0.415, 5.020);
+  group.add(hPin);
+
+  // --- 6i. 06 toilet Compact Porcelain Handbasin (fonteintje), Siphon, Mirror & Hand Towel (West wall x = 1.71, z = 5.56) ---
+  // Sculpted mini white porcelain handbasin (w = 0.22 m along X, d = 0.36 m along Z, y: 0.80..0.88) with recessed bowl
+  placeBox(1.706, 0.800, 5.380, 1.744, 0.880, 5.740, mats.porcelain, group); // back wall rim
+  placeBox(1.894, 0.800, 5.380, 1.926, 0.880, 5.740, mats.porcelain, group); // front outer rim
+  placeBox(1.744, 0.800, 5.380, 1.894, 0.880, 5.456, mats.porcelain, group); // north tap deck
+  placeBox(1.744, 0.800, 5.706, 1.894, 0.880, 5.740, mats.porcelain, group); // south rim
+  placeBox(1.740, 0.800, 5.452, 1.898, 0.818, 5.710, mats.porcelain, group, false, true); // recessed mini bowl floor
+  const miniDrainWell = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.003, 18), mats.thresholdDark);
+  miniDrainWell.position.set(1.818, 0.819, 5.580);
+  group.add(miniDrainWell);
+  const miniDrainCap = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.004, 18), mats.chrome);
+  miniDrainCap.position.set(1.818, 0.821, 5.580);
+  group.add(miniDrainCap);
+  // Compact curved chrome cold-water tap on north tap deck
+  const fTapBody = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.014, 0.092, 16), mats.chrome);
+  fTapBody.position.set(1.800, 0.926, 5.420);
+  fTapBody.castShadow = true;
+  group.add(fTapBody);
+  const fSpoutCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(1.800, 0.958, 5.420),
+    new THREE.Vector3(1.800, 0.972, 5.472),
+    new THREE.Vector3(1.800, 0.964, 5.512),
+    new THREE.Vector3(1.800, 0.946, 5.524),
+  ]);
+  const fSpout = new THREE.Mesh(new THREE.TubeGeometry(fSpoutCurve, 14, 0.0068, 10, false), mats.chrome);
+  fSpout.castShadow = true;
+  group.add(fSpout);
+  const fKnob = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.016, 16), mats.chrome);
+  fKnob.position.set(1.800, 0.980, 5.420);
+  group.add(fKnob);
+  // Visible curved chrome bottle-trap siphon (sifon) dropping under handbasin back to West wall
+  const sifonTail = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.128, 14), mats.chrome);
+  sifonTail.position.set(1.818, 0.736, 5.580);
+  sifonTail.castShadow = true;
+  group.add(sifonTail);
+  const sifonBottle = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.074, 18), mats.chrome);
+  sifonBottle.position.set(1.818, 0.654, 5.580);
+  sifonBottle.castShadow = true;
+  group.add(sifonBottle);
+  const sifonCap = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.022, 0.010, 18), mats.chrome);
+  sifonCap.position.set(1.818, 0.614, 5.580);
+  group.add(sifonCap);
+  const sifonArm = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.114, 14), mats.chrome);
+  sifonArm.rotation.z = Math.PI * 0.5;
+  sifonArm.position.set(1.762, 0.672, 5.580);
+  group.add(sifonArm);
+  const sifonWallRos = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.008, 18), mats.chrome);
+  sifonWallRos.rotation.z = Math.PI * 0.5;
+  sifonWallRos.position.set(1.709, 0.672, 5.580);
+  group.add(sifonWallRos);
+  // Compact chrome angle stop valve & supply pipe under tap
+  const stopValveRos = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.006, 14), mats.chrome);
+  stopValveRos.rotation.z = Math.PI * 0.5;
+  stopValveRos.position.set(1.708, 0.680, 5.442);
+  group.add(stopValveRos);
+  const stopValveTube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([
+    new THREE.Vector3(1.708, 0.680, 5.442),
+    new THREE.Vector3(1.765, 0.680, 5.442),
+    new THREE.Vector3(1.792, 0.720, 5.430),
+    new THREE.Vector3(1.800, 0.800, 5.420),
+  ]), 14, 0.005, 8, false), mats.handleMetal);
+  group.add(stopValveTube);
+
+  // Slim beveled mirror (34 x 54 cm) mounted above handbasin (y: 1.10..1.64, clears 1.450 chrome tile trim cleanly)
+  placeBox(1.708, 1.098, 5.388, 1.714, 1.642, 5.732, mats.handleMetal, group, false, true);
+  placeBox(1.714, 1.102, 5.392, 1.718, 1.638, 5.728, mats.mirrorGlass, group, false, false);
+
+  // Small chrome towel hook & folded warm-beige guest hand towel on West wall next to handbasin
+  const hookRos = new THREE.Mesh(new THREE.CylinderGeometry(0.017, 0.017, 0.007, 16), mats.chrome);
+  hookRos.rotation.z = Math.PI * 0.5;
+  hookRos.position.set(1.709, 0.878, 5.845);
+  group.add(hookRos);
+  const hookPeg = new THREE.Mesh(new THREE.CylinderGeometry(0.0055, 0.0055, 0.036, 12), mats.chrome);
+  hookPeg.rotation.z = Math.PI * 0.5;
+  hookPeg.position.set(1.727, 0.878, 5.845);
+  group.add(hookPeg);
+  const hookTip = new THREE.Mesh(new THREE.CylinderGeometry(0.0055, 0.0055, 0.020, 10), mats.chrome);
+  hookTip.position.set(1.743, 0.886, 5.845);
+  group.add(hookTip);
+  // Folded beige guest hand towel draping cleanly from hook
+  const guestTowelTop = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.026, 0.060, 12), mats.towelFabric);
+  guestTowelTop.scale.set(0.45, 1.0, 1.8);
+  guestTowelTop.position.set(1.735, 0.842, 5.845);
+  guestTowelTop.castShadow = true;
+  group.add(guestTowelTop);
+  placeBox(1.723, 0.575, 5.788, 1.747, 0.822, 5.902, mats.towelFabric, group, true, true);
+  placeBox(1.744, 0.602, 5.786, 1.749, 0.624, 5.904, mats.towelTrim, group, false, true);
+
+  // --- 6j. 06 toilet Accessories: TP Roll Holder (x = 1.72, y = 0.68, z = 5.26) & Matte-Black/Chrome Toilet Brush (1.82, 5.08) ---
+  // Brushed-chrome toilet paper holder + white tissue roll + hanging tail
+  placeBox(1.705, 0.658, 5.184, 1.714, 0.702, 5.218, mats.handleMetal, group, false, true); // wall plate
+  const tpArmOut = new THREE.Mesh(new THREE.CylinderGeometry(0.0052, 0.0052, 0.078, 12), mats.handleMetal);
+  tpArmOut.rotation.z = Math.PI * 0.5;
+  tpArmOut.position.set(1.750, 0.680, 5.201);
+  group.add(tpArmOut);
+  const tpSpindle = new THREE.Mesh(new THREE.CylinderGeometry(0.0052, 0.0052, 0.132, 12), mats.handleMetal);
+  tpSpindle.rotation.x = Math.PI * 0.5;
+  tpSpindle.position.set(1.786, 0.680, 5.264);
+  group.add(tpSpindle);
+  const tpStop = new THREE.Mesh(new THREE.CylinderGeometry(0.0052, 0.0052, 0.022, 10), mats.handleMetal);
+  tpStop.position.set(1.786, 0.689, 5.328);
+  group.add(tpStop);
+  const tpRoll = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.100, 24), mats.tissuePaper);
+  tpRoll.rotation.x = Math.PI * 0.5;
+  tpRoll.position.set(1.786, 0.680, 5.264);
+  tpRoll.castShadow = true;
+  tpRoll.receiveShadow = true;
+  group.add(tpRoll);
+  const tpCore = new THREE.Mesh(new THREE.CylinderGeometry(0.020, 0.020, 0.102, 16), mats.cardboardCore);
+  tpCore.rotation.x = Math.PI * 0.5;
+  tpCore.position.set(1.786, 0.680, 5.264);
+  group.add(tpCore);
+  placeBox(1.838, 0.585, 5.215, 1.841, 0.680, 5.313, mats.tissuePaper, group, false, true); // subtle hanging tissue sheet
+
+  // Compact matte-black & chrome cylindrical toilet brush set in NW corner (x = 1.82, z = 5.08)
+  const brushCup = new THREE.Mesh(new THREE.CylinderGeometry(0.047, 0.045, 0.146, 22), mats.matteBlack);
+  brushCup.position.set(1.818, 0.079, 5.078);
+  brushCup.castShadow = true;
+  brushCup.receiveShadow = true;
+  group.add(brushCup);
+  const brushCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.046, 0.048, 0.012, 22), mats.chrome);
+  brushCollar.position.set(1.818, 0.156, 5.078);
+  group.add(brushCollar);
+  const brushLid = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.044, 0.014, 20), mats.matteBlack);
+  brushLid.position.set(1.818, 0.168, 5.078);
+  group.add(brushLid);
+  const brushHandle = new THREE.Mesh(new THREE.CylinderGeometry(0.0085, 0.0085, 0.215, 14), mats.chrome);
+  brushHandle.position.set(1.818, 0.280, 5.078);
+  brushHandle.castShadow = true;
+  group.add(brushHandle);
+  const brushTip = new THREE.Mesh(new THREE.SphereGeometry(0.009, 12, 10), mats.chrome);
+  brushTip.position.set(1.818, 0.388, 5.078);
+  group.add(brushTip);
+
+  // --- 6k. 07 Techniek & 08 Berging Appliances ---
   // Heat pump + WTW in 07 (z: [5.45, 6.10])
   placeBox(0.100, 0.000, 5.450, 1.400, 1.950, 6.100, mats.appliance, group);
   // Washing machine placeholder wm: x=[0.05, 0.65], z=[7.30, 7.90]
@@ -1212,6 +2148,32 @@ export function buildApartment(dimensions = null) {
     ceilingGroup.add(centerDisc);
   };
   addCeilingVentValve(8.45, 7.30);
+  addCeilingVentValve(5.05, 5.45); // 05 badk. WTW extraction valve
+  addCeilingVentValve(2.15, 5.25); // 06 toilet WTW extraction valve
+
+  // Flush warm-2700K recessed ceiling LED downlights (Ø 11 cm white bezel + glowing frosted lens)
+  const addCeilingDownlight = (lx, lz) => {
+    const bezel = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.005, 24), mats.ventValve);
+    bezel.position.set(lx, H - 0.0025, lz);
+    ceilingGroup.add(bezel);
+
+    const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.041, 0.041, 0.005, 24), mats.carcassSeam);
+    collar.position.set(lx, H - 0.0040, lz);
+    ceilingGroup.add(collar);
+
+    const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.038, 0.004, 24), mats.wetDownlightLens);
+    lens.position.set(lx, H - 0.0048, lz);
+    ceilingGroup.add(lens);
+  };
+  addCeilingDownlight(4.85, 5.65); // 05 badk. vanity/center zone
+  addCeilingDownlight(5.04, 7.35); // 05 badk. walk-in shower zone
+  addCeilingDownlight(2.15, 5.55); // 06 toilet center
+
+  // Subtle warm-2700K bathroom practical PointLight wired to setLightingMood
+  const bathLight = new THREE.PointLight(0xffe0b5, 0.42, 4.6, 1.65);
+  bathLight.position.set(4.85, 2.38, 6.10);
+  bathLight.castShadow = false;
+  group.add(bathLight);
 
   // Subtle flush ceiling lamp junction caps (centraaldozen)
   [
@@ -1227,8 +2189,43 @@ export function buildApartment(dimensions = null) {
   // =========================================================================
   // 8. Outdoor Land van Djept Courtyard & Opposite Brick Apartment Building
   // =========================================================================
-  const { exteriorGroup, setLightingMood } = buildExteriorCourtyard(mats);
+  const { exteriorGroup, setLightingMood: setExteriorMood } = buildExteriorCourtyard(mats);
   group.add(exteriorGroup);
+
+  function setLightingMood(mood) {
+    setExteriorMood(mood);
+    const key = String(mood || 'day').toLowerCase();
+    if (key === 'night') {
+      mats.mirrorLedStrip.emissiveIntensity = 2.6;
+      mats.mirrorLedHalo.opacity = 0.52;
+      mats.mirrorLedHalo.visible = true;
+      mats.wetDownlightLens.emissiveIntensity = 2.2;
+      bathLight.color.setHex(0xffb662);
+      bathLight.intensity = 1.65;
+    } else if (key === 'evening') {
+      mats.mirrorLedStrip.emissiveIntensity = 2.1;
+      mats.mirrorLedHalo.opacity = 0.40;
+      mats.mirrorLedHalo.visible = true;
+      mats.wetDownlightLens.emissiveIntensity = 1.75;
+      bathLight.color.setHex(0xffbe70);
+      bathLight.intensity = 1.25;
+    } else if (key === 'golden' || key === 'sunset' || key === 'warm') {
+      mats.mirrorLedStrip.emissiveIntensity = 1.35;
+      mats.mirrorLedHalo.opacity = 0.24;
+      mats.mirrorLedHalo.visible = true;
+      mats.wetDownlightLens.emissiveIntensity = 1.10;
+      bathLight.color.setHex(0xffcc88);
+      bathLight.intensity = 0.72;
+    } else {
+      mats.mirrorLedStrip.emissiveIntensity = 0.55;
+      mats.mirrorLedHalo.opacity = 0.10;
+      mats.mirrorLedHalo.visible = true;
+      mats.wetDownlightLens.emissiveIntensity = 0.65;
+      bathLight.color.setHex(0xffe0b5);
+      bathLight.intensity = 0.42;
+    }
+  }
+  setLightingMood('day');
 
   // =========================================================================
   // 9. Dimensions Overlay (toggleable)

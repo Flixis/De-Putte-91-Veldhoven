@@ -1201,8 +1201,8 @@
     {
       "id": "ikea-table-lamp",
       "name": "STORSEGEL / Keramische Tafellamp Linnen Kap",
-      "category": "furniture",
-      "layer": "furniture",
+      "category": "lighting",
+      "layer": "lighting",
       "room": "01 woonkamer",
       "price_eur": 24.99,
       "color_hex": "#d6c7b4",
@@ -1212,7 +1212,7 @@
         "h": 340
       },
       "fit_status": "fits",
-      "fit_notes": "Sfeerlamp op de KALLAX vakkenkast.",
+      "fit_notes": "Sfeerlamp (2700K) op de KALLAX vakkenkast.",
       "is_sample": false,
       "store": "IKEA",
       "url": "https://www.ikea.com/nl/nl/"
@@ -1352,6 +1352,546 @@
       "is_sample": false,
       "url": "https://www.ikea.com/nl/nl/cat/pax-systeem-19086/",
       "alternative_group": "bedroom-wardrobe"
+    },
+    {
+      "id": "plan-office-desk",
+      "name": "IKEA KARLBY Walnoot + 2× ALEX Bureaucombinatie (186×63,5×74 cm)",
+      "brand": "IKEA",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "03 slaapkamer",
+      "price_eur": 358.98,
+      "color_hex": "#5e3e27",
+      "dimensions_mm": {
+        "w": 1860,
+        "d": 635,
+        "h": 740
+      },
+      "fit_status": "fits",
+      "fit_notes": "KARLBY 186 cm walnoot werkblad (€179) op 2× ALEX ladeblok (€89,99 p.st.). Gecentreerd onder het noordraam van 03 slaapkamer met ~16 cm speling per zijde.",
+      "is_sample": false,
+      "store": "IKEA",
+      "url": "https://www.ikea.com/nl/nl/p/karlby-werkblad-walnoot-fineer-30335191/"
+    },
+    {
+      "id": "plan-office-chair",
+      "name": "IKEA MARKUS Ergonomische Bureaustoel (Vissle donkergrijs)",
+      "brand": "IKEA",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "03 slaapkamer",
+      "price_eur": 179,
+      "color_hex": "#2b2f36",
+      "dimensions_mm": {
+        "w": 640,
+        "d": 640,
+        "h": 1180
+      },
+      "fit_status": "fits",
+      "fit_notes": "Ergonomische bureaustoel met hoge netrugleuning; ruim 95 cm uitrolruimte achter het KARLBY bureau vrij van de racing sim rig.",
+      "is_sample": false,
+      "store": "IKEA",
+      "url": "https://www.ikea.com/nl/nl/p/markus-bureaustoel-vissle-donkergrijs-70261150/"
+    },
+    {
+      "id": "plan-racing-sim",
+      "name": "Racing Sim Rig Cockpit + 49\" Ultrawide Monitor (119×142×132 cm)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "03 slaapkamer",
+      "price_eur": null,
+      "color_hex": "#1c1f24",
+      "dimensions_mm": {
+        "w": 1190,
+        "d": 1420,
+        "h": 1320
+      },
+      "fit_status": "fits",
+      "fit_notes": "Aluminium profiel cockpit met kuipstoel en 49 inch 32:9 ultrawide monitor langs de oostmuur; laat ~85 cm doorgang vrij langs de westzijde naar de deur en het bureau.",
+      "is_sample": false
+    },
+    {
+      "id": "plan-office-rug",
+      "name": "IKEA STOENSE Vloerkleed Laagpolig (Warm Grijsbeige, 170×240 cm)",
+      "brand": "IKEA",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "03 slaapkamer",
+      "price_eur": 89.99,
+      "color_hex": "#cfc7ba",
+      "dimensions_mm": {
+        "w": 1700,
+        "d": 2400,
+        "h": 15
+      },
+      "fit_status": "fits",
+      "fit_notes": "Dempt geluid en beschermt het klik-PVC onder bureaustoel en racing sim; past ruim binnen de vloer van 03 slaapkamer.",
+      "is_sample": false,
+      "store": "IKEA",
+      "url": "https://www.ikea.com/nl/nl/cat/vloerkleden-10653/"
+    },
+    {
+      "id": "plan-office-curtains",
+      "name": "IKEA MAJGULL Verduisterende Gordijnen + Rail (Donkerblauw/Antraciet, 155×184 cm)",
+      "brand": "IKEA",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "03 slaapkamer",
+      "price_eur": 59.99,
+      "color_hex": "#252c38",
+      "dimensions_mm": {
+        "w": 1550,
+        "d": 120,
+        "h": 1840
+      },
+      "fit_status": "fits",
+      "fit_notes": "Verduisterende gordijnen tot net boven het KARLBY bureaublad (72 cm hoogte) om lichtinval en schittering op monitoren te voorkomen.",
+      "is_sample": false,
+      "store": "IKEA",
+      "url": "https://www.ikea.com/nl/nl/cat/verduisterende-gordijnen-700224/"
+    },
+    {
+      "id": "plan-office-acoustic-panel",
+      "name": "Akoestisch Wandpaneel Walnoot / Zwart Vilt (160×252 cm)",
+      "brand": "HORNBACH",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "03 slaapkamer",
+      "price_eur": 129,
+      "color_hex": "#5e3e27",
+      "dimensions_mm": {
+        "w": 1600,
+        "d": 26,
+        "h": 2520
+      },
+      "fit_status": "fits",
+      "fit_notes": "Walnoot lattenwand op zwart akoestisch vilt op de westmuur; vermindert galm tijdens calls en sim-racing en matcht het KARLBY blad.",
+      "is_sample": false,
+      "store": "HORNBACH",
+      "url": "https://www.hornbach.nl/"
+    },
+    {
+      "id": "plan-office-lamp",
+      "name": "IKEA NYMÅNE Staande Leeslamp 2700K (Antraciet, 30×34×152 cm)",
+      "brand": "IKEA",
+      "category": "lighting",
+      "layer": "lighting",
+      "room": "03 slaapkamer",
+      "price_eur": 39.99,
+      "color_hex": "#23262b",
+      "dimensions_mm": {
+        "w": 300,
+        "d": 340,
+        "h": 1520
+      },
+      "fit_status": "fits",
+      "fit_notes": "Warm 2700K strijklicht in de zuidwest-hoek van 03 slaapkamer langs de walnoot lattenwand; voorkomt directe reflectie op de 49\" monitor.",
+      "is_sample": false,
+      "store": "IKEA",
+      "url": "https://www.ikea.com/nl/nl/p/nymane-vloer-leeslamp-antraciet-30336765/"
+    },
+    {
+      "id": "plan-ceiling-office",
+      "name": "IKEA NYMÅNE / Textiel Plafondlamp 2700K Kantoor (Ø 46×18 cm)",
+      "brand": "IKEA",
+      "category": "lighting",
+      "layer": "lighting",
+      "room": "03 slaapkamer",
+      "price_eur": 49.99,
+      "color_hex": "#f3e6d0",
+      "dimensions_mm": {
+        "w": 460,
+        "d": 460,
+        "h": 180
+      },
+      "fit_status": "fits",
+      "fit_notes": "Platte 2700K diffuser-plafondlamp gecentreerd in 03 slaapkamer voor egaal, niet-verblindend basislicht boven bureau en sim rig.",
+      "is_sample": false,
+      "store": "IKEA",
+      "url": "https://www.ikea.com/nl/nl/cat/plafondlampen-18750/"
+    },
+    {
+      "id": "plan-ceiling-lounge",
+      "name": "IKEA REGNSKUR / Textiel Plafondlamp 2700K Zithoek (Ø 52×24 cm)",
+      "brand": "IKEA",
+      "category": "lighting",
+      "layer": "lighting",
+      "room": "01 woonkamer",
+      "price_eur": 59.99,
+      "color_hex": "#f3e6d0",
+      "dimensions_mm": {
+        "w": 520,
+        "d": 520,
+        "h": 240
+      },
+      "fit_status": "fits",
+      "fit_notes": "Grote warme textielkap (Ø 52 cm, 2700K dimbaar) gecentreerd boven de zithoek op 2,40 m hoogte met ruime stahoogte.",
+      "is_sample": false,
+      "store": "IKEA",
+      "url": "https://www.ikea.com/nl/nl/cat/plafondlampen-18750/"
+    },
+    {
+      "id": "plan-pendant-island-bar",
+      "name": "Matzwarte Lineaire Hanglamp 3-Lichts 2700K boven Keukeneiland (112×10×76 cm)",
+      "brand": "IKEA",
+      "category": "lighting",
+      "layer": "lighting",
+      "room": "01 woonkamer",
+      "price_eur": 89.99,
+      "color_hex": "#1f2226",
+      "dimensions_mm": {
+        "w": 1120,
+        "d": 100,
+        "h": 760
+      },
+      "fit_status": "fits",
+      "fit_notes": "Slanke matzwarte hangbalk (112 cm) exact gecentreerd boven het 130 cm brede keukeneiland voor warm 2700K werk- en eetlicht.",
+      "is_sample": false,
+      "store": "IKEA",
+      "url": "https://www.ikea.com/nl/nl/cat/hanglampen-18751/"
+    },
+    {
+      "id": "plan-tv-led-strip",
+      "name": "Warm Wit 2700K LED Bias-Light Strip achter 55\" TV (3 m)",
+      "brand": "Philips",
+      "category": "lighting",
+      "layer": "lighting",
+      "room": "01 woonkamer",
+      "price_eur": 34.99,
+      "color_hex": "#ffb15a",
+      "dimensions_mm": {
+        "w": 1180,
+        "d": 20,
+        "h": 640
+      },
+      "fit_status": "fits",
+      "fit_notes": "Indirecte 2700K amber-warme achtergrondverlichting direct achter de 55 inch wand-TV; ontlast de ogen 's avonds en accentueert de westmuur.",
+      "is_sample": false,
+      "store": "Coolblue",
+      "url": "https://www.coolblue.nl/verlichting/led-strips"
+    },
+    {
+      "id": "plan-plant-uplight",
+      "name": "Matzwarte Vloer-Uplight Spot 2700K (GU10, Ø 11×18 cm)",
+      "brand": "HORNBACH",
+      "category": "lighting",
+      "layer": "lighting",
+      "room": "01 woonkamer",
+      "price_eur": 24.95,
+      "color_hex": "#1e2024",
+      "dimensions_mm": {
+        "w": 110,
+        "d": 110,
+        "h": 180
+      },
+      "fit_status": "fits",
+      "fit_notes": "Compacte vloerspot achter de grote kamerplant in de noordwest-hoek van de woonkamer; werpt warme 2700K bladschaduwen op wand en plafond.",
+      "is_sample": false,
+      "store": "HORNBACH",
+      "url": "https://www.hornbach.nl/"
+    },
+    {
+      "id": "plan-ceiling-bedroom",
+      "name": "IKEA Textiel Plafondlamp 2700K Slaapkamer (Ø 48×22 cm)",
+      "brand": "IKEA",
+      "category": "lighting",
+      "layer": "lighting",
+      "room": "02 slaapkamer",
+      "price_eur": 54.99,
+      "color_hex": "#f3e6d0",
+      "dimensions_mm": {
+        "w": 480,
+        "d": 480,
+        "h": 220
+      },
+      "fit_status": "fits",
+      "fit_notes": "Zacht gefilterde 2700K plafondlamp gecentreerd in 02 slaapkamer; vrij van de openzwaaiende deuren van de 236 cm hoge PAX kledingkast.",
+      "is_sample": false,
+      "store": "IKEA",
+      "url": "https://www.ikea.com/nl/nl/cat/plafondlampen-18750/"
+    },
+    {
+      "id": "plan-bedside-lamp-north",
+      "name": "IKEA ÅRSTID / Keramisch Nachtlampje Noord 2700K (Ø 20×31 cm)",
+      "brand": "IKEA",
+      "category": "lighting",
+      "layer": "lighting",
+      "room": "02 slaapkamer",
+      "price_eur": 22.99,
+      "color_hex": "#d6c7b4",
+      "dimensions_mm": {
+        "w": 200,
+        "d": 200,
+        "h": 310
+      },
+      "fit_status": "fits",
+      "fit_notes": "Past ruim op het 40×50 cm STORKLINTA noord-nachtkastje (53 cm hoog) met warme 2700K textielkap voor rustig leeslicht.",
+      "is_sample": false,
+      "store": "IKEA",
+      "url": "https://www.ikea.com/nl/nl/cat/tafellampen-10732/"
+    },
+    {
+      "id": "plan-bedside-lamp-south",
+      "name": "IKEA ÅRSTID / Keramisch Nachtlampje Zuid 2700K (Ø 20×31 cm)",
+      "brand": "IKEA",
+      "category": "lighting",
+      "layer": "lighting",
+      "room": "02 slaapkamer",
+      "price_eur": 22.99,
+      "color_hex": "#d6c7b4",
+      "dimensions_mm": {
+        "w": 200,
+        "d": 200,
+        "h": 310
+      },
+      "fit_status": "fits",
+      "fit_notes": "Symmetrische tegenhanger op het STORKLINTA zuid-nachtkastje (53 cm hoog) met warme 2700K textielkap.",
+      "is_sample": false,
+      "store": "IKEA",
+      "url": "https://www.ikea.com/nl/nl/cat/tafellampen-10732/"
+    },
+    {
+      "id": "plan-bedroom-mirror",
+      "name": "Boogvormige Passpiegel Eiken & Messing (68 × 176 cm)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "02 slaapkamer",
+      "price_eur": 119,
+      "color_hex": "#c8a882",
+      "dimensions_mm": {
+        "w": 680,
+        "d": 34,
+        "h": 1760
+      },
+      "fit_status": "fits",
+      "fit_notes": "Feng Shui-geplaatst op de oostmuur naast de PAX kledingkast (buiten het directe zichtveld van het bed); reflecteert daglicht de kleedzone in.",
+      "is_sample": false
+    },
+    {
+      "id": "plan-art-bedroom",
+      "name": "Ingelijst Landschapsschilderij Slaapkamer (120 × 72 cm, salie & zand)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "02 slaapkamer",
+      "price_eur": 79,
+      "color_hex": "#c8a882",
+      "dimensions_mm": {
+        "w": 1200,
+        "d": 32,
+        "h": 720
+      },
+      "fit_status": "fits",
+      "fit_notes": "Rustgevende aardetinten boven het hoofdbord (29 cm vrij boven het bedframe) voor kalme Yin-balans.",
+      "is_sample": false
+    },
+    {
+      "id": "plan-art-office",
+      "name": "Ingelijste Bauhaus / Motorsport Print Kantoor (112 × 66 cm, zwart frame)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "03 slaapkamer",
+      "price_eur": 69,
+      "color_hex": "#1f2226",
+      "dimensions_mm": {
+        "w": 1120,
+        "d": 30,
+        "h": 660
+      },
+      "fit_status": "fits",
+      "fit_notes": "Boven de 49 inch ultrawide sim-rig op de oostmuur; verbindt walnoot, antraciet en warm 2700K licht.",
+      "is_sample": false
+    },
+    {
+      "id": "plan-art-hallway",
+      "name": "Ingelijste Botanische Print Hal (76 × 98 cm, eiken frame)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "04 hal",
+      "price_eur": 59,
+      "color_hex": "#c8a882",
+      "dimensions_mm": {
+        "w": 760,
+        "d": 30,
+        "h": 980
+      },
+      "fit_status": "fits",
+      "fit_notes": "Feng Shui-welkomstpunt (Ming Tang) recht tegenover de entree-zichtlijn in de hal.",
+      "is_sample": false
+    },
+    {
+      "id": "plan-art-dining",
+      "name": "Ingelijst Mediterraans Stilleven Eethoek (72 × 92 cm, eiken frame)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 59,
+      "color_hex": "#c8a882",
+      "dimensions_mm": {
+        "w": 720,
+        "d": 30,
+        "h": 920
+      },
+      "fit_status": "fits",
+      "fit_notes": "Op de greige westmuur tegenover het zwevende keukeneiland voor warme visuele balans.",
+      "is_sample": false
+    },
+    {
+      "id": "plan-bedroom-curtains",
+      "name": "Gelaagde Slaapkamergordijnen (Verduisterend Linnen + Vitrage, 212 × 258 cm)",
+      "brand": "IKEA",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "02 slaapkamer",
+      "price_eur": 119,
+      "color_hex": "#d8cfc2",
+      "dimensions_mm": {
+        "w": 2120,
+        "d": 150,
+        "h": 2580
+      },
+      "fit_status": "fits",
+      "fit_notes": "Dubbele rail met linnen verduisteringsgordijnen en zachte vitrage langs het noordraam van 02 slaapkamer; valt tot op de vloer met speling bij het noord-nachtkastje.",
+      "is_sample": false,
+      "store": "IKEA",
+      "url": "https://www.ikea.com/nl/nl/cat/gordijnen-10700/"
+    },
+    {
+      "id": "plan-hallway-runner",
+      "name": "Geweven Halloper / Vloerkleed (Naturel/Jute, 76 × 220 cm)",
+      "brand": "IKEA",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "04 hal",
+      "price_eur": 49.99,
+      "color_hex": "#d6cbb8",
+      "dimensions_mm": {
+        "w": 760,
+        "d": 2200,
+        "h": 12
+      },
+      "fit_status": "fits",
+      "fit_notes": "Slanke geweven naturel/jute loper door de lengte-as van 04 hal; laat alle deurdraaicirkels vrij en verzacht de entree.",
+      "is_sample": false,
+      "store": "IKEA",
+      "url": "https://www.ikea.com/nl/nl/cat/lopers-10695/"
+    },
+    {
+      "id": "plan-hallway-shelf",
+      "name": "Zwevende Eiken Halplank + Messing Sleutelschaal (95 × 22 cm)",
+      "brand": "IKEA",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "04 hal",
+      "price_eur": 44.99,
+      "color_hex": "#c8a882",
+      "dimensions_mm": {
+        "w": 950,
+        "d": 220,
+        "h": 140
+      },
+      "fit_status": "fits",
+      "fit_notes": "Zwevende eiken entreeplank onder de botanische print op de noordwand van 04 hal (86 cm hoog); slanke 22 cm diepte houdt de doorgang ruim.",
+      "is_sample": false,
+      "store": "IKEA",
+      "url": "https://www.ikea.com/nl/nl/cat/wandplanken-10398/"
+    },
+    {
+      "id": "plan-hallway-coatrack",
+      "name": "Eiken & Messing Wandkapstok 5 Haken (65 × 12 × 20 cm)",
+      "brand": "IKEA",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "04 hal",
+      "price_eur": 39.99,
+      "color_hex": "#c8a882",
+      "dimensions_mm": {
+        "w": 650,
+        "d": 120,
+        "h": 200
+      },
+      "fit_status": "fits",
+      "fit_notes": "Compacte wandkapstok met 5 messing haken op de oostmuur van 04 hal, net noordelijk van de badkamerdeur zonder loopruimte te blokkeren.",
+      "is_sample": false,
+      "store": "IKEA",
+      "url": "https://www.ikea.com/nl/nl/cat/kapstokken-haken-16274/"
+    },
+    {
+      "id": "plan-office-blind",
+      "name": "Lichtdoorlatend Rolgordijn In-de-Dag (115 cm, Gebroken Wit)",
+      "brand": "IKEA",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "03 slaapkamer",
+      "price_eur": 34.99,
+      "color_hex": "#efeae0",
+      "dimensions_mm": {
+        "w": 1150,
+        "d": 45,
+        "h": 820
+      },
+      "fit_status": "fits",
+      "fit_notes": "In-de-dag rolgordijn in het noordraam van 03 slaapkamer; filtert fel daglicht op de werkplek en monitoren achter de verduisterende gordijnen.",
+      "is_sample": false,
+      "store": "IKEA",
+      "url": "https://www.ikea.com/nl/nl/cat/rolgordijnen-10701/"
+    },
+    {
+      "id": "plan-kitchen-runner",
+      "name": "Wasbare Platgeweven Keukenloper (180 × 60 cm, Zandbeige)",
+      "brand": "IKEA",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 29.99,
+      "color_hex": "#d8cfc0",
+      "dimensions_mm": {
+        "w": 1800,
+        "d": 600,
+        "h": 10
+      },
+      "fit_status": "fits",
+      "fit_notes": "Wasbare platgeweven loper direct voor het aanrecht tussen spoelbak en kookplaat; beschermt het klik-PVC tegen spetters en geeft zachte demping.",
+      "is_sample": false,
+      "store": "IKEA",
+      "url": "https://www.ikea.com/nl/nl/cat/lopers-10695/"
+    },
+    {
+      "id": "plan-kitchen-styling",
+      "name": "Walnoot Snijplank + Kruidenpot & Matzwarte Keukengereihouder",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 34.95,
+      "color_hex": "#5e3e27",
+      "dimensions_mm": {
+        "w": 460,
+        "d": 300,
+        "h": 240
+      },
+      "fit_status": "fits",
+      "fit_notes": "Functionele styling-set op het keukenwerkblad naast de matzwarte Howat kraan; brengt walnootwarmte, vers kruidengroen en matzwart samen.",
+      "is_sample": false,
+      "store": "Dille & Kamille / IKEA",
+      "url": "https://www.dille-kamille.nl/"
+    },
+    {
+      "id": "plan-bath-mat",
+      "name": "Geoliede Teakhouten Badmat / Vlonder (68 × 46 cm)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "05 badk.",
+      "price_eur": 39.95,
+      "color_hex": "#9c6b43",
+      "dimensions_mm": {
+        "w": 680,
+        "d": 460,
+        "h": 24
+      },
+      "fit_status": "fits",
+      "fit_notes": "Geoliede teakhouten vlonder op de badkamervloer in 05 badk.; brengt warme spa-uitstraling op de grijze tegels en blijft droog door lattenstructuur.",
+      "is_sample": false,
+      "store": "Hornbach / IKEA",
+      "url": "https://www.hornbach.nl/"
     }
   ]
 }

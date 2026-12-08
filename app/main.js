@@ -19,7 +19,11 @@ const PHOTO_VIEWS = [
   { id: 'living-north', cam: [6.65, 1.38, 4.15], target: [7.38, 1.18, 0.15], fov: 54 },
   { id: 'living-south', cam: [6.72, 1.42, 0.72], target: [7.28, 1.18, 6.20], fov: 56 },
   { id: 'kitchen', cam: [6.62, 1.52, 4.55], target: [7.55, 1.05, 7.65], fov: 52 },
-  { id: 'bedroom', cam: [2.62, 1.40, 3.85], target: [1.10, 0.95, 1.35], fov: 54 },
+  { id: 'office-sim', cam: [3.34, 1.56, 3.28], target: [4.46, 0.96, 1.18], fov: 58 },
+  { id: 'bedroom', cam: [1.55, 1.48, 0.42], target: [1.45, 1.05, 3.15], fov: 60 },
+  { id: 'hallway', cam: [2.96, 1.44, 5.68], target: [4.48, 1.06, 3.92], fov: 62 },
+  { id: 'bathroom', cam: [4.95, 1.66, 4.98], target: [4.98, 0.92, 6.95], fov: 68 },
+  { id: 'toilet', cam: [2.42, 1.38, 5.95], target: [1.98, 0.88, 4.98], fov: 62 },
 ];
 
 const LIGHTING_PRESETS = {
@@ -37,7 +41,10 @@ const LIGHTING_PRESETS = {
     fillInt: 0.36,
     fillPos: [-4.0, 6.5, -10.0],
     loungeGlow: 0.18,
+    loungeColor: 0xffe0b2,
     kitchenGlow: 0.16,
+    kitchenColor: 0xffe4bc,
+    hallGlow: 0.08,
   },
   golden: {
     bg: 0xebd3b6,
@@ -53,7 +60,10 @@ const LIGHTING_PRESETS = {
     fillInt: 0.28,
     fillPos: [-4.0, 6.0, -9.0],
     loungeGlow: 0.58,
+    loungeColor: 0xffca86,
     kitchenGlow: 0.50,
+    kitchenColor: 0xffd296,
+    hallGlow: 0.25,
   },
   evening: {
     bg: 0x182235,
@@ -69,7 +79,29 @@ const LIGHTING_PRESETS = {
     fillInt: 0.18,
     fillPos: [-5.0, 7.0, -8.0],
     loungeGlow: 1.55,
+    loungeColor: 0xffb96e,
     kitchenGlow: 1.40,
+    kitchenColor: 0xffc27a,
+    hallGlow: 0.72,
+  },
+  night: {
+    bg: 0x070b14,
+    exposure: 1.16,
+    envIntensity: 0.52,
+    hemiSky: 0x162038,
+    hemiGround: 0x2f2014,
+    hemiInt: 0.18,
+    sunColor: 0x3c5482,
+    sunInt: 0.12,
+    sunPos: [9.0, 12.0, -11.0],
+    fillColor: 0x202d47,
+    fillInt: 0.08,
+    fillPos: [-5.0, 7.0, -9.0],
+    loungeGlow: 2.45,
+    loungeColor: 0xffad52,
+    kitchenGlow: 1.95,
+    kitchenColor: 0xffb158,
+    hallGlow: 1.55,
   },
 };
 
@@ -210,13 +242,17 @@ async function init() {
   fillLight.position.set(-4.0, 6.5, -10.0);
   scene.add(fillLight);
 
-  const loungeBounceLight = new THREE.PointLight(0xffe0b2, 0.22, 9.0, 1.6);
-  loungeBounceLight.position.set(7.2, 2.38, 2.6);
+  const loungeBounceLight = new THREE.PointLight(0xffe0b2, 0.22, 8.2, 1.6);
+  loungeBounceLight.position.set(7.2, 2.32, 2.45);
   scene.add(loungeBounceLight);
 
-  const kitchenBounceLight = new THREE.PointLight(0xffe4bc, 0.20, 7.5, 1.6);
-  kitchenBounceLight.position.set(7.35, 2.38, 6.2);
+  const kitchenBounceLight = new THREE.PointLight(0xffe4bc, 0.20, 7.2, 1.6);
+  kitchenBounceLight.position.set(7.35, 2.34, 6.15);
   scene.add(kitchenBounceLight);
+
+  const hallBounceLight = new THREE.PointLight(0xffb158, 0.08, 6.8, 1.65);
+  hallBounceLight.position.set(3.55, 2.38, 4.95);
+  scene.add(hallBounceLight);
 
   let envHandle = null;
   function updateEnvironment(mood) {
@@ -306,7 +342,10 @@ async function init() {
     fillLight.intensity = p.fillInt;
     fillLight.position.set(...p.fillPos);
     loungeBounceLight.intensity = p.loungeGlow;
+    if (p.loungeColor) loungeBounceLight.color.setHex(p.loungeColor);
     kitchenBounceLight.intensity = p.kitchenGlow;
+    if (p.kitchenColor) kitchenBounceLight.color.setHex(p.kitchenColor);
+    hallBounceLight.intensity = p.hallGlow ?? 0.08;
     updateEnvironment(key);
     apartment.setLightingMood?.(key);
     additions.setLightingMood?.(key);
@@ -797,7 +836,7 @@ async function init() {
       if (!name) return null;
       if (!Array.isArray(shoppingData.items)) shoppingData.items = [];
       const category = input.category || 'furniture';
-      const validLayers = ['flooring', 'wall_paint', 'kitchen_appliances', 'furniture'];
+      const validLayers = ['flooring', 'wall_paint', 'kitchen_appliances', 'furniture', 'lighting'];
       const newItem = {
         id: `custom-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
         name,
@@ -849,7 +888,7 @@ async function init() {
       if (patch.category != null) {
         item.category = patch.category;
         if (item.custom) {
-          const validLayers = ['flooring', 'wall_paint', 'kitchen_appliances', 'furniture'];
+          const validLayers = ['flooring', 'wall_paint', 'kitchen_appliances', 'furniture', 'lighting'];
           item.layer = validLayers.includes(patch.category) ? patch.category : 'other';
         }
       }

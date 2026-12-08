@@ -19,13 +19,18 @@ const I18N = {
       day: 'Daglicht',
       golden: 'Avondzon',
       evening: 'Avond',
+      night: 'Nacht 2700K',
     },
     photoViewsTitle: 'Foto-standpunten',
     photoViews: {
       'living-north': 'Woonkamer → Balkon',
       'living-south': 'Woonkamer → Keuken',
       kitchen: 'Keuken & Eiland',
+      'office-sim': 'Kantoor & Sim',
       bedroom: 'Slaapkamer',
+      hallway: 'Hal',
+      bathroom: 'Badkamer',
+      toilet: 'Toilet',
     },
     toggles: {
       cutaway: 'Muren verlagen',
@@ -64,6 +69,7 @@ const I18N = {
       wall_paint: 'Muurverf',
       kitchen_appliances: 'Keukenapparatuur',
       furniture: 'Meubels',
+      lighting: 'Verlichting (2700K)',
       other: 'Overig',
     },
     fit: {
@@ -161,13 +167,18 @@ const I18N = {
       day: 'Daylight',
       golden: 'Golden Hour',
       evening: 'Evening',
+      night: 'Night 2700K',
     },
     photoViewsTitle: 'Photo Views',
     photoViews: {
       'living-north': 'Living → Balcony',
       'living-south': 'Living → Kitchen',
       kitchen: 'Kitchen & Island',
+      'office-sim': 'Office & Sim',
       bedroom: 'Bedroom',
+      hallway: 'Hallway',
+      bathroom: 'Bathroom',
+      toilet: 'Toilet',
     },
     toggles: {
       cutaway: 'Lower Walls',
@@ -206,6 +217,7 @@ const I18N = {
       wall_paint: 'Wall Paint',
       kitchen_appliances: 'Kitchen Appliances',
       furniture: 'Furniture',
+      lighting: 'Lighting (2700K)',
       other: 'Other',
     },
     fit: {
@@ -300,9 +312,10 @@ const LIGHTING_MODES = [
   { id: 'day', label: 'Daglicht' },
   { id: 'golden', label: 'Avondzon' },
   { id: 'evening', label: 'Avond' },
+  { id: 'night', label: 'Nacht 2700K' },
 ];
 
-const CATEGORY_ORDER = ['kitchen_appliances', 'furniture', 'flooring', 'wall_paint'];
+const CATEGORY_ORDER = ['kitchen_appliances', 'furniture', 'lighting', 'flooring', 'wall_paint'];
 
 function getDict(lang) {
   return I18N[lang === 'en' ? 'en' : 'nl'];

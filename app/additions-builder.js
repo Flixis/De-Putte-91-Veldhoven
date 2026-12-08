@@ -3,6 +3,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import {
   createWoodPlankMaterial,
   createWoodFurnitureMaterial,
+  createButcherBlockMaterial,
   createFabricMaterial,
   createPlasterMaterial,
   createBrushedMetalMaterial,
@@ -473,6 +474,1299 @@ function createAbstractPaintingTexture(ctxRegistry) {
 }
 
 /**
+ * Shared painterly helpers for fine linen weave and organic archival paper speckle.
+ */
+function drawLinenWeave(ctx, w, h, step = 4, alpha = 0.05, colorRgb = '132, 114, 92') {
+  ctx.save();
+  ctx.strokeStyle = `rgba(${colorRgb}, ${alpha})`;
+  ctx.lineWidth = 1;
+  for (let x = 0; x < w; x += step) {
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, h);
+    ctx.stroke();
+  }
+  for (let y = 0; y < h; y += step) {
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(w, y);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawPaperSpeckle(ctx, w, h, rand, count = 1400, color = 'rgba(95, 78, 60, 0.042)') {
+  ctx.save();
+  ctx.fillStyle = color;
+  for (let i = 0; i < count; i++) {
+    const s = rand() > 0.72 ? 2.2 : 1.4;
+    ctx.fillRect(rand() * w, rand() * h, s, s);
+  }
+  ctx.restore();
+}
+
+/**
+ * High-res 1024x620 Serene Dutch Coastal / Organic Horizon Landscape (art-bedroom).
+ * Calming Yin palette: misty warm-cream sky, undulating sage-green, muted eucalyptus,
+ * soft clay-terracotta horizon ribbon, warm dune sand, horizontal dry-brush strokes & linen weave.
+ */
+function createBedroomCoastalArtTexture(ctxRegistry) {
+  const W = 1024;
+  const H = 620;
+  const canvas = document.createElement('canvas');
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  const rand = createSeededRandom(91102);
+
+  // Soft misty warm-cream coastal sky gradient
+  const skyGrad = ctx.createLinearGradient(0, 0, 0, H * 0.62);
+  skyGrad.addColorStop(0, '#f7f2e8');
+  skyGrad.addColorStop(0.52, '#efe8da');
+  skyGrad.addColorStop(1, '#e4ddd0');
+  ctx.fillStyle = skyGrad;
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle luminous veiled coastal sun diffusion off-center left
+  const mistGlow = ctx.createRadialGradient(340, 148, 12, 340, 148, 255);
+  mistGlow.addColorStop(0, 'rgba(255, 251, 243, 0.68)');
+  mistGlow.addColorStop(0.5, 'rgba(248, 240, 226, 0.28)');
+  mistGlow.addColorStop(1, 'rgba(248, 240, 226, 0)');
+  ctx.fillStyle = mistGlow;
+  ctx.fillRect(0, 0, W, 380);
+
+  // Soft misty horizontal cloud washes in sky
+  for (let i = 0; i < 24; i++) {
+    const cy = 38 + rand() * 195;
+    const cx = rand() * W;
+    const rx = 110 + rand() * 210;
+    const ry = 12 + rand() * 26;
+    ctx.fillStyle = i % 3 === 0 ? 'rgba(182, 193, 180, 0.11)' : 'rgba(255, 252, 246, 0.28)';
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, rx, ry, (rand() - 0.5) * 0.06, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Helper for undulating painterly horizon bands with dry-brush strokes
+  const drawHorizonBand = (pts, baseTop, baseBot, strokeLight, strokeDark, strokeCount = 46) => {
+    const traceCurve = () => {
+      ctx.beginPath();
+      ctx.moveTo(-20, H + 20);
+      ctx.lineTo(-20, pts[0][1]);
+      for (let i = 0; i < pts.length - 1; i++) {
+        const [x0, y0] = pts[i];
+        const [x1, y1] = pts[i + 1];
+        const mx = (x0 + x1) * 0.5;
+        ctx.bezierCurveTo(mx, y0, mx, y1, x1, y1);
+      }
+      ctx.lineTo(W + 20, H + 20);
+      ctx.closePath();
+    };
+
+    const minY = Math.min(...pts.map((p) => p[1]));
+    const grad = ctx.createLinearGradient(0, minY, 0, Math.min(H, minY + 175));
+    grad.addColorStop(0, baseTop);
+    grad.addColorStop(1, baseBot);
+
+    ctx.save();
+    traceCurve();
+    ctx.fillStyle = grad;
+    ctx.fill();
+    ctx.clip();
+
+    // Delicate horizontal dry-brush impasto striations following the rolling strata
+    ctx.lineCap = 'round';
+    for (let i = 0; i < strokeCount; i++) {
+      const yy = minY + 6 + rand() * 145;
+      const sx = -10 + rand() * (W * 0.65);
+      const len = 140 + rand() * 380;
+      ctx.strokeStyle = i % 2 === 0 ? strokeLight : strokeDark;
+      ctx.lineWidth = 2 + rand() * 7.5;
+      ctx.beginPath();
+      ctx.moveTo(sx, yy);
+      ctx.quadraticCurveTo(
+        sx + len * 0.5,
+        yy + (rand() - 0.5) * 14,
+        sx + len,
+        yy + (rand() - 0.5) * 10
+      );
+      ctx.stroke();
+    }
+    ctx.restore();
+  };
+
+  // Band 1: Distant misty eucalyptus horizon ridge (#a3b09f)
+  drawHorizonBand(
+    [
+      [0, 268],
+      [230, 238],
+      [510, 274],
+      [780, 246],
+      [1044, 264],
+    ],
+    '#b8c3b5',
+    '#9aa996',
+    'rgba(235, 240, 232, 0.24)',
+    'rgba(128, 144, 126, 0.14)',
+    40
+  );
+
+  // Soft sea-mist veil hugging the distant eucalyptus crest
+  const veilGrad = ctx.createLinearGradient(0, 224, 0, 318);
+  veilGrad.addColorStop(0, 'rgba(244, 238, 228, 0.42)');
+  veilGrad.addColorStop(0.55, 'rgba(244, 238, 228, 0.16)');
+  veilGrad.addColorStop(1, 'rgba(244, 238, 228, 0)');
+  ctx.fillStyle = veilGrad;
+  ctx.fillRect(0, 224, W, 94);
+
+  // Band 2: Layered undulating sage-green coastal ridge (#879886)
+  drawHorizonBand(
+    [
+      [0, 336],
+      [270, 356],
+      [560, 312],
+      [835, 342],
+      [1044, 318],
+    ],
+    '#93a492',
+    '#788b78',
+    'rgba(182, 196, 178, 0.24)',
+    'rgba(92, 110, 93, 0.16)',
+    58
+  );
+
+  // Band 3: Soft clay-terracotta rolling horizon ribbon
+  drawHorizonBand(
+    [
+      [0, 412],
+      [295, 392],
+      [605, 434],
+      [860, 408],
+      [1044, 426],
+    ],
+    '#cf9b80',
+    '#b98166',
+    'rgba(236, 202, 178, 0.24)',
+    'rgba(148, 88, 64, 0.15)',
+    50
+  );
+
+  // Band 4: Warm Dutch dune sand foreground (#d6c5ad)
+  drawHorizonBand(
+    [
+      [0, 488],
+      [260, 508],
+      [540, 472],
+      [815, 502],
+      [1044, 482],
+    ],
+    '#dfd0b9',
+    '#cbb79c',
+    'rgba(248, 240, 226, 0.34)',
+    'rgba(176, 152, 122, 0.18)',
+    64
+  );
+
+  // Gentle secondary sunlit sand fold near bottom
+  drawHorizonBand(
+    [
+      [0, 562],
+      [340, 540],
+      [680, 574],
+      [1044, 550],
+    ],
+    '#e4d7c3',
+    '#d2bfa5',
+    'rgba(252, 247, 237, 0.30)',
+    'rgba(166, 144, 118, 0.14)',
+    34
+  );
+
+  // Subtle horizontal atmospheric scumbling strokes unifying the horizons
+  ctx.save();
+  ctx.lineCap = 'round';
+  for (let i = 0; i < 42; i++) {
+    const yy = 235 + rand() * 340;
+    const xx = rand() * (W * 0.72);
+    const len = 90 + rand() * 260;
+    ctx.strokeStyle = i % 3 === 0 ? 'rgba(247, 241, 230, 0.16)' : 'rgba(135, 152, 134, 0.08)';
+    ctx.lineWidth = 1.5 + rand() * 3.5;
+    ctx.beginPath();
+    ctx.moveTo(xx, yy);
+    ctx.lineTo(xx + len, yy + (rand() - 0.5) * 4);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // Tactile linen canvas weave & fine pigment grain
+  drawLinenWeave(ctx, W, H, 4, 0.052, '126, 112, 95');
+  drawPaperSpeckle(ctx, W, H, rand, 1500, 'rgba(104, 92, 78, 0.038)');
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return registerLocalTexture(ctxRegistry, tex);
+}
+
+/**
+ * High-res 1024x600 Modern Bauhaus & Motorsport Architectural Study (art-office).
+ * Deep charcoal-ink (#1d2026), warm walnut/amber (#c87d41), soft cream-ivory (#f1eadf),
+ * and brushed gold geometric composition with architectural arcs & sweeping GP contour motif.
+ */
+function createOfficeBauhausArtTexture(ctxRegistry) {
+  const W = 1024;
+  const H = 600;
+  const canvas = document.createElement('canvas');
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  const rand = createSeededRandom(91203);
+
+  // Soft cream-ivory studio archival ground (#f1eadf)
+  const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+  bgGrad.addColorStop(0, '#f4eee4');
+  bgGrad.addColorStop(0.55, '#f1eadf');
+  bgGrad.addColorStop(1, '#e8dfd0');
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle architectural cream-sand geometric ground block on right
+  ctx.fillStyle = 'rgba(222, 210, 192, 0.48)';
+  ctx.fillRect(584, 52, 384, 496);
+
+  // Left-center deep charcoal-ink Bauhaus monolith (#1d2026) with crisp semicircular cutaway
+  ctx.save();
+  ctx.fillStyle = '#1d2026';
+  ctx.beginPath();
+  ctx.roundRect(56, 52, 368, 496, [12, 4, 4, 12]);
+  ctx.fill();
+
+  // Subtle matte charcoal dry-brush gouache depth inside ink block
+  ctx.beginPath();
+  ctx.roundRect(56, 52, 368, 496, [12, 4, 4, 12]);
+  ctx.clip();
+  for (let i = 0; i < 42; i++) {
+    ctx.strokeStyle = i % 2 === 0 ? 'rgba(54, 60, 72, 0.20)' : 'rgba(14, 16, 20, 0.24)';
+    ctx.lineWidth = 4 + rand() * 14;
+    const xx = 56 + rand() * 368;
+    ctx.beginPath();
+    ctx.moveTo(xx, 40);
+    ctx.lineTo(xx + (rand() - 0.5) * 26, 560);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // Negative-space cream-ivory semicircular architectural cutout carving the charcoal block
+  ctx.save();
+  ctx.fillStyle = '#f1eadf';
+  ctx.beginPath();
+  ctx.arc(424, 212, 98, Math.PI * 0.5, Math.PI * 1.5, false);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+
+  // Warm walnut/amber Bauhaus quarter-arch & lower structural block (#c87d41)
+  ctx.save();
+  const amberGrad = ctx.createLinearGradient(424, 280, 675, 548);
+  amberGrad.addColorStop(0, '#d78c4e');
+  amberGrad.addColorStop(0.55, '#c87d41');
+  amberGrad.addColorStop(1, '#a9622d');
+  ctx.fillStyle = amberGrad;
+  ctx.beginPath();
+  ctx.moveTo(424, 548);
+  ctx.lineTo(424, 316);
+  ctx.arc(424, 548, 232, -Math.PI * 0.5, 0, false);
+  ctx.closePath();
+  ctx.fill();
+
+  // Painterly walnut grain / gouache glaze inside amber arch
+  ctx.clip();
+  for (let i = 0; i < 36; i++) {
+    ctx.strokeStyle = i % 2 === 0 ? 'rgba(244, 198, 144, 0.16)' : 'rgba(128, 66, 24, 0.15)';
+    ctx.lineWidth = 2.5 + rand() * 7;
+    const yy = 318 + rand() * 230;
+    ctx.beginPath();
+    ctx.moveTo(420, yy);
+    ctx.lineTo(660, yy + (rand() - 0.5) * 16);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // Secondary vertical Bauhaus charcoal & warm-walnut architectural columns on right
+  ctx.save();
+  ctx.fillStyle = '#252932';
+  ctx.beginPath();
+  ctx.roundRect(754, 96, 78, 412, [39, 39, 6, 6]);
+  ctx.fill();
+
+  ctx.fillStyle = '#c87d41';
+  ctx.beginPath();
+  ctx.roundRect(856, 274, 88, 234, [44, 44, 8, 8]);
+  ctx.fill();
+  ctx.restore();
+
+  // Brushed-gold focal geometric disc balancing the upper-right
+  ctx.save();
+  const goldGrad = ctx.createLinearGradient(586, 128, 694, 236);
+  goldGrad.addColorStop(0, '#e5c984');
+  goldGrad.addColorStop(0.5, '#c9a45c');
+  goldGrad.addColorStop(1, '#a7813c');
+  ctx.fillStyle = goldGrad;
+  ctx.beginPath();
+  ctx.arc(640, 182, 54, 0, Math.PI * 2);
+  ctx.fill();
+  // Subtle concentric brushed-gold ring inside disc
+  ctx.strokeStyle = 'rgba(248, 234, 196, 0.45)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.arc(640, 182, 38, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.restore();
+
+  // Crisp minimal architectural compass arcs & Bauhaus hairline drafting geometry
+  ctx.save();
+  ctx.strokeStyle = 'rgba(29, 32, 38, 0.24)';
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.arc(424, 316, 286, -Math.PI * 0.42, Math.PI * 0.28);
+  ctx.stroke();
+
+  ctx.strokeStyle = 'rgba(201, 164, 92, 0.58)';
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.arc(640, 182, 118, Math.PI * 0.08, Math.PI * 1.38);
+  ctx.stroke();
+
+  // Crisp architectural datum lines & minimalist tick marks
+  ctx.strokeStyle = 'rgba(29, 32, 38, 0.20)';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.moveTo(56, 316);
+  ctx.lineTo(968, 316);
+  ctx.moveTo(424, 52);
+  ctx.lineTo(424, 548);
+  ctx.stroke();
+
+  // Crisp ivory geometric hairline arcs over the deep charcoal monolith
+  ctx.strokeStyle = 'rgba(241, 234, 223, 0.36)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.arc(244, 316, 134, -Math.PI * 0.85, Math.PI * 0.35);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(244, 316, 94, Math.PI * 0.15, Math.PI * 1.25);
+  ctx.stroke();
+  ctx.restore();
+
+  // Signature sweeping fine-line Grand-Prix circuit / aerodynamic contour motif
+  const drawCircuitRibbon = (dy, strokeStyle, width) => {
+    ctx.save();
+    ctx.strokeStyle = strokeStyle;
+    ctx.lineWidth = width;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(92, 462 + dy);
+    ctx.bezierCurveTo(185, 456 + dy, 212, 336 + dy, 314, 304 + dy);
+    ctx.bezierCurveTo(428, 268 + dy, 456, 404 + dy, 568, 366 + dy);
+    ctx.bezierCurveTo(682, 326 + dy, 678, 178 + dy, 796, 152 + dy);
+    ctx.bezierCurveTo(862, 138 + dy, 914, 158 + dy, 946, 126 + dy);
+    ctx.stroke();
+    ctx.restore();
+  };
+
+  // Harmonic parallel aerodynamic airflow contours
+  drawCircuitRibbon(-18, 'rgba(200, 125, 65, 0.50)', 1.7);
+  drawCircuitRibbon(-9, 'rgba(241, 234, 223, 0.72)', 2.1);
+  drawCircuitRibbon(11, 'rgba(29, 32, 38, 0.44)', 1.8);
+  drawCircuitRibbon(21, 'rgba(201, 164, 92, 0.44)', 1.3);
+
+  // Primary luminous brushed-gold sweeping GP streamline
+  drawCircuitRibbon(0, '#cfa95e', 5.0);
+  drawCircuitRibbon(0, 'rgba(249, 235, 194, 0.85)', 1.6);
+
+  // Precision motorsport chicane apex ring & tangent crosshair markers
+  const drawApexMarker = (ax, ay, r, ringColor, dotColor) => {
+    ctx.save();
+    ctx.strokeStyle = ringColor;
+    ctx.lineWidth = 2.0;
+    ctx.beginPath();
+    ctx.arc(ax, ay, r, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = dotColor;
+    ctx.beginPath();
+    ctx.arc(ax, ay, 3.6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  };
+  drawApexMarker(314, 304, 13, '#e2c27e', '#f1eadf');
+  drawApexMarker(568, 366, 11, '#1d2026', '#c9a45c');
+  drawApexMarker(796, 152, 12, '#e2c27e', '#f1eadf');
+
+  // Subtle Bauhaus calibration bars in bottom-left of charcoal monolith
+  ctx.fillStyle = 'rgba(241, 234, 223, 0.55)';
+  ctx.fillRect(92, 506, 46, 3.5);
+  ctx.fillStyle = '#c9a45c';
+  ctx.fillRect(146, 506, 18, 3.5);
+  ctx.fillStyle = 'rgba(200, 125, 65, 0.85)';
+  ctx.fillRect(172, 506, 10, 3.5);
+
+  // Subtle matte lithograph tooth & fine speckle
+  drawLinenWeave(ctx, W, H, 5, 0.026, '112, 102, 88');
+  drawPaperSpeckle(ctx, W, H, rand, 1300, 'rgba(72, 64, 54, 0.036)');
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return registerLocalTexture(ctxRegistry, tex);
+}
+
+/**
+ * High-res 680x920 Welcoming Botanical Olive Branch & Terracotta Vessel Study (art-hallway).
+ * Warm cotton-rag cream ground, hand-painted sculptural terracotta stoneware vase,
+ * graceful arching olive branch with layered sage/olive leaves & warm shadow wash.
+ */
+function createHallwayBotanicalArtTexture(ctxRegistry) {
+  const W = 680;
+  const H = 920;
+  const canvas = document.createElement('canvas');
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  const rand = createSeededRandom(91304);
+
+  // Warm textured cotton-rag cream paper ground
+  const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+  bgGrad.addColorStop(0, '#f7f1e6');
+  bgGrad.addColorStop(0.55, '#f2e9da');
+  bgGrad.addColorStop(1, '#eae0ce');
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle warm watercolor sand wash grounding the lower third
+  const baseWash = ctx.createRadialGradient(340, 770, 30, 340, 770, 330);
+  baseWash.addColorStop(0, 'rgba(216, 195, 168, 0.42)');
+  baseWash.addColorStop(0.65, 'rgba(224, 206, 182, 0.18)');
+  baseWash.addColorStop(1, 'rgba(224, 206, 182, 0)');
+  ctx.fillStyle = baseWash;
+  ctx.fillRect(0, 440, W, 480);
+
+  // Soft sunlit wall shadow wash cast gently behind olive branch toward upper-right
+  ctx.save();
+  ctx.fillStyle = 'rgba(154, 140, 122, 0.11)';
+  ctx.beginPath();
+  ctx.ellipse(412, 348, 175, 215, 0.24, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = 'rgba(176, 154, 128, 0.12)';
+  ctx.beginPath();
+  ctx.ellipse(396, 675, 132, 92, -0.08, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  // Soft grounding contact shadow wash under terracotta vessel
+  for (let s = 0; s < 3; s++) {
+    ctx.fillStyle = `rgba(116, 92, 72, ${0.14 - s * 0.035})`;
+    ctx.beginPath();
+    ctx.ellipse(348 + s * 10, 804, 108 + s * 28, 18 + s * 8, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Helper to evaluate a cubic Bézier point and tangent angle at t in [0, 1]
+  const evalCubic = (p0, p1, p2, p3, t) => {
+    const u = 1 - t;
+    const x = u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0];
+    const y = u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1];
+    const dx = 3 * u * u * (p1[0] - p0[0]) + 6 * u * t * (p2[0] - p1[0]) + 3 * t * t * (p3[0] - p2[0]);
+    const dy = 3 * u * u * (p1[1] - p0[1]) + 6 * u * t * (p2[1] - p1[1]) + 3 * t * t * (p3[1] - p2[1]);
+    return { x, y, angle: Math.atan2(dy, dx) };
+  };
+
+  // Painterly lanceolate olive leaf helper
+  const drawOliveLeaf = (lx, ly, angle, len, wid, fillCol, veinCol, alpha = 0.9) => {
+    ctx.save();
+    ctx.translate(lx, ly);
+    ctx.rotate(angle);
+    ctx.globalAlpha = alpha;
+
+    // Tiny petiole stem
+    ctx.strokeStyle = '#6c5c49';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(len * 0.14, 0);
+    ctx.stroke();
+
+    // Lanceolate painterly leaf blade
+    ctx.fillStyle = fillCol;
+    ctx.beginPath();
+    ctx.moveTo(len * 0.10, 0);
+    ctx.bezierCurveTo(len * 0.36, -wid * 0.95, len * 0.78, -wid * 0.68, len, 0);
+    ctx.bezierCurveTo(len * 0.78, wid * 0.68, len * 0.36, wid * 0.95, len * 0.10, 0);
+    ctx.closePath();
+    ctx.fill();
+
+    // Soft sunlit upper-half watercolor glaze
+    ctx.fillStyle = 'rgba(232, 238, 224, 0.18)';
+    ctx.beginPath();
+    ctx.moveTo(len * 0.14, 0);
+    ctx.bezierCurveTo(len * 0.42, -wid * 0.82, len * 0.78, -wid * 0.56, len * 0.96, 0);
+    ctx.closePath();
+    ctx.fill();
+
+    // Delicate pale central midrib vein
+    ctx.strokeStyle = veinCol;
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.moveTo(len * 0.12, 0);
+    ctx.lineTo(len * 0.90, 0);
+    ctx.stroke();
+
+    ctx.restore();
+  };
+
+  // Botanical olive branches emerging from vessel neck (328, 560)
+  const branches = [
+    // Primary gracefully arching main olive branch sweeping high to upper-right
+    {
+      pts: [[328, 562], [278, 398], [338, 224], [478, 118]],
+      w0: 6.2,
+      w1: 2.0,
+      leaves: 16,
+      tStart: 0.14,
+      lenBase: 56,
+    },
+    // Secondary branch arching toward upper-left
+    {
+      pts: [[316, 488], [238, 386], [184, 302], [134, 224]],
+      w0: 4.6,
+      w1: 1.6,
+      leaves: 12,
+      tStart: 0.16,
+      lenBase: 50,
+    },
+    // Welcoming cascading lower-right sprig balancing the composition
+    {
+      pts: [[336, 524], [428, 492], [492, 444], [548, 390]],
+      w0: 4.4,
+      w1: 1.5,
+      leaves: 11,
+      tStart: 0.18,
+      lenBase: 48,
+    },
+    // Inner airy mid-right twig
+    {
+      pts: [[312, 348], [386, 312], [448, 286], [506, 256]],
+      w0: 3.4,
+      w1: 1.3,
+      leaves: 9,
+      tStart: 0.18,
+      lenBase: 44,
+    },
+  ];
+
+  const leafPalette = ['#55674d', '#6b7e62', '#829478', '#98a78e', '#4a5b43', '#a6b39d'];
+
+  // Draw tapered organic woody branches
+  branches.forEach((br) => {
+    const [p0, p1, p2, p3] = br.pts;
+    ctx.save();
+    ctx.lineCap = 'round';
+    const segs = 28;
+    for (let i = 0; i < segs; i++) {
+      const t0 = i / segs;
+      const t1 = (i + 1) / segs;
+      const a = evalCubic(p0, p1, p2, p3, t0);
+      const b = evalCubic(p0, p1, p2, p3, t1);
+      ctx.strokeStyle = i % 3 === 0 ? '#6e5e4b' : '#58493a';
+      ctx.lineWidth = br.w0 + (br.w1 - br.w0) * t0;
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.stroke();
+    }
+    ctx.restore();
+  });
+
+  // Back-layer muted silver-sage leaves for botanical depth
+  branches.forEach((br) => {
+    const [p0, p1, p2, p3] = br.pts;
+    for (let i = 0; i < br.leaves; i++) {
+      const t = br.tStart + ((1 - br.tStart) * i) / Math.max(1, br.leaves - 1);
+      const pt = evalCubic(p0, p1, p2, p3, t);
+      const side = i % 2 === 0 ? 1 : -1;
+      const spread = (0.48 + rand() * 0.34) * side;
+      const scale = 1.0 - t * 0.24 + (rand() - 0.5) * 0.14;
+      const len = br.lenBase * scale;
+      const wid = len * (0.27 + rand() * 0.05);
+      const col = leafPalette[Math.floor(rand() * leafPalette.length)];
+      drawOliveLeaf(pt.x, pt.y, pt.angle + spread, len, wid, col, 'rgba(222, 228, 214, 0.45)', 0.88);
+    }
+    // Terminal tip leaf
+    const tip = evalCubic(p0, p1, p2, p3, 1.0);
+    drawOliveLeaf(
+      tip.x,
+      tip.y,
+      tip.angle + (rand() - 0.5) * 0.12,
+      br.lenBase * 0.78,
+      br.lenBase * 0.22,
+      '#788b6e',
+      'rgba(232, 238, 224, 0.5)',
+      0.92
+    );
+  });
+
+  // Delicate small hand-painted olives tucked near key branch axils
+  const oliveSpots = [
+    { br: 0, t: 0.36, side: 1, col: '#849269' },
+    { br: 0, t: 0.58, side: -1, col: '#614f54' },
+    { br: 0, t: 0.74, side: 1, col: '#8c9a71' },
+    { br: 1, t: 0.48, side: -1, col: '#7f8d65' },
+    { br: 2, t: 0.46, side: 1, col: '#5c4b50' },
+    { br: 3, t: 0.54, side: -1, col: '#88966d' },
+  ];
+  oliveSpots.forEach(({ br, t, side, col }) => {
+    const [p0, p1, p2, p3] = branches[br].pts;
+    const pt = evalCubic(p0, p1, p2, p3, t);
+    const ox = pt.x + Math.cos(pt.angle + side * 1.1) * 14;
+    const oy = pt.y + Math.sin(pt.angle + side * 1.1) * 14;
+    ctx.save();
+    ctx.strokeStyle = '#635342';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(pt.x, pt.y);
+    ctx.lineTo(ox, oy);
+    ctx.stroke();
+
+    ctx.translate(ox, oy);
+    ctx.rotate(pt.angle + side * 0.6);
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 8.5, 6.2, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(246, 244, 236, 0.42)';
+    ctx.beginPath();
+    ctx.ellipse(-2.5, -1.8, 3.0, 1.8, -0.3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  });
+
+  // Hand-painted sculptural terracotta stoneware vase at the base (drawn over stem bases)
+  const vx = 328;
+  // Sculptural stoneware loop handle on left shoulder
+  ctx.save();
+  ctx.strokeStyle = '#b45e3d';
+  ctx.lineWidth = 18;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(vx - 44, 594);
+  ctx.bezierCurveTo(vx - 118, 598, vx - 122, 694, vx - 78, 706);
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(226, 152, 118, 0.48)';
+  ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.moveTo(vx - 50, 596);
+  ctx.bezierCurveTo(vx - 110, 602, vx - 114, 688, vx - 82, 700);
+  ctx.stroke();
+  ctx.restore();
+
+  // Main sculptural stoneware amphora silhouette
+  const traceVase = () => {
+    ctx.beginPath();
+    ctx.moveTo(vx - 52, 558);
+    ctx.bezierCurveTo(vx - 44, 578, vx - 46, 596, vx - 68, 616);
+    ctx.bezierCurveTo(vx - 116, 662, vx - 114, 742, vx - 68, 792);
+    ctx.quadraticCurveTo(vx - 58, 804, vx - 42, 804);
+    ctx.lineTo(vx + 42, 804);
+    ctx.quadraticCurveTo(vx + 58, 804, vx + 68, 792);
+    ctx.bezierCurveTo(vx + 114, 742, vx + 116, 662, vx + 68, 616);
+    ctx.bezierCurveTo(vx + 46, 596, vx + 44, 578, vx + 52, 558);
+    ctx.closePath();
+  };
+
+  ctx.save();
+  traceVase();
+  const vaseGrad = ctx.createLinearGradient(vx - 112, 600, vx + 112, 770);
+  vaseGrad.addColorStop(0, '#dd926e');
+  vaseGrad.addColorStop(0.32, '#c7704c');
+  vaseGrad.addColorStop(0.72, '#ad5838');
+  vaseGrad.addColorStop(1, '#8b4128');
+  ctx.fillStyle = vaseGrad;
+  ctx.fill();
+  ctx.clip();
+
+  // Hand-thrown horizontal pottery wheel-glaze striations & warm highlights
+  for (let i = 0; i < 40; i++) {
+    const yy = 562 + rand() * 240;
+    ctx.strokeStyle = i % 2 === 0 ? 'rgba(244, 192, 160, 0.16)' : 'rgba(110, 46, 26, 0.14)';
+    ctx.lineWidth = 2 + rand() * 6;
+    ctx.beginPath();
+    ctx.moveTo(vx - 120, yy);
+    ctx.quadraticCurveTo(vx, yy + 7 + (rand() - 0.5) * 6, vx + 120, yy);
+    ctx.stroke();
+  }
+
+  // Soft sunlit terracotta highlight cheek on upper-left belly
+  const cheekGrad = ctx.createRadialGradient(vx - 46, 668, 6, vx - 46, 668, 78);
+  cheekGrad.addColorStop(0, 'rgba(248, 206, 178, 0.42)');
+  cheekGrad.addColorStop(1, 'rgba(248, 206, 178, 0)');
+  ctx.fillStyle = cheekGrad;
+  ctx.fillRect(vx - 125, 580, 170, 190);
+
+  // Subtle kiln-fired mineral stoneware speckles
+  ctx.fillStyle = 'rgba(72, 34, 22, 0.22)';
+  for (let i = 0; i < 160; i++) {
+    ctx.fillRect(vx - 110 + rand() * 220, 560 + rand() * 242, 1.8, 1.8);
+  }
+  ctx.restore();
+
+  // Rolled terracotta mouth lip & dark shadowed interior
+  ctx.save();
+  ctx.fillStyle = '#53291b';
+  ctx.beginPath();
+  ctx.ellipse(vx, 558, 52, 11, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#cf7c58';
+  ctx.lineWidth = 4.5;
+  ctx.beginPath();
+  ctx.ellipse(vx, 558, 52, 11, 0, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.restore();
+
+  // Cotton-rag paper weave & gentle tactile grain
+  drawLinenWeave(ctx, W, H, 4, 0.042, '138, 120, 98');
+  drawPaperSpeckle(ctx, W, H, rand, 1450, 'rgba(102, 84, 66, 0.042)');
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return registerLocalTexture(ctxRegistry, tex);
+}
+
+/**
+ * High-res 680x880 Mediterranean Warm Geometric Still-Life (art-dining).
+ * Warm ochre sun circle, stylized cream & rust-terracotta ceramic carafe/bowl forms,
+ * delicate deep-navy botanical stem linework, and warm sand/greige overlapping organic shapes.
+ */
+function createDiningStillLifeArtTexture(ctxRegistry) {
+  const W = 680;
+  const H = 880;
+  const canvas = document.createElement('canvas');
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  const rand = createSeededRandom(91405);
+
+  // Warm Mediterranean plaster-linen ground
+  const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+  bgGrad.addColorStop(0, '#f5eee2');
+  bgGrad.addColorStop(0.55, '#efe5d4');
+  bgGrad.addColorStop(1, '#e6d9c5');
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, W, H);
+
+  // Overlapping warm greige-taupe architectural arch tying to the kitchen/dining palette
+  ctx.save();
+  ctx.fillStyle = 'rgba(206, 194, 178, 0.78)';
+  ctx.beginPath();
+  ctx.roundRect(74, 108, 376, 566, [188, 188, 12, 12]);
+  ctx.fill();
+
+  // Painterly plaster brush strokes inside warm greige arch
+  ctx.clip();
+  for (let i = 0; i < 42; i++) {
+    ctx.strokeStyle = i % 2 === 0 ? 'rgba(234, 224, 208, 0.24)' : 'rgba(164, 150, 134, 0.14)';
+    ctx.lineWidth = 4 + rand() * 12;
+    const xx = 74 + rand() * 376;
+    ctx.beginPath();
+    ctx.moveTo(xx, 108);
+    ctx.lineTo(xx + (rand() - 0.5) * 28, 674);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // Soft warm sand organic overlapping pebble shape on right-middle
+  ctx.save();
+  ctx.fillStyle = 'rgba(226, 205, 176, 0.62)';
+  ctx.beginPath();
+  ctx.ellipse(498, 466, 124, 152, -0.18, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  // Luminous warm ochre sun circle in upper-right
+  ctx.save();
+  const sunX = 478;
+  const sunY = 224;
+  const sunR = 102;
+  const sunGrad = ctx.createRadialGradient(sunX - 20, sunY - 18, 14, sunX, sunY, sunR);
+  sunGrad.addColorStop(0, '#e8be68');
+  sunGrad.addColorStop(0.65, '#d89f42');
+  sunGrad.addColorStop(1, '#c68a32');
+  ctx.fillStyle = sunGrad;
+  ctx.beginPath();
+  ctx.arc(sunX, sunY, sunR, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.clip();
+  for (let i = 0; i < 32; i++) {
+    ctx.strokeStyle = i % 2 === 0 ? 'rgba(250, 224, 156, 0.20)' : 'rgba(166, 108, 30, 0.14)';
+    ctx.lineWidth = 3 + rand() * 7;
+    const yy = sunY - sunR + rand() * (sunR * 2);
+    ctx.beginPath();
+    ctx.moveTo(sunX - sunR, yy);
+    ctx.quadraticCurveTo(sunX, yy + (rand() - 0.5) * 18, sunX + sunR, yy);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // Grounding warm sand & taupe tabletop band along lower quarter
+  ctx.save();
+  ctx.fillStyle = '#d8c5ac';
+  ctx.beginPath();
+  ctx.roundRect(46, 654, W - 92, 156, [18, 18, 12, 12]);
+  ctx.fill();
+  ctx.fillStyle = '#c5b29a';
+  ctx.fillRect(46, 738, W - 92, 72);
+  // Subtle dry-brush tabletop sheen
+  for (let i = 0; i < 28; i++) {
+    ctx.strokeStyle = i % 2 === 0 ? 'rgba(244, 234, 218, 0.22)' : 'rgba(148, 130, 108, 0.14)';
+    ctx.lineWidth = 2.5 + rand() * 6;
+    const yy = 660 + rand() * 144;
+    ctx.beginPath();
+    ctx.moveTo(54 + rand() * 90, yy);
+    ctx.lineTo(W - 54 - rand() * 90, yy);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // Delicate deep-navy botanical stem linework rising from carafe across the ochre sun
+  ctx.save();
+  ctx.strokeStyle = '#1d3149';
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  // Primary sweeping botanical stem
+  ctx.lineWidth = 3.2;
+  ctx.beginPath();
+  ctx.moveTo(234, 396);
+  ctx.bezierCurveTo(236, 304, 318, 224, 466, 174);
+  ctx.bezierCurveTo(512, 158, 548, 132, 574, 104);
+  ctx.stroke();
+
+  // Secondary upright delicate stem
+  ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  ctx.moveTo(246, 398);
+  ctx.bezierCurveTo(286, 336, 344, 312, 412, 294);
+  ctx.stroke();
+
+  // Minimalist deep-navy line-drawn botanical leaves along stems
+  const drawNavyLeaf = (x, y, ang, len, wid, filled = false) => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(ang);
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.bezierCurveTo(len * 0.34, -wid, len * 0.76, -wid * 0.8, len, 0);
+    ctx.bezierCurveTo(len * 0.76, wid * 0.8, len * 0.34, wid, 0, 0);
+    if (filled) {
+      ctx.fillStyle = 'rgba(29, 49, 73, 0.88)';
+      ctx.fill();
+    } else {
+      ctx.strokeStyle = '#1d3149';
+      ctx.lineWidth = 2.3;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(len * 0.86, 0);
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+    }
+    ctx.restore();
+  };
+
+  drawNavyLeaf(270, 314, -1.45, 52, 15, false);
+  drawNavyLeaf(308, 268, -0.35, 58, 16, true);
+  drawNavyLeaf(358, 226, -1.25, 56, 15, false);
+  drawNavyLeaf(414, 196, -0.18, 60, 16, false);
+  drawNavyLeaf(468, 173, -1.08, 54, 14, true);
+  drawNavyLeaf(516, 148, -0.22, 48, 13, false);
+  drawNavyLeaf(566, 110, -0.75, 44, 12, true);
+  drawNavyLeaf(326, 324, 0.42, 48, 14, false);
+  drawNavyLeaf(376, 306, -0.72, 46, 13, true);
+  drawNavyLeaf(410, 294, -0.20, 42, 12, false);
+
+  // Subtle floating navy seed buds
+  [
+    [336, 188],
+    [442, 244],
+    [544, 190],
+  ].forEach(([bx, by]) => {
+    ctx.beginPath();
+    ctx.arc(bx, by, 4.2, 0, Math.PI * 2);
+    ctx.fillStyle = '#1d3149';
+    ctx.fill();
+  });
+  ctx.restore();
+
+  // Soft cast shadows beneath still-life vessels
+  ctx.fillStyle = 'rgba(116, 98, 80, 0.22)';
+  ctx.beginPath();
+  ctx.ellipse(254, 712, 92, 16, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(446, 728, 118, 18, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Stylized tall cream ceramic carafe on left-center (cx = 238, y = 384..710)
+  const cx = 238;
+  // Ceramic loop handle on left
+  ctx.save();
+  ctx.strokeStyle = '#e5dac7';
+  ctx.lineWidth = 17;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(cx - 28, 434);
+  ctx.bezierCurveTo(cx - 102, 444, cx - 108, 566, cx - 64, 594);
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(166, 148, 126, 0.35)';
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(cx - 32, 440);
+  ctx.bezierCurveTo(cx - 94, 452, cx - 98, 560, cx - 68, 588);
+  ctx.stroke();
+  ctx.restore();
+
+  // Carafe body
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(cx - 34, 384);
+  ctx.lineTo(cx - 26, 466);
+  ctx.bezierCurveTo(cx - 88, 512, cx - 98, 636, cx - 64, 706);
+  ctx.quadraticCurveTo(cx, 718, cx + 64, 706);
+  ctx.bezierCurveTo(cx + 98, 636, cx + 88, 512, cx + 26, 466);
+  ctx.lineTo(cx + 34, 384);
+  ctx.closePath();
+
+  const carafeGrad = ctx.createLinearGradient(cx - 92, 460, cx + 92, 690);
+  carafeGrad.addColorStop(0, '#faf5ec');
+  carafeGrad.addColorStop(0.45, '#f2e9da');
+  carafeGrad.addColorStop(0.82, '#dfd2bd');
+  carafeGrad.addColorStop(1, '#ccbda5');
+  ctx.fillStyle = carafeGrad;
+  ctx.fill();
+  ctx.clip();
+
+  // Soft ceramic stoneware glaze brushwork & subtle mineral flecks
+  for (let i = 0; i < 28; i++) {
+    const yy = 392 + rand() * 316;
+    ctx.strokeStyle = i % 2 === 0 ? 'rgba(255, 253, 248, 0.35)' : 'rgba(165, 148, 126, 0.14)';
+    ctx.lineWidth = 2 + rand() * 5;
+    ctx.beginPath();
+    ctx.moveTo(cx - 100, yy);
+    ctx.lineTo(cx + 100, yy + (rand() - 0.5) * 8);
+    ctx.stroke();
+  }
+  ctx.fillStyle = 'rgba(128, 110, 92, 0.20)';
+  for (let i = 0; i < 120; i++) {
+    ctx.fillRect(cx - 88 + rand() * 176, 390 + rand() * 318, 1.8, 1.8);
+  }
+  ctx.restore();
+
+  // Carafe mouth rim
+  ctx.fillStyle = '#5c4b3c';
+  ctx.beginPath();
+  ctx.ellipse(cx, 384, 34, 7.5, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#efe6d6';
+  ctx.lineWidth = 3.5;
+  ctx.stroke();
+
+  // Stylized warm ochre & sand fruit forms nestled inside the terracotta bowl
+  const bx = 442;
+  ctx.save();
+  // Warm ochre citrus
+  const f1 = ctx.createRadialGradient(bx - 36, 566, 6, bx - 28, 574, 42);
+  f1.addColorStop(0, '#edd086');
+  f1.addColorStop(1, '#cf943a');
+  ctx.fillStyle = f1;
+  ctx.beginPath();
+  ctx.arc(bx - 28, 576, 40, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Warm sand-peach fig/fruit
+  const f2 = ctx.createRadialGradient(bx + 32, 572, 6, bx + 38, 582, 36);
+  f2.addColorStop(0, '#f3e5cf');
+  f2.addColorStop(1, '#d3b895');
+  ctx.fillStyle = f2;
+  ctx.beginPath();
+  ctx.arc(bx + 36, 582, 35, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  // Wide stylized rust-terracotta footed ceramic bowl overlapping foreground right
+  ctx.save();
+  // Pedestal foot
+  ctx.fillStyle = '#97452a';
+  ctx.beginPath();
+  ctx.moveTo(bx - 52, 694);
+  ctx.lineTo(bx + 52, 694);
+  ctx.lineTo(bx + 62, 726);
+  ctx.lineTo(bx - 62, 726);
+  ctx.closePath();
+  ctx.fill();
+
+  // Deep hemispherical bowl body
+  ctx.beginPath();
+  ctx.moveTo(bx - 134, 588);
+  ctx.lineTo(bx + 134, 588);
+  ctx.bezierCurveTo(bx + 128, 676, bx + 74, 706, bx, 706);
+  ctx.bezierCurveTo(bx - 74, 706, bx - 128, 676, bx - 134, 588);
+  ctx.closePath();
+
+  const bowlGrad = ctx.createLinearGradient(bx - 134, 588, bx + 134, 695);
+  bowlGrad.addColorStop(0, '#d87d5a');
+  bowlGrad.addColorStop(0.4, '#bd5e3e');
+  bowlGrad.addColorStop(0.8, '#9f472b');
+  bowlGrad.addColorStop(1, '#853820');
+  ctx.fillStyle = bowlGrad;
+  ctx.fill();
+  ctx.clip();
+
+  // Painterly terracotta brush texture on bowl
+  for (let i = 0; i < 28; i++) {
+    const yy = 592 + rand() * 112;
+    ctx.strokeStyle = i % 2 === 0 ? 'rgba(246, 186, 152, 0.18)' : 'rgba(96, 36, 18, 0.16)';
+    ctx.lineWidth = 2.5 + rand() * 6;
+    ctx.beginPath();
+    ctx.moveTo(bx - 140, yy);
+    ctx.quadraticCurveTo(bx, yy + 10, bx + 140, yy);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // Crisp sunlit rim highlight on terracotta bowl
+  ctx.strokeStyle = 'rgba(242, 182, 148, 0.58)';
+  ctx.lineWidth = 3.2;
+  ctx.beginPath();
+  ctx.moveTo(bx - 132, 589);
+  ctx.lineTo(bx + 132, 589);
+  ctx.stroke();
+
+  // Delicate deep-navy calligraphic accent flourish sweeping lightly across the lower composition
+  ctx.save();
+  ctx.strokeStyle = 'rgba(29, 49, 73, 0.72)';
+  ctx.lineWidth = 2.6;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(112, 742);
+  ctx.quadraticCurveTo(324, 694, 578, 756);
+  ctx.stroke();
+  ctx.restore();
+
+  // Tactile linen canvas weave & fine pigment grain
+  drawLinenWeave(ctx, W, H, 4, 0.048, '132, 114, 92');
+  drawPaperSpeckle(ctx, W, H, rand, 1400, 'rgba(98, 80, 62, 0.04)');
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return registerLocalTexture(ctxRegistry, tex);
+}
+
+/**
+ * Luminous 512x1024 studio reflection tint map for high-gloss mirrors so they catch
+ * soft north daylight and warm 2700K interior bounce even at glancing angles.
+ */
+function createMirrorReflectionTintTexture(ctxRegistry) {
+  const W = 512;
+  const H = 1024;
+  const canvas = document.createElement('canvas');
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d');
+
+  // High-key silver-glass reflection base (cool north sky top -> warm 2700K bedroom glow bottom)
+  const baseGrad = ctx.createLinearGradient(0, 0, W * 0.45, H);
+  baseGrad.addColorStop(0, '#eef5fc');
+  baseGrad.addColorStop(0.36, '#f6f8fb');
+  baseGrad.addColorStop(0.72, '#f9f5ee');
+  baseGrad.addColorStop(1, '#f4ebe0');
+  ctx.fillStyle = baseGrad;
+  ctx.fillRect(0, 0, W, H);
+
+  // Soft diagonal architectural studio window-sheen highlight bands
+  ctx.save();
+  ctx.translate(W * 0.5, H * 0.36);
+  ctx.rotate(-0.46);
+  const sheen1 = ctx.createLinearGradient(0, -140, 0, 140);
+  sheen1.addColorStop(0, 'rgba(255, 255, 255, 0)');
+  sheen1.addColorStop(0.45, 'rgba(255, 255, 255, 0.52)');
+  sheen1.addColorStop(0.58, 'rgba(255, 253, 248, 0.32)');
+  sheen1.addColorStop(1, 'rgba(255, 255, 255, 0)');
+  ctx.fillStyle = sheen1;
+  ctx.fillRect(-W, -140, W * 2, 280);
+
+  const sheen2 = ctx.createLinearGradient(0, 165, 0, 275);
+  sheen2.addColorStop(0, 'rgba(255, 248, 236, 0)');
+  sheen2.addColorStop(0.5, 'rgba(255, 248, 236, 0.36)');
+  sheen2.addColorStop(1, 'rgba(255, 248, 236, 0)');
+  ctx.fillStyle = sheen2;
+  ctx.fillRect(-W, 165, W * 2, 110);
+  ctx.restore();
+
+  // Subtle warm 2700K bedside lamp bounce glow near lower-right
+  const warmGlow = ctx.createRadialGradient(W * 0.78, H * 0.74, 18, W * 0.78, H * 0.74, 290);
+  warmGlow.addColorStop(0, 'rgba(255, 241, 218, 0.34)');
+  warmGlow.addColorStop(1, 'rgba(255, 241, 218, 0)');
+  ctx.fillStyle = warmGlow;
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle crisp silver-bevel edge vignette
+  const edgeGrad = ctx.createRadialGradient(W * 0.5, H * 0.5, W * 0.32, W * 0.5, H * 0.5, H * 0.62);
+  edgeGrad.addColorStop(0, 'rgba(205, 216, 228, 0)');
+  edgeGrad.addColorStop(1, 'rgba(196, 208, 222, 0.16)');
+  ctx.fillStyle = edgeGrad;
+  ctx.fillRect(0, 0, W, H);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return registerLocalTexture(ctxRegistry, tex);
+}
+
+/**
+ * Helper to create a beveled rectangular hollow frame ExtrudeGeometry centered in Z,
+ * spanning x in [-w/2, +w/2], y in [0, h], with exact inner opening (w - 2*border) x (h - 2*border).
+ */
+function createBeveledRectFrameGeometry(
+  w,
+  h,
+  border,
+  totalDepth,
+  bevelSize = 0.003,
+  bevelThick = 0.003,
+  bevelSegments = 2
+) {
+  const bs = Math.min(bevelSize, border * 0.28);
+  const bt = Math.min(bevelThick, totalDepth * 0.28);
+  const coreD = Math.max(0.002, totalDepth - 2 * bt);
+
+  const ox = Math.max(0.01, w / 2 - bs);
+  const oy0 = bs;
+  const oy1 = Math.max(oy0 + 0.01, h - bs);
+
+  const ix = Math.max(0.004, w / 2 - border + bs);
+  const iy0 = border - bs;
+  const iy1 = Math.max(iy0 + 0.01, h - border + bs);
+
+  const shape = new THREE.Shape();
+  shape.moveTo(-ox, oy0);
+  shape.lineTo(ox, oy0);
+  shape.lineTo(ox, oy1);
+  shape.lineTo(-ox, oy1);
+  shape.closePath();
+
+  const hole = new THREE.Path();
+  hole.moveTo(-ix, iy0);
+  hole.lineTo(-ix, iy1);
+  hole.lineTo(ix, iy1);
+  hole.lineTo(ix, iy0);
+  hole.closePath();
+  shape.holes.push(hole);
+
+  const geo = new THREE.ExtrudeGeometry(shape, {
+    depth: coreD,
+    bevelEnabled: true,
+    bevelThickness: bt,
+    bevelSize: bs,
+    bevelSegments,
+    curveSegments: 1,
+  });
+  geo.translate(0, 0, -coreD / 2);
+  return geo;
+}
+
+/**
+ * Helper to create a semi-circular top-arched THREE.Shape (CCW) or clockwise hole THREE.Path.
+ * Semi-circle centered at (0, archCenterY) with radius = halfW, straight sides down to bottomY.
+ */
+function createArchShape(halfW, bottomY, archCenterY) {
+  const shape = new THREE.Shape();
+  shape.moveTo(-halfW, bottomY);
+  shape.lineTo(halfW, bottomY);
+  shape.lineTo(halfW, archCenterY);
+  shape.absarc(0, archCenterY, halfW, 0, Math.PI, false);
+  shape.closePath();
+  return shape;
+}
+
+function createArchHolePath(halfW, bottomY, archCenterY) {
+  const hole = new THREE.Path();
+  hole.moveTo(-halfW, bottomY);
+  hole.lineTo(-halfW, archCenterY);
+  hole.absarc(0, archCenterY, halfW, Math.PI, 0, true);
+  hole.lineTo(halfW, bottomY);
+  hole.closePath();
+  return hole;
+}
+
+/**
+ * Helper to create a sculpted beveled arched frame ExtrudeGeometry centered in Z.
+ * Final post-bevel outer profile spans [-outerHalfW, +outerHalfW] with bottom at outerBottomY
+ * and arch apex at archCenterY + outerHalfW; inner opening spans [-innerHalfW, +innerHalfW]
+ * with bottom at innerBottomY and inner arch radius innerHalfW.
+ */
+function createBeveledArchFrameGeometry(
+  outerHalfW,
+  outerBottomY,
+  innerHalfW,
+  innerBottomY,
+  archCenterY,
+  totalDepth,
+  bevelSize = 0.004,
+  bevelThick = 0.004,
+  bevelSegments = 3,
+  curveSegments = 48
+) {
+  const bandW = Math.max(0.003, outerHalfW - innerHalfW);
+  const bs = Math.min(bevelSize, bandW * 0.28);
+  const bt = Math.min(bevelThick, totalDepth * 0.28);
+  const coreD = Math.max(0.0015, totalDepth - 2 * bt);
+
+  const shape = createArchShape(outerHalfW - bs, outerBottomY + bs, archCenterY);
+  const hole = createArchHolePath(innerHalfW + bs, innerBottomY - bs, archCenterY);
+  shape.holes.push(hole);
+
+  const geo = new THREE.ExtrudeGeometry(shape, {
+    depth: coreD,
+    bevelEnabled: true,
+    bevelThickness: bt,
+    bevelSize: bs,
+    bevelSegments,
+    curveSegments,
+  });
+  geo.translate(0, 0, -coreD / 2);
+  return geo;
+}
+
+/**
+ * Normalizes XY planar UVs of a ShapeGeometry or ExtrudeGeometry into [0, 1] x [0, 1].
+ */
+function normalizePlanarUVs(geo, minX, maxX, minY, maxY) {
+  const posAttr = geo.attributes.position;
+  const uvAttr = geo.attributes.uv;
+  if (!posAttr || !uvAttr) return geo;
+  const spanX = Math.max(0.001, maxX - minX);
+  const spanY = Math.max(0.001, maxY - minY);
+  for (let i = 0; i < posAttr.count; i++) {
+    const u = (posAttr.getX(i) - minX) / spanX;
+    const v = (posAttr.getY(i) - minY) / spanY;
+    uvAttr.setXY(i, u, v);
+  }
+  uvAttr.needsUpdate = true;
+  return geo;
+}
+
+/**
  * High-res 512x512 transparent silkscreen graphic overlay for ETNA KIF360ZT 60 cm induction cooktop.
  */
 function createCooktopGraphicTexture(ctxRegistry) {
@@ -814,6 +2108,604 @@ function createDishwasherFasciaTexture(ctxRegistry) {
 }
 
 /**
+ * Registers an emissive or translucent halo material with the lighting mood system.
+ */
+function registerEmissive(ctx, mat, role = 'led', baseOpacity = 1.0) {
+  if (ctx?.emissiveAccents && mat) {
+    ctx.emissiveAccents.push({ mat, role, baseOpacity });
+  }
+  return mat;
+}
+
+/**
+ * Creates a clean 2700K warm LED diffuser material registered with `emissiveAccents`.
+ */
+function createWarmLedMaterial(ctx, role = 'led', baseHex = 0xfff0d6, emissiveHex = 0xffb35c) {
+  const mat = new THREE.MeshStandardMaterial({
+    color: baseHex,
+    emissive: new THREE.Color(emissiveHex),
+    emissiveIntensity: 0.14,
+    roughness: 0.28,
+    metalness: 0.0,
+  });
+  return registerEmissive(ctx, mat, role);
+}
+
+/**
+ * Soft radial 2700K glow halo texture for TV bias wall-wash, underglow & lamp pools.
+ */
+function createRadialGlowTexture(ctxRegistry) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 128;
+  canvas.height = 128;
+  const ctx = canvas.getContext('2d');
+  const grad = ctx.createRadialGradient(64, 64, 4, 64, 64, 62);
+  grad.addColorStop(0.0, 'rgba(255, 206, 138, 1.0)');
+  grad.addColorStop(0.32, 'rgba(255, 178, 92, 0.62)');
+  grad.addColorStop(0.68, 'rgba(255, 152, 62, 0.20)');
+  grad.addColorStop(1.0, 'rgba(255, 140, 48, 0.0)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 128, 128);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return registerLocalTexture(ctxRegistry, tex);
+}
+
+/**
+ * Soft vertical fade-out light-beam gradient for plant uplight cone & plinth floor graze.
+ */
+function createBeamConeTexture(ctxRegistry) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 64;
+  canvas.height = 128;
+  const ctx = canvas.getContext('2d');
+  // Bottom (v=0 -> canvas y=128) bright at fixture, top (v=1 -> canvas y=0) fades softly to 0
+  const grad = ctx.createLinearGradient(0, 128, 0, 0);
+  grad.addColorStop(0.0, 'rgba(255, 205, 132, 0.92)');
+  grad.addColorStop(0.28, 'rgba(255, 180, 96, 0.45)');
+  grad.addColorStop(0.65, 'rgba(255, 160, 72, 0.14)');
+  grad.addColorStop(1.0, 'rgba(255, 148, 56, 0.0)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 64, 128);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return registerLocalTexture(ctxRegistry, tex);
+}
+
+/**
+ * Fine breathable dark woven mesh texture for ergonomic office chair backrest.
+ */
+function createMeshBackrestTexture(ctxRegistry) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 128;
+  canvas.height = 128;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#1d2026';
+  ctx.fillRect(0, 0, 128, 128);
+
+  for (let y = 0; y < 128; y += 4) {
+    for (let x = 0; x < 128; x += 4) {
+      const offset = ((y / 4) % 2) * 2;
+      ctx.fillStyle = '#343944';
+      ctx.fillRect((x + offset) % 128, y, 2, 2);
+      ctx.fillStyle = '#121519';
+      ctx.fillRect((x + offset + 2) % 128, y + 1, 1.5, 1.5);
+    }
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(6, 8);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return registerLocalTexture(ctxRegistry, tex);
+}
+
+/**
+ * High-res 1024x432 21:9 dark-mode studio workspace texture for the 34" ultrawide desk monitor.
+ */
+function createUltrawideWorkspaceTexture(ctxRegistry) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1024;
+  canvas.height = 432;
+  const ctx = canvas.getContext('2d');
+
+  // Deep obsidian architectural night wallpaper
+  const bg = ctx.createLinearGradient(0, 0, 1024, 432);
+  bg.addColorStop(0, '#0a0f1a');
+  bg.addColorStop(0.5, '#121826');
+  bg.addColorStop(1, '#1a1622');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, 1024, 432);
+
+  // Subtle warm amber-slate atmospheric ribbon across wallpaper
+  const waveGrad = ctx.createRadialGradient(540, 220, 30, 540, 220, 420);
+  waveGrad.addColorStop(0, 'rgba(255, 174, 88, 0.22)');
+  waveGrad.addColorStop(0.55, 'rgba(72, 108, 165, 0.14)');
+  waveGrad.addColorStop(1, 'rgba(10, 15, 26, 0)');
+  ctx.fillStyle = waveGrad;
+  ctx.fillRect(0, 0, 1024, 432);
+
+  // Slim translucent top status bar
+  ctx.fillStyle = 'rgba(10, 14, 22, 0.78)';
+  ctx.fillRect(0, 0, 1024, 22);
+  ctx.fillStyle = 'rgba(226, 232, 240, 0.78)';
+  ctx.font = '600 11px system-ui, sans-serif';
+  ctx.fillText('Studio OS   File   Edit   View   Terminal', 14, 15);
+  ctx.textAlign = 'right';
+  ctx.fillText('Wi-Fi   2700K   21:42', 1010, 15);
+  ctx.textAlign = 'left';
+
+  // Left floating dark-mode IDE / code window
+  ctx.fillStyle = 'rgba(17, 22, 33, 0.94)';
+  ctx.beginPath();
+  ctx.roundRect(26, 36, 560, 344, 10);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(148, 163, 184, 0.20)';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  // Window header + traffic dots
+  ctx.fillStyle = 'rgba(26, 33, 48, 0.95)';
+  ctx.beginPath();
+  ctx.roundRect(26, 36, 560, 26, [10, 10, 0, 0]);
+  ctx.fill();
+  ['#f87171', '#fbbf24', '#34d399'].forEach((c, idx) => {
+    ctx.fillStyle = c;
+    ctx.beginPath();
+    ctx.arc(44 + idx * 14, 49, 4, 0, Math.PI * 2);
+    ctx.fill();
+  });
+  ctx.fillStyle = 'rgba(203, 213, 225, 0.65)';
+  ctx.font = '500 11px monospace';
+  ctx.fillText('additions-builder.js — De-Putte-91', 98, 53);
+
+  // Sidebar file explorer
+  ctx.fillStyle = 'rgba(13, 17, 26, 0.85)';
+  ctx.fillRect(27, 62, 114, 317);
+  for (let i = 0; i < 11; i++) {
+    ctx.fillStyle = i === 3 ? 'rgba(255, 178, 92, 0.22)' : 'transparent';
+    ctx.fillRect(32, 74 + i * 24, 102, 18);
+    ctx.fillStyle = i === 3 ? '#fcd34d' : 'rgba(148, 163, 184, 0.55)';
+    ctx.fillRect(42, 80 + i * 24, 52 + ((i * 19) % 34), 6);
+  }
+
+  // Crisp syntax-highlighted code lines
+  const tokenColors = ['#f59e0b', '#60a5fa', '#a78bfa', '#34d399', '#e2e8f0', '#94a3b8'];
+  for (let row = 0; row < 16; row++) {
+    const y = 78 + row * 18;
+    const indent = ((row % 5) === 0 ? 0 : (row % 3 === 0 ? 2 : 1)) * 18;
+    let cx = 158 + indent;
+    const segs = 2 + (row % 4);
+    for (let s = 0; s < segs; s++) {
+      const segW = 24 + ((row * 29 + s * 43) % 72);
+      if (cx + segW > 568) break;
+      ctx.fillStyle = tokenColors[(row + s * 2) % tokenColors.length];
+      ctx.globalAlpha = 0.78;
+      ctx.beginPath();
+      ctx.roundRect(cx, y, segW, 6, 3);
+      ctx.fill();
+      cx += segW + 10;
+    }
+  }
+  ctx.globalAlpha = 1.0;
+
+  // Right floating dark architectural 3D / telemetry studio dashboard window
+  ctx.fillStyle = 'rgba(18, 24, 36, 0.92)';
+  ctx.beginPath();
+  ctx.roundRect(606, 36, 392, 344, 10);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(148, 163, 184, 0.20)';
+  ctx.stroke();
+
+  ctx.fillStyle = 'rgba(28, 35, 50, 0.95)';
+  ctx.beginPath();
+  ctx.roundRect(606, 36, 392, 26, [10, 10, 0, 0]);
+  ctx.fill();
+  ctx.fillStyle = 'rgba(226, 232, 240, 0.72)';
+  ctx.font = '600 11px system-ui, sans-serif';
+  ctx.fillText('De Putte 91 — Floorplan & Lighting Telemetry', 622, 53);
+
+  // Subtle floorplan schematic inside right preview panel
+  ctx.strokeStyle = 'rgba(255, 184, 102, 0.45)';
+  ctx.lineWidth = 1.6;
+  ctx.strokeRect(632, 82, 340, 152);
+  ctx.beginPath();
+  ctx.moveTo(760, 82);
+  ctx.lineTo(760, 234);
+  ctx.moveTo(860, 82);
+  ctx.lineTo(860, 178);
+  ctx.moveTo(760, 178);
+  ctx.lineTo(972, 178);
+  ctx.stroke();
+  [
+    [694, 152],
+    [810, 130],
+    [915, 132],
+    [915, 206],
+  ].forEach(([gx, gy]) => {
+    const g = ctx.createRadialGradient(gx, gy, 2, gx, gy, 24);
+    g.addColorStop(0, 'rgba(255, 192, 108, 0.85)');
+    g.addColorStop(1, 'rgba(255, 168, 72, 0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(gx, gy, 24, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  // Lower subtle audio/system telemetry curve card
+  ctx.fillStyle = 'rgba(12, 16, 25, 0.88)';
+  ctx.beginPath();
+  ctx.roundRect(632, 252, 340, 108, 8);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(251, 191, 36, 0.75)';
+  ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  for (let i = 0; i <= 32; i++) {
+    const px = 648 + (i / 32) * 308;
+    const py = 312 + Math.sin(i * 0.48) * 18 + Math.cos(i * 0.21) * 12;
+    if (i === 0) ctx.moveTo(px, py);
+    else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+
+  // Translucent minimalist bottom dock
+  ctx.fillStyle = 'rgba(15, 20, 32, 0.82)';
+  ctx.beginPath();
+  ctx.roundRect(352, 392, 320, 30, 10);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+  ctx.stroke();
+  const dockColors = ['#3b82f6', '#f59e0b', '#10b981', '#8b5cf6', '#ec4899', '#38bdf8', '#fb923c', '#94a3b8'];
+  dockColors.forEach((col, i) => {
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.roundRect(374 + i * 36, 399, 18, 16, 4);
+    ctx.fill();
+  });
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return registerLocalTexture(ctxRegistry, tex);
+}
+
+/**
+ * High-res 1024x320 32:9 super-ultrawide atmospheric night-circuit GT3 racing cockpit texture.
+ */
+function createSimRacingScreenTexture(ctxRegistry) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1024;
+  canvas.height = 320;
+  const ctx = canvas.getContext('2d');
+
+  // Deep twilight-night circuit sky
+  const sky = ctx.createLinearGradient(0, 0, 0, 152);
+  sky.addColorStop(0, '#070b18');
+  sky.addColorStop(0.65, '#121c33');
+  sky.addColorStop(1, '#2d2224');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, 1024, 154);
+
+  // Subtle warm golden sunset/floodlight horizon band
+  const horizonGlow = ctx.createRadialGradient(540, 146, 15, 540, 146, 380);
+  horizonGlow.addColorStop(0, 'rgba(255, 172, 86, 0.42)');
+  horizonGlow.addColorStop(0.5, 'rgba(210, 118, 56, 0.16)');
+  horizonGlow.addColorStop(1, 'rgba(10, 14, 24, 0)');
+  ctx.fillStyle = horizonGlow;
+  ctx.fillRect(0, 40, 1024, 140);
+
+  // Dark distant grandstands & treeline silhouette
+  ctx.fillStyle = '#0c111d';
+  ctx.fillRect(0, 134, 1024, 24);
+  ctx.fillStyle = '#151c2c';
+  ctx.fillRect(140, 122, 220, 18);
+  ctx.fillRect(670, 124, 210, 16);
+
+  // Trackside 2700K floodlight towers + warm atmospheric bloom halos
+  const towerPositions = [110, 260, 415, 625, 765, 910];
+  towerPositions.forEach((tx, idx) => {
+    const height = idx === 2 || idx === 3 ? 52 : 76;
+    const ty = 140 - height;
+    ctx.strokeStyle = 'rgba(65, 78, 98, 0.7)';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(tx, 142);
+    ctx.lineTo(tx, ty);
+    ctx.stroke();
+
+    const r = idx === 2 || idx === 3 ? 28 : 42;
+    const bloom = ctx.createRadialGradient(tx, ty, 2, tx, ty, r);
+    bloom.addColorStop(0, 'rgba(255, 232, 184, 0.98)');
+    bloom.addColorStop(0.28, 'rgba(255, 178, 92, 0.58)');
+    bloom.addColorStop(1, 'rgba(255, 145, 50, 0)');
+    ctx.fillStyle = bloom;
+    ctx.beginPath();
+    ctx.arc(tx, ty, r, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  // Circuit runoff grass & dark gravel shoulders
+  ctx.fillStyle = '#10151c';
+  ctx.fillRect(0, 148, 1024, 172);
+
+  // Sweeping night asphalt circuit curving gently into right-hand apex
+  const roadGrad = ctx.createLinearGradient(0, 148, 0, 320);
+  roadGrad.addColorStop(0, '#171b24');
+  roadGrad.addColorStop(0.5, '#1e232e');
+  roadGrad.addColorStop(1, '#12161e');
+  ctx.fillStyle = roadGrad;
+  ctx.beginPath();
+  ctx.moveTo(458, 148);
+  ctx.lineTo(598, 148);
+  ctx.quadraticCurveTo(750, 215, 1024, 286);
+  ctx.lineTo(1024, 320);
+  ctx.lineTo(0, 320);
+  ctx.lineTo(0, 276);
+  ctx.quadraticCurveTo(295, 205, 458, 148);
+  ctx.closePath();
+  ctx.fill();
+
+  // Warm floodlight specular streaks smeared across damp night asphalt
+  [360, 480, 560, 680].forEach((rx) => {
+    const refl = ctx.createLinearGradient(rx, 152, rx + (rx - 512) * 0.45, 285);
+    refl.addColorStop(0, 'rgba(255, 184, 96, 0.24)');
+    refl.addColorStop(1, 'rgba(255, 160, 68, 0.0)');
+    ctx.strokeStyle = refl;
+    ctx.lineWidth = 22;
+    ctx.beginPath();
+    ctx.moveTo(rx, 152);
+    ctx.lineTo(rx + (rx - 512) * 0.55, 285);
+    ctx.stroke();
+  });
+
+  // Crisp red-and-white racing apex kerbs on left & right circuit borders
+  for (let i = 0; i < 16; i++) {
+    const t0 = i / 16;
+    const t1 = (i + 1) / 16;
+    const lx0 = 458 * (1 - t0) + 18 * t0;
+    const ly0 = 148 + t0 * 145;
+    const lx1 = 458 * (1 - t1) + 18 * t1;
+    const ly1 = 148 + t1 * 145;
+    ctx.strokeStyle = i % 2 === 0 ? '#d43a34' : '#ece7de';
+    ctx.lineWidth = 4 + t0 * 8;
+    ctx.beginPath();
+    ctx.moveTo(lx0, ly0);
+    ctx.lineTo(lx1, ly1);
+    ctx.stroke();
+
+    const rx0 = 598 * (1 - t0) + 995 * t0;
+    const ry0 = 148 + t0 * 145;
+    const rx1 = 598 * (1 - t1) + 995 * t1;
+    const ry1 = 148 + t1 * 145;
+    ctx.strokeStyle = i % 2 === 0 ? '#ece7de' : '#d43a34';
+    ctx.beginPath();
+    ctx.moveTo(rx0, ry0);
+    ctx.lineTo(rx1, ry1);
+    ctx.stroke();
+  }
+
+  // Distant rival GT3 car glowing crimson tail-light ribbons ahead at apex
+  const tailY = 166;
+  ctx.fillStyle = '#090b10';
+  ctx.beginPath();
+  ctx.roundRect(512, tailY - 12, 46, 18, 4);
+  ctx.fill();
+  [520, 550].forEach((tx) => {
+    const tg = ctx.createRadialGradient(tx, tailY - 3, 1, tx, tailY - 3, 16);
+    tg.addColorStop(0, 'rgba(255, 68, 68, 0.95)');
+    tg.addColorStop(0.5, 'rgba(220, 38, 38, 0.45)');
+    tg.addColorStop(1, 'rgba(220, 38, 38, 0)');
+    ctx.fillStyle = tg;
+    ctx.beginPath();
+    ctx.arc(tx, tailY - 3, 16, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  // Carbon-fiber GT3 cockpit A-pillars & top sunstrip framing peripheral view
+  ctx.fillStyle = '#090b0f';
+  ctx.fillRect(0, 0, 1024, 18);
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.lineTo(74, 0);
+  ctx.lineTo(28, 320);
+  ctx.lineTo(0, 320);
+  ctx.closePath();
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(1024, 0);
+  ctx.lineTo(950, 0);
+  ctx.lineTo(996, 320);
+  ctx.lineTo(1024, 320);
+  ctx.closePath();
+  ctx.fill();
+
+  // Sculpted lower dark Alcantara dashboard cowl
+  ctx.fillStyle = '#0b0d12';
+  ctx.beginPath();
+  ctx.moveTo(0, 320);
+  ctx.lineTo(0, 276);
+  ctx.quadraticCurveTo(512, 232, 1024, 276);
+  ctx.lineTo(1024, 320);
+  ctx.closePath();
+  ctx.fill();
+
+  // Centered glowing MoTeC-style GT3 digital telemetry display
+  ctx.fillStyle = '#070a10';
+  ctx.beginPath();
+  ctx.roundRect(412, 246, 200, 64, 7);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  // RPM shift LED strip across top of telemetry dash
+  const rpmColors = ['#22c55e', '#22c55e', '#22c55e', '#eab308', '#eab308', '#f97316', '#ef4444', '#ef4444'];
+  rpmColors.forEach((col, i) => {
+    ctx.fillStyle = col;
+    ctx.fillRect(426 + i * 22, 252, 16, 5);
+  });
+
+  // Center gear + speed + lap delta telemetry
+  ctx.fillStyle = '#fbbf24';
+  ctx.font = '800 32px system-ui, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('4', 512, 294);
+  ctx.fillStyle = '#e2e8f0';
+  ctx.font = '700 18px monospace';
+  ctx.fillText('218', 456, 286);
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '600 9px system-ui, sans-serif';
+  ctx.fillText('KM/H', 456, 299);
+  ctx.fillStyle = '#34d399';
+  ctx.font = '700 13px monospace';
+  ctx.fillText('-0.24', 568, 283);
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '600 10px monospace';
+  ctx.fillText('1:42.8', 568, 299);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return registerLocalTexture(ctxRegistry, tex);
+}
+
+/**
+ * True cylindrical curved screen BufferGeometry for 49" 32:9 super-ultrawide monitor.
+ * By default (`facingBack = false`), front face normal points toward `-Z` (driver)
+ * and edges wrap toward `-Z`, with `u = 0..1` reading cleanly left-to-right from the driver seat.
+ */
+function createCurvedScreenGeometry(arcWidth, height, radius, segsX = 36, segsY = 2, facingBack = false) {
+  const positions = [];
+  const uvs = [];
+  const indices = [];
+  const totalAngle = arcWidth / radius;
+
+  for (let iy = 0; iy <= segsY; iy++) {
+    const v = iy / segsY;
+    const y = (v - 0.5) * height;
+    for (let ix = 0; ix <= segsX; ix++) {
+      const u = ix / segsX;
+      const theta = (u - 0.5) * totalAngle;
+      // u=0 -> +X (driver's left when facing +Z), u=1 -> -X (driver's right)
+      const x = -radius * Math.sin(theta);
+      const z = radius * Math.cos(theta) - radius;
+      positions.push(x, y, z);
+      uvs.push(u, v);
+    }
+  }
+
+  const stride = segsX + 1;
+  for (let iy = 0; iy < segsY; iy++) {
+    for (let ix = 0; ix < segsX; ix++) {
+      const a = iy * stride + ix;
+      const b = a + 1;
+      const c = (iy + 1) * stride + ix;
+      const d = c + 1;
+      if (!facingBack) {
+        indices.push(a, b, d, a, d, c);
+      } else {
+        indices.push(a, d, b, a, c, d);
+      }
+    }
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  geo.setIndex(indices);
+  geo.computeVertexNormals();
+  return geo;
+}
+
+/**
+ * Watertight closed curved slab BufferGeometry for the 49" curved monitor chassis/bezel.
+ * Front surface sits at `radius` (center at z=0), rear surface sits at `radius + thickness`.
+ */
+function createCurvedSlabGeometry(arcWidth, height, radius, thickness, segsX = 36) {
+  const positions = [];
+  const indices = [];
+  const totalAngle = arcWidth / radius;
+  const rFront = radius;
+  const rBack = radius + thickness;
+  const halfH = height / 2;
+
+  const pushQuad = (p0, p1, p2, p3) => {
+    const base = positions.length / 3;
+    positions.push(...p0, ...p1, ...p2, ...p3);
+    indices.push(base, base + 1, base + 2, base, base + 2, base + 3);
+  };
+
+  const pt = (r, theta, y) => [
+    -r * Math.sin(theta),
+    y,
+    r * Math.cos(theta) - rFront,
+  ];
+
+  const addCurvedFace = (r, flip) => {
+    const base = positions.length / 3;
+    for (let iy = 0; iy <= 1; iy++) {
+      const y = iy === 0 ? -halfH : halfH;
+      for (let ix = 0; ix <= segsX; ix++) {
+        const theta = (ix / segsX - 0.5) * totalAngle;
+        positions.push(...pt(r, theta, y));
+      }
+    }
+    const stride = segsX + 1;
+    for (let ix = 0; ix < segsX; ix++) {
+      const a = base + ix;
+      const b = a + 1;
+      const c = base + stride + ix;
+      const d = c + 1;
+      if (!flip) indices.push(a, b, d, a, d, c);
+      else indices.push(a, d, b, a, c, d);
+    }
+  };
+
+  addCurvedFace(rFront, false);
+  addCurvedFace(rBack, true);
+
+  for (let ix = 0; ix < segsX; ix++) {
+    const t0 = (ix / segsX - 0.5) * totalAngle;
+    const t1 = ((ix + 1) / segsX - 0.5) * totalAngle;
+    pushQuad(
+      pt(rFront, t0, halfH),
+      pt(rFront, t1, halfH),
+      pt(rBack, t1, halfH),
+      pt(rBack, t0, halfH)
+    );
+    pushQuad(
+      pt(rBack, t0, -halfH),
+      pt(rBack, t1, -halfH),
+      pt(rFront, t1, -halfH),
+      pt(rFront, t0, -halfH)
+    );
+  }
+
+  const tL = -totalAngle * 0.5;
+  const tR = totalAngle * 0.5;
+  pushQuad(
+    pt(rBack, tL, -halfH),
+    pt(rFront, tL, -halfH),
+    pt(rFront, tL, halfH),
+    pt(rBack, tL, halfH)
+  );
+  pushQuad(
+    pt(rFront, tR, -halfH),
+    pt(rBack, tR, -halfH),
+    pt(rBack, tR, halfH),
+    pt(rFront, tR, halfH)
+  );
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geo.setIndex(indices);
+  geo.computeVertexNormals();
+  return geo;
+}
+
+/**
  * Realistic hardcover book with colored spine/covers and slightly recessed cream page block.
  */
 function addHardcoverBook(parent, w, h, d, x, y, z, coverMat, pageMat, rotX = 0, rotY = 0, rotZ = 0) {
@@ -936,6 +2828,313 @@ function addMiniPottedPlant(parent, x, y, z, scale = 1.0, trailing = true) {
   pGrp.position.set(x, y, z);
   parent.add(pGrp);
   return pGrp;
+}
+
+/**
+ * Procedural flat-weave herringbone & geometric end-border runner textures (color + weave bump).
+ * Automatically aligns stripes to the runner's short ends regardless of X/Z orientation.
+ */
+function createFlatWeaveRunnerTextures(ctxRegistry, baseHex = '#cfc4b4', longAlongX = true) {
+  const L = 1024;
+  const S = 512;
+  const cw = longAlongX ? L : S;
+  const ch = longAlongX ? S : L;
+
+  const colorCanvas = document.createElement('canvas');
+  colorCanvas.width = cw;
+  colorCanvas.height = ch;
+  const c = colorCanvas.getContext('2d');
+
+  const bumpCanvas = document.createElement('canvas');
+  bumpCanvas.width = cw;
+  bumpCanvas.height = ch;
+  const b = bumpCanvas.getContext('2d');
+
+  const setupCtx = (ctx2d) => {
+    ctx2d.save();
+    if (!longAlongX) {
+      ctx2d.translate(S, 0);
+      ctx2d.rotate(Math.PI / 2);
+    }
+  };
+  setupCtx(c);
+  setupCtx(b);
+
+  const baseColor = new THREE.Color(baseHex || '#cfc4b4');
+  const hexInt = baseColor.getHex();
+  const br = (hexInt >> 16) & 255;
+  const bg = (hexInt >> 8) & 255;
+  const bb = hexInt & 255;
+  const clampB = (v) => Math.max(0, Math.min(255, Math.round(v)));
+  const rgb = (r, g, bl, a = 1) =>
+    a < 1 ? `rgba(${clampB(r)},${clampB(g)},${clampB(bl)},${a})` : `rgb(${clampB(r)},${clampB(g)},${clampB(bl)})`;
+
+  const rand = createSeededRandom((hexInt ^ 0x5f3759df) >>> 0);
+
+  // Base woven ground
+  c.fillStyle = rgb(br, bg, bb);
+  c.fillRect(0, 0, L, S);
+  b.fillStyle = '#808080';
+  b.fillRect(0, 0, L, S);
+
+  // Fine flat-weave herringbone twill chevrons running along the runner's length (L)
+  const colCount = 16;
+  const colH = S / colCount; // 32 px per herringbone band
+  const twillStep = 8;
+  for (let ci = 0; ci < colCount; ci++) {
+    const y0 = ci * colH;
+    const dir = ci % 2 === 0 ? 1 : -1;
+    c.save();
+    b.save();
+    c.beginPath();
+    c.rect(0, y0, L, colH);
+    c.clip();
+    b.beginPath();
+    b.rect(0, y0, L, colH);
+    b.clip();
+
+    for (let u = -colH; u < L + colH; u += twillStep) {
+      const alt = Math.round(u / twillStep) % 2 === 0;
+      const jitter = (rand() - 0.5) * 9;
+      const delta = alt ? 13 + jitter : -15 + jitter;
+      c.strokeStyle = rgb(br + delta, bg + delta * 0.96, bb + delta * 0.92, 0.72);
+      c.lineWidth = 3.2;
+      c.beginPath();
+      if (dir > 0) {
+        c.moveTo(u, y0);
+        c.lineTo(u + colH, y0 + colH);
+      } else {
+        c.moveTo(u + colH, y0);
+        c.lineTo(u, y0 + colH);
+      }
+      c.stroke();
+
+      const bv = alt ? 172 : 96;
+      b.strokeStyle = `rgb(${bv},${bv},${bv})`;
+      b.lineWidth = 3.0;
+      b.beginPath();
+      if (dir > 0) {
+        b.moveTo(u, y0);
+        b.lineTo(u + colH, y0 + colH);
+      } else {
+        b.moveTo(u + colH, y0);
+        b.lineTo(u, y0 + colH);
+      }
+      b.stroke();
+    }
+    c.restore();
+    b.restore();
+  }
+
+  // Subtle organic warp & weft yarn slubs across the entire body
+  for (let y = 0; y < S; y += 4) {
+    const dY = (rand() - 0.5) * 14;
+    c.fillStyle = rgb(br + dY, bg + dY, bb + dY, 0.24);
+    c.fillRect(0, y, L, 1.5);
+  }
+  for (let x = 0; x < L; x += 4) {
+    const dX = (rand() - 0.5) * 16;
+    c.fillStyle = rgb(br + dX, bg + dX, bb + dX, 0.22);
+    c.fillRect(x, 0, 1.5, S);
+    const bv = clampB(128 + dX * 2.1);
+    b.fillStyle = `rgba(${bv},${bv},${bv},0.35)`;
+    b.fillRect(x, 0, 1.5, S);
+  }
+
+  // Subtle woven selvedge side borders along the two long edges
+  const sideBorder = 12;
+  c.fillStyle = rgb(br * 0.87, bg * 0.86, bb * 0.84, 0.78);
+  c.fillRect(0, 0, L, sideBorder);
+  c.fillRect(0, S - sideBorder, L, sideBorder);
+  c.fillStyle = rgb(br * 0.74, bg * 0.72, bb * 0.70, 0.65);
+  c.fillRect(0, sideBorder, L, 2.5);
+  c.fillRect(0, S - sideBorder - 2.5, L, 2.5);
+
+  // Subtle darker geometric woven border stripes at both short ends
+  const darkStripe = rgb(br * 0.58, bg * 0.56, bb * 0.54, 0.88);
+  const midStripe = rgb(br * 0.69, bg * 0.67, bb * 0.64, 0.84);
+  const lightYarn = rgb(br + 26, bg + 24, bb + 20, 0.85);
+  const hemTone = rgb(br * 0.82, bg * 0.81, bb * 0.79, 0.90);
+
+  const drawEndBorder = (fromRight) => {
+    const mapX = (x, width) => (fromRight ? L - x - width : x);
+
+    // Woven end-hem binding strip
+    c.fillStyle = hemTone;
+    c.fillRect(mapX(0, 22), 0, 22, S);
+    b.fillStyle = '#9e9e9e';
+    b.fillRect(mapX(0, 22), 0, 22, S);
+
+    // Overcast hem stitch dashes
+    c.fillStyle = lightYarn;
+    const stitchX = mapX(21, 3);
+    for (let y = 6; y < S - 6; y += 12) {
+      c.fillRect(stitchX, y, 3, 6);
+    }
+
+    // Outer narrow accent stripe
+    c.fillStyle = darkStripe;
+    c.fillRect(mapX(36, 9), sideBorder, 9, S - sideBorder * 2);
+
+    // Main geometric woven diamond-dash band
+    const bandX = mapX(56, 34);
+    c.fillStyle = midStripe;
+    c.fillRect(bandX, sideBorder, 34, S - sideBorder * 2);
+    c.fillStyle = darkStripe;
+    c.fillRect(mapX(56, 4), sideBorder, 4, S - sideBorder * 2);
+    c.fillRect(mapX(86, 4), sideBorder, 4, S - sideBorder * 2);
+
+    // Repeating woven lozenge motif along the main border band
+    const cx = bandX + 17;
+    for (let y = sideBorder + 14; y < S - sideBorder - 10; y += 22) {
+      c.fillStyle = lightYarn;
+      c.beginPath();
+      c.moveTo(cx, y - 7);
+      c.lineTo(cx + 9, y);
+      c.lineTo(cx, y + 7);
+      c.lineTo(cx - 9, y);
+      c.closePath();
+      c.fill();
+
+      c.fillStyle = darkStripe;
+      c.fillRect(cx - 2.5, y - 2.5, 5, 5);
+    }
+
+    // Companion inner pinstripe
+    c.fillStyle = darkStripe;
+    c.fillRect(mapX(102, 7), sideBorder, 7, S - sideBorder * 2);
+
+    // Re-impress fine cross-weft threads over stripes so they read as woven yarn, not paint
+    for (let y = 0; y < S; y += 4) {
+      c.fillStyle = rgb(br, bg, bb, 0.14);
+      c.fillRect(mapX(22, 92), y, 92, 1.2);
+    }
+  };
+
+  drawEndBorder(false);
+  drawEndBorder(true);
+
+  c.restore();
+  b.restore();
+
+  const mapTex = registerLocalTexture(ctxRegistry, new THREE.CanvasTexture(colorCanvas));
+  mapTex.colorSpace = THREE.SRGBColorSpace;
+  mapTex.anisotropy = 8;
+
+  const bumpTex = registerLocalTexture(ctxRegistry, new THREE.CanvasTexture(bumpCanvas));
+  bumpTex.colorSpace = THREE.NoColorSpace;
+  bumpTex.anisotropy = 4;
+
+  return { map: mapTex, bumpMap: bumpTex };
+}
+
+/**
+ * Fine light-filtering woven linen texture for translucent roller blinds.
+ * Kept high-luminance (~0.95) so material color tinting stays accurate.
+ */
+function createRollerBlindFabricTexture(ctxRegistry) {
+  const SIZE = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = SIZE;
+  canvas.height = SIZE;
+  const c = canvas.getContext('2d');
+  const rand = createSeededRandom(44219);
+
+  c.fillStyle = '#f6f5f2';
+  c.fillRect(0, 0, SIZE, SIZE);
+
+  // Delicate horizontal linen weft slubs
+  for (let y = 0; y < SIZE; y += 3) {
+    const shade = 232 + Math.round(rand() * 20);
+    c.fillStyle = `rgb(${shade},${shade - 1},${shade - 3})`;
+    c.fillRect(0, y, SIZE, 1.5);
+  }
+  // Fine vertical warp weave threads
+  for (let x = 0; x < SIZE; x += 4) {
+    const shade = 236 + Math.round(rand() * 16);
+    c.fillStyle = `rgba(${shade},${shade},${shade - 2},0.42)`;
+    c.fillRect(x, 0, 1.2, SIZE);
+  }
+
+  const tex = registerLocalTexture(ctxRegistry, new THREE.CanvasTexture(canvas));
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(6, 8);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+/**
+ * Smooth footed stoneware centerpiece bowl LatheGeometry with rolled rim and concave cavity.
+ */
+function createSculptedBowlGeometry(outerR = 0.13, height = 0.09, footR = 0.058, wallT = 0.009, segments = 36) {
+  const innerR = Math.max(0.02, outerR - wallT);
+  const floorY = Math.max(0.012, height * 0.24);
+  const pts = [
+    new THREE.Vector2(0.001, 0),
+    new THREE.Vector2(footR * 0.94, 0),
+    new THREE.Vector2(footR, height * 0.11),
+    new THREE.Vector2(footR + (outerR - footR) * 0.48, height * 0.30),
+    new THREE.Vector2(outerR * 0.94, height * 0.60),
+    new THREE.Vector2(outerR, height * 0.88),
+    new THREE.Vector2(outerR - wallT * 0.22, height * 0.98),
+    new THREE.Vector2(outerR - wallT * 0.55, height),
+    new THREE.Vector2(innerR + wallT * 0.12, height * 0.97),
+    new THREE.Vector2(innerR, height * 0.84),
+    new THREE.Vector2(innerR * 0.84, height * 0.52),
+    new THREE.Vector2(footR * 0.72, floorY + 0.006),
+    new THREE.Vector2(0.001, floorY),
+  ];
+  return new THREE.LatheGeometry(pts, segments);
+}
+
+/**
+ * Beveled rounded-rectangle chopping board ExtrudeGeometry with centered pill finger cutout.
+ * Spans x in [-w/2, +w/2], y in [0, h], z in [-thickness/2, +thickness/2].
+ */
+function createChoppingBoardGeometry(w = 0.34, h = 0.24, thickness = 0.022) {
+  const bevel = Math.min(0.003, thickness * 0.16);
+  const hw = Math.max(0.04, w / 2 - bevel);
+  const bh = Math.max(0.04, h - bevel * 2);
+  const r = Math.min(0.020, hw * 0.28, bh * 0.22);
+
+  const shape = new THREE.Shape();
+  shape.moveTo(-hw + r, bevel);
+  shape.lineTo(hw - r, bevel);
+  shape.quadraticCurveTo(hw, bevel, hw, bevel + r);
+  shape.lineTo(hw, bevel + bh - r);
+  shape.quadraticCurveTo(hw, bevel + bh, hw - r, bevel + bh);
+  shape.lineTo(-hw + r, bevel + bh);
+  shape.quadraticCurveTo(-hw, bevel + bh, -hw, bevel + bh - r);
+  shape.lineTo(-hw, bevel + r);
+  shape.quadraticCurveTo(-hw, bevel, -hw + r, bevel);
+
+  // Pill-shaped finger-grip cutout near top center
+  const slotW = Math.min(0.072, w * 0.24);
+  const slotR = 0.011;
+  const slotCY = h - 0.032;
+  const straightHalf = Math.max(0.006, slotW / 2 - slotR);
+  const hole = new THREE.Path();
+  hole.absarc(-straightHalf, slotCY, slotR, Math.PI * 0.5, Math.PI * 1.5, false);
+  hole.lineTo(straightHalf, slotCY - slotR);
+  hole.absarc(straightHalf, slotCY, slotR, -Math.PI * 0.5, Math.PI * 0.5, false);
+  hole.lineTo(-straightHalf, slotCY + slotR);
+  shape.holes.push(hole);
+
+  const coreDepth = Math.max(0.004, thickness - bevel * 2);
+  const geo = new THREE.ExtrudeGeometry(shape, {
+    depth: coreDepth,
+    bevelEnabled: true,
+    bevelThickness: bevel,
+    bevelSize: bevel,
+    bevelSegments: 3,
+    curveSegments: 16,
+  });
+  geo.translate(0, 0, -coreDepth / 2);
+  normalizePlanarUVs(geo, -w / 2, w / 2, 0, h);
+  geo.computeVertexNormals();
+  return geo;
 }
 
 // ---------------------------------------------------------------------------
@@ -1296,10 +3495,11 @@ function createProceduralItemGroup(item, shop, ctx) {
       sbc.rotation.x = 0.14; // leans naturally back against South backrest
     }
 
-    // 3 tilted textured accent throw pillows (terracotta, warm cream, soft oat)
+    // 3 tilted textured accent throw pillows + deep navy woven lumbar accent pillow
     const pillowTerracotta = createFabricMaterial('#b36a4e', { repeat: [2.5, 2.5], sheen: 0.7 });
     const pillowCream = createFabricMaterial('#eee6da', { repeat: [2.5, 2.5], sheen: 0.55 });
     const pillowOat = createFabricMaterial('#d9cbb8', { repeat: [2.5, 2.5], sheen: 0.6 });
+    const pillowNavy = createFabricMaterial('#1e3148', { repeat: [3, 3], sheen: 0.65 });
 
     // Pillow 1 (Terracotta) nestled snugly into NE arm/back corner
     const p1 = addRoundedBox(
@@ -1316,20 +3516,36 @@ function createProceduralItemGroup(item, shop, ctx) {
     );
     p1.rotation.set(0.14, -0.34, -0.28);
 
-    // Pillow 2 (Warm Cream) nestled cleanly in inner SE L-corner
+    // Pillow 2 (Warm Cream) nestled cleanly diagonally across the inner SE L-corner
     const p2 = addRoundedBox(
       grp,
       0.36,
       0.35,
       0.11,
-      w / 2 - backT - 0.21,
-      seatH + 0.155,
-      d / 2 - backT - 0.15,
+      w / 2 - backT - 0.19,
+      seatH + 0.16,
+      d / 2 - backT - 0.17,
       pillowCream,
       0.044,
       3
     );
-    p2.rotation.set(0.28, -0.58, -0.14);
+    p2.rotation.set(0.24, 0.68, -0.05);
+
+    // Pillow 2b (Deep Navy Woven Lumbar #1e3148) nestled neatly in front of the warm cream corner pillow,
+    // subtly echoing the north dark-navy living room curtains into the seating zone
+    const pNavy = addRoundedBox(
+      grp,
+      0.40,
+      0.22,
+      0.095,
+      w / 2 - backT - 0.27,
+      seatH + 0.105,
+      d / 2 - backT - 0.26,
+      pillowNavy,
+      0.038,
+      3
+    );
+    pNavy.rotation.set(0.18, 0.66, -0.03);
 
     // Pillow 3 (Soft Oat) nestled snugly against South chaise backrest
     const p3 = addRoundedBox(
@@ -1544,6 +3760,27 @@ function createProceduralItemGroup(item, shop, ctx) {
       );
       sideDrape.rotation.z = side * 0.04;
     });
+
+  // -------------------------------------------------------------------------
+  // 7a. FLAT-WEAVE STRIPED RUNNER (Hallway & Kitchen Runners)
+  // -------------------------------------------------------------------------
+  } else if (idLower.includes('runner')) {
+    const longAlongX = w >= d;
+    const runnerTex = createFlatWeaveRunnerTextures(ctx, color, longAlongX);
+    const sheenTint = new THREE.Color(color || '#cfc4b4').lerp(new THREE.Color(0xfaf8f5), 0.35);
+    const runnerMat = new THREE.MeshPhysicalMaterial({
+      color: 0xffffff,
+      map: runnerTex.map,
+      bumpMap: runnerTex.bumpMap,
+      bumpScale: 0.0045,
+      roughness: 0.93,
+      metalness: 0.0,
+      sheen: 0.42,
+      sheenRoughness: 0.86,
+      sheenColor: sheenTint,
+    });
+    const rugH = Math.max(0.008, Math.min(0.015, h || 0.010));
+    addRoundedBox(grp, w, rugH, d, 0, 0.008 + rugH / 2, 0, runnerMat, Math.min(0.003, rugH * 0.32), 2, false);
 
   // -------------------------------------------------------------------------
   // 7. RUG — IKEA STOENSE Low-Pile Ecru Rug
@@ -1767,44 +4004,123 @@ function createProceduralItemGroup(item, shop, ctx) {
     });
 
   // -------------------------------------------------------------------------
-  // 11. OAK-FRAMED ABSTRACT PAINTING (140 x 90 cm)
+  // 11. CURATED MULTI-ROOM ARTWORK GALLERY (OAK & MATTE-BLACK FRAMED ART)
   // -------------------------------------------------------------------------
-  } else if (idLower.includes('painting') || idLower.includes('wall-art')) {
-    const border = 0.038;
-    const matBorder = 0.055;
-    const frameMat = createWoodFurnitureMaterial(color || '#c8a882', { repeat: [1.5, 1.5], roughness: 0.48 });
-    const backingMat = new THREE.MeshStandardMaterial({ color: 0x3b2f26, roughness: 0.85, metalness: 0.02 });
-    const passePartoutMat = createPlasterMaterial('#f5f0e6', { textured: false });
+  } else if (idLower.includes('painting') || idLower.includes('wall-art') || idLower.includes('art-')) {
+    const hasExplicitColor = Boolean(item.color_hex || shop.color_hex);
+    const frameColorHex = hasExplicitColor
+      ? color
+      : idLower.includes('art-office')
+        ? '#1f2226'
+        : '#c8a882';
+    const fc = new THREE.Color(frameColorHex);
+    const fcHex = fc.getHex();
+    const sr = ((fcHex >> 16) & 255) / 255;
+    const sg = ((fcHex >> 8) & 255) / 255;
+    const sb = (fcHex & 255) / 255;
+    const srgbLuma = sr * 0.299 + sg * 0.587 + sb * 0.114;
+    const srgbMax = Math.max(sr, sg, sb);
+    const srgbMin = Math.min(sr, sg, sb);
+    const srgbSat = srgbMax > 0 ? (srgbMax - srgbMin) / srgbMax : 0;
+    const isDarkMetalFrame = srgbLuma < 0.26 && srgbSat < 0.35;
 
-    // Mitered warm oak wood-grain frame (4 beveled bars)
-    addRoundedBox(grp, w, border, d, 0, h - border / 2, 0, frameMat, 0.004, 2);
-    addRoundedBox(grp, w, border, d, 0, border / 2, 0, frameMat, 0.004, 2);
-    addRoundedBox(grp, border, Math.max(0.05, h - border * 2), d, -w / 2 + border / 2, h / 2, 0, frameMat, 0.004, 2);
-    addRoundedBox(grp, border, Math.max(0.05, h - border * 2), d, w / 2 - border / 2, h / 2, 0, frameMat, 0.004, 2);
+    const totalD = Math.max(0.024, d);
+    const minDim = Math.min(w, h);
+    const border = isDarkMetalFrame
+      ? Math.min(0.020, minDim * 0.036)
+      : Math.min(0.036, minDim * 0.048);
+    const matBorder = Math.max(0.036, Math.min(0.056, minDim * 0.062));
 
-    // Recessed backing board
+    const frameMat = isDarkMetalFrame
+      ? createBrushedMetalMaterial(frameColorHex, { metalness: 0.55, roughness: 0.34 })
+      : createWoodFurnitureMaterial(frameColorHex, { repeat: [1.5, 1.5], roughness: 0.48 });
+    const backingMat = new THREE.MeshStandardMaterial({ color: 0x2d2621, roughness: 0.86, metalness: 0.02 });
+    const passePartoutMat = createPlasterMaterial('#f6f1e7', { textured: false, roughness: 0.88 });
+    const glazingMat = new THREE.MeshPhysicalMaterial({
+      color: 0xffffff,
+      transparent: true,
+      opacity: 0.065,
+      roughness: 0.04,
+      metalness: 0.02,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.02,
+      envMapIntensity: 1.15,
+      depthWrite: false,
+    });
+
+    // Sculpted mitered/beveled gallery frame (oak or slim matte-black aluminum)
+    const frameGeo = createBeveledRectFrameGeometry(
+      w,
+      h,
+      border,
+      totalD,
+      isDarkMetalFrame ? 0.0016 : 0.0032,
+      isDarkMetalFrame ? 0.0018 : 0.0032,
+      isDarkMetalFrame ? 2 : 3
+    );
+    const frameMesh = new THREE.Mesh(frameGeo, frameMat);
+    frameMesh.castShadow = true;
+    frameMesh.receiveShadow = true;
+    grp.add(frameMesh);
+
     const innerW = Math.max(0.08, w - border * 2);
     const innerH = Math.max(0.08, h - border * 2);
-    addBox(grp, innerW, innerH, Math.max(0.006, d * 0.35), 0, h / 2, -d * 0.22, backingMat, false);
 
-    // High-res 1024x680 painterly textured canvas
-    const artTex = createAbstractPaintingTexture(ctx);
+    // Solid dark recessed backing board sealing the rear cavity
+    const backT = Math.max(0.004, totalD * 0.22);
+    addBox(grp, innerW + 0.006, innerH + 0.006, backT, 0, h / 2, -totalD * 0.34, backingMat, false);
+
+    // Select bespoke curated room artwork texture by idLower
+    let artTex;
+    if (idLower.includes('art-bedroom') || (idLower.includes('bedroom') && !idLower.includes('painting'))) {
+      artTex = createBedroomCoastalArtTexture(ctx);
+    } else if (idLower.includes('art-office') || (idLower.includes('office') && !idLower.includes('painting'))) {
+      artTex = createOfficeBauhausArtTexture(ctx);
+    } else if (idLower.includes('art-hallway') || idLower.includes('art-hal') || idLower.includes('hallway')) {
+      artTex = createHallwayBotanicalArtTexture(ctx);
+    } else if (idLower.includes('art-dining') || idLower.includes('art-kitchen') || idLower.includes('dining')) {
+      artTex = createDiningStillLifeArtTexture(ctx);
+    } else {
+      artTex = createAbstractPaintingTexture(ctx);
+    }
+
     const artMat = new THREE.MeshStandardMaterial({
       map: artTex,
-      roughness: 0.68,
+      roughness: 0.66,
       metalness: 0.02,
     });
-    const artW = Math.max(0.05, innerW - matBorder * 1.8);
-    const artH = Math.max(0.05, innerH - matBorder * 1.8);
-    addBox(grp, artW, artH, 0.005, 0, h / 2, d * 0.08, artMat, false);
 
-    // Crisp off-white passe-partout mat border (4 strips framing the recessed canvas)
-    const matZ = d * 0.20;
-    const matT = 0.005;
-    addBox(grp, innerW, matBorder, matT, 0, h - border - matBorder / 2, matZ, passePartoutMat, false);
-    addBox(grp, innerW, matBorder, matT, 0, border + matBorder / 2, matZ, passePartoutMat, false);
-    addBox(grp, matBorder, Math.max(0.04, innerH - matBorder * 2), matT, -innerW / 2 + matBorder / 2, h / 2, matZ, passePartoutMat, false);
-    addBox(grp, matBorder, Math.max(0.04, innerH - matBorder * 2), matT, innerW / 2 - matBorder / 2, h / 2, matZ, passePartoutMat, false);
+    // Recessed painterly canvas tucked cleanly behind passe-partout window
+    const artW = Math.max(0.05, innerW - matBorder * 2);
+    const artH = Math.max(0.05, innerH - matBorder * 2);
+    const artZ = -totalD * 0.10;
+    addBox(grp, artW + 0.012, artH + 0.012, 0.003, 0, h / 2, artZ, artMat, false);
+
+    // Crisp off-white museum passe-partout mat with 45°-beveled inner window cut
+    const matGeo = createBeveledRectFrameGeometry(
+      innerW + 0.004,
+      innerH + 0.004,
+      matBorder + 0.002,
+      0.005,
+      0.0014,
+      0.0014,
+      1
+    );
+    const matMesh = new THREE.Mesh(matGeo, passePartoutMat);
+    matMesh.position.set(0, border - 0.002, totalD * 0.10);
+    matMesh.castShadow = false;
+    matMesh.receiveShadow = true;
+    grp.add(matMesh);
+
+    // Subtle recessed museum anti-reflective protective glass pane
+    const glassMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(innerW + 0.002, innerH + 0.002),
+      glazingMat
+    );
+    glassMesh.position.set(0, h / 2, totalD * 0.32);
+    glassMesh.castShadow = false;
+    glassMesh.receiveShadow = false;
+    grp.add(glassMesh);
 
   // -------------------------------------------------------------------------
   // 12a. COFFEE TABLE — IKEA LISTERBY Ø 80 cm Oak (or oblong in demo)
@@ -1963,9 +4279,14 @@ function createProceduralItemGroup(item, shop, ctx) {
     });
 
   // -------------------------------------------------------------------------
-  // 13. READING LAMP — IKEA NYMÅNE Floor Lamp + Real Warm PointLight
+  // 13. READING LAMP / OFFICE LAMP — IKEA NYMÅNE Floor Lamp
   // -------------------------------------------------------------------------
-  } else if (idLower.includes('reading-lamp') || idLower.includes('floor-lamp')) {
+  } else if (
+    idLower.includes('reading-lamp') ||
+    idLower.includes('floor-lamp') ||
+    idLower.includes('office-lamp')
+  ) {
+    const isOfficeLamp = idLower.includes('office-lamp');
     const lampMetal = createBrushedMetalMaterial(color, { metalness: 0.45, roughness: 0.42 });
     const brassAccent = createBrushedMetalMaterial('#c9a45c', { metalness: 0.86, roughness: 0.26 });
 
@@ -2015,15 +4336,16 @@ function createProceduralItemGroup(item, shop, ctx) {
     socket.position.set(shadeX, shadeY + 0.068, shadeZ);
     grp.add(socket);
 
-    // Warm textured linen drum shade with inner glow
+    // Warm textured linen drum shade with inner 2700K glow
     const shadeMat = createFabricMaterial('#f4ead8', {
       repeat: [3, 2],
       sheen: 0.5,
       side: THREE.DoubleSide,
     });
     shadeMat.side = THREE.DoubleSide;
-    shadeMat.emissive = new THREE.Color(0xffc978);
-    shadeMat.emissiveIntensity = 0.25;
+    shadeMat.emissive = new THREE.Color(0xffb866);
+    shadeMat.emissiveIntensity = 0.14;
+    registerEmissive(ctx, shadeMat, 'shade');
 
     const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.148, 0.195, 28, 1, true), shadeMat);
     shade.position.set(shadeX, shadeY, shadeZ);
@@ -2041,28 +4363,49 @@ function createProceduralItemGroup(item, shop, ctx) {
     botTrim.position.set(shadeX, shadeY - 0.097, shadeZ);
     grp.add(botTrim);
 
-    // Glowing warm bulb
+    // Glowing warm 2700K bulb
     const bulbMat = new THREE.MeshStandardMaterial({
-      color: 0xfff5de,
-      emissive: new THREE.Color(0xffcf82),
-      emissiveIntensity: 0.75,
+      color: 0xfff4dc,
+      emissive: new THREE.Color(0xffbe6a),
+      emissiveIntensity: 0.22,
       roughness: 0.2,
     });
+    registerEmissive(ctx, bulbMat, 'bulb');
     const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.032, 14, 12), bulbMat);
     bulb.position.set(shadeX, shadeY + 0.015, shadeZ);
     grp.add(bulb);
 
-    // Actual warm PointLight inside the shade (scaled smoothly by setLightingMood)
-    const lampLight = new THREE.PointLight(0xffcb80, 0.35, 3.8, 1.8);
-    lampLight.position.set(shadeX, shadeY - 0.02, shadeZ);
-    grp.add(lampLight);
+    if (!isOfficeLamp) {
+      // Actual warm 2700K PointLight inside reading-lamp shade
+      const lampLight = new THREE.PointLight(0xffb45c, 0.12, 4.8, 1.7);
+      lampLight.position.set(shadeX, shadeY - 0.02, shadeZ);
+      grp.add(lampLight);
 
-    ctx?.practicalLights?.push({
-      type: 'lamp',
-      light: lampLight,
-      shadeMat,
-      bulbMat,
-    });
+      ctx?.practicalLights?.push({
+        type: 'reading-lamp',
+        role: 'reading-lamp',
+        light: lampLight,
+        shadeMat,
+        bulbMat,
+      });
+    } else {
+      // Soft translucent 2700K downward light cone (saves a WebGL PointLight slot in compact office!)
+      const beamTex = createBeamConeTexture(ctx);
+      const coneMat = new THREE.MeshBasicMaterial({
+        map: beamTex,
+        color: 0xffb662,
+        transparent: true,
+        opacity: 0.0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+      });
+      registerEmissive(ctx, coneMat, 'halo', 0.34);
+      const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.14, 0.56, 20, 1, true), coneMat);
+      cone.rotation.x = Math.PI; // narrow bright end up at shade rim, wide transparent end downward
+      cone.position.set(shadeX, shadeY - 0.37, shadeZ);
+      grp.add(cone);
+    }
 
   // -------------------------------------------------------------------------
   // 14. TALL PLANT — 1.75 m Indoor Olive / Ficus Tree (Lathe Pot + Instanced Leaves)
@@ -2314,6 +4657,631 @@ function createProceduralItemGroup(item, shop, ctx) {
       }
     });
 
+    // Bedroom layered inner translucent sheer voile panel behind main rod
+    if (idLower.includes('bedroom-curtain')) {
+      const sheerW = Math.max(0.4, w - 0.56);
+      const sheerZ = -0.028;
+
+      // Slim inner sheer voile track/rod mounted behind main rod
+      const innerRodMat = createBrushedMetalMaterial('#e5e3de', { metalness: 0.42, roughness: 0.34 });
+      const innerRail = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.0055, 0.0055, sheerW + 0.06, 12),
+        innerRodMat
+      );
+      innerRail.rotation.z = Math.PI / 2;
+      innerRail.position.set(0, railY - 0.002, sheerZ);
+      grp.add(innerRail);
+
+      // Soft translucent off-white voile wave-pleated curtain spanning the window opening
+      const voileMat = new THREE.MeshPhysicalMaterial({
+        color: 0xf7f4ee,
+        transparent: true,
+        opacity: 0.44,
+        roughness: 0.92,
+        metalness: 0.0,
+        sheen: 0.35,
+        sheenRoughness: 0.85,
+        sheenColor: new THREE.Color(0xffffff),
+        side: THREE.DoubleSide,
+        depthWrite: false,
+      });
+      const sheerPleats = Math.max(7, Math.round(sheerW * 7.5));
+      const sheerGeo = createWaveCurtainGeometry(sheerW, drapeH, sheerPleats, 0.018, 96, 20);
+      const sheerMesh = new THREE.Mesh(sheerGeo, voileMat);
+      sheerMesh.position.set(0, drapeY, sheerZ);
+      sheerMesh.castShadow = false;
+      sheerMesh.receiveShadow = true;
+      grp.add(sheerMesh);
+    }
+
+  // -------------------------------------------------------------------------
+  // 15a. ROLLER BLIND — Translucent Daylight-Filtering Office Roller Blind
+  // -------------------------------------------------------------------------
+  } else if (idLower.includes('blind')) {
+    const cassetteH = 0.045;
+    const cassetteD = 0.045;
+    const cassetteY = h - cassetteH / 2;
+
+    const cassetteMat = new THREE.MeshStandardMaterial({
+      color: 0xf4f4f1,
+      roughness: 0.36,
+      metalness: 0.18,
+    });
+    const endCapMat = new THREE.MeshStandardMaterial({
+      color: 0xe9e8e3,
+      roughness: 0.42,
+      metalness: 0.10,
+    });
+
+    // Slim matte-white aluminum top cassette headrail (w x 0.045 x 0.045 m)
+    addRoundedBox(grp, w, cassetteH, cassetteD, 0, cassetteY, 0, cassetteMat, 0.005, 2);
+    [-1, 1].forEach((side) => {
+      addRoundedBox(grp, 0.008, cassetteH + 0.002, cassetteD + 0.002, side * (w / 2 - 0.002), cassetteY, 0, endCapMat, 0.002, 2, false);
+    });
+    // Subtle rear top mounting clips toward window frame (-Z)
+    [-w * 0.38, w * 0.38].forEach((bx) => {
+      addBox(grp, 0.022, 0.016, 0.014, bx, cassetteY + 0.012, -cassetteD / 2 - 0.005, brushedSteelMat, false);
+    });
+
+    // Translucent finely woven linen-beige blind sheet dropping cleanly down to y = 0.02
+    const sheetW = Math.max(0.10, w - 0.022);
+    const sheetTopY = h - cassetteH + 0.004;
+    const sheetBotY = 0.02;
+    const sheetH = Math.max(0.08, sheetTopY - sheetBotY);
+    const sheetZ = -0.008;
+
+    const blindTex = createRollerBlindFabricTexture(ctx);
+    const blindSheetMat = new THREE.MeshPhysicalMaterial({
+      color: new THREE.Color(color || '#e7dfd1'),
+      map: blindTex,
+      transparent: true,
+      opacity: 0.78,
+      roughness: 0.88,
+      metalness: 0.0,
+      sheen: 0.25,
+      sheenRoughness: 0.85,
+      side: THREE.DoubleSide,
+    });
+    const sheetMesh = new THREE.Mesh(new THREE.PlaneGeometry(sheetW, sheetH), blindSheetMat);
+    sheetMesh.position.set(0, sheetBotY + sheetH / 2, sheetZ);
+    sheetMesh.castShadow = false;
+    sheetMesh.receiveShadow = true;
+    grp.add(sheetMesh);
+
+    // Slim brushed-aluminum bottom weight bar at y = 0.015
+    addRoundedBox(grp, sheetW + 0.006, 0.014, 0.012, 0, 0.015, sheetZ, brushedSteelMat, 0.004, 2);
+    [-1, 1].forEach((side) => {
+      addRoundedBox(grp, 0.006, 0.015, 0.013, side * (sheetW / 2 + 0.004), 0.015, sheetZ, endCapMat, 0.002, 2, false);
+    });
+
+    // Subtle vertical beaded chrome pull chain loop hanging cleanly on the right side
+    const chainX = w / 2 - 0.014;
+    const chainZ = 0.008;
+    const chainTopY = h - cassetteH + 0.004;
+    const chainBotY = Math.max(0.16, Math.min(chainTopY - 0.18, h * 0.28));
+    const chainLen = Math.max(0.12, chainTopY - chainBotY);
+    const strandSpread = 0.0045;
+
+    // Fine metallic inner loop cord strands
+    [-strandSpread, strandSpread].forEach((ox) => {
+      const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.0007, 0.0007, chainLen, 6), chromeMat);
+      cord.position.set(chainX + ox, chainBotY + chainLen / 2, chainZ);
+      grp.add(cord);
+    });
+    // Small bottom return loop + slim weighted chrome cord tensioner
+    const botLoop = new THREE.Mesh(new THREE.TorusGeometry(strandSpread, 0.0008, 6, 12, Math.PI), chromeMat);
+    botLoop.rotation.z = Math.PI;
+    botLoop.position.set(chainX, chainBotY, chainZ);
+    grp.add(botLoop);
+    const weightDrop = new THREE.Mesh(new THREE.CylinderGeometry(0.0038, 0.0052, 0.024, 12), chromeMat);
+    weightDrop.position.set(chainX, chainBotY + 0.018, chainZ);
+    grp.add(weightDrop);
+
+    // Instanced metallic chrome beads along both vertical chain strands
+    const beadPitch = 0.014;
+    const beadsPerStrand = Math.max(4, Math.floor(chainLen / beadPitch));
+    const beadGeo = new THREE.SphereGeometry(0.0021, 6, 5);
+    const beadInst = new THREE.InstancedMesh(beadGeo, chromeMat, beadsPerStrand * 2);
+    const beadDummy = new THREE.Object3D();
+    let bIdx = 0;
+    for (let sIdx = 0; sIdx < 2; sIdx++) {
+      const sx = chainX + (sIdx === 0 ? -strandSpread : strandSpread);
+      for (let i = 0; i < beadsPerStrand; i++) {
+        const by = chainBotY + 0.006 + (i / beadsPerStrand) * (chainLen - 0.010);
+        beadDummy.position.set(sx, by, chainZ);
+        beadDummy.updateMatrix();
+        beadInst.setMatrixAt(bIdx++, beadDummy.matrix);
+      }
+    }
+    beadInst.instanceMatrix.needsUpdate = true;
+    grp.add(beadInst);
+
+  // -------------------------------------------------------------------------
+  // 15b. OFFICE DESK — IKEA KARLBY Walnut Butcher Block + 2x ALEX Drawers + Studio Setup + 2700K LEDs
+  // -------------------------------------------------------------------------
+  } else if (idLower.includes('office-desk') || idLower.includes('karlby')) {
+    const karlbyMat = createButcherBlockMaterial(color || '#5e3e27', {
+      repeat: [1.6, 1.0],
+      roughness: 0.36,
+    });
+    const alexMat = new THREE.MeshStandardMaterial({
+      color: new THREE.Color('#25282e'),
+      roughness: 0.48,
+      metalness: 0.06,
+    });
+    const recessMat = new THREE.MeshStandardMaterial({
+      color: 0x111317,
+      roughness: 0.72,
+      metalness: 0.05,
+    });
+    const brassMat = createBrushedMetalMaterial('#c9a255', { metalness: 0.86, roughness: 0.26 });
+    const walnutAccentMat = createWoodFurnitureMaterial(color || '#5e3e27', {
+      repeat: [1.2, 1.2],
+      roughness: 0.40,
+    });
+    const deskLedMat = createWarmLedMaterial(ctx, 'led', 0xfff2da, 0xffb35c);
+    const subtleLedMat = createWarmLedMaterial(ctx, 'led-subtle', 0xffefd4, 0xffae54);
+    const keyGlowMat = createWarmLedMaterial(ctx, 'rpm', 0xffedd0, 0xffb560);
+
+    const slabT = 0.038;
+    const riserH = 0.020;
+    const alexH = Math.max(0.50, h - slabT - riserH);
+    const alexW = Math.min(0.36, w * 0.24);
+    const alexD = Math.min(0.58, d - 0.035);
+    const alexZ = -d / 2 + alexD / 2 + 0.014;
+    const leftAlexX = Math.max(-w / 2 + alexW / 2 + 0.01, -w / 2 + 0.20);
+    const rightAlexX = Math.min(w / 2 - alexW / 2 - 0.01, w / 2 - 0.20);
+
+    // 2x IKEA ALEX 5-Drawer Units (charcoal #25282e) + 2 cm matte-black furniture risers
+    const drawerRatios = [0.232, 0.232, 0.232, 0.152, 0.152]; // bottom 3 deeper, top 2 shallower
+    const riserGeo = new THREE.CylinderGeometry(0.014, 0.014, riserH, 14);
+    const washerGeo = new THREE.CylinderGeometry(0.019, 0.019, 0.003, 14);
+
+    [leftAlexX, rightAlexX].forEach((ax) => {
+      const unitGrp = new THREE.Group();
+      unitGrp.position.set(ax, 0, alexZ);
+
+      // Subtle low base pad
+      addBox(unitGrp, alexW - 0.016, 0.014, alexD - 0.024, 0, 0.007, -0.004, recessMat, false);
+
+      // Main ALEX carcass behind drawer fronts
+      const frontT = 0.018;
+      const bodyH = alexH - 0.014;
+      addRoundedBox(unitGrp, alexW, bodyH, alexD - frontT, 0, 0.014 + bodyH / 2, -frontT / 2, alexMat, 0.004, 2);
+
+      // Recessed dark shadow plane behind drawer gaps & top finger-pull cutouts
+      addBox(unitGrp, alexW - 0.012, bodyH - 0.012, 0.006, 0, 0.014 + bodyH / 2, alexD / 2 - frontT, recessMat, false);
+
+      // 5 crisp beveled drawer fronts with authentic recessed top finger-pull cutouts
+      const gap = 0.0045;
+      const innerH = bodyH - 0.024;
+      const availH = innerH - gap * (drawerRatios.length - 1);
+      let cursorY = 0.014 + 0.012;
+      const drawerW = alexW - 0.010;
+      const cutoutW = Math.min(0.115, drawerW * 0.34);
+      const cutoutH = 0.021;
+      const cheekW = (drawerW - cutoutW) * 0.5;
+
+      for (let i = 0; i < drawerRatios.length; i++) {
+        const dh = availH * drawerRatios[i];
+        const lowerH = Math.max(0.03, dh - cutoutH);
+        const zFront = alexD / 2 - frontT / 2;
+
+        // Main lower drawer face
+        addRoundedBox(unitGrp, drawerW, lowerH, frontT, 0, cursorY + lowerH / 2, zFront, alexMat, 0.003, 2);
+        // Left & right upper cheek strips framing the centered IKEA ALEX finger-pull cutout
+        addRoundedBox(
+          unitGrp,
+          cheekW,
+          cutoutH + 0.003,
+          frontT,
+          -(cutoutW / 2 + cheekW / 2),
+          cursorY + lowerH + cutoutH / 2 - 0.001,
+          zFront,
+          alexMat,
+          0.003,
+          2
+        );
+        addRoundedBox(
+          unitGrp,
+          cheekW,
+          cutoutH + 0.003,
+          frontT,
+          cutoutW / 2 + cheekW / 2,
+          cursorY + lowerH + cutoutH / 2 - 0.001,
+          zFront,
+          alexMat,
+          0.003,
+          2
+        );
+        // Dark interior shadow reveal inside finger-pull slot
+        addBox(
+          unitGrp,
+          cutoutW + 0.006,
+          cutoutH - 0.002,
+          0.008,
+          0,
+          cursorY + lowerH + cutoutH / 2,
+          alexD / 2 - frontT + 0.003,
+          recessMat,
+          false
+        );
+
+        cursorY += dh + gap;
+      }
+
+      // 4 subtle matte-black steel risers creating the iconic floating-countertop gap
+      const rxOff = alexW / 2 - 0.048;
+      const rzOff = alexD / 2 - 0.055;
+      [
+        [-rxOff, -rzOff],
+        [rxOff, -rzOff],
+        [-rxOff, rzOff],
+        [rxOff, rzOff],
+      ].forEach(([rx, rz]) => {
+        const riser = new THREE.Mesh(riserGeo, matteBlackSteel);
+        riser.position.set(rx, alexH + riserH / 2, rz);
+        riser.castShadow = true;
+        unitGrp.add(riser);
+
+        const wBot = new THREE.Mesh(washerGeo, brushedSteelMat);
+        wBot.position.set(rx, alexH + 0.0015, rz);
+        unitGrp.add(wBot);
+        const wTop = new THREE.Mesh(washerGeo, brushedSteelMat);
+        wTop.position.set(rx, alexH + riserH - 0.0015, rz);
+        unitGrp.add(wTop);
+      });
+
+      grp.add(unitGrp);
+    });
+
+    // IKEA KARLBY Walnut Butcher Block Countertop (186 x 63.5 x 3.8 cm)
+    addRoundedBox(grp, w, slabT, d, 0, h - slabT / 2, 0, karlbyMat, 0.005, 3);
+
+    // Sleek matte-black SIGNUM-style under-desk cable management tray underneath rear KARLBY slab
+    const trayW = Math.min(0.72, Math.max(0.42, w - alexW * 2 - 0.16));
+    const trayH = 0.06;
+    const trayD = 0.14;
+    const trayY = h - 0.08;
+    const trayZ = -d / 2 + 0.14;
+    const trayGrp = new THREE.Group();
+    trayGrp.position.set(0, trayY, trayZ);
+    // Open wire-rack bottom plate + angled retaining lips (front & rear)
+    addRoundedBox(trayGrp, trayW, 0.005, trayD - 0.02, 0, -trayH / 2 + 0.004, 0, matteBlackSteel, 0.002, 2, false);
+    [-1, 1].forEach((side) => {
+      const lip = addRoundedBox(trayGrp, trayW, trayH * 0.62, 0.005, 0, -0.008, side * (trayD / 2 - 0.006), matteBlackSteel, 0.002, 2, false);
+      lip.rotation.x = side * 0.18;
+      // Upper longitudinal SIGNUM steel rim wire
+      const wire = new THREE.Mesh(new THREE.CylinderGeometry(0.0026, 0.0026, trayW, 8), matteBlackSteel);
+      wire.rotation.z = Math.PI / 2;
+      wire.position.set(0, trayH / 2 - 0.012, side * (trayD / 2 - 0.002));
+      trayGrp.add(wire);
+    });
+    // Cross ribs & 2 vertical top mounting brackets bolted neatly up to KARLBY underside
+    const slabBotRelY = h - slabT - trayY;
+    [-trayW * 0.34, trayW * 0.34].forEach((bx) => {
+      addBox(trayGrp, 0.018, 0.004, trayD, bx, -trayH / 2 + 0.006, 0, matteBlackSteel, false);
+      const hangerH = Math.max(0.012, slabBotRelY + trayH / 2);
+      addBox(trayGrp, 0.018, hangerH, 0.006, bx, -trayH / 2 + hangerH / 2, -trayD / 2 + 0.012, matteBlackSteel, false);
+      addBox(trayGrp, 0.024, 0.005, 0.044, bx, slabBotRelY - 0.002, -trayD / 2 + 0.022, matteBlackSteel, false);
+    });
+    // Neatly concealed matte-black surge power strip tucked cleanly inside tray
+    addRoundedBox(trayGrp, Math.min(0.38, trayW * 0.62), 0.028, 0.056, -0.04, -trayH / 2 + 0.020, 0, recessMat, 0.004, 2, false);
+    grp.add(trayGrp);
+
+    // Full-width 2700K warm LED diffuser strips (rear edge + under rear/front overhang)
+    const ledLen = Math.max(0.4, w - 0.06);
+    // Rear edge aluminum channel + diffuser (z = -d/2)
+    addBox(grp, ledLen + 0.01, 0.010, 0.008, 0, h - slabT * 0.5, -d / 2 - 0.002, matteBlackSteel, false);
+    addBox(grp, ledLen, 0.007, 0.005, 0, h - slabT * 0.5, -d / 2 - 0.006, deskLedMat, false);
+    // Under-rear LED strip washing downward toward wall/floor
+    addBox(grp, ledLen, 0.005, 0.010, 0, h - slabT - 0.003, -d / 2 + 0.022, deskLedMat, false);
+    // Subtle front under-lip warm strip between ALEX drawer units
+    const frontStripW = Math.max(0.4, rightAlexX - leftAlexX - alexW - 0.04);
+    addBox(grp, frontStripW, 0.004, 0.008, 0, h - slabT - 0.003, d / 2 - 0.032, subtleLedMat, false);
+
+    // Soft warm rear wall-wash halo plane behind KARLBY rear edge
+    const deskGlowTex = createRadialGlowTexture(ctx);
+    const deskWallHaloMat = new THREE.MeshBasicMaterial({
+      map: deskGlowTex,
+      color: 0xffae54,
+      transparent: true,
+      opacity: 0.0,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+    registerEmissive(ctx, deskWallHaloMat, 'halo', 0.42);
+    const deskWallHalo = new THREE.Mesh(new THREE.PlaneGeometry(w * 1.08, 0.52), deskWallHaloMat);
+    deskWallHalo.position.set(0, h - 0.04, -d / 2 - 0.009);
+    grp.add(deskWallHalo);
+
+    // --- Studio Desk Setup on top of KARLBY (y = h) ---
+    const focusX = w >= 1.5 ? -0.10 : 0.0; // slight shift left to balance right-hand PC tower
+    const riserW = Math.min(0.90, w * 0.52);
+    const riserD = 0.22;
+    const riserShelfH = 0.09;
+    const riserZ = -d / 2 + riserD / 2 + 0.055;
+
+    // Walnut & matte-black monitor riser shelf (0.90 x 0.22 x 0.09 m)
+    const shelfT = 0.018;
+    const legShelfH = riserShelfH - shelfT;
+    addRoundedBox(grp, riserW, shelfT, riserD, focusX, h + riserShelfH - shelfT / 2, riserZ, karlbyMat, 0.003, 2);
+    [-riserW / 2 + 0.065, riserW / 2 - 0.065].forEach((lx) => {
+      addRoundedBox(grp, 0.012, legShelfH, riserD - 0.025, focusX + lx, h + legShelfH / 2, riserZ, matteBlackSteel, 0.002, 2);
+    });
+    // Slim under-shelf storage tray
+    addBox(grp, riserW * 0.52, 0.006, riserD - 0.05, focusX, h + legShelfH * 0.52, riserZ + 0.008, matteBlackSteel, false);
+
+    // --- Feng Shui Desk Polish on top of the Walnut Monitor Riser ---
+    const riserTop = h + riserShelfH;
+    const riserSideOffset = Math.min(0.34, riserW * 0.38);
+
+    // 1. Discreet angled brushed-brass round Feng Shui desk mirror (Ø 11.5 cm) on left end of riser,
+    //    angled slightly toward the chair so it softly reflects the office doorway behind
+    const deskMirrorGrp = new THREE.Group();
+    deskMirrorGrp.position.set(focusX - riserSideOffset, riserTop, riserZ + 0.036);
+    deskMirrorGrp.rotation.y = 0.34;
+
+    const mirrorR = 0.0575; // Ø 11.5 cm
+    const mirrorBase = new THREE.Mesh(new THREE.CylinderGeometry(0.030, 0.034, 0.006, 24), brassMat);
+    mirrorBase.position.y = 0.003;
+    mirrorBase.castShadow = true;
+    mirrorBase.receiveShadow = true;
+    deskMirrorGrp.add(mirrorBase);
+
+    const mirrorStemH = 0.036;
+    const mirrorStem = new THREE.Mesh(new THREE.CylinderGeometry(0.0030, 0.0036, mirrorStemH, 12), brassMat);
+    mirrorStem.position.y = 0.006 + mirrorStemH / 2;
+    mirrorStem.castShadow = true;
+    deskMirrorGrp.add(mirrorStem);
+
+    const mirrorPivot = new THREE.Group();
+    mirrorPivot.position.set(0, 0.006 + mirrorStemH + mirrorR * 0.92, 0);
+    mirrorPivot.rotation.x = -0.10; // gentle upward tilt toward seated eye level
+
+    const mirrorRim = new THREE.Mesh(new THREE.TorusGeometry(mirrorR, 0.0038, 12, 36), brassMat);
+    mirrorRim.castShadow = true;
+    mirrorPivot.add(mirrorRim);
+
+    const mirrorBack = new THREE.Mesh(new THREE.CylinderGeometry(mirrorR, mirrorR, 0.004, 32), brassMat);
+    mirrorBack.rotation.x = Math.PI / 2;
+    mirrorBack.position.z = -0.0022;
+    mirrorPivot.add(mirrorBack);
+
+    const deskMirrorTintTex = createMirrorReflectionTintTexture(ctx);
+    const deskMirrorGlassMat = new THREE.MeshPhysicalMaterial({
+      color: 0xe6edf4,
+      map: deskMirrorTintTex,
+      metalness: 0.96,
+      roughness: 0.025,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.02,
+      envMapIntensity: 1.55,
+    });
+    const mirrorFace = new THREE.Mesh(new THREE.CircleGeometry(mirrorR - 0.002, 32), deskMirrorGlassMat);
+    mirrorFace.position.z = 0.0012;
+    mirrorPivot.add(mirrorFace);
+
+    deskMirrorGrp.add(mirrorPivot);
+    grp.add(deskMirrorGrp);
+
+    // 2. Small trailing ceramic potted Pothos plant on right end of walnut monitor riser (living Wood energy)
+    addMiniPottedPlant(grp, focusX + riserSideOffset, riserTop, riserZ + 0.056, 0.85, true);
+
+    // Sleek desk-clamped matte-black monitor arm + 34" Ultrawide Studio Monitor (0.81 x 0.36 m)
+    const armClampZ = -d / 2 + 0.028;
+    addRoundedBox(grp, 0.075, 0.024, 0.075, focusX, h + 0.012, armClampZ, matteBlackSteel, 0.004, 2);
+    const armPost = new THREE.Mesh(new THREE.CylinderGeometry(0.017, 0.018, 0.36, 14), matteBlackSteel);
+    armPost.position.set(focusX, h + 0.19, armClampZ);
+    armPost.castShadow = true;
+    grp.add(armPost);
+
+    const monW = Math.min(0.81, w * 0.48);
+    const monH = 0.36;
+    const monY = h + 0.35;
+    const monZ = -d / 2 + 0.165;
+
+    // Articulated arm strut + VESA plate
+    const armStrut = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.013, 0.015, 0.16, 12),
+      matteBlackSteel
+    );
+    armStrut.rotation.x = Math.PI / 2 - 0.22;
+    armStrut.position.set(focusX, monY - 0.02, (armClampZ + monZ) * 0.5);
+    grp.add(armStrut);
+    addRoundedBox(grp, 0.11, 0.11, 0.016, focusX, monY, monZ - 0.018, matteBlackSteel, 0.003, 2, false);
+
+    // Ultrawide matte-black monitor body + slim bezels
+    addRoundedBox(grp, monW, monH, 0.022, focusX, monY, monZ, matteBlackSteel, 0.005, 2);
+    // Dark-mode 21:9 studio workspace display plane
+    const deskScreenTex = createUltrawideWorkspaceTexture(ctx);
+    const deskScreenMat = new THREE.MeshStandardMaterial({
+      map: deskScreenTex,
+      emissive: new THREE.Color(0xffffff),
+      emissiveMap: deskScreenTex,
+      emissiveIntensity: 0.28,
+      roughness: 0.16,
+      metalness: 0.06,
+    });
+    registerEmissive(ctx, deskScreenMat, 'screen');
+    const deskScreen = new THREE.Mesh(new THREE.PlaneGeometry(monW - 0.016, monH - 0.022), deskScreenMat);
+    deskScreen.position.set(focusX, monY + 0.003, monZ + 0.0118);
+    grp.add(deskScreen);
+
+    // Matte-black Monitor Light Bar clipped to top center + 2700K downward LED strip
+    const barW = Math.min(0.45, monW * 0.58);
+    const barY = monY + monH / 2 + 0.014;
+    const barZ = monZ + 0.018;
+    const lightBar = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, barW, 16), matteBlackSteel);
+    lightBar.rotation.z = Math.PI / 2;
+    lightBar.position.set(focusX, barY, barZ);
+    lightBar.castShadow = true;
+    grp.add(lightBar);
+    // Counterweighted top clip mount
+    addRoundedBox(grp, 0.048, 0.030, 0.064, focusX, barY - 0.006, monZ - 0.012, matteBlackSteel, 0.004, 2, false);
+    // Continuous 2700K downward LED diffuser on underside of monitor light bar
+    addBox(grp, barW - 0.024, 0.004, 0.012, focusX, barY - 0.0115, barZ, deskLedMat, false);
+
+    // Rear-monitor 2700K bias LED strip
+    addBox(grp, monW * 0.78, 0.012, 0.006, focusX, monY + 0.02, monZ - 0.014, deskLedMat, false);
+
+    // Large charcoal felt desk mat (0.90 x 0.40 m)
+    const matW = Math.min(0.90, w * 0.52);
+    const matD = Math.min(0.38, d * 0.62);
+    const feltDeskMat = createFabricMaterial('#2b2e34', { repeat: [4, 2], roughness: 0.94, sheen: 0.18 });
+    addRoundedBox(grp, matW, 0.004, matD, focusX, h + 0.002, d / 2 - matD / 2 - 0.035, feltDeskMat, 0.002, 2, false);
+
+    // Compact 75% matte-black mechanical keyboard + subtle warm 2700K under-keycap glow strip
+    const kbGrp = new THREE.Group();
+    const kbW = 0.32;
+    const kbD = 0.132;
+    kbGrp.position.set(focusX - 0.07, h + 0.012, d / 2 - 0.165);
+    kbGrp.rotation.x = 0.09;
+    addRoundedBox(kbGrp, kbW, 0.016, kbD, 0, 0, 0, matteBlackSteel, 0.004, 2);
+    // Warm 2700K keycap plate glow strip peeking under keycaps
+    addBox(kbGrp, kbW - 0.018, 0.003, kbD - 0.018, 0, 0.009, 0, keyGlowMat, false);
+    // Keycap cluster rows (dark charcoal PBT + warm terracotta Esc/Enter accent + brass volume knob)
+    const keycapMat = new THREE.MeshStandardMaterial({ color: 0x262930, roughness: 0.58, metalness: 0.05 });
+    const accentKeyMat = new THREE.MeshStandardMaterial({ color: 0xb66246, roughness: 0.52, metalness: 0.05 });
+    for (let r = 0; r < 5; r++) {
+      const kz = -kbD * 0.37 + r * 0.0235;
+      addRoundedBox(kbGrp, kbW - 0.024, 0.009, 0.018, 0, 0.014, kz, keycapMat, 0.002, 2, false);
+    }
+    addRoundedBox(kbGrp, 0.018, 0.010, 0.018, -kbW * 0.42, 0.0145, -kbD * 0.37, accentKeyMat, 0.002, 2, false);
+    addRoundedBox(kbGrp, 0.036, 0.010, 0.018, kbW * 0.32, 0.0145, 0.010, accentKeyMat, 0.002, 2, false);
+    const kbKnob = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.012, 14), brassMat);
+    kbKnob.position.set(kbW * 0.43, 0.015, -kbD * 0.37);
+    kbGrp.add(kbKnob);
+    grp.add(kbGrp);
+
+    // Ergonomic sculpted wireless mouse
+    const mouseGrp = new THREE.Group();
+    mouseGrp.position.set(focusX + 0.22, h + 0.004, d / 2 - 0.16);
+    addRoundedBox(mouseGrp, 0.066, 0.032, 0.114, 0, 0.016, 0, darkMat, 0.015, 3);
+    const scrollWheel = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.008, 12), brushedSteelMat);
+    scrollWheel.rotation.z = Math.PI / 2;
+    scrollWheel.position.set(0, 0.029, -0.028);
+    mouseGrp.add(scrollWheel);
+    grp.add(mouseGrp);
+
+    // Pair of sleek matte-black & walnut studio bookshelf speakers with brass-cone woofers
+    const spkOffsets = [
+      { x: focusX - riserW / 2 - 0.10, rotY: 0.24 },
+      { x: focusX + riserW / 2 + 0.10, rotY: -0.24 },
+    ];
+    const spkZ = -d / 2 + 0.15;
+    spkOffsets.forEach(({ x: sx, rotY }) => {
+      if (Math.abs(sx) > w / 2 - 0.08) return;
+      const spk = new THREE.Group();
+      spk.position.set(sx, h, spkZ);
+      spk.rotation.y = rotY;
+      // Acoustic isolation foam wedge pad
+      addRoundedBox(spk, 0.132, 0.014, 0.158, 0, 0.007, 0, recessMat, 0.003, 2, false);
+      // Matte-black speaker enclosure + walnut side cheeks
+      addRoundedBox(spk, 0.136, 0.225, 0.165, 0, 0.126, 0, matteBlackSteel, 0.007, 2);
+      [-0.068, 0.068].forEach((sideX) => {
+        addRoundedBox(spk, 0.009, 0.215, 0.156, sideX, 0.126, 0, walnutAccentMat, 0.003, 2, false);
+      });
+      // Recessed brass-cone woofer + dark rubber surround + dome tweeter
+      const wooferSurround = new THREE.Mesh(new THREE.TorusGeometry(0.044, 0.006, 10, 24), recessMat);
+      wooferSurround.position.set(0, 0.095, 0.083);
+      spk.add(wooferSurround);
+      const wooferCone = new THREE.Mesh(new THREE.CylinderGeometry(0.040, 0.014, 0.012, 22), brassMat);
+      wooferCone.rotation.x = Math.PI / 2;
+      wooferCone.position.set(0, 0.095, 0.079);
+      spk.add(wooferCone);
+      const dustCap = new THREE.Mesh(new THREE.SphereGeometry(0.013, 12, 10), recessMat);
+      dustCap.scale.set(1, 1, 0.5);
+      dustCap.position.set(0, 0.095, 0.085);
+      spk.add(dustCap);
+      // Silk-dome tweeter + brass trim ring
+      const tweetRing = new THREE.Mesh(new THREE.TorusGeometry(0.018, 0.0025, 8, 20), brassMat);
+      tweetRing.position.set(0, 0.184, 0.0835);
+      spk.add(tweetRing);
+      const tweetDome = new THREE.Mesh(new THREE.SphereGeometry(0.013, 12, 10), darkMat);
+      tweetDome.scale.set(1, 1, 0.45);
+      tweetDome.position.set(0, 0.184, 0.082);
+      spk.add(tweetDome);
+      grp.add(spk);
+    });
+
+    // Matte-black mid-tower PC case on right side (x = +0.72) with walnut front slats, tinted glass & 2700K interior LED
+    if (w >= 1.55) {
+      const pcX = Math.min(w / 2 - 0.14, 0.72);
+      const pcW = 0.215;
+      const pcH = 0.445;
+      const pcD = 0.435;
+      const pcZ = -0.025;
+      const pcGrp = new THREE.Group();
+      pcGrp.position.set(pcX, h, pcZ);
+
+      // 4 machined rubberized feet
+      [
+        [-pcW * 0.36, -pcD * 0.38],
+        [pcW * 0.36, -pcD * 0.38],
+        [-pcW * 0.36, pcD * 0.38],
+        [pcW * 0.36, pcD * 0.38],
+      ].forEach(([fx, fz]) => {
+        const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.016, 0.016, 12), recessMat);
+        foot.position.set(fx, 0.008, fz);
+        pcGrp.add(foot);
+      });
+
+      // Open-left matte-black chassis (bottom, top, right, back, front frame)
+      const baseY = 0.016;
+      const chH = pcH - baseY;
+      addRoundedBox(pcGrp, pcW, 0.018, pcD, 0, baseY + 0.009, 0, matteBlackSteel, 0.003, 2); // bottom
+      addRoundedBox(pcGrp, pcW, 0.018, pcD, 0, pcH - 0.009, 0, matteBlackSteel, 0.003, 2); // top
+      addBox(pcGrp, 0.014, chH - 0.02, pcD - 0.01, pcW / 2 - 0.007, baseY + chH / 2, 0, matteBlackSteel); // right solid panel
+      addBox(pcGrp, pcW - 0.01, chH - 0.02, 0.016, 0, baseY + chH / 2, -pcD / 2 + 0.008, matteBlackSteel); // rear
+      addBox(pcGrp, pcW - 0.01, chH - 0.02, 0.016, 0, baseY + chH / 2, pcD / 2 - 0.008, recessMat); // front mesh core
+
+      // Fractal-North-style vertical walnut front slats on +Z face
+      const slatCnt = 7;
+      for (let i = 0; i < slatCnt; i++) {
+        const sx = -pcW * 0.39 + (i / (slatCnt - 1)) * (pcW * 0.78);
+        addRoundedBox(pcGrp, 0.013, chH - 0.036, 0.012, sx, baseY + chH / 2, pcD / 2 + 0.002, walnutAccentMat, 0.002, 2, false);
+      }
+
+      // Internal hardware silhouettes visible through tinted glass (-X side): PSU shroud, GPU, CPU cooler
+      addBox(pcGrp, pcW - 0.03, 0.095, pcD - 0.04, 0.004, baseY + 0.062, 0, recessMat, false); // PSU shroud
+      addRoundedBox(pcGrp, 0.115, 0.046, 0.25, 0.015, baseY + 0.19, 0.01, darkMat, 0.005, 2, false); // GPU block
+      addRoundedBox(pcGrp, 0.105, 0.115, 0.095, 0.02, baseY + 0.30, -0.07, darkMat, 0.005, 2, false); // CPU tower
+
+      // Subtle warm 2700K interior ambient LED strips (top + vertical front-inner spine)
+      addBox(pcGrp, 0.008, 0.008, pcD - 0.08, -pcW / 2 + 0.022, pcH - 0.026, 0, deskLedMat, false);
+      addBox(pcGrp, 0.008, chH - 0.14, 0.008, -pcW / 2 + 0.024, baseY + chH * 0.56, pcD / 2 - 0.032, subtleLedMat, false);
+
+      // Smoked tinted tempered glass side panel on -X face (facing desk & room!)
+      const pcGlassMat = new THREE.MeshPhysicalMaterial({
+        color: 0x11151d,
+        roughness: 0.08,
+        metalness: 0.08,
+        transparent: true,
+        opacity: 0.42,
+        clearcoat: 0.85,
+        clearcoatRoughness: 0.06,
+      });
+      const glassPanel = new THREE.Mesh(new THREE.BoxGeometry(0.006, chH - 0.036, pcD - 0.032), pcGlassMat);
+      glassPanel.position.set(-pcW / 2 + 0.003, baseY + chH / 2, 0);
+      pcGrp.add(glassPanel);
+
+      grp.add(pcGrp);
+    }
+
+    // 1 soft warm 2700K PointLight above/behind the KARLBY desk (role 'desk')
+    const deskLight = new THREE.PointLight(0xffb158, 0.14, 4.8, 1.7);
+    deskLight.position.set(0, h + 0.38, -d * 0.25);
+    grp.add(deskLight);
+
+    ctx?.practicalLights?.push({
+      type: 'desk',
+      role: 'desk',
+      light: deskLight,
+      stripMat: deskLedMat,
+    });
+
   // -------------------------------------------------------------------------
   // 16. DINING TABLE / DESK
   // -------------------------------------------------------------------------
@@ -2482,6 +5450,504 @@ function createProceduralItemGroup(item, shop, ctx) {
     });
 
   // -------------------------------------------------------------------------
+  // 18b. OFFICE CHAIR — Ergonomic Mesh High-Back Task Chair
+  // -------------------------------------------------------------------------
+  } else if (idLower.includes('office-chair') || idLower.includes('desk-chair')) {
+    const seatFabric = createFabricMaterial(color || '#2b2f36', { repeat: [3, 3], sheen: 0.45 });
+    const meshTex = createMeshBackrestTexture(ctx);
+    const meshBackMat = new THREE.MeshStandardMaterial({
+      map: meshTex,
+      color: 0xffffff,
+      roughness: 0.84,
+      metalness: 0.06,
+      side: THREE.DoubleSide,
+    });
+    const armPadMat = new THREE.MeshStandardMaterial({ color: 0x22252b, roughness: 0.62, metalness: 0.08 });
+
+    // 5-spoke matte-black cast-aluminum spider base + dual-wheel swivel casters
+    const hubY = 0.095;
+    const baseRadius = Math.min(0.31, Math.min(w, d) * 0.48);
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.044, 0.055, 18), matteBlackSteel);
+    hub.position.set(0, hubY, 0);
+    hub.castShadow = true;
+    grp.add(hub);
+
+    const wheelGeo = new THREE.CylinderGeometry(0.025, 0.025, 0.014, 16);
+    wheelGeo.rotateZ(Math.PI / 2);
+
+    for (let i = 0; i < 5; i++) {
+      const angle = (i / 5) * Math.PI * 2 + Math.PI / 5;
+      const spokeLen = baseRadius - 0.025;
+      const spokeGrp = new THREE.Group();
+      spokeGrp.rotation.y = angle;
+
+      // Tapered cast-aluminum leg arm sloping gently down from hub to caster
+      const arm = addRoundedBox(spokeGrp, 0.032, 0.024, spokeLen, 0, hubY - 0.012, spokeLen * 0.5 + 0.02, matteBlackSteel, 0.008, 2);
+      arm.rotation.x = 0.095;
+
+      // Dual-wheel caster assembly resting cleanly on floor
+      const cz = baseRadius;
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.010, 0.032, 10), matteBlackSteel);
+      stem.position.set(0, 0.052, cz);
+      spokeGrp.add(stem);
+
+      const hood = new THREE.Mesh(new THREE.CylinderGeometry(0.027, 0.027, 0.038, 12, 1, false, 0, Math.PI), matteBlackSteel);
+      hood.rotation.z = Math.PI / 2;
+      hood.position.set(0, 0.034, cz);
+      spokeGrp.add(hood);
+
+      [-0.015, 0.015].forEach((wx) => {
+        const wheel = new THREE.Mesh(wheelGeo, darkMat);
+        wheel.position.set(wx, 0.026, cz);
+        wheel.castShadow = true;
+        spokeGrp.add(wheel);
+      });
+
+      grp.add(spokeGrp);
+    }
+
+    // Telescoping chrome & matte-black gas-lift pneumatic column + under-seat tilt mechanism
+    const seatBaseY = 0.425;
+    const outerSleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.028, 0.19, 16), matteBlackSteel);
+    outerSleeve.position.set(0, 0.18, 0);
+    outerSleeve.castShadow = true;
+    grp.add(outerSleeve);
+
+    const piston = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.18, 16), chromeMat);
+    piston.position.set(0, 0.33, 0);
+    grp.add(piston);
+
+    // Under-seat synchro-tilt mechanism housing + height lever paddle
+    addRoundedBox(grp, 0.16, 0.058, 0.22, 0, seatBaseY - 0.026, -0.01, matteBlackSteel, 0.010, 2);
+    const leverRod = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.14, 8), matteBlackSteel);
+    leverRod.rotation.z = Math.PI / 2;
+    leverRod.position.set(-0.14, seatBaseY - 0.032, 0.03);
+    grp.add(leverRod);
+    addRoundedBox(grp, 0.048, 0.010, 0.028, -0.21, seatBaseY - 0.032, 0.03, armPadMat, 0.003, 2, false);
+
+    // Beveled charcoal woven-fabric ergonomic seat cushion with waterfall front edge (+Z)
+    const seatW = Math.min(0.50, w * 0.78);
+    const seatD = Math.min(0.47, d * 0.74);
+    const seatH = 0.068;
+    addRoundedBox(grp, seatW - 0.02, 0.020, seatD - 0.03, 0, seatBaseY + 0.006, 0.01, matteBlackSteel, 0.008, 2);
+    addRoundedBox(grp, seatW, seatH, seatD, 0, seatBaseY + 0.044, 0.015, seatFabric, 0.026, 3);
+    // Waterfall front lip roll
+    const frontRoll = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, seatW - 0.03, 14), seatFabric);
+    frontRoll.rotation.z = Math.PI / 2;
+    frontRoll.position.set(0, seatBaseY + 0.038, 0.015 + seatD / 2 - 0.012);
+    grp.add(frontRoll);
+
+    // Sculpted rear J-bar spine + curved matte-black frame + mesh high backrest (at local -Z)
+    const spineCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0, seatBaseY - 0.025, -0.05),
+      new THREE.Vector3(0, seatBaseY - 0.015, -seatD / 2 - 0.04),
+      new THREE.Vector3(0, seatBaseY + 0.18, -seatD / 2 - 0.065),
+      new THREE.Vector3(0, seatBaseY + 0.42, -seatD / 2 - 0.095),
+    ]);
+    const spine = new THREE.Mesh(new THREE.TubeGeometry(spineCurve, 20, 0.022, 10, false), matteBlackSteel);
+    spine.castShadow = true;
+    grp.add(spine);
+
+    const backPivot = new THREE.Group();
+    const backStartY = seatBaseY + 0.07;
+    const backH = Math.max(0.46, h - backStartY - 0.14);
+    backPivot.position.set(0, backStartY, -seatD / 2 - 0.01);
+    backPivot.rotation.x = -0.14;
+
+    const backW = seatW * 0.90;
+    const frameT = 0.026;
+    // Matte-black sculpted outer backrest perimeter frame
+    addRoundedBox(backPivot, frameT, backH, 0.030, -backW / 2, backH / 2, 0, matteBlackSteel, 0.010, 2);
+    addRoundedBox(backPivot, frameT, backH, 0.030, backW / 2, backH / 2, 0, matteBlackSteel, 0.010, 2);
+    addRoundedBox(backPivot, backW + frameT, frameT, 0.030, 0, backH, 0, matteBlackSteel, 0.010, 2);
+    addRoundedBox(backPivot, backW + frameT, frameT, 0.030, 0, 0.015, 0, matteBlackSteel, 0.010, 2);
+
+    // Breathable curved dark woven mesh backrest panel
+    const meshPanel = new THREE.Mesh(new THREE.BoxGeometry(backW - 0.018, backH - 0.024, 0.010), meshBackMat);
+    meshPanel.position.set(0, backH / 2, 0.004);
+    meshPanel.castShadow = true;
+    meshPanel.receiveShadow = true;
+    backPivot.add(meshPanel);
+
+    // Adjustable contoured lumbar support pad across lower backrest
+    addRoundedBox(backPivot, backW - 0.06, 0.105, 0.028, 0, backH * 0.28, -0.014, matteBlackSteel, 0.012, 2);
+    addRoundedBox(backPivot, backW - 0.10, 0.088, 0.024, 0, backH * 0.28, 0.016, armPadMat, 0.010, 2);
+
+    // Contoured ergonomic headrest perched on twin curved matte-black stalks
+    [-0.055, 0.055].forEach((hx) => {
+      addRoundedBox(backPivot, 0.016, 0.085, 0.016, hx, backH + 0.042, -0.008, matteBlackSteel, 0.004, 2);
+    });
+    const headRest = addRoundedBox(backPivot, 0.27, 0.125, 0.046, 0, backH + 0.115, 0.015, seatFabric, 0.022, 3);
+    headRest.rotation.x = 0.18;
+
+    grp.add(backPivot);
+
+    // T-shaped padded armrests on left & right
+    const armX = seatW / 2 + 0.042;
+    const armTopY = seatBaseY + 0.24;
+    [-1, 1].forEach((side) => {
+      // Curved cast-aluminum under-seat bracket to vertical armrest stem
+      addRoundedBox(grp, 0.085, 0.020, 0.036, side * (seatW / 2 - 0.01), seatBaseY - 0.018, 0.01, matteBlackSteel, 0.006, 2);
+      addRoundedBox(grp, 0.024, armTopY - seatBaseY + 0.015, 0.038, side * armX, (seatBaseY + armTopY) * 0.5 - 0.005, 0.01, matteBlackSteel, 0.007, 2);
+      // Soft-touch beveled T-armrest pad
+      addRoundedBox(grp, 0.084, 0.024, 0.245, side * armX, armTopY + 0.012, 0.035, armPadMat, 0.010, 3);
+    });
+
+  // -------------------------------------------------------------------------
+  // 18c. RACING SIM — 80/20 Aluminum Cockpit + 49" Curved Super-Ultrawide + 2700K Ambient LEDs
+  //      Local +Z = FRONT (pedals, wheelbase, 49" curved monitor)
+  //      Local -Z = REAR  (carbon-shell racing bucket seat)
+  // -------------------------------------------------------------------------
+  } else if (
+    idLower.includes('racing-sim') ||
+    idLower.includes('sim-rig') ||
+    idLower.includes('cockpit')
+  ) {
+    const aluBlack = createBrushedMetalMaterial('#1a1d23', { metalness: 0.64, roughness: 0.36 });
+    const gussetMat = createBrushedMetalMaterial('#2a2f38', { metalness: 0.72, roughness: 0.32 });
+    const carbonMat = new THREE.MeshPhysicalMaterial({
+      color: 0x16191f,
+      roughness: 0.26,
+      metalness: 0.20,
+      clearcoat: 0.55,
+      clearcoatRoughness: 0.18,
+    });
+    const alcantaraMat = createFabricMaterial('#22252b', { repeat: [4, 4], roughness: 0.92, sheen: 0.70 });
+    const alcantaraMid = createFabricMaterial('#2d3139', { repeat: [4, 4], roughness: 0.90, sheen: 0.65 });
+    const racingAccentMat = new THREE.MeshStandardMaterial({ color: 0xb83a2c, roughness: 0.44, metalness: 0.18 });
+    const simLedMat = createWarmLedMaterial(ctx, 'led', 0xfff0d4, 0xffae52);
+    const rpmGreenMat = createWarmLedMaterial(ctx, 'rpm', 0xdcfce7, 0x22c55e);
+    const rpmAmberMat = createWarmLedMaterial(ctx, 'rpm', 0xfef3c7, 0xf59e0b);
+    const rpmRedMat = createWarmLedMaterial(ctx, 'rpm', 0xfee2e2, 0xef4444);
+
+    const rigW = 0.58;
+    const rigL = Math.min(1.36, Math.max(1.22, d - 0.04));
+    const railX = rigW / 2 - 0.020; // ±0.27 m
+    const footH = 0.032;
+    const railH = 0.080;
+    const railW = 0.040;
+    const railY = footH + railH / 2; // 0.072 m (top at 0.112 m)
+
+    // 1. 80/20 Anodized Matte-Black Extruded Aluminum Chassis
+    // 6 heavy vibration-isolation rubber leveling feet
+    [-rigL / 2 + 0.06, 0, rigL / 2 - 0.06].forEach((fz) => {
+      [-railX, railX].forEach((fx) => {
+        const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.026, footH, 14), darkMat);
+        foot.position.set(fx, footH / 2, fz);
+        foot.castShadow = true;
+        grp.add(foot);
+      });
+    });
+
+    // Dual heavy 40x80 mm longitudinal side rails + subtle machined T-slot channel reveals
+    [-railX, railX].forEach((rx) => {
+      addRoundedBox(grp, railW, railH, rigL, rx, railY, 0, aluBlack, 0.003, 2);
+      const outerSign = Math.sign(rx);
+      [-0.018, 0.018].forEach((slotOffY) => {
+        addBox(grp, 0.003, 0.007, rigL - 0.02, rx + outerSign * (railW / 2 + 0.0005), railY + slotOffY, 0, gussetMat, false);
+      });
+    });
+
+    // Front, mid-front, mid-rear & rear 40x80 mm crossbars + die-cast corner gusset brackets
+    const crossSpan = rigW - railW * 2;
+    [-rigL / 2 + 0.025, -0.18, 0.22, rigL / 2 - 0.025].forEach((cz) => {
+      addRoundedBox(grp, crossSpan, railH, railW, 0, railY, cz, aluBlack, 0.003, 2);
+      [-1, 1].forEach((sx) => {
+        addBox(grp, 0.036, 0.036, 0.036, sx * (railX - 0.036), railY, cz + (cz > 0 ? -0.034 : 0.034), gussetMat, false);
+      });
+    });
+
+    // Dual 40x40 mm seat slider rails (z = -0.58..-0.22)
+    [-0.19, 0.19].forEach((sx) => {
+      addRoundedBox(grp, 0.040, 0.040, 0.44, sx, footH + railH + 0.020, -0.40, aluBlack, 0.003, 2);
+    });
+
+    // Upright Wheelbase Tower Uprights + Rigid Tilted CNC Wheel Deck (z = +0.20)
+    const towerZ = 0.22;
+    const towerH = 0.62;
+    const towerTopY = footH + railH + towerH; // ~0.732 m
+    [-railX, railX].forEach((rx) => {
+      addRoundedBox(grp, railW, towerH, 0.080, rx, footH + railH + towerH / 2, towerZ, aluBlack, 0.003, 2);
+      // Heavy bolted base gusset plates
+      addRoundedBox(grp, 0.012, 0.11, 0.16, rx + Math.sign(rx) * 0.024, footH + railH + 0.04, towerZ, gussetMat, 0.002, 2, false);
+    });
+    // Upper horizontal wheelbase crossbar + tilted wheel deck plate
+    addRoundedBox(grp, crossSpan, 0.060, 0.045, 0, towerTopY - 0.055, towerZ, aluBlack, 0.003, 2);
+    const wheelDeck = addRoundedBox(grp, crossSpan + 0.02, 0.014, 0.22, 0, towerTopY - 0.068, towerZ - 0.02, gussetMat, 0.003, 2);
+    wheelDeck.rotation.x = 0.20; // tilts upward toward driver at -Z
+
+    // Side-mounted Aluminum Arm on Driver's Right (-X) for Sequential Shifter & Handbrake
+    const armY = 0.46;
+    addRoundedBox(grp, 0.040, 0.040, 0.44, -railX, armY, 0.02, aluBlack, 0.003, 2);
+    addRoundedBox(grp, 0.040, armY - (footH + railH), 0.040, -railX, (armY + footH + railH) * 0.5, -0.16, aluBlack, 0.003, 2);
+    // Sequential shifter turret + brushed chrome rod + Delrin knob
+    addRoundedBox(grp, 0.072, 0.088, 0.115, -railX - 0.025, armY + 0.060, -0.02, gussetMat, 0.005, 2);
+    const shiftRod = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.007, 0.165, 10), chromeMat);
+    shiftRod.position.set(-railX - 0.025, armY + 0.175, -0.02);
+    grp.add(shiftRod);
+    const shiftKnob = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.013, 0.062, 14), darkMat);
+    shiftKnob.position.set(-railX - 0.025, armY + 0.265, -0.02);
+    grp.add(shiftKnob);
+    // Hydraulic-style Rally Handbrake right next to shifter
+    addRoundedBox(grp, 0.045, 0.075, 0.095, -railX + 0.032, armY + 0.055, 0.06, gussetMat, 0.004, 2);
+    const hbCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.026, 12), racingAccentMat);
+    hbCollar.position.set(-railX + 0.032, armY + 0.105, 0.06);
+    grp.add(hbCollar);
+    const hbLever = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.008, 0.20, 10), brushedSteelMat);
+    hbLever.rotation.x = -0.24;
+    hbLever.position.set(-railX + 0.032, armY + 0.20, 0.04);
+    grp.add(hbLever);
+    const hbGrip = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.095, 12), alcantaraMat);
+    hbGrip.rotation.x = -0.24;
+    hbGrip.position.set(-railX + 0.032, armY + 0.275, 0.022);
+    grp.add(hbGrip);
+
+    // 2. Carbon-Shell Racing Bucket Seat (rear, z ≈ -0.44)
+    const seatGrp = new THREE.Group();
+    seatGrp.position.set(0, footH + railH + 0.040, -0.44);
+    // Steel side-mount bucket brackets
+    [-0.215, 0.215].forEach((bx) => {
+      addRoundedBox(seatGrp, 0.008, 0.105, 0.34, bx, 0.052, 0.02, matteBlackSteel, 0.002, 2);
+    });
+    // Seat pan carbon outer cradle + reclined Alcantara cushion & thigh bolsters
+    const panGrp = new THREE.Group();
+    panGrp.position.set(0, 0.075, 0.08);
+    panGrp.rotation.x = -0.14; // tilts front edge slightly up under thighs
+    addRoundedBox(panGrp, 0.44, 0.055, 0.45, 0, -0.015, 0, carbonMat, 0.020, 2);
+    addRoundedBox(panGrp, 0.35, 0.058, 0.42, 0, 0.024, 0.01, alcantaraMid, 0.022, 3);
+    // Deep thigh side bolsters
+    [-0.205, 0.205].forEach((bx) => {
+      const thigh = addRoundedBox(panGrp, 0.075, 0.135, 0.43, bx, 0.068, 0.0, alcantaraMat, 0.028, 3);
+      thigh.rotation.z = Math.sign(bx) * 0.18;
+    });
+    seatGrp.add(panGrp);
+
+    // Reclined carbon bucket backrest shell (leans toward -Z)
+    const backGrp = new THREE.Group();
+    backGrp.position.set(0, 0.075, -0.11);
+    backGrp.rotation.x = -0.27;
+    const seatBackH = 0.80;
+    // Gloss dark carbon-fiber rear outer shell
+    addRoundedBox(backGrp, 0.45, seatBackH, 0.052, 0, seatBackH / 2, -0.026, carbonMat, 0.028, 3);
+    // Segmented stitched Alcantara center lumbar/spine inserts
+    addRoundedBox(backGrp, 0.28, 0.22, 0.048, 0, 0.16, 0.016, alcantaraMid, 0.020, 3);
+    addRoundedBox(backGrp, 0.28, 0.24, 0.046, 0, 0.40, 0.014, alcantaraMid, 0.020, 3);
+    addRoundedBox(backGrp, 0.25, 0.17, 0.052, 0, 0.70, 0.020, alcantaraMat, 0.024, 3); // integrated headrest pad
+    // Subtle dark-red racing accent stripe along center & shoulder wing trim
+    addBox(backGrp, 0.018, 0.44, 0.008, 0, 0.28, 0.039, racingAccentMat, false);
+
+    // Deep sculpted torso & shoulder wing bolsters wrapping forward (+Z)
+    [-1, 1].forEach((side) => {
+      const torso = addRoundedBox(backGrp, 0.088, 0.48, 0.16, side * 0.215, 0.26, 0.052, alcantaraMat, 0.032, 3);
+      torso.rotation.y = side * -0.22;
+      const shoulder = addRoundedBox(backGrp, 0.095, 0.22, 0.14, side * 0.235, 0.56, 0.045, alcantaraMat, 0.032, 3);
+      shoulder.rotation.y = side * -0.28;
+      // Iconic 4-point racing harness shoulder cutouts with silver/red eyelets
+      addRoundedBox(backGrp, 0.078, 0.044, 0.068, side * 0.085, 0.56, -0.002, gussetMat, 0.012, 2, false);
+      addRoundedBox(backGrp, 0.056, 0.024, 0.074, side * 0.085, 0.56, -0.002, darkMat, 0.006, 2, false);
+      addBox(backGrp, 0.082, 0.005, 0.010, side * 0.085, 0.584, 0.030, racingAccentMat, false);
+    });
+    seatGrp.add(backGrp);
+    grp.add(seatGrp);
+
+    // 3. Direct-Drive Wheelbase & Realistic GT3 Formula-Style Steering Wheel
+    const wheelPivot = new THREE.Group();
+    wheelPivot.position.set(0, towerTopY + 0.008, towerZ - 0.02);
+    wheelPivot.rotation.x = 0.20;
+
+    // Compact direct-drive servo motor block + brushed cooling fins
+    addRoundedBox(wheelPivot, 0.132, 0.132, 0.205, 0, 0, 0, aluBlack, 0.010, 3);
+    for (let f = 0; f < 5; f++) {
+      const fy = -0.042 + f * 0.021;
+      [-0.067, 0.067].forEach((fx) => {
+        addBox(wheelPivot, 0.005, 0.007, 0.175, fx, fy, 0, brushedSteelMat, false);
+      });
+    }
+    // Front quick-release shaft & machined gold/red locking collar extending toward driver (-Z)
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.024, 0.105, 18), brushedSteelMat);
+    shaft.rotation.x = Math.PI / 2;
+    shaft.position.set(0, 0, -0.145);
+    wheelPivot.add(shaft);
+    const qrCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.034, 18), racingAccentMat);
+    qrCollar.rotation.x = Math.PI / 2;
+    qrCollar.position.set(0, 0, -0.165);
+    wheelPivot.add(qrCollar);
+
+    // GT3 / D-Shaped Formula Steering Wheel at z = -0.205 (facing driver at -Z!)
+    const rimGrp = new THREE.Group();
+    rimGrp.position.set(0, 0, -0.205);
+    // Carbon central GT3 faceplate
+    addRoundedBox(rimGrp, 0.22, 0.125, 0.018, 0, 0, 0, carbonMat, 0.014, 2);
+    // Sculpted top & flat-bottom rim crossbars
+    addRoundedBox(rimGrp, 0.18, 0.022, 0.026, 0, 0.115, -0.004, carbonMat, 0.008, 2);
+    addRoundedBox(rimGrp, 0.17, 0.022, 0.026, 0, -0.112, -0.004, carbonMat, 0.008, 2);
+    // Curved Alcantara left & right butterfly steering grips
+    const gripArcGeo = new THREE.TorusGeometry(0.118, 0.017, 10, 18, Math.PI * 0.72);
+    const gripL = new THREE.Mesh(gripArcGeo, alcantaraMat);
+    gripL.rotation.z = -Math.PI * 0.36;
+    gripL.position.set(0.022, 0, -0.004);
+    rimGrp.add(gripL);
+    const gripR = new THREE.Mesh(gripArcGeo, alcantaraMat);
+    gripR.rotation.z = Math.PI - Math.PI * 0.36;
+    gripR.position.set(-0.022, 0, -0.004);
+    rimGrp.add(gripR);
+    // Brushed aluminum magnetic paddle shifters tucked behind wheel (+Z side)
+    [-0.088, 0.088].forEach((px) => {
+      addRoundedBox(rimGrp, 0.048, 0.056, 0.005, px, 0.010, 0.022, brushedSteelMat, 0.003, 2, false);
+    });
+    // Tactile colorful rotary encoders & pushbuttons on driver-facing side (-Z)
+    const btnColors = [0xef4444, 0xf59e0b, 0x38bdf8, 0x22c55e, 0xe2e8f0, 0xf97316];
+    [
+      [-0.072, 0.024],
+      [-0.072, -0.016],
+      [0.072, 0.024],
+      [0.072, -0.016],
+      [-0.036, -0.036],
+      [0.036, -0.036],
+    ].forEach(([bx, by], idx) => {
+      const bMat = new THREE.MeshStandardMaterial({ color: btnColors[idx], roughness: 0.35, metalness: 0.2 });
+      const btn = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.010, 10), bMat);
+      btn.rotation.x = Math.PI / 2;
+      btn.position.set(bx, by, -0.011);
+      rimGrp.add(btn);
+    });
+    // Glowing RPM shift LED bar across top brow of steering faceplate
+    const rpmStripMats = [rpmGreenMat, rpmGreenMat, rpmAmberMat, rpmAmberMat, rpmRedMat];
+    rpmStripMats.forEach((rm, idx) => {
+      addBox(rimGrp, 0.016, 0.006, 0.004, -0.040 + idx * 0.020, 0.048, -0.010, rm, false);
+    });
+    wheelPivot.add(rimGrp);
+    grp.add(wheelPivot);
+
+    // 4. Angled Pedal Tray & 3-Pedal Brushed Aluminum Load-Cell Pedal Set (y ≈ 0.14..0.38, z ≈ +0.52)
+    const pedalGrp = new THREE.Group();
+    pedalGrp.position.set(0, footH + railH + 0.038, 0.50);
+    pedalGrp.rotation.x = -0.26; // angled upward toward front (+Z)
+    // Heavy black slotted pedal tray + brushed aluminum heel rest plate
+    addRoundedBox(pedalGrp, rigW - 0.06, 0.014, 0.34, 0, 0, 0, aluBlack, 0.003, 2);
+    addRoundedBox(pedalGrp, 0.38, 0.010, 0.13, 0, 0.012, -0.09, brushedSteelMat, 0.003, 2);
+
+    // 3 distinct machined brushed-steel pedals: Throttle (-X, right), Load-Cell Brake (0), Clutch (+X, left)
+    const pedalSpecs = [
+      { x: -0.118, plateW: 0.048, plateH: 0.125, armH: 0.21, isBrake: false }, // Throttle
+      { x: 0.0, plateW: 0.066, plateH: 0.095, armH: 0.20, isBrake: true },     // Load-cell Brake
+      { x: 0.118, plateW: 0.056, plateH: 0.095, armH: 0.20, isBrake: false },  // Clutch
+    ];
+    pedalSpecs.forEach((p) => {
+      // Base pivot clevis block
+      addRoundedBox(pedalGrp, 0.044, 0.042, 0.075, p.x, 0.028, 0.055, gussetMat, 0.004, 2);
+      // Machined brushed-steel pedal arm
+      const arm = addRoundedBox(pedalGrp, 0.016, p.armH, 0.024, p.x, 0.032 + p.armH / 2, 0.052, brushedSteelMat, 0.003, 2);
+      arm.rotation.x = 0.22;
+      // Brushed-aluminum machined pedal faceplate facing driver (-Z)
+      const face = addRoundedBox(pedalGrp, p.plateW, p.plateH, 0.010, p.x, 0.055 + p.armH * 0.72, 0.068, brushedSteelMat, 0.003, 2);
+      face.rotation.x = 0.12;
+      // Load-cell hydraulic elastomer damper cylinder behind brake pedal
+      if (p.isBrake) {
+        const damper = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.095, 14), racingAccentMat);
+        damper.rotation.x = Math.PI / 2 - 0.18;
+        damper.position.set(p.x, 0.11, 0.115);
+        pedalGrp.add(damper);
+        const springRod = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.065, 10), chromeMat);
+        springRod.rotation.x = Math.PI / 2 - 0.18;
+        springRod.position.set(p.x, 0.12, 0.075);
+        pedalGrp.add(springRod);
+      }
+    });
+    grp.add(pedalGrp);
+
+    // 5. Freestanding 80/20 Monitor Stand + True CURVED 49" 32:9 Super-Ultrawide Gaming Monitor
+    const standX = 0.42;
+    const standZ = 0.60;
+    const standH = 1.06;
+    [-standX, standX].forEach((sx) => {
+      // Floor T-legs + leveling feet
+      addRoundedBox(grp, 0.040, 0.040, 0.54, sx, 0.032, standZ - 0.04, aluBlack, 0.003, 2);
+      // Tall vertical 40x80 mm monitor stand upright
+      addRoundedBox(grp, 0.040, standH, 0.080, sx, 0.032 + standH / 2, standZ, aluBlack, 0.003, 2);
+      addBox(grp, 0.036, 0.048, 0.048, sx, 0.075, standZ - 0.055, gussetMat, false);
+    });
+    // Horizontal upper monitor crossbar + VESA clamp bracket
+    const monY = 0.96;
+    const monZ = 0.54;
+    addRoundedBox(grp, standX * 2 + 0.08, 0.080, 0.040, 0, monY, standZ, aluBlack, 0.003, 2);
+    addRoundedBox(grp, 0.14, 0.14, 0.042, 0, monY, monZ + 0.038, gussetMat, 0.004, 2);
+
+    // True curved 49" 32:9 super-ultrawide display (1.19 x 0.36 m, R = 1.45 m ergonomic arc)
+    const monW = Math.min(1.19, Math.max(1.06, w));
+    const monH = 0.36;
+    const curveR = 1.45;
+    const monGrp = new THREE.Group();
+    monGrp.position.set(0, monY, monZ);
+
+    // Watertight curved matte-black outer chassis/bezel
+    const curvedChassisGeo = createCurvedSlabGeometry(monW + 0.016, monH + 0.020, curveR + 0.004, 0.024, 36);
+    const curvedChassis = new THREE.Mesh(curvedChassisGeo, matteBlackSteel);
+    curvedChassis.castShadow = true;
+    curvedChassis.receiveShadow = true;
+    monGrp.add(curvedChassis);
+
+    // Sculpted rear center electronics core on +Z back
+    addRoundedBox(monGrp, 0.26, 0.17, 0.026, 0, 0, 0.028, darkMat, 0.008, 2);
+
+    // True curved glowing GT3 night-circuit 32:9 screen facing driver (-Z)
+    const simScreenTex = createSimRacingScreenTexture(ctx);
+    const simScreenMat = new THREE.MeshStandardMaterial({
+      map: simScreenTex,
+      emissive: new THREE.Color(0xffffff),
+      emissiveMap: simScreenTex,
+      emissiveIntensity: 0.30,
+      roughness: 0.14,
+      metalness: 0.06,
+    });
+    registerEmissive(ctx, simScreenMat, 'screen');
+    const curvedScreenGeo = createCurvedScreenGeometry(monW - 0.006, monH - 0.008, curveR, 36, 2, false);
+    const curvedScreen = new THREE.Mesh(curvedScreenGeo, simScreenMat);
+    curvedScreen.position.z = -0.0012;
+    monGrp.add(curvedScreen);
+
+    // Curved 2700K rear bias LED strip hugging the back (+Z) of the 49" curved monitor!
+    const rearBiasGeo = createCurvedScreenGeometry(monW * 0.82, 0.018, curveR + 0.030, 28, 1, true);
+    const rearBias = new THREE.Mesh(rearBiasGeo, simLedMat);
+    rearBias.position.z = 0.027;
+    monGrp.add(rearBias);
+
+    grp.add(monGrp);
+
+    // 6. 2700K Underglow LED Strips along underside of both 80/20 side rails + warm floor aura
+    const underLen = rigL - 0.14;
+    [-railX, railX].forEach((rx) => {
+      addBox(grp, 0.014, 0.005, underLen, rx, footH - 0.002, 0, simLedMat, false);
+    });
+    const simFloorGlowTex = createRadialGlowTexture(ctx);
+    const simFloorHaloMat = new THREE.MeshBasicMaterial({
+      map: simFloorGlowTex,
+      color: 0xffa84c,
+      transparent: true,
+      opacity: 0.0,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+    registerEmissive(ctx, simFloorHaloMat, 'halo', 0.46);
+    const simFloorHalo = new THREE.Mesh(new THREE.PlaneGeometry(rigW + 0.46, rigL + 0.24), simFloorHaloMat);
+    simFloorHalo.rotation.x = -Math.PI / 2;
+    simFloorHalo.position.set(0, 0.013, 0);
+    grp.add(simFloorHalo);
+
+    // 1 soft warm 2700K PointLight above sim/studio (-0.25, 1.95, -0.25, role 'sim')
+    const simLight = new THREE.PointLight(0xffaf54, 0.10, 5.2, 1.65);
+    simLight.position.set(-0.25, 1.95, -0.25);
+    grp.add(simLight);
+
+    ctx?.practicalLights?.push({
+      type: 'sim',
+      role: 'sim',
+      light: simLight,
+      stripMat: simLedMat,
+    });
+
+  // -------------------------------------------------------------------------
   // 19. BAR STOOLS / CHAIRS — Tapered Metal Legs + Woven Charcoal Cushion & Reclined Back
   // -------------------------------------------------------------------------
   } else if (idLower.includes('stool') || idLower.includes('chair')) {
@@ -2573,7 +6039,7 @@ function createProceduralItemGroup(item, shop, ctx) {
   // -------------------------------------------------------------------------
   // 20. FLOATING GREY-OAK KITCHEN ISLAND (130 x 80 cm)
   // -------------------------------------------------------------------------
-  } else if (idLower.includes('island')) {
+  } else if (idLower.includes('island') && !idLower.includes('pendant') && !idLower.includes('stool')) {
     const topT = 0.052;
     const oakMat = createWoodFurnitureMaterial('#8f8274', { repeat: [2, 1.2], roughness: 0.46 });
 
@@ -2594,6 +6060,42 @@ function createProceduralItemGroup(item, shop, ctx) {
     addRoundedBox(grp, tube, legH, tube, legX, legH / 2, -legZOffset, matteBlackSteel, 0.004, 2);
     addRoundedBox(grp, tube, 0.032, legZOffset * 2 + tube, legX, 0.016, 0, matteBlackSteel, 0.004, 2);
     addRoundedBox(grp, tube, 0.032, legZOffset * 2 + tube, legX, legH - 0.016, 0, matteBlackSteel, 0.004, 2);
+
+    // Deep navy matte sculpted stoneware centerpiece bowl (Ø 26 cm x 9 cm) + 3 warm organic ceramic/citrus spheres
+    const bowlGrp = new THREE.Group();
+    bowlGrp.position.set(Math.min(0.18, w * 0.22), h, 0.04);
+    const navyBowlMat = createPlasterMaterial('#1e3148', {
+      textured: true,
+      repeat: [2, 2],
+      roughness: 0.78,
+      metalness: 0.04,
+      envMapIntensity: 0.45,
+    });
+    const bowlMesh = new THREE.Mesh(createSculptedBowlGeometry(0.13, 0.09, 0.058, 0.009, 36), navyBowlMat);
+    bowlMesh.castShadow = true;
+    bowlMesh.receiveShadow = true;
+    bowlGrp.add(bowlMesh);
+
+    const orbSpecs = [
+      { hex: '#d99a4a', r: 0.038, pos: [-0.038, 0.058, 0.020], scale: [1.04, 0.93, 1.0] },
+      { hex: '#c87042', r: 0.036, pos: [0.038, 0.056, 0.015], scale: [1.0, 0.94, 1.05] },
+      { hex: '#e5b869', r: 0.035, pos: [0.002, 0.060, -0.036], scale: [1.03, 0.95, 0.98] },
+    ];
+    orbSpecs.forEach((orb) => {
+      const orbMat = createPlasterMaterial(orb.hex, {
+        textured: false,
+        roughness: 0.62,
+        metalness: 0.02,
+        envMapIntensity: 0.42,
+      });
+      const orbMesh = new THREE.Mesh(new THREE.SphereGeometry(orb.r, 22, 18), orbMat);
+      orbMesh.scale.set(orb.scale[0], orb.scale[1], orb.scale[2]);
+      orbMesh.position.set(orb.pos[0], orb.pos[1], orb.pos[2]);
+      orbMesh.castShadow = true;
+      orbMesh.receiveShadow = true;
+      bowlGrp.add(orbMesh);
+    });
+    grp.add(bowlGrp);
 
   // -------------------------------------------------------------------------
   // 21. WHITE KITCHEN COLUMN CABINET (60 x 60 x 135 cm)
@@ -2825,7 +6327,7 @@ function createProceduralItemGroup(item, shop, ctx) {
   // -------------------------------------------------------------------------
   // 24. KALLAX 4x4 OPEN OAK BOOKSHELF DIVIDER (Richly Styled Across 7 Cubbies)
   // -------------------------------------------------------------------------
-  } else if (idLower.includes('kallax') || idLower.includes('bookshelf')) {
+  } else if ((idLower.includes('kallax') && !idLower.includes('lamp')) || idLower.includes('bookshelf')) {
     const oakMat = createWoodFurnitureMaterial(color, { repeat: [2, 2], roughness: 0.50 });
     const outerT = 0.040;
     const innerT = 0.020;
@@ -3041,11 +6543,13 @@ function createProceduralItemGroup(item, shop, ctx) {
     }
 
   // -------------------------------------------------------------------------
-  // 28. ACOUSTIC PANEL (Felt + Oak Slats)
+  // 28. ACOUSTIC PANEL (Dark Felt + Walnut/Oak Wood Slats + 2700K Edge LEDs)
   // -------------------------------------------------------------------------
   } else if (idLower.includes('acoustic-panel')) {
-    const feltMat = createFabricMaterial('#26282b', { pile: true, roughness: 0.96, sheen: 0.2 });
-    const slatMat = createWoodFurnitureMaterial('#b88b5a', { repeat: [1, 3], roughness: 0.50 });
+    const feltMat = createFabricMaterial('#222428', { pile: true, roughness: 0.96, sheen: 0.18 });
+    const slatMat = createWoodFurnitureMaterial(color || '#5e3e27', { repeat: [1, 3], roughness: 0.46 });
+    const edgeLedMat = createWarmLedMaterial(ctx, 'led-subtle', 0xffefd4, 0xffad52);
+
     addBox(grp, w, h, 0.012, 0, h / 2, -0.006, feltMat);
     const slatW = 0.028;
     const step = 0.048;
@@ -3053,6 +6557,318 @@ function createProceduralItemGroup(item, shop, ctx) {
     const startX = -((count - 1) * step) / 2;
     for (let i = 0; i < count; i++) {
       addRoundedBox(grp, slatW, h, 0.014, startX + i * step, h / 2, 0.007, slatMat, 0.002, 2);
+    }
+
+    // Subtle vertical 2700K warm edge LED strips along both side edges of the acoustic panel
+    const ledH = Math.max(0.2, h - 0.04);
+    const beamTex = createBeamConeTexture(ctx);
+    const edgeHaloMat = new THREE.MeshBasicMaterial({
+      map: beamTex,
+      color: 0xffaa4e,
+      transparent: true,
+      opacity: 0.0,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+    registerEmissive(ctx, edgeHaloMat, 'halo', 0.36);
+
+    [-1, 1].forEach((side) => {
+      const ex = side * (w / 2 + 0.004);
+      addBox(grp, 0.006, ledH, 0.008, ex, h / 2, -0.002, matteBlackSteel, false);
+      addBox(grp, 0.005, ledH - 0.01, 0.006, ex + side * 0.002, h / 2, -0.001, edgeLedMat, false);
+      // Soft side wall-graze halo fading outward from vertical LED edge
+      const graze = new THREE.Mesh(new THREE.PlaneGeometry(ledH, 0.14), edgeHaloMat);
+      graze.rotation.z = side > 0 ? -Math.PI / 2 : Math.PI / 2;
+      graze.position.set(ex + side * 0.072, h / 2, -0.009);
+      grp.add(graze);
+    });
+
+  // -------------------------------------------------------------------------
+  // 28a. HALLWAY SHELF — Floating Oak Entry Ming Tang Console Ledge + Valet Styling
+  // -------------------------------------------------------------------------
+  } else if (idLower.includes('hallway-shelf')) {
+    const shelfH = 0.045;
+    const oakMat = createWoodFurnitureMaterial(color || '#c8a882', { repeat: [1.8, 1.0], roughness: 0.44 });
+    const brassMat = createBrushedMetalMaterial('#c9a45c', { metalness: 0.88, roughness: 0.24, envMapIntensity: 1.25 });
+
+    // Thick beveled warm natural oak floating console plank (y = 0..0.045)
+    addRoundedBox(grp, w, shelfH, d, 0, shelfH / 2, 0, oakMat, 0.005, 3);
+    // Subtle recessed matte-black lower wall mounting rail
+    addRoundedBox(grp, Math.max(0.12, w - 0.08), 0.016, 0.018, 0, -0.008, -d / 2 + 0.012, matteBlackSteel, 0.002, 2, false);
+
+    // 1. Left: Shallow brushed-brass valet key dish (LatheGeometry, Ø 13 cm) + sculptural keys
+    const dishR = Math.min(0.065, Math.max(0.042, d * 0.38));
+    const dishX = -Math.min(w * 0.30, Math.max(0.14, w / 2 - dishR - 0.04));
+    const dishPts = [
+      new THREE.Vector2(0.001, 0),
+      new THREE.Vector2(dishR * 0.56, 0),
+      new THREE.Vector2(dishR * 0.78, 0.005),
+      new THREE.Vector2(dishR, 0.016),
+      new THREE.Vector2(dishR - 0.002, 0.019),
+      new THREE.Vector2(dishR - 0.005, 0.017),
+      new THREE.Vector2(dishR * 0.72, 0.007),
+      new THREE.Vector2(0.001, 0.005),
+    ];
+    const dishMesh = new THREE.Mesh(new THREE.LatheGeometry(dishPts, 32), brassMat);
+    dishMesh.position.set(dishX, shelfH, 0.008);
+    dishMesh.castShadow = true;
+    dishMesh.receiveShadow = true;
+    grp.add(dishMesh);
+
+    // Subtle house keys resting casually inside the brass valet dish
+    const keyGrp = new THREE.Group();
+    keyGrp.position.set(dishX + 0.004, shelfH + 0.007, 0.010);
+    keyGrp.rotation.y = 0.42;
+    const keyRing = new THREE.Mesh(new THREE.TorusGeometry(0.011, 0.0014, 8, 18), brushedSteelMat);
+    keyRing.rotation.x = Math.PI / 2;
+    keyGrp.add(keyRing);
+    [
+      { rotY: 0.25, mat: matteBlackSteel },
+      { rotY: -0.35, mat: brassMat },
+    ].forEach((k) => {
+      const blade = new THREE.Group();
+      blade.rotation.y = k.rotY;
+      addBox(blade, 0.032, 0.0025, 0.006, 0.022, 0, 0, k.mat, false);
+      keyGrp.add(blade);
+    });
+    grp.add(keyGrp);
+
+    // 2. Right: Sculpted matte-cream ceramic reed diffuser vase + thin natural wooden reeds
+    const diffuserX = Math.min(w * 0.30, Math.max(0.14, w / 2 - 0.075));
+    const creamCeramicMat = createPlasterMaterial('#ede5d8', {
+      textured: true,
+      repeat: [2, 2],
+      roughness: 0.80,
+      metalness: 0.02,
+    });
+    const diffuserVase = new THREE.Mesh(createVaseGeometry(0.028, 0.042, 0.015, 0.115, 24), creamCeramicMat);
+    diffuserVase.position.set(diffuserX, shelfH, -0.006);
+    diffuserVase.castShadow = true;
+    diffuserVase.receiveShadow = true;
+    grp.add(diffuserVase);
+
+    const neckCollar = new THREE.Mesh(new THREE.TorusGeometry(0.0155, 0.0022, 8, 20), brassMat);
+    neckCollar.rotation.x = Math.PI / 2;
+    neckCollar.position.set(diffuserX, shelfH + 0.112, -0.006);
+    grp.add(neckCollar);
+
+    const reedMat = createWoodFurnitureMaterial('#b89468', { roughness: 0.65 });
+    const reedGeo = new THREE.CylinderGeometry(0.0013, 0.0015, 0.21, 6);
+    const reedAngles = [
+      [0.18, 0.10],
+      [-0.16, 0.14],
+      [0.10, -0.19],
+      [-0.20, -0.11],
+      [0.04, 0.21],
+      [-0.08, -0.16],
+    ];
+    reedAngles.forEach(([rx, rz]) => {
+      const reed = new THREE.Mesh(reedGeo, reedMat);
+      reed.position.set(diffuserX, shelfH + 0.145, -0.006);
+      reed.rotation.set(rx, 0, rz);
+      reed.castShadow = true;
+      grp.add(reed);
+    });
+
+    // 3. Center: Small leaning linen-bound pocket notebook resting near rear wall edge
+    const nbCoverMat = createFabricMaterial('#9ba492', { repeat: [2, 2], roughness: 0.90, sheen: 0.35 });
+    const nbPageMat = new THREE.MeshStandardMaterial({ color: 0xf2eadc, roughness: 0.88 });
+    const nbH = 0.155;
+    const nbW = 0.112;
+    const nbD = 0.016;
+    const nbZ = -d / 2 + Math.min(0.036, d * 0.24);
+    const nbGrp = addHardcoverBook(grp, nbW, nbH, nbD, -0.01, shelfH + nbH * 0.49, nbZ, nbCoverMat, nbPageMat, -0.20, 0.08, 0);
+    // Subtle deep-navy elastic closure band echoing the apartment accent palette
+    const bandMat = new THREE.MeshStandardMaterial({ color: 0x1e3148, roughness: 0.78 });
+    addBox(nbGrp, 0.006, nbH + 0.002, nbD + 0.002, nbW * 0.30, 0, 0, bandMat, false);
+
+  // -------------------------------------------------------------------------
+  // 28b. HALLWAY COAT RACK — Beveled Oak Rail + 5 Turned Brass Pegs + Top Mail Ledge
+  // -------------------------------------------------------------------------
+  } else if (idLower.includes('coatrack') || idLower.includes('coat-rack')) {
+    const railH = 0.085;
+    const railT = 0.022;
+    const revealT = 0.005;
+    const ledgeD = Math.max(0.11, d * 0.92);
+    const ledgeT = 0.018;
+    // Anchor rear wall-mount reveal cleanly behind local z=0 (~16 mm wall standoff)
+    // so wall-anchored items (e.g. 2 cm off wall face) sit flush with zero wall clipping
+    const backZ = -0.016;
+
+    const oakMat = createWoodFurnitureMaterial(color || '#c8a882', { repeat: [1.8, 0.7], roughness: 0.44 });
+    const brassMat = createBrushedMetalMaterial('#c9a45c', { metalness: 0.88, roughness: 0.24, envMapIntensity: 1.25 });
+
+    // Recessed matte-black architectural shadow reveal backing
+    addBox(grp, Math.max(0.12, w - 0.014), railH - 0.010, revealT, 0, railH / 2, backZ + revealT / 2, matteBlackSteel, false);
+
+    // Clean beveled oak wall-mount rail (w x 0.085 x 0.022 m)
+    const railZ = backZ + revealT + railT / 2;
+    addRoundedBox(grp, w, railH, railT, 0, railH / 2, railZ, oakMat, 0.004, 3);
+
+    // Compact slim top mail/hat ledge (d = 0.11 m) along top edge
+    addRoundedBox(grp, w, ledgeT, ledgeD, 0, railH + ledgeT / 2, backZ + 0.002 + ledgeD / 2, oakMat, 0.003, 2);
+
+    // 5 evenly spaced turned brushed-brass coat pegs projecting cleanly forward (+Z) with rounded tip knobs
+    const pegPts = [
+      new THREE.Vector2(0.001, 0),
+      new THREE.Vector2(0.0125, 0),
+      new THREE.Vector2(0.0125, 0.004),
+      new THREE.Vector2(0.0070, 0.007),
+      new THREE.Vector2(0.0058, 0.044),
+      new THREE.Vector2(0.0095, 0.050),
+      new THREE.Vector2(0.0125, 0.056),
+      new THREE.Vector2(0.0112, 0.063),
+      new THREE.Vector2(0.0065, 0.067),
+      new THREE.Vector2(0.001, 0.068),
+    ];
+    const pegGeo = new THREE.LatheGeometry(pegPts, 20);
+    const pegCount = 5;
+    const pegSpan = Math.max(0.20, w - 0.14);
+    const pegFrontZ = backZ + revealT + railT - 0.001;
+    for (let i = 0; i < pegCount; i++) {
+      const px = -pegSpan / 2 + (i / (pegCount - 1)) * pegSpan;
+      const peg = new THREE.Mesh(pegGeo, brassMat);
+      peg.rotation.x = Math.PI / 2 - 0.07; // slight upward angle for coats & bags
+      peg.position.set(px, railH * 0.50, pegFrontZ);
+      peg.castShadow = true;
+      peg.receiveShadow = true;
+      grp.add(peg);
+    }
+
+  // -------------------------------------------------------------------------
+  // 28c. KITCHEN STYLING — Wood Element Bridge (Walnut Board + Utensil Crock + Fresh Herbs)
+  // -------------------------------------------------------------------------
+  } else if (idLower.includes('kitchen-styling')) {
+    const walnutBoardMat = createButcherBlockMaterial('#5e3e27', { repeat: [1.0, 0.8], roughness: 0.38 });
+    const stonewareBlackMat = createPlasterMaterial('#1f2227', {
+      textured: true,
+      repeat: [2, 2],
+      roughness: 0.78,
+      metalness: 0.05,
+    });
+    const beechMat = createWoodFurnitureMaterial('#d4b58c', { roughness: 0.50 });
+    const oakUtensilMat = createWoodFurnitureMaterial('#b88f60', { roughness: 0.48 });
+    const ashUtensilMat = createWoodFurnitureMaterial('#c8a477', { roughness: 0.48 });
+
+    // 1. Oiled Walnut Chopping Board (34 x 24 x 2.2 cm) with pill finger cutout, leaning gently against back tile (+Z)
+    const boardGeo = createChoppingBoardGeometry(0.34, 0.24, 0.022);
+    const boardMesh = new THREE.Mesh(boardGeo, walnutBoardMat);
+    boardMesh.position.set(0.015, 0.001, 0.105);
+    boardMesh.rotation.set(0.14, -0.05, 0);
+    boardMesh.castShadow = true;
+    boardMesh.receiveShadow = true;
+    grp.add(boardMesh);
+
+    // 2. Matte-Black Stoneware Utensil Crock (Ø 11 cm x 16 cm) + 3 natural beech/oak wooden utensils
+    const crockGrp = new THREE.Group();
+    crockGrp.position.set(-0.14, 0, 0.032);
+    const crockPts = [
+      new THREE.Vector2(0.001, 0),
+      new THREE.Vector2(0.048, 0),
+      new THREE.Vector2(0.052, 0.010),
+      new THREE.Vector2(0.056, 0.075),
+      new THREE.Vector2(0.055, 0.148),
+      new THREE.Vector2(0.054, 0.159),
+      new THREE.Vector2(0.050, 0.160),
+      new THREE.Vector2(0.047, 0.155),
+      new THREE.Vector2(0.046, 0.024),
+      new THREE.Vector2(0.001, 0.022),
+    ];
+    const crockMesh = new THREE.Mesh(new THREE.LatheGeometry(crockPts, 28), stonewareBlackMat);
+    crockMesh.castShadow = true;
+    crockMesh.receiveShadow = true;
+    crockGrp.add(crockMesh);
+
+    // Utensil A: Natural beech wooden mixing spoon
+    const spoonGrp = new THREE.Group();
+    spoonGrp.position.set(-0.012, 0.045, 0.008);
+    spoonGrp.rotation.set(0.09, 0.22, 0.16);
+    const spoonStem = new THREE.Mesh(new THREE.CylinderGeometry(0.0048, 0.0056, 0.20, 10), beechMat);
+    spoonStem.position.y = 0.10;
+    spoonStem.castShadow = true;
+    spoonGrp.add(spoonStem);
+    const spoonHead = new THREE.Mesh(new THREE.SphereGeometry(0.024, 14, 12), beechMat);
+    spoonHead.scale.set(0.88, 1.32, 0.28);
+    spoonHead.position.y = 0.215;
+    spoonHead.castShadow = true;
+    spoonGrp.add(spoonHead);
+    crockGrp.add(spoonGrp);
+
+    // Utensil B: Oiled oak flat wooden spatula / turner
+    const spatGrp = new THREE.Group();
+    spatGrp.position.set(0.014, 0.045, -0.006);
+    spatGrp.rotation.set(-0.07, -0.35, -0.17);
+    addRoundedBox(spatGrp, 0.012, 0.19, 0.006, 0, 0.095, 0, oakUtensilMat, 0.002, 2);
+    addRoundedBox(spatGrp, 0.044, 0.076, 0.005, 0, 0.215, 0, oakUtensilMat, 0.002, 2);
+    // Subtle dark slot accent lines on turner paddle
+    [-0.009, 0.009].forEach((sx) => {
+      addBox(spatGrp, 0.004, 0.036, 0.006, sx, 0.216, 0, darkMat, false);
+    });
+    crockGrp.add(spatGrp);
+
+    // Utensil C: Warm ash angled risotto paddle
+    const paddleGrp = new THREE.Group();
+    paddleGrp.position.set(0.002, 0.045, -0.014);
+    paddleGrp.rotation.set(-0.15, 0.48, 0.06);
+    const padStem = new THREE.Mesh(new THREE.CylinderGeometry(0.0045, 0.0052, 0.185, 10), ashUtensilMat);
+    padStem.position.y = 0.092;
+    padStem.castShadow = true;
+    paddleGrp.add(padStem);
+    addRoundedBox(paddleGrp, 0.034, 0.064, 0.0055, 0, 0.20, 0, ashUtensilMat, 0.002, 2);
+    crockGrp.add(paddleGrp);
+
+    grp.add(crockGrp);
+
+    // 3. Fresh ceramic potted culinary herb right beside the walnut board (Wood bridge between Water & Fire)
+    addMiniPottedPlant(grp, 0.15, 0, -0.02, 0.85, false);
+
+  // -------------------------------------------------------------------------
+  // 28d. BATH MAT / DUCKBOARD — Oiled Teak Slatted Spa Duckboard Mat
+  // -------------------------------------------------------------------------
+  } else if (idLower.includes('bath-mat') || idLower.includes('duckboard')) {
+    const slatsAlongX = w >= d;
+    const longDim = Math.max(w, d);
+    const shortDim = Math.min(w, d);
+
+    const battenH = 0.010;
+    const slatH = 0.014;
+    const slatCount = 8;
+    const gap = 0.010; // 10 mm drainage gaps between slats
+    const slatW = Math.max(0.016, (shortDim - gap * (slatCount - 1)) / slatCount);
+
+    const rubberBattenMat = new THREE.MeshStandardMaterial({
+      color: 0x1c1e22,
+      roughness: 0.88,
+      metalness: 0.04,
+    });
+    const teakMat = createWoodFurnitureMaterial(color || '#9a6840', {
+      repeat: [1.5, 0.5],
+      rotate90: !slatsAlongX,
+      roughness: 0.42,
+    });
+
+    // 3 dark non-slip rubberized lower runner battens (h = 0.010 m)
+    const battenSpan = Math.max(0.10, shortDim - 0.036);
+    const battenThick = 0.030;
+    [-longDim * 0.37, 0, longDim * 0.37].forEach((offset) => {
+      if (slatsAlongX) {
+        addRoundedBox(grp, battenThick, battenH, battenSpan, offset, battenH / 2, 0, rubberBattenMat, 0.002, 2, false);
+      } else {
+        addRoundedBox(grp, battenSpan, battenH, battenThick, 0, battenH / 2, offset, rubberBattenMat, 0.002, 2, false);
+      }
+    });
+
+    // 8 evenly spaced beveled oiled warm-teak wood slats (h = 0.014 m, 10 mm drainage gaps)
+    const slatY = battenH + slatH / 2;
+    const startPos = -shortDim / 2 + slatW / 2;
+    for (let i = 0; i < slatCount; i++) {
+      const pos = startPos + i * (slatW + gap);
+      if (slatsAlongX) {
+        addRoundedBox(grp, longDim, slatH, slatW, 0, slatY, pos, teakMat, 0.003, 2);
+      } else {
+        addRoundedBox(grp, slatW, slatH, longDim, pos, slatY, 0, teakMat, 0.003, 2);
+      }
     }
 
   // -------------------------------------------------------------------------
@@ -3074,20 +6890,295 @@ function createProceduralItemGroup(item, shop, ctx) {
     addMiniPottedPlant(grp, w * 0.28, 0.038, 0.01, 0.95, true);
 
   // -------------------------------------------------------------------------
-  // 30. PENDANT LAMP
+  // 29b. ARCHITECTURAL CEILING DRUM LIGHT (ceiling-lounge / ceiling-office / ceiling-bedroom)
+  // -------------------------------------------------------------------------
+  } else if (idLower.includes('ceiling-')) {
+    const brassMat = createBrushedMetalMaterial('#c9a45c', { metalness: 0.86, roughness: 0.25 });
+    const r = Math.min(w, d) * 0.5;
+    const canopyH = 0.022;
+    const drumH = Math.max(0.09, Math.min(0.16, h - canopyH - 0.014));
+    const drumCenterY = drumH * 0.5 + 0.006;
+
+    // Brushed-brass ceiling canopy plate mounted cleanly flush to ceiling (y = h)
+    const canopy = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.46, r * 0.50, canopyH, 28), brassMat);
+    canopy.position.set(0, h - canopyH / 2, 0);
+    grp.add(canopy);
+
+    // Subtle brass stem collar connecting ceiling canopy to drum shade
+    const stemH = Math.max(0.014, h - canopyH - (drumH + 0.006));
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.020, 0.020, stemH + 0.015, 16), brassMat);
+    stem.position.set(0, h - canopyH - stemH / 2, 0);
+    grp.add(stem);
+
+    // Warm woven-linen outer drum cylinder
+    const shadeMat = createFabricMaterial(color || '#f3e6d0', {
+      repeat: [4, 1.4],
+      sheen: 0.45,
+      side: THREE.DoubleSide,
+    });
+    shadeMat.side = THREE.DoubleSide;
+    shadeMat.emissive = new THREE.Color(0xffb662);
+    shadeMat.emissiveIntensity = 0.14;
+    registerEmissive(ctx, shadeMat, 'shade');
+
+    const drum = new THREE.Mesh(new THREE.CylinderGeometry(r, r, drumH, 36, 1, true), shadeMat);
+    drum.position.set(0, drumCenterY, 0);
+    drum.castShadow = true;
+    grp.add(drum);
+
+    // Subtle brushed-brass upper & lower perimeter trim rings
+    const ringGeo = new THREE.TorusGeometry(r, 0.0045, 10, 36);
+    [drumCenterY + drumH / 2, drumCenterY - drumH / 2].forEach((ry) => {
+      const ring = new THREE.Mesh(ringGeo, brassMat);
+      ring.rotation.x = Math.PI / 2;
+      ring.position.set(0, ry, 0);
+      grp.add(ring);
+    });
+
+    // Frosted translucent warm-2700K bottom diffuser disk
+    const diffuserMat = createWarmLedMaterial(ctx, 'led', 0xfff3de, 0xffba66);
+    const diffuser = new THREE.Mesh(new THREE.CylinderGeometry(r - 0.005, r - 0.005, 0.008, 36), diffuserMat);
+    diffuser.position.set(0, 0.010, 0);
+    grp.add(diffuser);
+
+    // Subtle upper warm ceiling glow halo disk
+    const ceilGlowTex = createRadialGlowTexture(ctx);
+    const ceilHaloMat = new THREE.MeshBasicMaterial({
+      map: ceilGlowTex,
+      color: 0xffb35c,
+      transparent: true,
+      opacity: 0.0,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+    registerEmissive(ctx, ceilHaloMat, 'halo', 0.48);
+    const ceilHalo = new THREE.Mesh(new THREE.PlaneGeometry(r * 3.4, r * 3.4), ceilHaloMat);
+    ceilHalo.rotation.x = Math.PI / 2;
+    ceilHalo.position.set(0, h - 0.004, 0);
+    grp.add(ceilHalo);
+
+    // Give ceiling-bedroom 1 real warm 2700K PointLight so 02 slaapkamer glows warmly in night mode!
+    if (idLower.includes('ceiling-bedroom')) {
+      const bedLight = new THREE.PointLight(0xffb25a, 0.08, 6.2, 1.6);
+      bedLight.position.set(0, -0.06, 0);
+      grp.add(bedLight);
+      ctx?.practicalLights?.push({
+        type: 'bedroom',
+        role: 'bedroom',
+        light: bedLight,
+        shadeMat,
+        stripMat: diffuserMat,
+      });
+    }
+
+  // -------------------------------------------------------------------------
+  // 29c. LINEAR ISLAND LED PENDANT BAR (pendant-island-bar / linear-pendant)
+  // -------------------------------------------------------------------------
+  } else if (idLower.includes('pendant-island-bar') || idLower.includes('linear-pendant')) {
+    const barMetal = createBrushedMetalMaterial(color || '#1f2226', { metalness: 0.50, roughness: 0.38 });
+    const brassMat = createBrushedMetalMaterial('#c9a45c', { metalness: 0.86, roughness: 0.25 });
+    const barLedMat = createWarmLedMaterial(ctx, 'led', 0xfff3dd, 0xffb660);
+
+    const barW = Math.max(0.85, w);
+    const barH = 0.042;
+    const barD = Math.min(0.056, Math.max(0.038, d * 0.52));
+    const cableX = barW * 0.34;
+
+    // Matte-black ceiling canopy bar flush at y = h
+    const canopyW = barW * 0.78;
+    const canopyH = 0.026;
+    addRoundedBox(grp, canopyW, canopyH, 0.064, 0, h - canopyH / 2, 0, barMetal, 0.004, 2);
+
+    // 2 ultra-slim matte-black vertical suspension cables + brushed-brass cable grips
+    const cableLen = Math.max(0.10, h - canopyH - barH);
+    const cableGeo = new THREE.CylinderGeometry(0.0022, 0.0022, cableLen, 8);
+    const bushingGeo = new THREE.CylinderGeometry(0.009, 0.009, 0.018, 12);
+    [-cableX, cableX].forEach((cx) => {
+      const cable = new THREE.Mesh(cableGeo, barMetal);
+      cable.position.set(cx, barH + cableLen / 2, 0);
+      grp.add(cable);
+
+      const topBush = new THREE.Mesh(bushingGeo, brassMat);
+      topBush.position.set(cx, h - canopyH - 0.006, 0);
+      grp.add(topBush);
+
+      const botBush = new THREE.Mesh(bushingGeo, brassMat);
+      botBush.position.set(cx, barH + 0.008, 0);
+      grp.add(botBush);
+    });
+
+    // Sleek matte-black extruded linear bar at y = 0..barH with brushed-brass endcaps & trim
+    addRoundedBox(grp, barW - 0.024, barH, barD, 0, barH / 2, 0, barMetal, 0.005, 2);
+    [-barW / 2 + 0.008, barW / 2 - 0.008].forEach((ex) => {
+      addRoundedBox(grp, 0.016, barH + 0.002, barD + 0.002, ex, barH / 2, 0, brassMat, 0.004, 2);
+    });
+    // Slim brushed-brass side reveal accent lines
+    [-barD / 2 - 0.001, barD / 2 + 0.001].forEach((sz) => {
+      addBox(grp, barW - 0.036, 0.005, 0.002, 0, barH * 0.56, sz, brassMat, false);
+    });
+
+    // Continuous frosted 2700K downward LED diffuser bar + subtle upward cove diffuser
+    addBox(grp, barW - 0.040, 0.006, barD * 0.68, 0, 0.002, 0, barLedMat, false);
+    addBox(grp, barW - 0.080, 0.004, barD * 0.36, 0, barH + 0.001, 0, barLedMat, false);
+
+    // 1 soft warm 2700K PointLight beneath linear bar illuminating floating grey-oak island (role 'island')
+    const islandLight = new THREE.PointLight(0xffb35c, 0.12, 5.0, 1.65);
+    islandLight.position.set(0, -0.05, 0);
+    grp.add(islandLight);
+
+    ctx?.practicalLights?.push({
+      type: 'island',
+      role: 'island',
+      light: islandLight,
+      stripMat: barLedMat,
+    });
+
+  // -------------------------------------------------------------------------
+  // 29d. TV REAR 2700K BIAS LED FRAME (tv-led-strip / bias-led)
+  //      Centered vertically around local y = 0 so it aligns cleanly with TV center!
+  // -------------------------------------------------------------------------
+  } else if (idLower.includes('tv-led-strip') || idLower.includes('bias-led')) {
+    const tvLedMat = createWarmLedMaterial(ctx, 'led', 0xfff0d4, 0xffad52);
+    const frameW = Math.max(0.24, w);
+    const frameH = Math.max(0.20, h);
+    const stripThick = 0.014;
+    const stripZ = 0.002;
+
+    // 4-sided warm 2700K perimeter LED diffuser bars on slim dark aluminum backing
+    addBox(grp, frameW, stripThick, 0.007, 0, frameH / 2 - stripThick / 2, stripZ, tvLedMat, false);
+    addBox(grp, frameW, stripThick, 0.007, 0, -frameH / 2 + stripThick / 2, stripZ, tvLedMat, false);
+    addBox(grp, stripThick, frameH - stripThick * 2, 0.007, -frameW / 2 + stripThick / 2, 0, stripZ, tvLedMat, false);
+    addBox(grp, stripThick, frameH - stripThick * 2, 0.007, frameW / 2 - stripThick / 2, 0, stripZ, tvLedMat, false);
+
+    // Soft warm golden radial halo plane washing across greige TV wall behind 55" OLED TV
+    const glowTex = createRadialGlowTexture(ctx);
+    const haloMat = new THREE.MeshBasicMaterial({
+      map: glowTex,
+      color: 0xffa446,
+      transparent: true,
+      opacity: 0.0,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+    registerEmissive(ctx, haloMat, 'halo', 0.62);
+    const haloPlane = new THREE.Mesh(new THREE.PlaneGeometry(frameW * 1.52, frameH * 1.68), haloMat);
+    haloPlane.position.set(0, 0, -0.007);
+    grp.add(haloPlane);
+
+    // 1 subtle warm 2700K PointLight washing warm golden bias glow onto greige TV wall (role 'tv-bias')
+    const tvBiasLight = new THREE.PointLight(0xffa94d, 0.05, 3.8, 1.8);
+    tvBiasLight.position.set(0, 0, 0.14);
+    grp.add(tvBiasLight);
+
+    ctx?.practicalLights?.push({
+      type: 'tv-bias',
+      role: 'tv-bias',
+      light: tvBiasLight,
+      stripMat: tvLedMat,
+    });
+
+  // -------------------------------------------------------------------------
+  // 29e. ARCHITECTURAL FLOOR PLANT UPLIGHT (plant-uplight / uplight)
+  // -------------------------------------------------------------------------
+  } else if (idLower.includes('plant-uplight') || idLower.includes('uplight')) {
+    const bodyMetal = createBrushedMetalMaterial(color || '#1e2024', { metalness: 0.52, roughness: 0.40 });
+    const brassMat = createBrushedMetalMaterial('#c9a45c', { metalness: 0.86, roughness: 0.25 });
+
+    // Weighted circular matte-black floor base + subtle brass trim ring
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.052, 0.016, 22), bodyMetal);
+    base.position.set(0, 0.008, 0);
+    base.castShadow = true;
+    base.receiveShadow = true;
+    grp.add(base);
+
+    const baseRing = new THREE.Mesh(new THREE.TorusGeometry(0.048, 0.0025, 8, 24), brassMat);
+    baseRing.rotation.x = Math.PI / 2;
+    baseRing.position.set(0, 0.016, 0);
+    grp.add(baseRing);
+
+    // Aimed spotlight head pivot gently angled toward (+X, +Y, +Z) into indoor olive tree canopy
+    const headPivot = new THREE.Group();
+    headPivot.position.set(0, 0.038, 0);
+    headPivot.rotation.y = Math.PI * 0.25;
+
+    // Twin vertical yoke ears + brass thumbscrews
+    [-0.046, 0.046].forEach((yx) => {
+      addRoundedBox(headPivot, 0.008, 0.052, 0.018, yx, 0.004, 0, bodyMetal, 0.002, 2);
+      const screw = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.010, 12), brassMat);
+      screw.rotation.z = Math.PI / 2;
+      screw.position.set(yx + Math.sign(yx) * 0.007, 0.018, 0);
+      headPivot.add(screw);
+    });
+
+    // Angled cylindrical spotlight barrel (Ø 9 cm x 14 cm)
+    const barrelGrp = new THREE.Group();
+    barrelGrp.position.set(0, 0.022, 0);
+    barrelGrp.rotation.x = 0.30; // tilts upward toward +Z (combined with rotY=45° -> aims toward olive tree!)
+
+    const barrelH = Math.min(0.145, Math.max(0.11, h - 0.035));
+    const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.042, barrelH, 24), bodyMetal);
+    barrel.position.set(0, barrelH * 0.42, 0);
+    barrel.castShadow = true;
+    barrelGrp.add(barrel);
+
+    // Brushed-brass upper bezel lip framing recessed GU10 lens
+    const bezel = new THREE.Mesh(new THREE.TorusGeometry(0.043, 0.004, 10, 24), brassMat);
+    bezel.rotation.x = Math.PI / 2;
+    bezel.position.set(0, barrelH * 0.92, 0);
+    barrelGrp.add(bezel);
+
+    // Glowing recessed 2700K GU10 LED lens disk
+    const lensMat = new THREE.MeshStandardMaterial({
+      color: 0xfff5e0,
+      emissive: new THREE.Color(0xffbd68),
+      emissiveIntensity: 0.22,
+      roughness: 0.15,
+    });
+    registerEmissive(ctx, lensMat, 'bulb');
+    const lens = new THREE.Mesh(new THREE.CircleGeometry(0.037, 20), lensMat);
+    lens.rotation.x = -Math.PI / 2;
+    lens.position.set(0, barrelH * 0.89, 0);
+    barrelGrp.add(lens);
+
+    // Subtle translucent warm 2700K upward light cone washing olive tree canopy
+    const beamTex = createBeamConeTexture(ctx);
+    const beamMat = new THREE.MeshBasicMaterial({
+      map: beamTex,
+      color: 0xffb35c,
+      transparent: true,
+      opacity: 0.0,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+    registerEmissive(ctx, beamMat, 'halo', 0.42);
+    const beamCone = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.038, 0.72, 22, 1, true), beamMat);
+    beamCone.position.set(0, barrelH * 0.90 + 0.36, 0);
+    barrelGrp.add(beamCone);
+
+    headPivot.add(barrelGrp);
+    grp.add(headPivot);
+
+  // -------------------------------------------------------------------------
+  // 30. PENDANT LAMP (Classic Drum Pendant)
   // -------------------------------------------------------------------------
   } else if (idLower.includes('pendant-lamp') || idLower.includes('pendant-island')) {
     const shadeMat = createFabricMaterial('#f2e6d5', { repeat: [3, 2], sheen: 0.5, side: THREE.DoubleSide });
     shadeMat.side = THREE.DoubleSide;
-    shadeMat.emissive = new THREE.Color(0xffc978);
-    shadeMat.emissiveIntensity = 0.28;
+    shadeMat.emissive = new THREE.Color(0xffb866);
+    shadeMat.emissiveIntensity = 0.14;
+    registerEmissive(ctx, shadeMat, 'shade');
 
     const bulbMat = new THREE.MeshStandardMaterial({
       color: 0xfff3d6,
-      emissive: new THREE.Color(0xffcf82),
-      emissiveIntensity: 0.75,
+      emissive: new THREE.Color(0xffbe6a),
+      emissiveIntensity: 0.22,
       roughness: 0.2,
     });
+    registerEmissive(ctx, bulbMat, 'bulb');
+
     const mount = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.025, 18), matteBlackSteel);
     mount.position.set(0, h - 0.0125, 0);
     grp.add(mount);
@@ -3103,62 +7194,262 @@ function createProceduralItemGroup(item, shop, ctx) {
     bulb.position.set(0, 0.11, 0);
     grp.add(bulb);
 
-    const pendLight = new THREE.PointLight(0xffcf85, 0.25, 3.6, 1.8);
-    pendLight.position.set(0, 0.06, 0);
-    grp.add(pendLight);
-    ctx?.practicalLights?.push({
-      type: 'pendant',
-      light: pendLight,
-      shadeMat,
-      bulbMat,
-    });
+    const activeLights = ctx?.practicalLights?.filter((e) => e.light).length || 0;
+    if (activeLights < 7) {
+      const pendLight = new THREE.PointLight(0xffb45c, 0.12, 4.2, 1.7);
+      pendLight.position.set(0, 0.06, 0);
+      grp.add(pendLight);
+      ctx?.practicalLights?.push({
+        type: 'pendant',
+        role: 'pendant',
+        light: pendLight,
+        shadeMat,
+        bulbMat,
+      });
+    }
 
   // -------------------------------------------------------------------------
-  // 31. TABLE LAMP / BEDSIDE LAMP
+  // 31. TABLE LAMP / BEDSIDE LAMP / KALLAX LAMP (Upgraded 2700K Warm Linen + Brass Collar)
   // -------------------------------------------------------------------------
   } else if (idLower.includes('table-lamp') || idLower.includes('kallax-lamp') || idLower.includes('bedside-lamp')) {
-    const baseMat = createPlasterMaterial(color || '#d8cfc2', { textured: true });
-    const shadeMat = createFabricMaterial('#f4ead8', { repeat: [3, 2], sheen: 0.5, side: THREE.DoubleSide });
+    const baseMat = createPlasterMaterial(color || '#d6c7b4', { textured: true });
+    const brassMat = createBrushedMetalMaterial('#c9a45c', { metalness: 0.86, roughness: 0.26 });
+    const shadeMat = createFabricMaterial('#f5ebda', { repeat: [3, 2], sheen: 0.52, side: THREE.DoubleSide });
     shadeMat.side = THREE.DoubleSide;
-    shadeMat.emissive = new THREE.Color(0xffc978);
-    shadeMat.emissiveIntensity = 0.28;
+    shadeMat.emissive = new THREE.Color(0xffb866);
+    shadeMat.emissiveIntensity = 0.14;
+    registerEmissive(ctx, shadeMat, 'shade');
 
-    const base = new THREE.Mesh(createVaseGeometry(0.055, 0.078, 0.025, 0.165, 22), baseMat);
+    const bulbMat = new THREE.MeshStandardMaterial({
+      color: 0xfff4dd,
+      emissive: new THREE.Color(0xffc06c),
+      emissiveIntensity: 0.22,
+      roughness: 0.18,
+    });
+    registerEmissive(ctx, bulbMat, 'bulb');
+
+    const scaleR = Math.min(w, d) / 0.24;
+    const baseH = h * 0.49;
+    const shadeH = h * 0.46;
+    const shadeTopR = Math.min(w, d) * 0.36;
+    const shadeBotR = Math.min(w, d) * 0.49;
+    const shadeCenterY = h - shadeH / 2 - 0.008;
+
+    // Sculpted textured ceramic vase base
+    const base = new THREE.Mesh(
+      createVaseGeometry(0.048 * scaleR, 0.072 * scaleR, 0.022 * scaleR, baseH, 24),
+      baseMat
+    );
     base.castShadow = true;
+    base.receiveShadow = true;
     grp.add(base);
-    const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.088, 0.122, 0.16, 24, 1, true), shadeMat);
-    shade.position.set(0, 0.24, 0);
+
+    // Subtle brushed-brass neck collar + stem + bulb socket
+    const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.020 * scaleR, 0.024 * scaleR, 0.022, 18), brassMat);
+    collar.position.set(0, baseH + 0.008, 0);
+    grp.add(collar);
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, shadeH * 0.55, 10), brassMat);
+    stem.position.set(0, baseH + shadeH * 0.25, 0);
+    grp.add(stem);
+
+    // Warm glowing 2700K bulb nestled inside the linen shade
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.024 * Math.max(0.82, scaleR), 14, 12), bulbMat);
+    bulb.position.set(0, shadeCenterY - 0.005, 0);
+    grp.add(bulb);
+
+    // Warm woven-linen tapered drum shade + rolled brass top/bottom trim rings
+    const shade = new THREE.Mesh(new THREE.CylinderGeometry(shadeTopR, shadeBotR, shadeH, 28, 1, true), shadeMat);
+    shade.position.set(0, shadeCenterY, 0);
     shade.castShadow = true;
     grp.add(shade);
 
-    const tblLight = new THREE.PointLight(0xffcb80, 0.25, 2.8, 1.8);
-    tblLight.position.set(0, 0.22, 0);
-    grp.add(tblLight);
-    ctx?.practicalLights?.push({
-      type: 'table-lamp',
-      light: tblLight,
-      shadeMat,
+    const topRing = new THREE.Mesh(new THREE.TorusGeometry(shadeTopR, 0.0028, 8, 28), brassMat);
+    topRing.rotation.x = Math.PI / 2;
+    topRing.position.set(0, shadeCenterY + shadeH / 2, 0);
+    grp.add(topRing);
+
+    const botRing = new THREE.Mesh(new THREE.TorusGeometry(shadeBotR, 0.0028, 8, 28), brassMat);
+    botRing.rotation.x = Math.PI / 2;
+    botRing.position.set(0, shadeCenterY - shadeH / 2, 0);
+    grp.add(botRing);
+
+    // Soft warm surface light-pool halo around base (emissive glow without spending a WebGL PointLight slot!)
+    const poolTex = createRadialGlowTexture(ctx);
+    const poolMat = new THREE.MeshBasicMaterial({
+      map: poolTex,
+      color: 0xffb35c,
+      transparent: true,
+      opacity: 0.0,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      side: THREE.DoubleSide,
     });
+    registerEmissive(ctx, poolMat, 'halo', 0.44);
+    const poolDisk = new THREE.Mesh(new THREE.PlaneGeometry(shadeBotR * 4.2, shadeBotR * 4.2), poolMat);
+    poolDisk.rotation.x = -Math.PI / 2;
+    poolDisk.position.set(0, 0.004, 0);
+    grp.add(poolDisk);
 
   // -------------------------------------------------------------------------
-  // 32. MIRROR / SPIEGEL
+  // 32. MIRROR / SPIEGEL (SCULPTED ARCHED DRESSING MIRROR & BEVELED RECTANGULAR)
   // -------------------------------------------------------------------------
   } else if (idLower.includes('mirror') || idLower.includes('spiegel')) {
-    const border = 0.032;
-    const frameMat = createWoodFurnitureMaterial(color, { roughness: 0.46 });
+    const totalD = Math.max(0.026, d);
+    const frameMat = createWoodFurnitureMaterial(color || '#c8a882', { repeat: [1.4, 1.4], roughness: 0.44 });
+    const brassBeadMat = createBrushedMetalMaterial('#c9a45c', {
+      metalness: 0.88,
+      roughness: 0.24,
+      envMapIntensity: 1.25,
+    });
+    const backingMat = new THREE.MeshStandardMaterial({
+      color: 0x26221f,
+      roughness: 0.88,
+      metalness: 0.04,
+    });
+    const mirrorTintTex = createMirrorReflectionTintTexture(ctx);
     const mirrorMat = new THREE.MeshPhysicalMaterial({
-      color: 0xe2e8f0,
-      roughness: 0.03,
-      metalness: 0.96,
+      color: 0xe6edf4,
+      map: mirrorTintTex,
+      metalness: 0.97,
+      roughness: 0.025,
       clearcoat: 1.0,
       clearcoatRoughness: 0.02,
-      envMapIntensity: 1.5,
+      envMapIntensity: 1.55,
     });
-    addRoundedBox(grp, w, border, d, 0, border / 2, 0, frameMat, 0.004, 2);
-    addRoundedBox(grp, w, border, d, 0, h - border / 2, 0, frameMat, 0.004, 2);
-    addRoundedBox(grp, border, h - 2 * border, d, -w / 2 + border / 2, h / 2, 0, frameMat, 0.004, 2);
-    addRoundedBox(grp, border, h - 2 * border, d, w / 2 - border / 2, h / 2, 0, frameMat, 0.004, 2);
-    addBox(grp, w - 2 * border, h - 2 * border, Math.max(0.006, d * 0.45), 0, h / 2, 0, mirrorMat, false);
+
+    const isTallArched = h > w * 1.4;
+
+    if (isTallArched) {
+      // Sculpted Arched Full-Length Scandinavian Dressing Mirror
+      const halfW = w / 2;
+      const archCenterY = h - halfW;
+      const frameBorder = Math.min(0.034, w * 0.068);
+      const brassW = Math.min(0.0055, frameBorder * 0.22);
+
+      const oakOpenHalfW = Math.max(0.04, halfW - frameBorder);
+      const oakOpenBottomY = frameBorder;
+      const mirrorOpenHalfW = Math.max(0.03, oakOpenHalfW - brassW);
+      const mirrorOpenBottomY = oakOpenBottomY + brassW;
+
+      // 1. Sculpted beveled arched outer oak frame
+      const outerFrameGeo = createBeveledArchFrameGeometry(
+        halfW,
+        0,
+        oakOpenHalfW,
+        oakOpenBottomY,
+        archCenterY,
+        totalD,
+        Math.min(0.0045, frameBorder * 0.16),
+        Math.min(0.0045, totalD * 0.16),
+        3,
+        48
+      );
+      const outerFrameMesh = new THREE.Mesh(outerFrameGeo, frameMat);
+      outerFrameMesh.castShadow = true;
+      outerFrameMesh.receiveShadow = true;
+      grp.add(outerFrameMesh);
+
+      // 2. Subtle inner brushed-brass bead accent trim nestled cleanly inside the oak arch
+      const brassTotalD = totalD * 0.18;
+      const brassGeo = createBeveledArchFrameGeometry(
+        oakOpenHalfW + 0.0025,
+        oakOpenBottomY - 0.0025,
+        mirrorOpenHalfW,
+        mirrorOpenBottomY,
+        archCenterY,
+        brassTotalD,
+        0.0012,
+        Math.min(0.0013, brassTotalD * 0.26),
+        2,
+        48
+      );
+      const brassMesh = new THREE.Mesh(brassGeo, brassBeadMat);
+      brassMesh.position.z = totalD * 0.22;
+      brassMesh.castShadow = false;
+      brassMesh.receiveShadow = true;
+      grp.add(brassMesh);
+
+      // 3. Recessed arched high-gloss reflective mirror plate
+      const glassHalfW = mirrorOpenHalfW + 0.004;
+      const glassBottomY = mirrorOpenBottomY - 0.004;
+      const glassDepth = totalD * 0.20;
+      const glassShape = createArchShape(glassHalfW, glassBottomY, archCenterY);
+      const glassGeo = new THREE.ExtrudeGeometry(glassShape, {
+        depth: glassDepth,
+        bevelEnabled: false,
+        curveSegments: 48,
+      });
+      glassGeo.translate(0, 0, -glassDepth / 2);
+      normalizePlanarUVs(glassGeo, -glassHalfW, glassHalfW, glassBottomY, archCenterY + glassHalfW);
+      const mirrorMesh = new THREE.Mesh(glassGeo, mirrorMat);
+      mirrorMesh.position.z = 0;
+      mirrorMesh.castShadow = false;
+      mirrorMesh.receiveShadow = true;
+      grp.add(mirrorMesh);
+
+      // 4. Solid dark arched backing board sealing the rear cleanly from any angle
+      const backHalfW = oakOpenHalfW + 0.006;
+      const backBottomY = oakOpenBottomY - 0.006;
+      const backDepth = totalD * 0.28;
+      const backShape = createArchShape(backHalfW, backBottomY, archCenterY);
+      const backGeo = new THREE.ExtrudeGeometry(backShape, {
+        depth: backDepth,
+        bevelEnabled: false,
+        curveSegments: 40,
+      });
+      backGeo.translate(0, 0, -backDepth / 2);
+      const backMesh = new THREE.Mesh(backGeo, backingMat);
+      backMesh.position.z = -totalD * 0.30;
+      backMesh.castShadow = false;
+      backMesh.receiveShadow = true;
+      grp.add(backMesh);
+    } else {
+      // Beveled Rectangular Framed Mirror (h <= w * 1.4)
+      const frameBorder = Math.min(0.032, Math.min(w, h) * 0.075);
+      const brassW = Math.min(0.005, frameBorder * 0.20);
+      const innerW = Math.max(0.06, w - frameBorder * 2);
+      const innerH = Math.max(0.06, h - frameBorder * 2);
+
+      // 1. Beveled rectangular outer oak frame
+      const outerFrameGeo = createBeveledRectFrameGeometry(
+        w,
+        h,
+        frameBorder,
+        totalD,
+        Math.min(0.004, frameBorder * 0.16),
+        Math.min(0.004, totalD * 0.16),
+        3
+      );
+      const outerFrameMesh = new THREE.Mesh(outerFrameGeo, frameMat);
+      outerFrameMesh.castShadow = true;
+      outerFrameMesh.receiveShadow = true;
+      grp.add(outerFrameMesh);
+
+      // 2. Subtle inner brushed-brass bead trim
+      const brassTotalD = totalD * 0.18;
+      const brassGeo = createBeveledRectFrameGeometry(
+        innerW + 0.004,
+        innerH + 0.004,
+        brassW + 0.002,
+        brassTotalD,
+        0.0011,
+        Math.min(0.0012, brassTotalD * 0.26),
+        2
+      );
+      const brassMesh = new THREE.Mesh(brassGeo, brassBeadMat);
+      brassMesh.position.set(0, frameBorder - 0.002, totalD * 0.22);
+      brassMesh.castShadow = false;
+      brassMesh.receiveShadow = true;
+      grp.add(brassMesh);
+
+      // 3. Recessed high-gloss reflective mirror plate
+      const glassW = Math.max(0.04, innerW - brassW * 2 + 0.008);
+      const glassH = Math.max(0.04, innerH - brassW * 2 + 0.008);
+      addBox(grp, glassW, glassH, totalD * 0.20, 0, h / 2, 0, mirrorMat, false);
+
+      // 4. Solid dark backing board
+      addBox(grp, innerW + 0.008, innerH + 0.008, totalD * 0.28, 0, h / 2, -totalD * 0.30, backingMat, false);
+    }
 
   // -------------------------------------------------------------------------
   // 33. FALLBACK GENERIC ITEM
@@ -3224,8 +7515,9 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
   const itemMeshes = new Map();
   const shoppingItemMeshes = new Map();
   const practicalLights = [];
+  const emissiveAccents = [];
   const localTextures = [];
-  const buildCtx = { practicalLights, localTextures };
+  const buildCtx = { practicalLights, emissiveAccents, localTextures };
 
   function registerShoppingMesh(shoppingId, obj) {
     if (!shoppingId || !obj) return;
@@ -3368,7 +7660,7 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
     }
   }
 
-  // 2b. Warm Under-Cabinet Kitchen LED Strip (when kitchen_appliances layer is present)
+  // 2b. Warm 2700K Under-Cabinet & Recessed Toe-Kick Plinth Kitchen LED Strips
   if (layerGroups.kitchen_appliances) {
     const kitchenLights = new THREE.Group();
     kitchenLights.name = 'KitchenUnderCabinetLED';
@@ -3379,82 +7671,180 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
     const stripMidX = (stripStart + stripEnd) / 2;
 
     const channelMat = createBrushedMetalMaterial('#cfd4da', { metalness: 0.78, roughness: 0.30 });
-    const diffuserMat = new THREE.MeshStandardMaterial({
-      color: 0xfff4df,
-      emissive: new THREE.Color(0xffe4b8),
-      emissiveIntensity: 0.48,
-      roughness: 0.32,
-      metalness: 0.0,
-    });
+    const diffuserMat = createWarmLedMaterial(buildCtx, 'led', 0xfff3dd, 0xffb560);
+    const plinthDiffuserMat = createWarmLedMaterial(buildCtx, 'led', 0xfff2d8, 0xffb158);
 
-    // Slim recessed aluminum LED profile + frosted warm diffuser strip (y = 1.445, z = 7.72)
+    // Slim recessed aluminum LED profile + frosted warm 2700K under-cabinet diffuser (y = 1.445, z = 7.72)
     addBox(kitchenLights, stripLen, 0.008, 0.020, stripMidX, 1.447, 7.72, channelMat, false);
     addBox(kitchenLights, stripLen - 0.016, 0.004, 0.012, stripMidX, 1.443, 7.72, diffuserMat, false);
 
-    // 2 soft warm PointLights casting realistic glow onto glossy backsplash tiles & grey-oak counter
-    [6.78, 7.72].forEach((lx) => {
-      const kLight = new THREE.PointLight(0xffe4b8, 0.28, 2.6, 1.8);
-      kLight.position.set(lx, 1.39, 7.66);
-      kitchenLights.add(kLight);
-      practicalLights.push({
-        type: 'kitchen',
-        light: kLight,
-        stripMat: diffuserMat,
-      });
+    // Sleek 2700K warm recessed toe-kick LED strip along base cabinet plinth (x = 6.36..8.12, y = 0.025, z = 7.405)
+    const plinthStart = 6.36;
+    const plinthEnd = 8.12;
+    const plinthLen = plinthEnd - plinthStart;
+    const plinthMidX = (plinthStart + plinthEnd) / 2;
+    addBox(kitchenLights, plinthLen + 0.008, 0.007, 0.012, plinthMidX, 0.028, 7.409, channelMat, false);
+    addBox(kitchenLights, plinthLen, 0.005, 0.008, plinthMidX, 0.025, 7.405, plinthDiffuserMat, false);
+
+    // Subtle warm floor-graze halo spilling forward from toe-kick plinth LED
+    const grazeTex = createBeamConeTexture(buildCtx);
+    const plinthHaloMat = new THREE.MeshBasicMaterial({
+      map: grazeTex,
+      color: 0xffac52,
+      transparent: true,
+      opacity: 0.0,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+    registerEmissive(buildCtx, plinthHaloMat, 'halo', 0.45);
+    const plinthGraze = new THREE.Mesh(new THREE.PlaneGeometry(plinthLen + 0.08, 0.28), plinthHaloMat);
+    plinthGraze.rotation.x = -Math.PI / 2;
+    plinthGraze.position.set(plinthMidX, 0.011, 7.265);
+    kitchenLights.add(plinthGraze);
+
+    // Single wide smooth 2700K PointLight illuminating backsplash & grey-oak counter (consolidated slot!)
+    const kLight = new THREE.PointLight(0xffb560, 0.20, 4.8, 1.6);
+    kLight.position.set(7.24, 1.38, 7.52);
+    kitchenLights.add(kLight);
+    practicalLights.push({
+      type: 'kitchen',
+      role: 'kitchen',
+      light: kLight,
+      stripMat: diffuserMat,
     });
 
     layerGroups.kitchen_appliances.add(kitchenLights);
   }
 
   // -------------------------------------------------------------------------
-  // Lighting Mood Control (Day / Golden / Evening)
+  // Lighting Mood Control (Day / Golden / Evening / Night — Layered 2700K)
   // -------------------------------------------------------------------------
   const LIGHTING_PRESETS = {
     day: {
-      lamp: { light: 0.30, shade: 0.22, bulb: 0.65, color: 0xffd699 },
-      kitchen: { light: 0.28, strip: 0.45, color: 0xffe8c4 },
-      pendant: { light: 0.25, shade: 0.24, bulb: 0.65, color: 0xffd699 },
-      'table-lamp': { light: 0.22, shade: 0.24, bulb: 0.65, color: 0xffd699 },
+      lights: {
+        'reading-lamp': { intensity: 0.12, color: 0xffd292 },
+        'tv-bias': { intensity: 0.05, color: 0xffc67d },
+        island: { intensity: 0.14, color: 0xffd699 },
+        kitchen: { intensity: 0.20, color: 0xffe0b2 },
+        desk: { intensity: 0.14, color: 0xffd292 },
+        sim: { intensity: 0.10, color: 0xffcf8c },
+        bedroom: { intensity: 0.08, color: 0xffd699 },
+        lamp: { intensity: 0.12, color: 0xffd292 },
+        pendant: { intensity: 0.12, color: 0xffd699 },
+      },
+      emissives: {
+        led: { intensity: 0.12, color: 0xffcf88 },
+        'led-subtle': { intensity: 0.08, color: 0xffc97e },
+        shade: { intensity: 0.12, color: 0xffd292 },
+        bulb: { intensity: 0.18, color: 0xffd89c },
+        halo: { opacity: 0.0 },
+        screen: { intensity: 0.24 },
+        rpm: { intensity: 0.45 },
+      },
     },
     golden: {
-      lamp: { light: 1.25, shade: 0.72, bulb: 1.40, color: 0xffc675 },
-      kitchen: { light: 0.85, strip: 1.15, color: 0xffe0ad },
-      pendant: { light: 0.95, shade: 0.68, bulb: 1.35, color: 0xffc675 },
-      'table-lamp': { light: 0.85, shade: 0.68, bulb: 1.35, color: 0xffc675 },
+      lights: {
+        'reading-lamp': { intensity: 0.85, color: 0xffbe6a },
+        'tv-bias': { intensity: 0.52, color: 0xffb35a },
+        island: { intensity: 0.78, color: 0xffc272 },
+        kitchen: { intensity: 0.72, color: 0xffca7e },
+        desk: { intensity: 0.75, color: 0xffbd68 },
+        sim: { intensity: 0.62, color: 0xffb860 },
+        bedroom: { intensity: 0.68, color: 0xffc06e },
+        lamp: { intensity: 0.80, color: 0xffbe6a },
+        pendant: { intensity: 0.75, color: 0xffc06e },
+      },
+      emissives: {
+        led: { intensity: 0.72, color: 0xffbc68 },
+        'led-subtle': { intensity: 0.55, color: 0xffb55e },
+        shade: { intensity: 0.64, color: 0xffc070 },
+        bulb: { intensity: 0.75, color: 0xffca7c },
+        halo: { opacity: 0.28 },
+        screen: { intensity: 0.44 },
+        rpm: { intensity: 0.78 },
+      },
     },
     evening: {
-      lamp: { light: 2.40, shade: 1.25, bulb: 2.20, color: 0xffb85c },
-      kitchen: { light: 1.55, strip: 1.85, color: 0xffdaa0 },
-      pendant: { light: 1.80, shade: 1.15, bulb: 2.00, color: 0xffb85c },
-      'table-lamp': { light: 1.55, shade: 1.15, bulb: 2.00, color: 0xffb85c },
+      lights: {
+        'reading-lamp': { intensity: 1.85, color: 0xffb45a },
+        'tv-bias': { intensity: 1.22, color: 0xffaa4e },
+        island: { intensity: 1.75, color: 0xffb760 },
+        kitchen: { intensity: 1.50, color: 0xffbc68 },
+        desk: { intensity: 1.60, color: 0xffb358 },
+        sim: { intensity: 1.45, color: 0xffb054 },
+        bedroom: { intensity: 1.65, color: 0xffb65e },
+        lamp: { intensity: 1.80, color: 0xffb45a },
+        pendant: { intensity: 1.65, color: 0xffb65e },
+      },
+      emissives: {
+        led: { intensity: 1.38, color: 0xffb45a },
+        'led-subtle': { intensity: 1.12, color: 0xffae52 },
+        shade: { intensity: 1.18, color: 0xffb864 },
+        bulb: { intensity: 1.40, color: 0xffc272 },
+        halo: { opacity: 0.56 },
+        screen: { intensity: 0.66 },
+        rpm: { intensity: 1.18 },
+      },
+    },
+    night: {
+      lights: {
+        'reading-lamp': { intensity: 2.55, color: 0xffad52 },
+        'tv-bias': { intensity: 1.65, color: 0xffa64a },
+        island: { intensity: 2.45, color: 0xffb35c },
+        kitchen: { intensity: 2.15, color: 0xffb560 },
+        desk: { intensity: 2.35, color: 0xffb158 },
+        sim: { intensity: 2.25, color: 0xffaf54 },
+        bedroom: { intensity: 2.65, color: 0xffb25a },
+        lamp: { intensity: 2.45, color: 0xffad52 },
+        pendant: { intensity: 2.30, color: 0xffb25a },
+      },
+      emissives: {
+        led: { intensity: 2.25, color: 0xffb45c },
+        'led-subtle': { intensity: 1.65, color: 0xffad52 },
+        shade: { intensity: 1.78, color: 0xffb866 },
+        bulb: { intensity: 2.40, color: 0xffc070 },
+        halo: { opacity: 0.86 },
+        screen: { intensity: 0.85 },
+        rpm: { intensity: 1.68 },
+      },
     },
   };
 
-  function applyMoodToMaterial(mat, intensity) {
+  function applyMoodToMaterial(mat, intensity, colorHex = null) {
     if (!mat) return;
     if (mat.userData?._hlOrigInt !== undefined) {
-      mat.userData._hlOrigInt = intensity;
+      if (typeof intensity === 'number') mat.userData._hlOrigInt = intensity;
+      if (typeof colorHex === 'number') mat.userData._hlOrigHex = colorHex;
     } else {
-      mat.emissiveIntensity = intensity;
+      if (typeof intensity === 'number' && 'emissiveIntensity' in mat) {
+        mat.emissiveIntensity = intensity;
+      }
+      if (typeof colorHex === 'number' && mat.emissive) {
+        mat.emissive.setHex(colorHex);
+      }
     }
   }
 
   function setLightingMood(mood = 'day') {
     const preset = LIGHTING_PRESETS[mood] || LIGHTING_PRESETS.day;
     for (const entry of practicalLights) {
-      const cfg = preset[entry.type] || preset.lamp;
-      if (entry.light) {
-        entry.light.intensity = cfg.light;
-        if (cfg.color) entry.light.color.setHex(cfg.color);
+      const roleKey = entry.role || entry.type || 'lamp';
+      const lCfg = preset.lights[roleKey] || preset.lights.lamp;
+      if (entry.light && lCfg) {
+        entry.light.intensity = lCfg.intensity;
+        if (lCfg.color) entry.light.color.setHex(lCfg.color);
       }
-      if (entry.shadeMat && typeof cfg.shade === 'number') {
-        applyMoodToMaterial(entry.shadeMat, cfg.shade);
-      }
-      if (entry.bulbMat && typeof cfg.bulb === 'number') {
-        applyMoodToMaterial(entry.bulbMat, cfg.bulb);
-      }
-      if (entry.stripMat && typeof cfg.strip === 'number') {
-        applyMoodToMaterial(entry.stripMat, cfg.strip);
+    }
+    for (const acc of emissiveAccents) {
+      const eCfg = preset.emissives[acc.role] || preset.emissives.led;
+      if (!eCfg || !acc.mat) continue;
+      if (acc.role === 'halo') {
+        const op = (acc.baseOpacity ?? 0.5) * (eCfg.opacity ?? 0.0);
+        acc.mat.opacity = op;
+        acc.mat.visible = op > 0.004;
+      } else {
+        applyMoodToMaterial(acc.mat, eCfg.intensity, eCfg.color ?? null);
       }
     }
   }

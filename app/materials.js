@@ -267,11 +267,12 @@ function getCachedTextureSet(visualKey, buildCanvases, config) {
  * tailored to the north-facing apartment layout (`-Z` daylight windows).
  *
  * @param {THREE.WebGLRenderer} renderer
- * @param {'day'|'golden'|'evening'} [mood='day']
+ * @param {'day'|'golden'|'evening'|'night'} [mood='day']
  * @returns {{ envMap: THREE.Texture, dispose: () => void }}
  */
 export function createApartmentEnvMap(renderer, mood = 'day') {
-  const normalizedMood = mood === 'golden' || mood === 'evening' ? mood : 'day';
+  const normalizedMood =
+    mood === 'golden' || mood === 'evening' || mood === 'night' ? mood : 'day';
 
   const presets = {
     day: {
@@ -320,6 +321,29 @@ export function createApartmentEnvMap(renderer, mood = 'day') {
         { pos: [2.4, 1.7, 3.4], radius: 0.85, color: 0xffaa4f, intensity: 5.4 },
         { pos: [-2.3, 1.2, 3.9], radius: 0.72, color: 0xffbc6e, intensity: 4.5 },
         { pos: [0.4, 0.2, 7.2], size: [4.6, 0.55], color: 0xffd08f, intensity: 3.4 },
+      ],
+    },
+    night: {
+      shell: { color: 0x111014, intensity: 0.24 },
+      northWindow: { color: 0x0b152b, intensity: 0.42 },
+      northSkyStrip: { color: 0x091122, intensity: 0.28 },
+      sunAccent: { color: 0x283e66, intensity: 0.45, pos: [-1.8, 2.5, -7.55], size: [5.2, 2.0] },
+      ceiling: { color: 0x5c4228, intensity: 0.55 },
+      floor: { color: 0x5e3c1f, intensity: 0.52 },
+      eastFill: { color: 0x6e4a28, intensity: 0.68 },
+      westFill: { color: 0x3b2f28, intensity: 0.44 },
+      southFill: { color: 0x7a4e26, intensity: 0.72 },
+      lamps: [
+        // Warm 2700K living/dining pendant & corner floor/bedside practical orbs
+        { pos: [2.8, 2.2, 2.2], radius: 0.92, color: 0xffad52, intensity: 5.2 },
+        { pos: [-3.4, 1.3, 3.6], radius: 0.78, color: 0xffb968, intensity: 4.4 },
+        { pos: [-4.6, 0.7, -3.2], radius: 0.62, color: 0xff9d3d, intensity: 3.8 },
+        { pos: [4.5, 0.6, -4.0], radius: 0.56, color: 0xff9d3d, intensity: 3.6 },
+        // Warm 2700K linear LED strips (kitchen under-cabinet, east desk/TV cove, west wall wash, overhead)
+        { pos: [0.6, 0.3, 7.35], size: [5.4, 0.52], rot: [0, Math.PI], color: 0xffb968, intensity: 4.8 },
+        { pos: [7.35, 1.1, -0.6], size: [5.6, 0.46], rot: [0, -Math.PI * 0.5], color: 0xffad52, intensity: 4.6 },
+        { pos: [-7.35, 1.4, 0.8], size: [4.8, 0.42], rot: [0, Math.PI * 0.5], color: 0xff9d3d, intensity: 3.7 },
+        { pos: [1.8, 4.45, -0.8], size: [3.8, 0.75], rot: [Math.PI * 0.5, 0], color: 0xffb968, intensity: 4.2 },
       ],
     },
   };
@@ -392,7 +416,9 @@ export function createApartmentEnvMap(renderer, mood = 'day') {
       orb.position.set(lamp.pos[0], lamp.pos[1], lamp.pos[2]);
       envScene.add(orb);
     } else if (lamp.size) {
-      addPanel(lamp.size[0], lamp.size[1], lamp.pos[0], lamp.pos[1], lamp.pos[2], 0, Math.PI, lamp.color, lamp.intensity);
+      const rx = lamp.rot ? lamp.rot[0] : 0;
+      const ry = lamp.rot ? lamp.rot[1] : Math.PI;
+      addPanel(lamp.size[0], lamp.size[1], lamp.pos[0], lamp.pos[1], lamp.pos[2], rx, ry, lamp.color, lamp.intensity);
     }
   }
 
@@ -840,6 +866,278 @@ export function createWoodFurnitureMaterial(hexColor = '#c5a47e', opts = {}) {
     roughness: opts.roughness ?? 0.48,
     metalness: opts.metalness ?? 0.04,
     envMapIntensity: opts.envMapIntensity ?? 0.6,
+  });
+}
+
+// ---------------------------------------------------------------------------
+// 3B. IKEA KARLBY Walnut Butcher-Block Countertop / Desk Material
+// ---------------------------------------------------------------------------
+
+function buildButcherBlockCanvases(baseRgb, seed) {
+  const SIZE = 512;
+  const STAVES = 12;
+  const STAVE_H = SIZE / STAVES; // ~42.67 px per narrow horizontal ~45 mm stave
+
+  const mapCanvas = makeCanvas(SIZE, SIZE);
+  const bumpCanvas = makeCanvas(SIZE, SIZE);
+  const roughCanvas = makeCanvas(SIZE, SIZE);
+
+  const mapCtx = mapCanvas.getContext('2d');
+  const bumpCtx = bumpCanvas.getContext('2d');
+  const roughCtx = roughCanvas.getContext('2d');
+
+  const mapImg = mapCtx.createImageData(SIZE, SIZE);
+  const bumpImg = bumpCtx.createImageData(SIZE, SIZE);
+  const roughImg = roughCtx.createImageData(SIZE, SIZE);
+
+  const md = mapImg.data;
+  const bd = bumpImg.data;
+  const rd = roughImg.data;
+
+  const rng = createRng(seed);
+
+  // Seamless periodic noise fields for authentic American black walnut grain & pores
+  const warpNoise = createPeriodicNoise(8, 24, seed + 101);
+  const grainNoise = createPeriodicNoise(16, 96, seed + 211);
+  const poreNoise = createPeriodicNoise(32, 256, seed + 307);
+  const toneNoise = createPeriodicNoise(4, 24, seed + 409);
+
+  // Curated American walnut stave tone archetypes (espresso -> chocolate -> golden heartwood)
+  const toneArchetypes = [
+    { luma: 0.68, dr: -3, dg: -4, db: -3, weight: 0.14 }, // deep espresso-walnut
+    { luma: 0.78, dr: -1, dg: -4, db: 2, weight: 0.13 },  // dark purplish-umber walnut
+    { luma: 0.89, dr: 2, dg: -2, db: -3, weight: 0.18 },  // roasted chocolate walnut
+    { luma: 1.00, dr: 2, dg: 0, db: -1, weight: 0.21 },   // classic walnut heartwood
+    { luma: 1.12, dr: 6, dg: 2, db: -3, weight: 0.16 },   // warm chestnut-chocolate walnut
+    { luma: 1.26, dr: 11, dg: 6, db: -1, weight: 0.12 },  // golden-brown heartwood
+    { luma: 1.38, dr: 14, dg: 9, db: 2, weight: 0.06 },   // warm honey-walnut heartwood accent
+  ];
+
+  const pickToneIdx = (avoidA, avoidB) => {
+    for (let attempt = 0; attempt < 8; attempt++) {
+      const roll = rng();
+      let acc = 0;
+      let chosen = 3;
+      for (let i = 0; i < toneArchetypes.length; i++) {
+        acc += toneArchetypes[i].weight;
+        if (roll <= acc) {
+          chosen = i;
+          break;
+        }
+      }
+      if (chosen !== avoidA && chosen !== avoidB) return chosen;
+    }
+    return (avoidA + 2) % toneArchetypes.length;
+  };
+
+  // Scale chroma offsets gently with base luminance so custom tints stay natural
+  const baseLuma = (0.299 * baseRgb.r + 0.587 * baseRgb.g + 0.114 * baseRgb.b) / 255;
+  const chromaScale = clamp(baseLuma / 0.27, 0.55, 1.35);
+
+  // Well-staggered starting offsets for all 12 staves (including wrap row 11 -> 0)
+  const baseOffsets = [0.06, 0.27, 0.14, 0.34, 0.03, 0.23, 0.11, 0.31, 0.19, 0.08, 0.29, 0.16];
+  const rows = [];
+
+  for (let r = 0; r < STAVES; r++) {
+    const segCount = (r % 3 === 1) ? 2 : 3;
+    const j0 = Math.floor((((baseOffsets[r] + (rng() - 0.5) * 0.035) % 1) + 1) % 1 * SIZE);
+    let joints;
+    if (segCount === 2) {
+      const j1 = (j0 + Math.floor(SIZE * (0.44 + rng() * 0.12))) % SIZE;
+      joints = [j0, j1].sort((a, b) => a - b);
+    } else {
+      const len0 = Math.floor(SIZE * (0.28 + rng() * 0.10));
+      const len1 = Math.floor(SIZE * (0.29 + rng() * 0.10));
+      const j1 = (j0 + len0) % SIZE;
+      const j2 = (j1 + len1) % SIZE;
+      joints = [j0, j1, j2].sort((a, b) => a - b);
+    }
+
+    const segments = [];
+    for (let s = 0; s < joints.length; s++) {
+      const avoidPrev = s > 0 ? segments[s - 1].toneIdx : -1;
+      const avoidWrap = s === joints.length - 1 ? segments[0].toneIdx : -1;
+      const toneIdx = pickToneIdx(avoidPrev, avoidWrap);
+      const arch = toneArchetypes[toneIdx];
+      const jitter = 1.0 + (rng() - 0.5) * 0.08;
+      segments.push({
+        start: joints[s],
+        toneIdx,
+        lumaShift: arch.luma * jitter,
+        dr: arch.dr * chromaScale + (rng() - 0.5) * 3.0,
+        dg: arch.dg * chromaScale + (rng() - 0.5) * 2.0,
+        db: arch.db * chromaScale + (rng() - 0.5) * 2.0,
+        phaseX: rng() * 16,
+        phaseY: rng() * 48,
+        ringFreq: 0.42 + rng() * 0.34,
+        archAmp: 1.6 + rng() * 3.2,
+        grainSlope: (rng() - 0.5) * 0.028,
+        contrast: 0.85 + rng() * 0.35,
+        roughBias: (rng() - 0.5) * 0.10, // subtle quartersawn vs flatsawn oil absorption
+      });
+    }
+
+    rows.push({ joints, segments });
+  }
+
+  // Crisp 5-tooth interlocking finger-joint geometry along each stave height
+  const TEETH = 5.0;
+  const FINGER_AMP = 3.2; // ±1.6 px micro-finger-joint tooth amplitude
+  const FINGER_SLOPE = (2.0 * FINGER_AMP * TEETH) / STAVE_H;
+  const INV_FINGER_HYPOT = 1.0 / Math.hypot(1.0, FINGER_SLOPE);
+
+  for (let y = 0; y < SIZE; y++) {
+    const v = y / SIZE;
+    const staveFloat = v * STAVES;
+    const staveIdx = Math.min(STAVES - 1, Math.floor(staveFloat));
+    const yInStavePx = (staveFloat - staveIdx) * STAVE_H;
+    const distH = Math.min(yInStavePx, STAVE_H - yInStavePx);
+    const row = rows[staveIdx];
+    const joints = row.joints;
+    const nJoints = joints.length;
+
+    // Interlocking triangular tooth displacement for finger-joint end seams
+    const toothPhase = (yInStavePx / STAVE_H) * TEETH;
+    const tri = 2.0 * Math.abs(toothPhase - Math.floor(toothPhase + 0.5)) - 0.5; // [-0.5, +0.5]
+    const fingerOffset = tri * FINGER_AMP;
+
+    const horizSeamT = 1.0 - smoothstep(0.45, 1.65, distH);
+    const shoulderHighlight = yInStavePx >= 1.5 && yInStavePx < 2.7 ? 1.018 : 1.0;
+    const rowOffset = y * SIZE;
+
+    for (let x = 0; x < SIZE; x++) {
+      const u = x / SIZE;
+
+      // Wrap-safe shifted X coordinate following the finger-joint tooth profile
+      let xShifted = x - fingerOffset;
+      if (xShifted < 0) xShifted += SIZE;
+      else if (xShifted >= SIZE) xShifted -= SIZE;
+
+      // Determine which walnut lamella owns this pixel
+      let segIdx = nJoints - 1;
+      for (let i = 0; i < nJoints - 1; i++) {
+        if (xShifted >= joints[i] && xShifted < joints[i + 1]) {
+          segIdx = i;
+          break;
+        }
+      }
+      const seg = row.segments[segIdx];
+
+      // Continuous unwrapped distance from lamella start joint (seamless across x = 511 -> 0)
+      const xWithinSeg = xShifted >= seg.start
+        ? (xShifted - seg.start)
+        : (xShifted + SIZE - seg.start);
+
+      // True perpendicular distance to nearest finger-joint end seam
+      let minDx = SIZE;
+      for (let i = 0; i < nJoints; i++) {
+        let dx = Math.abs(xShifted - joints[i]);
+        if (dx > 256) dx = SIZE - dx;
+        if (dx < minDx) minDx = dx;
+      }
+      const distV = minDx * INV_FINGER_HYPOT;
+      const fingerSeamT = 1.0 - smoothstep(0.4, 1.45, distV);
+
+      // Fine longitudinal American walnut wood grain inside this individual stave
+      const warp = (warpNoise(u * 8 + seg.phaseX, v * 24 + seg.phaseY) - 0.5) * seg.archAmp;
+      const yGrain = yInStavePx + xWithinSeg * seg.grainSlope + warp;
+      const grainPerturb = grainNoise(u * 16 + seg.phaseX, v * 96 + seg.phaseY);
+      const ringWave = Math.sin(yGrain * seg.ringFreq + grainPerturb * 2.4);
+      const latewood = Math.pow(0.5 + 0.5 * ringWave, 1.55);
+
+      const fineFiber = grainNoise(u * 16 + seg.phaseX * 0.6, (yGrain / SIZE) * 96 + seg.phaseY);
+      const poreSample = poreNoise(u * 32 + seg.phaseX, v * 256 + seg.phaseY * 2);
+      const poreGroove = poreSample < 0.14 ? (0.14 - poreSample) / 0.14 : 0;
+      const chatoyance = (toneNoise(u * 4 + seg.phaseX * 0.5, v * 24 + seg.phaseY) - 0.5) * 0.10;
+
+      // Combine stave tone, dark latewood streaks, silky fibers, and open walnut pores
+      let shade = seg.lumaShift + chatoyance;
+      shade -= (latewood - 0.38) * 0.19 * seg.contrast;
+      shade += (fineFiber - 0.5) * 0.085;
+      shade -= poreGroove * 0.16;
+      shade *= shoulderHighlight;
+
+      // Hand-oiled satin micro-relief & roughness modulation
+      let bumpH = 0.60 - (latewood - 0.38) * 0.10 + (fineFiber - 0.5) * 0.10 - poreGroove * 0.28;
+      let roughVal = 0.87 + seg.roughBias - (latewood - 0.38) * 0.11 - chatoyance * 0.35 + poreGroove * 0.16;
+
+      // Apply subtle horizontal stave glue seam & crisp finger-joint end seam
+      if (horizSeamT > 0.001) {
+        shade *= lerp(1.0, 0.72, horizSeamT);
+        bumpH = lerp(bumpH, 0.26, horizSeamT);
+        roughVal = lerp(roughVal, 0.94, horizSeamT);
+      }
+      if (fingerSeamT > 0.001) {
+        shade *= lerp(1.0, 0.66, fingerSeamT);
+        bumpH = lerp(bumpH, 0.22, fingerSeamT);
+        roughVal = lerp(roughVal, 0.96, fingerSeamT);
+      }
+
+      const grainWarm = -(latewood - 0.38) * 4.5;
+      const idx = (rowOffset + x) << 2;
+      md[idx] = clampByte(baseRgb.r * shade + seg.dr + grainWarm * 0.75);
+      md[idx + 1] = clampByte(baseRgb.g * shade + seg.dg + grainWarm * 0.35);
+      md[idx + 2] = clampByte(baseRgb.b * shade + seg.db - grainWarm * 0.30);
+      md[idx + 3] = 255;
+
+      const bv = clampByte(clamp(bumpH, 0.06, 0.96) * 255);
+      bd[idx] = bv;
+      bd[idx + 1] = bv;
+      bd[idx + 2] = bv;
+      bd[idx + 3] = 255;
+
+      const rv = clampByte(clamp(roughVal, 0.72, 1.0) * 255);
+      rd[idx] = rv;
+      rd[idx + 1] = rv;
+      rd[idx + 2] = rv;
+      rd[idx + 3] = 255;
+    }
+  }
+
+  mapCtx.putImageData(mapImg, 0, 0);
+  bumpCtx.putImageData(bumpImg, 0, 0);
+  roughCtx.putImageData(roughImg, 0, 0);
+
+  return { map: mapCanvas, bumpMap: bumpCanvas, roughnessMap: roughCanvas };
+}
+
+/**
+ * Creates a seamless IKEA KARLBY walnut butcher-block PBR material with
+ * 12 staggered narrow horizontal walnut staves, rich American walnut color
+ * variation, fine longitudinal wood grain, crisp finger-joint end seams,
+ * subtle horizontal glue seams, and a hand-oiled satin sheen.
+ *
+ * @param {string|number|THREE.Color} [hexColor='#5e3e27']
+ * @param {object} [opts]
+ * @returns {THREE.MeshStandardMaterial}
+ */
+export function createButcherBlockMaterial(hexColor = '#5e3e27', opts = {}) {
+  const base = parseSrgbColor(hexColor, '#5e3e27');
+  const [repeatX, repeatY] = resolveRepeat(opts, 1, 1);
+  const rotate90 = Boolean(opts.rotate90);
+
+  const visualKey = `butcherBlock:${base.hex}`;
+  const textures = getCachedTextureSet(
+    visualKey,
+    () => buildButcherBlockCanvases(base, hashString(visualKey)),
+    {
+      srgbKeys: ['map'],
+      repeatX,
+      repeatY,
+      rotate90,
+      anisotropy: 8,
+    }
+  );
+
+  return new THREE.MeshStandardMaterial({
+    color: 0xffffff,
+    map: textures.map,
+    bumpMap: textures.bumpMap,
+    bumpScale: opts.bumpScale ?? 0.0045,
+    roughnessMap: textures.roughnessMap,
+    roughness: opts.roughness ?? 0.36,
+    metalness: opts.metalness ?? 0.04,
+    envMapIntensity: opts.envMapIntensity ?? 0.72,
   });
 }
 
