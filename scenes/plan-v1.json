@@ -779,7 +779,7 @@
       "shopping_item_id": "ikea-osterild-deurmat-donkergrijs",
       "room": "04 hal",
       "position_m": {
-        "x": 3.25,
+        "x": 3.48,
         "y": 0,
         "z": 7.56
       },
@@ -797,11 +797,11 @@
       "shopping_item_id": "ikea-tjusig-schoenenrek-zwart",
       "room": "04 hal",
       "position_m": {
-        "x": 3.88,
+        "x": 2.86,
         "y": 0,
-        "z": 7.28
+        "z": 7.52
       },
-      "rotation_deg": 270,
+      "rotation_deg": 90,
       "size_mm": {
         "w": 790,
         "d": 320,
@@ -815,11 +815,11 @@
       "shopping_item_id": "ikea-tjusig-hoedenplank-zwart",
       "room": "04 hal",
       "position_m": {
-        "x": 3.88,
+        "x": 2.86,
         "y": 1.68,
-        "z": 7.28
+        "z": 7.52
       },
-      "rotation_deg": 270,
+      "rotation_deg": 90,
       "size_mm": {
         "w": 790,
         "d": 320,

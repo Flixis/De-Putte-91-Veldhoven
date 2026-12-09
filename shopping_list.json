@@ -1976,7 +1976,6 @@
     {
       "id": "plan-sim-moza-r9-ks",
       "custom": true,
-      "version_id": "plan-v1",
       "name": "Moza R9 Direct Drive Wheelbase + Moza KS Stuurwiel + Pedalen (Eigen bezit)",
       "brand": "MOZA Racing",
       "store": "Eigen bezit",
@@ -1991,7 +1990,6 @@
     {
       "id": "paint-prep-sanding",
       "custom": true,
-      "version_id": "plan-v1",
       "name": "Schuurmateriaal & Muurvoorbereiding (~160 m² wanden: schuurblok, schuurpapier K120–K180, muurvuller, plamuurmes, ontvetter)",
       "store": "HORNBACH",
       "price_eur": 90,
@@ -2007,7 +2005,6 @@
     {
       "id": "paint-voorstrijk-20l",
       "custom": true,
-      "version_id": "plan-v1",
       "name": "Voorstrijk Nieuwbouwmuren (2× 10L = 20L, Alabastine / MODULAN voor ~160–200 m²)",
       "store": "HORNBACH",
       "price_eur": 120,
@@ -2023,7 +2020,6 @@
     {
       "id": "paint-muurverf-wit-30l",
       "custom": true,
-      "version_id": "plan-v1",
       "name": "Muurverf Wit Basis (3× 10L = 30L, Schrobklasse 1 voor 2 lagen over ~160 m²)",
       "store": "HORNBACH",
       "price_eur": 225,
@@ -2039,7 +2035,6 @@
     {
       "id": "paint-accent-woonkamer",
       "custom": true,
-      "version_id": "plan-v1",
       "name": "Kleurverf Accentmuren Woonkamer (2× 2,5L op kleur: Warm Zand #cbb49d & Warm Crème #e5d9c8)",
       "store": "HORNBACH",
       "price_eur": 130,
@@ -2055,7 +2050,6 @@
     {
       "id": "paint-tools-supplies",
       "custom": true,
-      "version_id": "plan-v1",
       "name": "Schildersbenodigdheden Compleet (stucloper/afdekfolie, Frogtape, rollers + steel, kwasten, verfbakjes)",
       "store": "HORNBACH",
       "price_eur": 120,
@@ -2126,7 +2120,7 @@
       "layer": "furniture",
       "room": "04 hal",
       "fit_status": "fits",
-      "fit_notes": "Direct rechts bij binnenkomst tegen de oostmuur (vak D8/E8); laat 102 cm vrije doorgang en blokkeert de voordeur niet. Licht en vrijstaand, dus eenvoudig opzij te schuiven voor toegang tot de meterkast (mk).",
+      "fit_notes": "79 cm breed TJUSIG schoenenrek tegen de C-wand (westmuur van 04 hal, tussen bergingsdeur en voordeurwand, 85 cm wandbreedte); houdt de meterkast (mk) op de E-wand volledig vrij.",
       "is_sample": false,
       "url": "https://www.ikea.com/nl/nl/p/tjusig-schoenenrek-zwart-10152639/",
       "alternative_group": "hall-shoe-rack"
@@ -2147,7 +2141,7 @@
       "layer": "furniture",
       "room": "04 hal",
       "fit_status": "fits",
-      "fit_notes": "Witte uitvoering van het 79 cm brede TJUSIG schoenenrek tegen de oostmuur (vak D8/E8); laat 102 cm vrije doorgang en is eenvoudig opzij te schuiven voor toegang tot de meterkast (mk).",
+      "fit_notes": "Witte uitvoering van het 79 cm brede TJUSIG schoenenrek tegen de C-wand (westmuur van 04 hal, 85 cm wandbreedte); houdt de meterkast (mk) op de E-wand volledig vrij.",
       "is_sample": false,
       "url": "https://www.ikea.com/nl/nl/p/tjusig-schoenenrek-wit-30152638/",
       "alternative_group": "hall-shoe-rack"
@@ -2168,7 +2162,7 @@
       "layer": "furniture",
       "room": "04 hal",
       "fit_status": "fits",
-      "fit_notes": "Matcht exact met het 79 cm brede TJUSIG schoenenrek eronder (opgehangen op 168 cm hoogte). Let op bij montage: controleer ter plekke exact de draairichting/positie van de meterkastdeur (mk) op de oostmuur.",
+      "fit_notes": "Matcht exact met het 79 cm brede TJUSIG schoenenrek eronder op de C-wand (westmuur van 04 hal, opgehangen op 168 cm hoogte); houdt de meterkast (mk) op de E-wand volledig vrij.",
       "is_sample": false,
       "url": "https://www.ikea.com/nl/nl/p/tjusig-kapstok-zwart-20152634/",
       "alternative_group": "hall-coat-rack"
@@ -2189,10 +2183,220 @@
       "layer": "furniture",
       "room": "04 hal",
       "fit_status": "fits",
-      "fit_notes": "Witte uitvoering die exact matcht met het 79 cm brede TJUSIG schoenenrek eronder (opgehangen op 168 cm hoogte). Let op bij montage: controleer ter plekke exact de draairichting/positie van de meterkastdeur (mk) op de oostmuur.",
+      "fit_notes": "Witte uitvoering die exact matcht met het 79 cm brede TJUSIG schoenenrek eronder op de C-wand (westmuur van 04 hal, opgehangen op 168 cm hoogte); houdt de meterkast (mk) op de E-wand volledig vrij.",
       "is_sample": false,
       "url": "https://www.ikea.com/nl/nl/p/tjusig-kapstok-wit-40152633/",
       "alternative_group": "hall-coat-rack"
+    },
+    {
+      "id": "ikea-vadholma-eiland-126",
+      "name": "IKEA VADHOLMA Keukeneiland (Zwart/Eiken, 126×79×90 cm)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 549,
+      "color_hex": "#23262b",
+      "dimensions_mm": {
+        "w": 1260,
+        "d": 790,
+        "h": 900
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "fit_status": "fits",
+      "fit_notes": "Vrijstaand keukeneiland met massief eiken blad en open opbergplanken; bespaart ca. €950 t.o.v. maatwerk en biedt ruimte voor barkrukken.",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/vadholma-keukeneiland-zwart-eiken-20359154/",
+      "included": true
+    },
+    {
+      "id": "ikea-metod-column-90",
+      "name": "IKEA METOD Onderkast voor Magnetron (Wit/Eiken blad, 60×60×90 cm)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 449,
+      "color_hex": "#f4f4f2",
+      "dimensions_mm": {
+        "w": 600,
+        "d": 600,
+        "h": 900
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "fit_status": "estimate",
+      "fit_notes": "Compacte 60×60 cm METOD keukenkast met lades en werkblad tegen de oostwand voor de Samsung combimagnetron; ruime afstand tot vaatwasser.",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/cat/metod-keukensysteem-24254/",
+      "included": true
+    },
+    {
+      "id": "ikea-metod-column-135",
+      "name": "IKEA METOD Halfhoge Kolomkast (Wit/Eiken blad, 60×60×135 cm)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 499,
+      "color_hex": "#f4f4f2",
+      "dimensions_mm": {
+        "w": 600,
+        "d": 600,
+        "h": 1350
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "fit_status": "estimate",
+      "fit_notes": "Budgetvriendelijk IKEA METOD alternatief voor maatwerk kolomkast (bespaart ~€1.000), geschikt voor afvallade + combimagnetron op 135 cm.",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/cat/metod-keukensysteem-24254/",
+      "included": true
+    },
+    {
+      "id": "ikea-lisabo-eettafel-140",
+      "name": "IKEA LISABO Eettafel (Essenfineer, 140×78×74 cm)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 179,
+      "color_hex": "#c9a87c",
+      "dimensions_mm": {
+        "w": 1400,
+        "d": 780,
+        "h": 740
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "fit_status": "fits",
+      "fit_notes": "Luchtige 4-persoons eettafel van essenfineer; houdt ruime looppaden vrij tussen keuken, hal en zithoek.",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/lisabo-tafel-essenfineer-70294339/",
+      "included": true
+    },
+    {
+      "id": "ikea-karljan-stoel-nw",
+      "name": "IKEA KARLJAN Eetkamerstoel NW (Donkergrijs/Kabusa)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 49.99,
+      "color_hex": "#4b5563",
+      "dimensions_mm": {
+        "w": 490,
+        "d": 550,
+        "h": 810
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "fit_status": "fits",
+      "fit_notes": "Comfortabele gestoffeerde eetkamerstoel (1 van 4).",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/karljan-stoel-donkergrijs-kabusa-donkergrijs-30443904/",
+      "included": true
+    },
+    {
+      "id": "ikea-karljan-stoel-ne",
+      "name": "IKEA KARLJAN Eetkamerstoel NO (Donkergrijs/Kabusa)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 49.99,
+      "color_hex": "#4b5563",
+      "dimensions_mm": {
+        "w": 490,
+        "d": 550,
+        "h": 810
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "fit_status": "fits",
+      "fit_notes": "Comfortabele gestoffeerde eetkamerstoel (2 van 4).",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/karljan-stoel-donkergrijs-kabusa-donkergrijs-30443904/",
+      "included": true
+    },
+    {
+      "id": "ikea-karljan-stoel-sw",
+      "name": "IKEA KARLJAN Eetkamerstoel ZW (Donkergrijs/Kabusa)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 49.99,
+      "color_hex": "#4b5563",
+      "dimensions_mm": {
+        "w": 490,
+        "d": 550,
+        "h": 810
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "fit_status": "fits",
+      "fit_notes": "Comfortabele gestoffeerde eetkamerstoel (3 van 4).",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/karljan-stoel-donkergrijs-kabusa-donkergrijs-30443904/",
+      "included": true
+    },
+    {
+      "id": "ikea-karljan-stoel-se",
+      "name": "IKEA KARLJAN Eetkamerstoel ZO (Donkergrijs/Kabusa)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 49.99,
+      "color_hex": "#4b5563",
+      "dimensions_mm": {
+        "w": 490,
+        "d": 550,
+        "h": 810
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "fit_status": "fits",
+      "fit_notes": "Comfortabele gestoffeerde eetkamerstoel (4 van 4).",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/karljan-stoel-donkergrijs-kabusa-donkergrijs-30443904/",
+      "included": true
+    },
+    {
+      "id": "nlr-victory-sim-rig-budget",
+      "name": "Next Level Racing Victory Simulator Cockpit (incl. stoel, tot 10 Nm DD)",
+      "brand": "Next Level Racing",
+      "store": "NL Simrace Webshops",
+      "price_eur": 299,
+      "color_hex": "#1d2026",
+      "dimensions_mm": {
+        "w": 680,
+        "d": 1420,
+        "h": 1120
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "03 slaapkamer",
+      "fit_status": "fits",
+      "fit_notes": "Compacte sim-racing cockpit voor Moza R9 (tot 10 Nm DD), actief meegenomen binnen het €10.000 budget in v4.",
+      "is_sample": false,
+      "url": "https://nextlevelracing.com/en-int/racing-cockpits/",
+      "included": true
+    },
+    {
+      "id": "samsung-odyssey-g5-34-budget",
+      "name": "Samsung Odyssey G5 34\" Curved Ultrawide Gaming Monitor (165Hz, 1000R)",
+      "brand": "Samsung",
+      "store": "Coolblue",
+      "price_eur": 274,
+      "color_hex": "#14171c",
+      "dimensions_mm": {
+        "w": 810,
+        "d": 200,
+        "h": 365
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "03 slaapkamer",
+      "fit_status": "fits",
+      "fit_notes": "34\" 1000R curved ultrawide sim-monitor, actief meegenomen binnen het €10.000 budget in v3 en v4.",
+      "is_sample": false,
+      "url": "https://www.coolblue.nl/product/874223/samsung-odyssey-g5-lc34g55twwpxen-curved.html",
+      "included": true
     }
   ]
 }

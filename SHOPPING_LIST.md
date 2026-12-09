@@ -131,7 +131,9 @@ All active items below map to `scenes/plan-v1.json` (**Mijn Plan v1**) and `shop
 
 ---
 
-## Entrance / Hallway (`04 hal`)
+## Entrance / Hallway (`04 hal` — C-wand / westmuur)
+
+> **Correctie (9 dec 2026):** Schoenenrek en hoedenplank/wandkapstok verplaatst van de E-wand (`mk` meterkast) naar de **C-wand** (westmuur `x = 2.70 m`, tussen bergingsdeur en voordeurwand, 85 cm breed) zodat de meterkast volledig vrij blijft. Deurmat iets naar oost verschoven (`x = 3.48 m`).
 
 | Item | Dimensions (W × D × H mm) | Cost (€) | Fit Status | Store |
 | :--- | :--- | ---: | :--- | :--- |
@@ -214,3 +216,16 @@ Gebruik deze lijst om te controleren of (A) alle €0-items inderdaad mee verhui
   - `Samsung Odyssey G9 49"` (alt): €899 → **€733** *(tijdelijk uitverkocht bij Coolblue)*
   - `LG UltraGear 34"` (alt): €349 → **€911** *(Coolblue voert nu de 34GX900A-B WOLED)*
   - `IKEA NISSEDAL Zwart 65×150 cm` (alt): kapotte/verkeerde link (was 65×65 cm `50320320`) gefixt naar **`70320319`** (€49,99).
+
+---
+
+## Indelingsvarianten binnen €10.000 Budget (3D-app Versies)
+
+In de 3D-app kun je linksboven schakelen tussen **Mijn Plan v1** en drie nieuwe indelingsvarianten die ruim binnen het **€10.000 budget** blijven (alle versies inclusief C-wand hal-opstelling, vloer, volledige muurverf €685 en alle keukenapparatuur):
+
+| Versie | Bestand | Vloer | Muurverf | Keukenapp. | Meubels | **Totaal (€)** | Ruimte onder €10k | Belangrijkste indeling & keuzes |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| **Mijn Plan v1** *(referentie)* | `scenes/plan-v1.json` | €1,612.00 | €685.00 | €2,038.00 | €6,083.34 | **€10,418.34** | −€418.34 | Oorspronkelijk plan (sim rig uitgeschakeld) + C-wand hal-fix |
+| **v2: Open Eettafel (< €8k)** | `scenes/plan-v2-eettafel.json` | €1,488.00 | €685.00 | €1,918.00 | €3,516.75 | **€7,607.75** | **+€2,392.25** | **Feng Shui + Open Zichtlijn:** Hoekbank in Commanding Position op oostwand, TV + akoestische eiken lattenwand op westwand (Hout-element), ronde salontafel, open 4-persoons LISABO eettafel + hanglamp (78–141 cm loopruimte), bed in Commanding Position (west) met spiegel buiten bedzicht + nachtlampje, bureau op oostwand + KALLAX west (`03`) |
+| **v3: Eiland + Sim Rig (< €10k)** | `scenes/plan-v3-eiland-sim.json` | €1,488.00 | €685.00 | €1,918.00 | €5,119.78 | **€9,210.78** | **+€789.22** | **Feng Shui + Eiland + Sim Rig:** Behoudt keukeneiland + 4 barkrukken + transparante KALLAX roomdivider via **IKEA VADHOLMA (€549)** + **METOD kolom (€499)** + Howat kraan (€409), plus akoestische lattenwand achter TV, 3-laags verlichting (hanglamp + leeslamp + KALLAX-lampje) én **Sim-Lab GT1 Evo (€778) + Samsung 34" Curved (€274)** binnen budget |
+| **v4: Warm Luxe & Studio (< €10k)** | `scenes/plan-v4-compact-luxe.json` | €1,612.00 | €685.00 | €2,038.00 | €4,802.25 | **€9,137.25** | **+€862.75** | **Feng Shui + Warm Luxe:** Warm Eiken PVC + HOTTO kraan, **PAX Eiken (€865)** + **VIKHAMMER**, ergonomische eettafel (`83,5–117,5 cm` stoelruimte) & KALLAX buffet met accentlampje, akoestische lattenwand achter TV, en **KARLBY Walnoot** oostwand-bureau (geen rug naar deur) + **NLR Victory (€299) + 34" Curved (€274)** in `03` |

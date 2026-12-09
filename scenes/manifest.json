@@ -11,6 +11,21 @@
       "id": "plan-v1",
       "name": "Mijn Plan v1",
       "file": "./scenes/plan-v1.json"
+    },
+    {
+      "id": "plan-v2-eettafel",
+      "name": "v2: Open Eettafel (< €8k)",
+      "file": "./scenes/plan-v2-eettafel.json"
+    },
+    {
+      "id": "plan-v3-eiland-sim",
+      "name": "v3: Eiland + Sim Rig (< €10k)",
+      "file": "./scenes/plan-v3-eiland-sim.json"
+    },
+    {
+      "id": "plan-v4-compact-luxe",
+      "name": "v4: Warm Luxe & Studio (< €10k)",
+      "file": "./scenes/plan-v4-compact-luxe.json"
     }
   ]
 }
