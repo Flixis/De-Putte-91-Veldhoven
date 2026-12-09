@@ -6,9 +6,9 @@ const SHOPPING_STORAGE_KEY = 'deputte91_shopping_list_v1';
 
 const ROOMS = [
   { id: '01 woonkamer', label: '01 woonkamer', center: [7.20, 1.20, 3.60], cam: [6.00, 2.20, 1.20] },
-  { id: '02 slaapkamer', label: '02 slaapkamer', center: [1.50, 1.00, 2.35], cam: [1.50, 2.20, 4.20] },
-  { id: '03 slaapkamer', label: '03 slaapkamer', center: [4.20, 1.00, 1.75], cam: [4.20, 2.20, 3.10] },
-  { id: '04 hal', label: '04 hal', center: [3.60, 1.00, 5.20], cam: [3.60, 2.10, 7.20] },
+  { id: '02 slaapkamer', label: '02 slaapkamer', center: [1.25, 0.95, 1.90], cam: [2.45, 2.15, 3.85] },
+  { id: '03 slaapkamer', label: '03 slaapkamer', center: [4.55, 0.90, 1.65], cam: [3.25, 2.30, 3.25] },
+  { id: '04 hal', label: '04 hal', center: [3.65, 0.95, 7.40], cam: [3.15, 2.15, 5.10] },
   { id: '05 badk.', label: '05 badk.', center: [4.85, 1.00, 5.80], cam: [4.60, 2.10, 6.40] },
   { id: '06 toilet', label: '06 toilet', center: [2.15, 0.90, 5.44], cam: [2.50, 1.90, 5.50] },
   { id: '07 techniek', label: '07 techniek', center: [0.80, 1.00, 6.60], cam: [1.20, 2.10, 7.20] },
@@ -291,6 +291,64 @@ async function init() {
     scene.add(additions.group);
   }
 
+  // Undo / Redo history for item transforms
+  const undoStack = [];
+  const redoStack = [];
+  const MAX_UNDO = 50;
+
+  function pushTransformUndo(id, before, after) {
+    if (!id || !before || !after) return;
+    const bp = before.position_m || { x: 0, y: 0, z: 0 };
+    const ap = after.position_m || { x: 0, y: 0, z: 0 };
+    const samePos =
+      (bp.x || 0) === (ap.x || 0) &&
+      (bp.y || 0) === (ap.y || 0) &&
+      (bp.z || 0) === (ap.z || 0);
+    const sameRot = (before.rotation_deg || 0) === (after.rotation_deg || 0);
+    if (samePos && sameRot) return;
+    undoStack.push({
+      id,
+      before: {
+        position_m: { x: bp.x || 0, y: bp.y || 0, z: bp.z || 0 },
+        rotation_deg: before.rotation_deg || 0,
+      },
+      after: {
+        position_m: { x: ap.x || 0, y: ap.y || 0, z: ap.z || 0 },
+        rotation_deg: after.rotation_deg || 0,
+      },
+    });
+    if (undoStack.length > MAX_UNDO) undoStack.shift();
+    redoStack.length = 0;
+  }
+
+  function applyTransformSnapshot(entry, direction) {
+    if (!entry || state.activeVersionId === 'base') return false;
+    const snap = direction === 'undo' ? entry.before : entry.after;
+    const sceneItem = state.activeSceneData?.items?.find((it) => it.id === entry.id);
+    const obj = additions.itemMeshes.get(entry.id);
+    if (!sceneItem || !obj || !snap) return false;
+    sceneItem.position_m = { ...snap.position_m };
+    sceneItem.rotation_deg = snap.rotation_deg || 0;
+    obj.position.set(snap.position_m.x, snap.position_m.y || 0, snap.position_m.z);
+    obj.rotation.y = ((snap.rotation_deg || 0) * Math.PI) / 180;
+    state.selectedItemId = entry.id;
+    additions.highlightItem(entry.id);
+    state.hasUnsavedChanges = true;
+    state.saveStatus = null;
+    const shoppingItem = sceneItem.shopping_item_id
+      ? (shoppingData?.items || []).find((s) => s.id === sceneItem.shopping_item_id) || null
+      : null;
+    emit('itemselect', { sceneItem, shoppingItem });
+    emit('statechange', controller.getState());
+    scheduleAutoSave();
+    showToast(
+      direction === 'undo'
+        ? state.lang === 'en' ? 'Undone (Ctrl+Z)' : 'Ongedaan gemaakt (Ctrl+Z)'
+        : state.lang === 'en' ? 'Redone (Ctrl+Y)' : 'Opnieuw uitgevoerd (Ctrl+Y)'
+    );
+    return true;
+  }
+
   // Walkthrough state
   const walkKeys = new Set();
   let isWalkDragging = false;
@@ -335,6 +393,8 @@ async function init() {
         state.layers = deriveLayers(state.activeSceneData);
       }
       state.selectedItemId = null;
+      undoStack.length = 0;
+      redoStack.length = 0;
       rebuildActiveAdditions();
       emit('itemselect', null);
       emit('statechange', controller.getState());
@@ -436,9 +496,17 @@ async function init() {
       const item = getSelectedSceneItem();
       const obj = additions.itemMeshes.get(state.selectedItemId);
       if (!item || !obj) return;
+      const before = {
+        position_m: { ...(item.position_m || { x: 0, y: 0, z: 0 }) },
+        rotation_deg: item.rotation_deg || 0,
+      };
       const nextDeg = (((item.rotation_deg || 0) + deltaDeg) % 360 + 360) % 360;
       item.rotation_deg = Math.round(nextDeg * 10) / 10;
       obj.rotation.y = (item.rotation_deg * Math.PI) / 180;
+      pushTransformUndo(item.id, before, {
+        position_m: { ...(item.position_m || { x: 0, y: 0, z: 0 }) },
+        rotation_deg: item.rotation_deg || 0,
+      });
       state.hasUnsavedChanges = true;
       state.saveStatus = null;
       controller.focusItem(item.id);
@@ -450,14 +518,36 @@ async function init() {
       const obj = additions.itemMeshes.get(state.selectedItemId);
       if (!item || !obj) return;
       const pos = item.position_m || { x: 0, y: 0, z: 0 };
+      const before = {
+        position_m: { x: pos.x || 0, y: pos.y || 0, z: pos.z || 0 },
+        rotation_deg: item.rotation_deg || 0,
+      };
       const nx = Math.round(((pos.x || 0) + dx) * 100) / 100;
       const nz = Math.round(((pos.z || 0) + dz) * 100) / 100;
       item.position_m = { x: nx, y: pos.y || 0, z: nz };
       obj.position.set(nx, pos.y || 0, nz);
+      pushTransformUndo(item.id, before, {
+        position_m: { ...item.position_m },
+        rotation_deg: item.rotation_deg || 0,
+      });
       state.hasUnsavedChanges = true;
       state.saveStatus = null;
       controller.focusItem(item.id);
       scheduleAutoSave();
+    },
+    undo() {
+      if (state.activeVersionId === 'base' || undoStack.length === 0) return false;
+      const entry = undoStack.pop();
+      if (!applyTransformSnapshot(entry, 'undo')) return false;
+      redoStack.push(entry);
+      return true;
+    },
+    redo() {
+      if (state.activeVersionId === 'base' || redoStack.length === 0) return false;
+      const entry = redoStack.pop();
+      if (!applyTransformSnapshot(entry, 'redo')) return false;
+      undoStack.push(entry);
+      return true;
     },
     copySelectedPosition() {
       const item = getSelectedSceneItem();
@@ -789,6 +879,17 @@ async function init() {
   window.addEventListener('keydown', (e) => {
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
     const key = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && key === 'z') {
+      e.preventDefault();
+      if (e.shiftKey) controller.redo();
+      else controller.undo();
+      return;
+    }
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && key === 'y') {
+      e.preventDefault();
+      controller.redo();
+      return;
+    }
     if (key === 'b') {
       controller.toggleMode();
     } else if (key === 'g') {
@@ -797,13 +898,14 @@ async function init() {
       controller.setPinMode(!state.pinMode);
     } else if (key === 'm') {
       controller.setMoveMode(!state.moveMode);
-    } else if (key === 'r' && state.selectedItemId && state.activeVersionId !== 'base') {
+    } else if (key === 'r' && state.moveMode && state.selectedItemId && state.activeVersionId !== 'base') {
       controller.rotateSelectedItem(e.shiftKey ? -90 : 90);
     } else if (key === 'escape') {
       controller.setPinMode(false);
       controller.setMoveMode(false);
       controller.clearSelection();
     } else if (
+      state.moveMode &&
       state.selectedItemId &&
       state.activeVersionId !== 'base' &&
       state.cameraMode !== 'walkthrough' &&
@@ -862,7 +964,7 @@ async function init() {
         const hits = raycaster.intersectObjects(additions.group.children, true).filter((h) => isObjectVisible(h.object));
         if (hits.length > 0 && isDraggableHit(hits[0])) {
           const hitId = hits[0].object.userData.sceneItemId;
-          if (state.moveMode || hitId === state.selectedItemId) {
+          if (state.moveMode) {
             const obj = additions.itemMeshes.get(hitId);
             const sceneItem = state.activeSceneData?.items?.find((it) => it.id === hitId);
             if (obj && sceneItem && raycaster.ray.intersectPlane(floorPlane, floorHit)) {
@@ -870,6 +972,10 @@ async function init() {
                 id: hitId,
                 obj,
                 sceneItem,
+                before: {
+                  position_m: { ...(sceneItem.position_m || { x: 0, y: 0, z: 0 }) },
+                  rotation_deg: sceneItem.rotation_deg || 0,
+                },
                 offsetX: obj.position.x - floorHit.x,
                 offsetZ: obj.position.z - floorHit.z,
                 moved: false,
@@ -925,6 +1031,10 @@ async function init() {
       controls.enabled = true;
       renderer.domElement.style.cursor = state.moveMode ? 'grab' : '';
       if (finished.moved) {
+        pushTransformUndo(finished.id, finished.before, {
+          position_m: { ...finished.sceneItem.position_m },
+          rotation_deg: finished.sceneItem.rotation_deg || 0,
+        });
         state.hasUnsavedChanges = true;
         state.saveStatus = null;
         controller.focusItem(finished.id);

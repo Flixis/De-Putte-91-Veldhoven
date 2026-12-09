@@ -63,26 +63,34 @@ function placeWallWithOpenings(axis, start, end, c0, c1, height, openings, mater
 }
 
 /**
- * Adds a simple window frame + glass pane on an opening.
+ * Adds a window frame + glass pane on an opening, with optional interior sill.
  */
-function addWindow(axis, min, max, c0, c1, yMin, yMax, frameMat, glassMat, parent) {
+function addWindow(axis, min, max, c0, c1, yMin, yMax, frameMat, glassMat, parent, sillMat = null) {
   const frameT = 0.055;
-  const midC = (c0 + c1) * 0.5;
+  const f0 = c0 + 0.03;
+  const f1 = c1 - 0.05;
+  const midC = (f0 + f1) * 0.5;
   const g0 = midC - 0.012;
   const g1 = midC + 0.012;
 
   if (axis === 'x') {
-    placeBox(min, yMin, c0, max, yMin + frameT, c1, frameMat, parent);
-    placeBox(min, yMax - frameT, c0, max, yMax, c1, frameMat, parent);
-    placeBox(min, yMin, c0, min + frameT, yMax, c1, frameMat, parent);
-    placeBox(max - frameT, yMin, c0, max, yMax, c1, frameMat, parent);
+    placeBox(min, yMin, f0, max, yMin + frameT, f1, frameMat, parent);
+    placeBox(min, yMax - frameT, f0, max, yMax, f1, frameMat, parent);
+    placeBox(min, yMin, f0, min + frameT, yMax, f1, frameMat, parent);
+    placeBox(max - frameT, yMin, f0, max, yMax, f1, frameMat, parent);
     placeBox(min + frameT, yMin + frameT, g0, max - frameT, yMax - frameT, g1, glassMat, parent, false, false);
+    if (sillMat && yMin > 0.2) {
+      placeBox(min - 0.03, yMin - 0.022, c1 - 0.14, max + 0.03, yMin + 0.004, c1 + 0.035, sillMat, parent);
+    }
   } else {
-    placeBox(c0, yMin, min, c1, yMin + frameT, max, frameMat, parent);
-    placeBox(c0, yMax - frameT, min, c1, yMax, max, frameMat, parent);
-    placeBox(c0, yMin, min, c1, yMax, min + frameT, frameMat, parent);
-    placeBox(c0, yMin, max - frameT, c1, yMax, max, frameMat, parent);
+    placeBox(f0, yMin, min, f1, yMin + frameT, max, frameMat, parent);
+    placeBox(f0, yMax - frameT, min, f1, yMax, max, frameMat, parent);
+    placeBox(f0, yMin, min, f1, yMax, min + frameT, frameMat, parent);
+    placeBox(f0, yMin, max - frameT, f1, yMax, max, frameMat, parent);
     placeBox(g0, yMin + frameT, min + frameT, g1, yMax - frameT, max - frameT, glassMat, parent, false, false);
+    if (sillMat && yMin > 0.2) {
+      placeBox(c1 - 0.14, yMin - 0.022, min - 0.03, c1 + 0.035, yMin + 0.004, max + 0.03, sillMat, parent);
+    }
   }
 }
 
@@ -148,7 +156,8 @@ export function buildApartment(dimensions = null) {
     intWall: new THREE.MeshStandardMaterial({ color: 0xf2efe9, roughness: 0.85 }),
     drywallRaw: new THREE.MeshStandardMaterial({ color: 0xb5a97e, roughness: 0.9 }),
     ceiling: new THREE.MeshStandardMaterial({ color: 0xf7f6f2, roughness: 0.9 }),
-    windowFrame: new THREE.MeshStandardMaterial({ color: 0x3a3d3b, roughness: 0.45, metalness: 0.3 }),
+    windowFrame: new THREE.MeshStandardMaterial({ color: 0xf2f3f5, roughness: 0.42, metalness: 0.05 }),
+    windowSill: new THREE.MeshStandardMaterial({ color: 0xecebe8, roughness: 0.35, metalness: 0.04 }),
     glass: new THREE.MeshPhysicalMaterial({
       color: 0xd9eef5,
       transparent: true,
@@ -184,8 +193,8 @@ export function buildApartment(dimensions = null) {
     { min: 6.495, max: 8.545, yMin: 0.050, yMax: 2.450 }, // 01 woonkamer balcony/window (2.05 x 2.40)
   ], mats.extWall, group, cutawayWalls);
 
-  addWindow('x', 0.550, 2.380, -EXT_T, 0, 0.800, 2.470, mats.windowFrame, mats.glass, group);
-  addWindow('x', 3.750, 4.920, -EXT_T, 0, 0.800, 2.500, mats.windowFrame, mats.glass, group);
+  addWindow('x', 0.550, 2.380, -EXT_T, 0, 0.800, 2.470, mats.windowFrame, mats.glass, group, mats.windowSill);
+  addWindow('x', 3.750, 4.920, -EXT_T, 0, 0.800, 2.500, mats.windowFrame, mats.glass, group, mats.windowSill);
   addWindow('x', 7.445, 8.545, -EXT_T, 0, 0.050, 2.450, mats.windowFrame, mats.glass, group);
   addDoor('x', 6.495, 7.445, -EXT_T, 0, 2.450, -1, mats.windowFrame, mats.glass, group);
 

@@ -656,11 +656,13 @@
     },
     {
       "id": "plan-tall-plant",
-      "name": "Grote Kamerplant in Keramieken Pot",
+      "name": "IKEA STRELITZIA Grote Kamerplant 140 cm (€49,99) + Keramieken Sierpot (€19,99)",
+      "brand": "IKEA",
+      "store": "IKEA",
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": null,
+      "price_eur": 69.98,
       "dimensions_mm": {
         "w": 550,
         "d": 550,
@@ -668,6 +670,8 @@
       },
       "color_hex": "#d9cfc1",
       "fit_status": "fits",
+      "fit_notes": "Grote kamerplant (tot ca. 175 cm incl. keramieken sierpot) bij het raam in de woonkamer.",
+      "url": "https://www.ikea.com/nl/nl/search/?q=STRELITZIA",
       "is_sample": false
     },
     {
@@ -719,7 +723,6 @@
       "fit_notes": "Bestaande donkerblauwe gordijnen van oom; past op de 260 cm brede raampartij tot plafondhoogte (258 cm).",
       "is_sample": false,
       "store": "Eigen bezit (oom)",
-      "url": "https://www.ikea.com/nl/nl/",
       "alternative_group": "living-curtains"
     },
     {
@@ -739,8 +742,9 @@
       "fit_notes": "Circa 62 m² klik-PVC incl. snijverlies voor woonkamer, slaapkamers en hal.",
       "is_sample": false,
       "store": "Hornbach",
-      "url": "https://www.hornbach.nl/",
-      "alternative_group": "flooring"
+      "url": "https://www.hornbach.nl/c/vloeren-tegels/pvc-vloeren/klik-pvc/S22687/",
+      "alternative_group": "flooring",
+      "included": true
     },
     {
       "id": "floor-pvc-warm-eiken",
@@ -759,8 +763,9 @@
       "fit_notes": "Circa 62 m² warm gerookt eiken klik-PVC incl. snijverlies voor woonkamer, slaapkamers en hal.",
       "is_sample": false,
       "store": "Hornbach",
-      "url": "https://www.hornbach.nl/",
-      "alternative_group": "flooring"
+      "url": "https://www.hornbach.nl/c/vloeren-tegels/pvc-vloeren/klik-pvc/S22687/",
+      "alternative_group": "flooring",
+      "included": true
     },
     {
       "id": "floor-pvc-grijs-eiken",
@@ -779,7 +784,7 @@
       "fit_notes": "Circa 62 m² licht grijs-eiken klik-PVC incl. snijverlies voor woonkamer, slaapkamers en hal.",
       "is_sample": false,
       "store": "Gamma",
-      "url": "https://www.gamma.nl/",
+      "url": "https://www.gamma.nl/assortiment/l/vloeren/pvc-vloeren/klik-pvc",
       "alternative_group": "flooring"
     },
     {
@@ -799,7 +804,7 @@
       "fit_notes": "Past ruim in de zithoek met voldoende loopruimte rondom.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/",
+      "url": "https://www.ikea.com/nl/nl/search/?q=FRIHETEN",
       "alternative_group": "corner-couch"
     },
     {
@@ -819,7 +824,7 @@
       "fit_notes": "Past ruim in de zithoek met voldoende loopruimte rondom.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/",
+      "url": "https://www.ikea.com/nl/nl/search/?q=FRIHETEN",
       "alternative_group": "corner-couch"
     },
     {
@@ -839,7 +844,7 @@
       "fit_notes": "Past ruim in de zithoek met voldoende loopruimte rondom.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/",
+      "url": "https://www.ikea.com/nl/nl/search/?q=FRIHETEN",
       "alternative_group": "corner-couch"
     },
     {
@@ -859,7 +864,7 @@
       "fit_notes": "Past goed in de leeshoek bij het raam.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/",
+      "url": "https://www.ikea.com/nl/nl/search/?q=STRANDMON",
       "alternative_group": "reading-chair"
     },
     {
@@ -879,7 +884,7 @@
       "fit_notes": "Past goed in de leeshoek bij het raam.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/",
+      "url": "https://www.ikea.com/nl/nl/search/?q=STRANDMON",
       "alternative_group": "reading-chair"
     },
     {
@@ -899,7 +904,7 @@
       "fit_notes": "Past goed in de leeshoek bij het raam.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/",
+      "url": "https://www.ikea.com/nl/nl/search/?q=STRANDMON",
       "alternative_group": "reading-chair"
     },
     {
@@ -919,7 +924,7 @@
       "fit_notes": "Ideaal als open roomdivider tussen zithoek en eethoek/keuken.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/",
+      "url": "https://www.ikea.com/nl/nl/search/?q=KALLAX%204x4",
       "alternative_group": "divider-kallax"
     },
     {
@@ -939,7 +944,7 @@
       "fit_notes": "Ideaal als open roomdivider tussen zithoek en eethoek/keuken.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/",
+      "url": "https://www.ikea.com/nl/nl/search/?q=KALLAX%204x4",
       "alternative_group": "divider-kallax"
     },
     {
@@ -959,7 +964,7 @@
       "fit_notes": "Ideaal als open roomdivider tussen zithoek en eethoek/keuken.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/",
+      "url": "https://www.ikea.com/nl/nl/search/?q=KALLAX%204x4",
       "alternative_group": "divider-kallax"
     },
     {
@@ -979,7 +984,7 @@
       "fit_notes": "Ronde vorm (80 cm) laat voldoende doorloopruimte vrij voor de hoekslaapbank.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/",
+      "url": "https://www.ikea.com/nl/nl/search/?q=LISTERBY%20salontafel",
       "alternative_group": "coffee-table"
     },
     {
@@ -999,7 +1004,7 @@
       "fit_notes": "Ronde vorm (80 cm) laat voldoende doorloopruimte vrij voor de hoekslaapbank.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/",
+      "url": "https://www.ikea.com/nl/nl/search/?q=LISTERBY%20salontafel",
       "alternative_group": "coffee-table"
     },
     {
@@ -1019,7 +1024,7 @@
       "fit_notes": "Compacte bijzettafel naast de fauteuil of bank.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/",
+      "url": "https://www.ikea.com/nl/nl/search/?q=GLADOM",
       "alternative_group": "side-table"
     },
     {
@@ -1039,7 +1044,7 @@
       "fit_notes": "Compacte bijzettafel naast de fauteuil of bank.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/",
+      "url": "https://www.ikea.com/nl/nl/search/?q=GLADOM",
       "alternative_group": "side-table"
     },
     {
@@ -1059,7 +1064,7 @@
       "fit_notes": "Past mooi onder de zithoek en verbindt bank en salontafel.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/",
+      "url": "https://www.ikea.com/nl/nl/search/?q=STOENSE",
       "alternative_group": "living-rug"
     },
     {
@@ -1079,7 +1084,7 @@
       "fit_notes": "Past mooi onder de zithoek en verbindt bank en salontafel.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/",
+      "url": "https://www.ikea.com/nl/nl/search/?q=STOENSE",
       "alternative_group": "living-rug"
     },
     {
@@ -1099,7 +1104,7 @@
       "fit_notes": "Slanke staande leeslamp naast de oorfauteuil.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/",
+      "url": "https://www.ikea.com/nl/nl/search/?q=NYM%C3%85NE%20staande%20lamp",
       "alternative_group": "reading-lamp"
     },
     {
@@ -1119,7 +1124,7 @@
       "fit_notes": "Slanke staande leeslamp naast de oorfauteuil.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/",
+      "url": "https://www.ikea.com/nl/nl/search/?q=NYM%C3%85NE%20staande%20lamp",
       "alternative_group": "reading-lamp"
     },
     {
@@ -1139,7 +1144,7 @@
       "fit_notes": "Boven de hoekbank aan de oostmuur.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/p/mosslanda-schilderijenplank-eikenpatroon-00291763/"
+      "url": "https://www.ikea.com/nl/nl/search/?q=MOSSLANDA"
     },
     {
       "id": "ikea-bergshult-shelf",
@@ -1158,7 +1163,7 @@
       "fit_notes": "Zwevende wandplank boven het tv-meubel.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/p/bergshult-wandplank-bruin-zwart-80421242/"
+      "url": "https://www.ikea.com/nl/nl/search/?q=BERGSHULT"
     },
     {
       "id": "hornbach-acoustic-oak",
@@ -1177,7 +1182,7 @@
       "fit_notes": "Achter de tv op de westmuur voor warme akoestiek.",
       "is_sample": false,
       "store": "HORNBACH",
-      "url": "https://www.hornbach.nl/"
+      "url": "https://www.hornbach.nl/s/akoestisch%20wandpaneel"
     },
     {
       "id": "ikea-pendant-island",
@@ -1196,7 +1201,7 @@
       "fit_notes": "Warme linnen kap boven het keukeneiland.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/"
+      "url": "https://www.ikea.com/nl/nl/search/?q=hanglamp%20linnen"
     },
     {
       "id": "ikea-table-lamp",
@@ -1215,7 +1220,7 @@
       "fit_notes": "Sfeerlamp op de KALLAX vakkenkast.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/"
+      "url": "https://www.ikea.com/nl/nl/search/?q=tafellamp%20linnen"
     },
     {
       "id": "ikea-couch-warm-beige",
@@ -1234,7 +1239,7 @@
       "fit_notes": "Warme beige hoekbank langs de oostmuur.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/",
+      "url": "https://www.ikea.com/nl/nl/search/?q=FRIHETEN",
       "alternative_group": "corner-couch"
     },
     {
@@ -1254,7 +1259,7 @@
       "fit_notes": "Warme taupe hoekbank langs de oostmuur.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/",
+      "url": "https://www.ikea.com/nl/nl/search/?q=FRIHETEN",
       "alternative_group": "corner-couch"
     },
     {
@@ -1289,7 +1294,7 @@
       "room": "02 slaapkamer",
       "fit_status": "fits",
       "is_sample": false,
-      "url": "https://www.ikea.com/nl/nl/cat/nachtkastjes-20656/",
+      "url": "https://www.ikea.com/nl/nl/cat/nachtkastjes-bedtafeltjes-20656/",
       "alternative_group": "bedroom-nightstand-north"
     },
     {
@@ -1309,7 +1314,7 @@
       "room": "02 slaapkamer",
       "fit_status": "fits",
       "is_sample": false,
-      "url": "https://www.ikea.com/nl/nl/cat/nachtkastjes-20656/",
+      "url": "https://www.ikea.com/nl/nl/cat/nachtkastjes-bedtafeltjes-20656/",
       "alternative_group": "bedroom-nightstand-south"
     },
     {
@@ -1352,6 +1357,775 @@
       "is_sample": false,
       "url": "https://www.ikea.com/nl/nl/cat/pax-systeem-19086/",
       "alternative_group": "bedroom-wardrobe"
+    },
+    {
+      "id": "plan-nest-hub",
+      "name": "Google Nest Hub (2e generatie, 7\" scherm, Eigen bezit)",
+      "brand": "Google",
+      "store": "Eigen bezit",
+      "price_eur": 0,
+      "color_hex": "#d8d6d0",
+      "dimensions_mm": {
+        "w": 177,
+        "d": 70,
+        "h": 120
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "02 slaapkamer",
+      "fit_status": "fits",
+      "fit_notes": "Geplaatst op het noordelijke nachtkastje (raamzijde), licht gedraaid richting het bed. Afmeting 177,4 × 69,5 × 120,4 mm.",
+      "is_sample": false,
+      "url": "https://store.google.com/nl/product/nest_hub_2nd_gen"
+    },
+    {
+      "id": "plan-bedroom-phone",
+      "name": "Smartphone + Draadloze Oplader (Eigen bezit)",
+      "store": "Eigen bezit",
+      "price_eur": 0,
+      "color_hex": "#23262b",
+      "dimensions_mm": {
+        "w": 95,
+        "d": 165,
+        "h": 18
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "02 slaapkamer",
+      "fit_status": "fits",
+      "fit_notes": "Op het noordelijke nachtkastje (raamzijde) naast de Google Nest Hub, direct binnen handbereik vanaf het bed.",
+      "is_sample": false
+    },
+    {
+      "id": "plan-nightstand-plant-north",
+      "name": "IKEA MONSTERA / CLUSIA Kleine Kamerplant Ø12 cm (€4,99) + CHIAFRÖN Pot (€4,99)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 9.98,
+      "color_hex": "#e5dfd5",
+      "dimensions_mm": {
+        "w": 120,
+        "d": 120,
+        "h": 220
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "02 slaapkamer",
+      "fit_status": "fits",
+      "fit_notes": "Compacte kamerplant achterop het noordelijke nachtkastje bij het daglicht, naast de Google Nest Hub en telefoon.",
+      "url": "https://www.ikea.com/nl/nl/search/?q=MONSTERA",
+      "is_sample": false
+    },
+    {
+      "id": "plan-nightstand-plant-south",
+      "name": "IKEA SPATHIPHYLLUM / HIMALAYAMIX Ø12 cm (€3,99) + DAKSJUS Pot (€4,99)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 8.98,
+      "color_hex": "#c89b7b",
+      "dimensions_mm": {
+        "w": 140,
+        "d": 140,
+        "h": 260
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "02 slaapkamer",
+      "fit_status": "fits",
+      "fit_notes": "Sfeervolle kamerplant op het zuidelijke nachtkastje.",
+      "url": "https://www.ikea.com/nl/nl/search/?q=SPATHIPHYLLUM",
+      "is_sample": false
+    },
+    {
+      "id": "ikea-hovet-zwart",
+      "name": "IKEA HOVET Passpiegel (Zwart, 78×196 cm)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 149,
+      "color_hex": "#1f2226",
+      "dimensions_mm": {
+        "w": 780,
+        "d": 35,
+        "h": 1960
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "02 slaapkamer",
+      "fit_status": "fits",
+      "fit_notes": "Op de westmuur bij vak A4/A5 tussen het zuidelijke nachtkastje (29 cm vrij) en de PAX schuifdeurkast (17 cm vrij). Volledige lichaamslengte.",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/search/?q=HOVET%20spiegel",
+      "alternative_group": "bedroom-mirror"
+    },
+    {
+      "id": "ikea-hovet-aluminium",
+      "name": "IKEA HOVET Passpiegel (Aluminium, 78×196 cm)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 149,
+      "color_hex": "#c8cdd3",
+      "dimensions_mm": {
+        "w": 780,
+        "d": 35,
+        "h": 1960
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "02 slaapkamer",
+      "fit_status": "fits",
+      "fit_notes": "Op de westmuur bij vak A4/A5 tussen het zuidelijke nachtkastje (29 cm vrij) en de PAX schuifdeurkast (17 cm vrij). Aluminium lijst, volledige lichaamslengte.",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/hovet-spiegel-aluminium-50038213/",
+      "alternative_group": "bedroom-mirror"
+    },
+    {
+      "id": "ikea-nissedal-zwart",
+      "name": "IKEA NISSEDAL Spiegel (Zwart, 65×150 cm)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 49.99,
+      "color_hex": "#1f2226",
+      "dimensions_mm": {
+        "w": 650,
+        "d": 35,
+        "h": 1500
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "02 slaapkamer",
+      "fit_status": "fits",
+      "fit_notes": "Compacter en voordeliger alternatief (€99 goedkoper dan HOVET) op de westmuur bij A4/A5.",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/nissedal-spiegel-zwart-50320320/",
+      "alternative_group": "bedroom-mirror"
+    },
+    {
+      "id": "plan-bedroom-plant",
+      "name": "IKEA DYPSIS LUTESCENS Goudpalm 120 cm (€19,99) + Keramieken Sierpot (€14,99)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 34.98,
+      "color_hex": "#d9cfc1",
+      "dimensions_mm": {
+        "w": 420,
+        "d": 420,
+        "h": 1250
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "02 slaapkamer",
+      "fit_status": "fits",
+      "fit_notes": "In de lichte noordoosthoek naast het raam, vrij van het bed (33 cm speling) en de deur.",
+      "url": "https://www.ikea.com/nl/nl/search/?q=DYPSIS%20LUTESCENS",
+      "is_sample": false
+    },
+    {
+      "id": "ikea-alex-zwartbruin-north",
+      "name": "IKEA ALEX Ladeblok Links/Noord (Zwartbruin, 36×58×70 cm)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 65,
+      "color_hex": "#2a2623",
+      "dimensions_mm": {
+        "w": 360,
+        "d": 580,
+        "h": 700
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "03 slaapkamer",
+      "fit_status": "fits",
+      "fit_notes": "Draagt de noordzijde van het 200 cm butcher block bureau langs de oostmuur; laat 124 cm beenruimte tussen beide ladeblokken.",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/cat/alex-serie-47147/",
+      "alternative_group": "gaming-alex-north"
+    },
+    {
+      "id": "ikea-alex-wit-north",
+      "name": "IKEA ALEX Ladeblok Links/Noord (Wit, 36×58×70 cm)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 65,
+      "color_hex": "#f2f2ef",
+      "dimensions_mm": {
+        "w": 360,
+        "d": 580,
+        "h": 700
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "03 slaapkamer",
+      "fit_status": "fits",
+      "fit_notes": "Draagt de noordzijde van het 200 cm butcher block bureau langs de oostmuur; laat 124 cm beenruimte tussen beide ladeblokken.",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/cat/alex-serie-47147/",
+      "alternative_group": "gaming-alex-north"
+    },
+    {
+      "id": "ikea-alex-donkergrijs-north",
+      "name": "IKEA ALEX Ladeblok Links/Noord (Donkergrijs, 36×58×70 cm)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 65,
+      "color_hex": "#464b52",
+      "dimensions_mm": {
+        "w": 360,
+        "d": 580,
+        "h": 700
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "03 slaapkamer",
+      "fit_status": "fits",
+      "fit_notes": "Draagt de noordzijde van het 200 cm butcher block bureau langs de oostmuur; laat 124 cm beenruimte tussen beide ladeblokken.",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/cat/alex-serie-47147/",
+      "alternative_group": "gaming-alex-north"
+    },
+    {
+      "id": "ikea-alex-zwartbruin-south",
+      "name": "IKEA ALEX Ladeblok Rechts/Zuid (Zwartbruin, 36×58×70 cm)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 65,
+      "color_hex": "#2a2623",
+      "dimensions_mm": {
+        "w": 360,
+        "d": 580,
+        "h": 700
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "03 slaapkamer",
+      "fit_status": "fits",
+      "fit_notes": "Draagt de zuidzijde van het 200 cm butcher block bureau strak in hoek F4; volledig vrij van de naar binnen draaiende kamerdeur en maakt 2,20 × 1,49 m (~3,3 m²) open vloerruimte vrij aan de noordelijke raamzijde.",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/cat/alex-serie-47147/",
+      "alternative_group": "gaming-alex-south"
+    },
+    {
+      "id": "ikea-alex-wit-south",
+      "name": "IKEA ALEX Ladeblok Rechts/Zuid (Wit, 36×58×70 cm)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 65,
+      "color_hex": "#f2f2ef",
+      "dimensions_mm": {
+        "w": 360,
+        "d": 580,
+        "h": 700
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "03 slaapkamer",
+      "fit_status": "fits",
+      "fit_notes": "Draagt de zuidzijde van het 200 cm butcher block bureau; volledig vrij van de naar binnen draaiende kamerdeur.",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/cat/alex-serie-47147/",
+      "alternative_group": "gaming-alex-south"
+    },
+    {
+      "id": "ikea-alex-donkergrijs-south",
+      "name": "IKEA ALEX Ladeblok Rechts/Zuid (Donkergrijs, 36×58×70 cm)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 65,
+      "color_hex": "#464b52",
+      "dimensions_mm": {
+        "w": 360,
+        "d": 580,
+        "h": 700
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "03 slaapkamer",
+      "fit_status": "fits",
+      "fit_notes": "Draagt de zuidzijde van het 200 cm butcher block bureau; volledig vrij van de naar binnen draaiende kamerdeur.",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/cat/alex-serie-47147/",
+      "alternative_group": "gaming-alex-south"
+    },
+    {
+      "id": "hornbach-butcher-block-eiken-200",
+      "name": "HORNBACH Massief Eiken Werkblad / Butcher Block (Geolied, 240→200×63,5 cm)",
+      "brand": "HORNBACH",
+      "store": "HORNBACH",
+      "price_eur": 168.5,
+      "color_hex": "#a87e51",
+      "dimensions_mm": {
+        "w": 2000,
+        "d": 635,
+        "h": 38
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "03 slaapkamer",
+      "fit_status": "fits",
+      "fit_notes": "Massief eiken keuken-/werkblad (standaard 240 cm via Hornbach zaagservice op exact 200 cm ingekort). Rust op twee IKEA ALEX ladeblokken strak in hoek F4 langs de oostmuur en laat de noordoosthoek vrij voor de sim-rig.",
+      "is_sample": false,
+      "url": "https://www.hornbach.nl/s/massief%20houten%20werkblad%20eiken",
+      "alternative_group": "gaming-desk-top"
+    },
+    {
+      "id": "ikea-karlby-walnoot-200",
+      "name": "IKEA KARLBY Werkblad Walnoot Fineer (246→200×63,5×3,8 cm)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 279,
+      "color_hex": "#5e402a",
+      "dimensions_mm": {
+        "w": 2000,
+        "d": 635,
+        "h": 38
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "03 slaapkamer",
+      "fit_status": "fits",
+      "fit_notes": "Donker walnoot fineer werkblad (3,8 cm dik), op maat gezaagd naar 200 cm. Warme match bij de donkere gerookt-eiken vloer.",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/karlby-werkblad-walnoot-fineer-00335201/",
+      "alternative_group": "gaming-desk-top"
+    },
+    {
+      "id": "hornbach-butcher-block-beuken-200",
+      "name": "HORNBACH Massief Beuken Werkblad / Butcher Block (200×63,5 cm)",
+      "brand": "HORNBACH",
+      "store": "HORNBACH",
+      "price_eur": 119,
+      "color_hex": "#c9a276",
+      "dimensions_mm": {
+        "w": 2000,
+        "d": 635,
+        "h": 38
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "03 slaapkamer",
+      "fit_status": "fits",
+      "fit_notes": "Budgetvriendelijk massief beuken butcher block werkblad op 200 cm breedte.",
+      "is_sample": false,
+      "url": "https://www.hornbach.nl/s/massief%20houten%20werkblad%20beuken",
+      "alternative_group": "gaming-desk-top"
+    },
+    {
+      "id": "plan-gaming-dual-monitor",
+      "name": "Dual Monitor Desk Setup (27\" Horizontaal + 27\" Verticaal Rechts + Toetsenbord & Muis, Eigen bezit)",
+      "store": "Eigen bezit",
+      "price_eur": 0,
+      "color_hex": "#181b20",
+      "dimensions_mm": {
+        "w": 1220,
+        "d": 460,
+        "h": 670
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "03 slaapkamer",
+      "fit_status": "fits",
+      "fit_notes": "27 inch hoofdscherm horizontaal + 27 inch tweede scherm verticaal aan de rechterzijde (totale breedte ca. 122 cm); past ruim op het 200 cm brede butcher block blad zonder raamreflectie.",
+      "is_sample": false
+    },
+    {
+      "id": "plan-gaming-pc",
+      "name": "Normale ATX Mid-Tower PC op Zware Wandplank (PC Eigen bezit + Wandplank & Steunen)",
+      "store": "HORNBACH",
+      "price_eur": 45,
+      "color_hex": "#1b1e23",
+      "dimensions_mm": {
+        "w": 560,
+        "d": 280,
+        "h": 500
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "03 slaapkamer",
+      "fit_status": "fits",
+      "fit_notes": "Klassieke 2016 ATX mid-tower PC (eigen bezit) op een zware eiken/stalen wandplank met plankdragers en kabelgoot (ruim naar boven geschat op €45 bij HORNBACH) boven het bureau (y = 144–194 cm), met zijwaartse kabeluitgang omlaag naar bureau en sim-rig.",
+      "url": "https://www.hornbach.nl/c/ijzerwaren/plankdragers-wandplanken/plankdragers/S4777/",
+      "is_sample": false
+    },
+    {
+      "id": "plan-gaming-chair",
+      "name": "Ergonomische Gaming / Bureaustoel (Eigen bezit)",
+      "store": "Eigen bezit",
+      "price_eur": 0,
+      "color_hex": "#252930",
+      "dimensions_mm": {
+        "w": 660,
+        "d": 660,
+        "h": 1240
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "03 slaapkamer",
+      "fit_status": "fits",
+      "fit_notes": "Geplaatst voor het bureau in hoek F4 met ruime bewegingsvrijheid tot de westmuur en kamerdeur; laat vak E1–F2 vrij voor de sim-rig.",
+      "is_sample": false,
+      "alternative_group": "gaming-chair"
+    },
+    {
+      "id": "ikea-matchspel-zwart",
+      "name": "IKEA MATCHSPEL Gamestoel (Bomstad zwart)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 159,
+      "color_hex": "#1f2228",
+      "dimensions_mm": {
+        "w": 660,
+        "d": 660,
+        "h": 1240
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "03 slaapkamer",
+      "fit_status": "fits",
+      "fit_notes": "156 cm ruimte tussen voorkant bureau en westmuur geeft 75+ cm vrije loopruimte achter de stoel en blijft vrij van de kamerdeur.",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/matchspel-gamingstoel-bomstad-zwart-80507608/",
+      "alternative_group": "gaming-chair"
+    },
+    {
+      "id": "ikea-markus-donkergrijs",
+      "name": "IKEA MARKUS Bureaustoel (Vissle donkergrijs)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 179,
+      "color_hex": "#3b3f46",
+      "dimensions_mm": {
+        "w": 620,
+        "d": 600,
+        "h": 1290
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "03 slaapkamer",
+      "fit_status": "fits",
+      "fit_notes": "156 cm ruimte tussen voorkant bureau en westmuur geeft 75+ cm vrije loopruimte achter de stoel en blijft vrij van de kamerdeur.",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/markus-bureaustoel-vissle-donkergrijs-70261150/",
+      "alternative_group": "gaming-chair"
+    },
+    {
+      "id": "nlr-victory-sim-rig",
+      "name": "Next Level Racing Victory Simulator Cockpit (incl. stoel, tot 10 Nm DD)",
+      "brand": "Next Level Racing",
+      "store": "Next Level Racing / Bol.com",
+      "price_eur": 299,
+      "color_hex": "#1d2026",
+      "dimensions_mm": {
+        "w": 680,
+        "d": 1420,
+        "h": 1120
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "03 slaapkamer",
+      "fit_status": "fits",
+      "fit_notes": "Compacte GT-cockpit incl. stoel, geschikt voor Moza R9 (9 Nm). Geplaatst in vak E1–F2 met 65 cm instapruimte aan de westzijde en korte kabels naar de PC.",
+      "is_sample": false,
+      "url": "https://nextlevelracing.com/en-int/racing-cockpits/",
+      "alternative_group": "sim-rig"
+    },
+    {
+      "id": "simlab-gt1-evo-rig",
+      "name": "Sim-Lab GT1 Evo 8020 Aluminium Cockpit + Kuipstoel (Bundel)",
+      "brand": "Sim-Lab",
+      "store": "Sim-Lab",
+      "price_eur": 599,
+      "color_hex": "#181a1f",
+      "dimensions_mm": {
+        "w": 680,
+        "d": 1420,
+        "h": 1120
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "03 slaapkamer",
+      "fit_status": "fits",
+      "fit_notes": "Ultrastijve Nederlandse 8020 aluminium sim-rig + kuipstoel voor maximale stabiliteit met Moza R9 + load-cell pedalen.",
+      "is_sample": false,
+      "url": "https://sim-lab.eu/products/gt1-evo-sim-racing-cockpit",
+      "alternative_group": "sim-rig"
+    },
+    {
+      "id": "samsung-odyssey-g5-34-curved",
+      "name": "Samsung Odyssey G5 34\" Curved Ultrawide Gaming Monitor (165Hz, 1000R)",
+      "brand": "Samsung",
+      "store": "Coolblue",
+      "price_eur": 279,
+      "color_hex": "#14171c",
+      "dimensions_mm": {
+        "w": 810,
+        "d": 200,
+        "h": 365
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "03 slaapkamer",
+      "fit_status": "fits",
+      "fit_notes": "34 inch 1000R curved ultrawide (81 cm breed) direct gemonteerd op de sim-rig richting de bestuurder; laat 30,5 cm vrij tot het bureau en 37,5 cm tot de noordmuur. Conservatieve reguliere prijs €279 (vaak in aanbieding rond €229).",
+      "is_sample": false,
+      "url": "https://www.coolblue.nl/product/874223/samsung-odyssey-g5-lc34g55twwpxen-curved.html",
+      "alternative_group": "sim-curved-monitor"
+    },
+    {
+      "id": "lg-ultragear-34-curved",
+      "name": "LG UltraGear 34\" Curved Ultrawide Gaming Monitor (160Hz)",
+      "brand": "LG",
+      "store": "Coolblue",
+      "price_eur": 349,
+      "color_hex": "#14171c",
+      "dimensions_mm": {
+        "w": 810,
+        "d": 200,
+        "h": 365
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "03 slaapkamer",
+      "fit_status": "fits",
+      "fit_notes": "34 inch curved ultrawide (160Hz) alternatief op de sim-rig met 30,5 cm speling tot het bureau.",
+      "is_sample": false,
+      "url": "https://www.coolblue.nl/zoeken?query=LG+UltraGear+34+curved",
+      "alternative_group": "sim-curved-monitor"
+    },
+    {
+      "id": "samsung-odyssey-g9-49-curved",
+      "name": "Samsung Odyssey G9 49\" Super-Ultrawide Curved Monitor (32:9, 1000R)",
+      "brand": "Samsung",
+      "store": "Coolblue",
+      "price_eur": 899,
+      "color_hex": "#14171c",
+      "dimensions_mm": {
+        "w": 1150,
+        "d": 280,
+        "h": 370
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "03 slaapkamer",
+      "fit_status": "tight",
+      "fit_notes": "49 inch super-ultrawide (115 cm breed) past nog net naast het bureau met ~12 cm marge.",
+      "is_sample": false,
+      "url": "https://www.coolblue.nl/product/963662/samsung-odyssey-g9-g91f-ls49fg916euxen-curved.html",
+      "alternative_group": "sim-curved-monitor"
+    },
+    {
+      "id": "plan-sim-moza-r9-ks",
+      "custom": true,
+      "version_id": "plan-v1",
+      "name": "Moza R9 Direct Drive Wheelbase + Moza KS Stuurwiel + Pedalen (Eigen bezit)",
+      "brand": "MOZA Racing",
+      "store": "Eigen bezit",
+      "price_eur": 0,
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "03 slaapkamer",
+      "fit_status": "fits",
+      "is_sample": false,
+      "fit_notes": "Reeds in bezit — wordt gemonteerd op de sim-rig en direct op de PC aangesloten."
+    },
+    {
+      "id": "paint-prep-sanding",
+      "custom": true,
+      "version_id": "plan-v1",
+      "name": "Schuurmateriaal & Muurvoorbereiding (~160 m² wanden: schuurblok, schuurpapier K120–K180, muurvuller, plamuurmes, ontvetter)",
+      "store": "HORNBACH",
+      "price_eur": 90,
+      "category": "wall_paint",
+      "layer": "wall_paint",
+      "room": "01 woonkamer",
+      "fit_status": "estimate",
+      "is_sample": false,
+      "url": "https://www.hornbach.nl/c/behang-verf-wandbekleding/behang-verfbenodigdheden/wandvoorbereiding-reiniging/schuurmateriaal/S4859/",
+      "fit_notes": "Ruim naar boven afgeronde schatting voor het schuren, vullen en ontvetten van alle nieuwbouwwanden (~160 m²)."
+    },
+    {
+      "id": "paint-voorstrijk-20l",
+      "custom": true,
+      "version_id": "plan-v1",
+      "name": "Voorstrijk Nieuwbouwmuren (2× 10L = 20L, Alabastine / MODULAN voor ~160–200 m²)",
+      "store": "HORNBACH",
+      "price_eur": 120,
+      "category": "wall_paint",
+      "layer": "wall_paint",
+      "room": "01 woonkamer",
+      "fit_status": "estimate",
+      "is_sample": false,
+      "url": "https://www.hornbach.nl/c/behang-verf-wandbekleding/verf/muurverf/voorstrijk-muurverf/S27457/",
+      "fit_notes": "2 emmers van 10L voorstrijk (ruim berekend voor ~160 m² sterk zuigende nieuwbouwwanden; ±€40–60 per 10L, naar boven afgerond)."
+    },
+    {
+      "id": "paint-muurverf-wit-30l",
+      "custom": true,
+      "version_id": "plan-v1",
+      "name": "Muurverf Wit Basis (3× 10L = 30L, Schrobklasse 1 voor 2 lagen over ~160 m²)",
+      "store": "HORNBACH",
+      "price_eur": 225,
+      "category": "wall_paint",
+      "layer": "wall_paint",
+      "room": "01 woonkamer",
+      "fit_status": "estimate",
+      "is_sample": false,
+      "url": "https://www.hornbach.nl/s/muurverf%20wit%2010l",
+      "fit_notes": "3 emmers van 10L kwaliteits-muurverf (bijv. HORNBACH Meister Polar / Pearl of Histor Monodek) voor 2 dekkende lagen door het hele appartement, ruim naar boven afgerond."
+    },
+    {
+      "id": "paint-accent-woonkamer",
+      "custom": true,
+      "version_id": "plan-v1",
+      "name": "Kleurverf Accentmuren Woonkamer (2× 2,5L op kleur: Warm Zand #cbb49d & Warm Crème #e5d9c8)",
+      "store": "HORNBACH",
+      "price_eur": 130,
+      "category": "wall_paint",
+      "layer": "wall_paint",
+      "room": "01 woonkamer",
+      "fit_status": "estimate",
+      "is_sample": false,
+      "url": "https://www.hornbach.nl/s/muurverf%20mengen",
+      "fit_notes": "2 blikken van 2,5L gemengde kwaliteits-muurverf voor de oost- en westmuur van de woonkamer (2 lagen), ruim naar boven afgerond."
+    },
+    {
+      "id": "paint-tools-supplies",
+      "custom": true,
+      "version_id": "plan-v1",
+      "name": "Schildersbenodigdheden Compleet (stucloper/afdekfolie, Frogtape, rollers + steel, kwasten, verfbakjes)",
+      "store": "HORNBACH",
+      "price_eur": 120,
+      "category": "wall_paint",
+      "layer": "wall_paint",
+      "room": "01 woonkamer",
+      "fit_status": "estimate",
+      "is_sample": false,
+      "url": "https://www.hornbach.nl/c/behang-verf-wandbekleding/behang-verfbenodigdheden/verfgereedschap/S28767/",
+      "fit_notes": "Ruim naar boven afgeronde schatting voor complete schilderset, goede afplaktape en vloerbescherming voor het hele appartement."
+    },
+    {
+      "id": "ikea-osterild-deurmat-donkergrijs",
+      "name": "IKEA ÖSTERILD Deurmat / Schoonloopmat (Donkergrijs, 60×90 cm)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 14.99,
+      "color_hex": "#35393f",
+      "dimensions_mm": {
+        "w": 880,
+        "d": 580,
+        "h": 14
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "04 hal",
+      "fit_status": "fits",
+      "fit_notes": "Ligt precies recht achter de voordeur (90 cm breed), volledig vrij van het schoenenrek aan de oostmuur.",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/osterild-deurmat-binnen-donkergrijs-30495207/",
+      "alternative_group": "hall-doormat"
+    },
+    {
+      "id": "ikea-trampa-deurmat-naturel",
+      "name": "IKEA TRAMPA Kokos Deurmat (Naturel, 60×90 cm)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 9.99,
+      "color_hex": "#b59268",
+      "dimensions_mm": {
+        "w": 880,
+        "d": 580,
+        "h": 14
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "04 hal",
+      "fit_status": "fits",
+      "fit_notes": "Natuurlijke kokos deurmat (60×90 cm) recht achter de voordeur, volledig vrij van het schoenenrek aan de oostmuur.",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/trampa-deurmat-naturel-20052187/",
+      "alternative_group": "hall-doormat"
+    },
+    {
+      "id": "ikea-tjusig-schoenenrek-zwart",
+      "name": "IKEA TJUSIG Schoenenrek (Zwart, 79×32×37 cm)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 19.99,
+      "color_hex": "#22252a",
+      "dimensions_mm": {
+        "w": 790,
+        "d": 320,
+        "h": 370
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "04 hal",
+      "fit_status": "fits",
+      "fit_notes": "Direct rechts bij binnenkomst tegen de oostmuur (vak D8/E8); laat 102 cm vrije doorgang en blokkeert de voordeur niet. Licht en vrijstaand, dus eenvoudig opzij te schuiven voor toegang tot de meterkast (mk).",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/tjusig-schoenenrek-zwart-10152639/",
+      "alternative_group": "hall-shoe-rack"
+    },
+    {
+      "id": "ikea-tjusig-schoenenrek-wit",
+      "name": "IKEA TJUSIG Schoenenrek (Wit, 79×32×37 cm)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 19.99,
+      "color_hex": "#f2f2ef",
+      "dimensions_mm": {
+        "w": 790,
+        "d": 320,
+        "h": 370
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "04 hal",
+      "fit_status": "fits",
+      "fit_notes": "Witte uitvoering van het 79 cm brede TJUSIG schoenenrek tegen de oostmuur (vak D8/E8); laat 102 cm vrije doorgang en is eenvoudig opzij te schuiven voor toegang tot de meterkast (mk).",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/tjusig-schoenenrek-wit-30152638/",
+      "alternative_group": "hall-shoe-rack"
+    },
+    {
+      "id": "ikea-tjusig-hoedenplank-zwart",
+      "name": "IKEA TJUSIG Hoedenplank / Wandkapstok (Zwart, 79×32×25 cm)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 29.99,
+      "color_hex": "#22252a",
+      "dimensions_mm": {
+        "w": 790,
+        "d": 320,
+        "h": 250
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "04 hal",
+      "fit_status": "fits",
+      "fit_notes": "Matcht exact met het 79 cm brede TJUSIG schoenenrek eronder (opgehangen op 168 cm hoogte). Let op bij montage: controleer ter plekke exact de draairichting/positie van de meterkastdeur (mk) op de oostmuur.",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/tjusig-kapstok-zwart-20152634/",
+      "alternative_group": "hall-coat-rack"
+    },
+    {
+      "id": "ikea-tjusig-hoedenplank-wit",
+      "name": "IKEA TJUSIG Hoedenplank / Wandkapstok (Wit, 79×32×25 cm)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 29.99,
+      "color_hex": "#f2f2ef",
+      "dimensions_mm": {
+        "w": 790,
+        "d": 320,
+        "h": 250
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "04 hal",
+      "fit_status": "fits",
+      "fit_notes": "Witte uitvoering die exact matcht met het 79 cm brede TJUSIG schoenenrek eronder (opgehangen op 168 cm hoogte). Let op bij montage: controleer ter plekke exact de draairichting/positie van de meterkastdeur (mk) op de oostmuur.",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/tjusig-kapstok-wit-40152633/",
+      "alternative_group": "hall-coat-rack"
     }
   ]
 }
