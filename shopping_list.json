@@ -252,7 +252,7 @@
       "store": "IKEA",
       "color_hex": "#e6e0d4",
       "fit_notes": "Ligt deels onder het bed met zachte uitstap aan beide zijkanten en het voeteneind.",
-      "url": "https://www.ikea.com/nl/nl/cat/vloerkleden-10653/",
+      "url": "https://www.ikea.com/nl/nl/p/stoense-vloerkleed-laagpolig-ecru-50425529/",
       "alternative_group": "bedroom-rug"
     },
     {
@@ -273,7 +273,7 @@
       "store": "IKEA",
       "color_hex": "#cfc3b0",
       "fit_notes": "Ligt deels onder het bed met zachte uitstap aan beide zijkanten en het voeteneind.",
-      "url": "https://www.ikea.com/nl/nl/cat/vloerkleden-10653/",
+      "url": "https://www.ikea.com/nl/nl/p/stoense-vloerkleed-laagpolig-beige-10607668/",
       "alternative_group": "bedroom-rug"
     },
     {
@@ -282,7 +282,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "02 slaapkamer",
-      "price_eur": 549,
+      "price_eur": 549.0,
       "dimensions_mm": {
         "w": 2000,
         "d": 600,
@@ -293,9 +293,10 @@
       "brand": "IKEA",
       "store": "IKEA",
       "color_hex": "#f2f2ef",
-      "fit_notes": "Exact 200 cm breed zoals gemeten op de zuidmuur van 02 slaapkamer; vrij van de naar binnen draaiende slaapkamerdeur.",
+      "fit_notes": "Exact 200 cm breed zoals gemeten op de zuidmuur van 02 slaapkamer; vrij van de naar binnen draaiende slaapkamerdeur. [Gemiddelde schatting] PAX/FORSAND wit basisconfiguratie (exacte prijs hangt af van gekozen KOMPLEMENT interieur in PAX-planner).",
       "url": "https://www.ikea.com/nl/nl/cat/pax-systeem-19086/",
-      "alternative_group": "bedroom-wardrobe"
+      "alternative_group": "bedroom-wardrobe",
+      "price_is_average": true
     },
     {
       "id": "plan-kitchen-island",
@@ -303,15 +304,17 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": null,
+      "price_eur": 3500.0,
       "dimensions_mm": {
         "w": 1300,
         "d": 800,
         "h": 900
       },
       "fit_status": "estimate",
-      "fit_notes": "Zwevend eiland met overstek voor 2 barkrukken aan de noordzijde en 2 barkrukken aan de zuidzijde.",
-      "is_sample": false
+      "fit_notes": "Zwevend eiland met overstek voor 2 barkrukken aan de noordzijde en 2 barkrukken aan de zuidzijde. [Gemiddelde NL-prijs: €2.000–€5.500 voor maatwerk keukeneiland 130×80 cm excl. apparatuur/installatie.]",
+      "is_sample": false,
+      "price_is_average": true,
+      "store": "Gemiddelde schatting (NL)"
     },
     {
       "id": "plan-kitchen-column",
@@ -319,15 +322,17 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": null,
+      "price_eur": 1500.0,
       "dimensions_mm": {
         "w": 600,
         "d": 600,
         "h": 1350
       },
       "fit_status": "estimate",
-      "fit_notes": "Omhult de uittrekbare inbouwprullenbak voor afvalscheiding onder de magnetron.",
-      "is_sample": false
+      "fit_notes": "Omhult de uittrekbare inbouwprullenbak voor afvalscheiding onder de magnetron. [Gemiddelde NL-prijs: €1.000–€2.500 voor maatwerk halfhoge kolomkast 60×60×135 cm.]",
+      "is_sample": false,
+      "price_is_average": true,
+      "store": "Gemiddelde schatting (NL)"
     },
     {
       "id": "plan-microwave-1",
@@ -393,7 +398,7 @@
       "category": "kitchen_appliances",
       "layer": "kitchen_appliances",
       "room": "01 woonkamer",
-      "price_eur": 288,
+      "price_eur": 296.0,
       "dimensions_mm": {
         "w": 590,
         "d": 520,
@@ -433,7 +438,7 @@
       "category": "kitchen_appliances",
       "layer": "kitchen_appliances",
       "room": "01 woonkamer",
-      "price_eur": 355,
+      "price_eur": 409.0,
       "color_hex": "#1f2226",
       "dimensions_mm": {
         "w": 200,
@@ -441,7 +446,7 @@
         "h": 270
       },
       "fit_status": "fits",
-      "fit_notes": "Zeer compacte 2,4L drukloze boiler (200 × 200 × 270 mm, 1500W/230V, tot 98 °C) + UF-filter (70 × 70 × 230 mm). Past zeer ruim naast de sifon in het 60 cm gootsteenkastje. €174 goedkoper dan de HOTTO Quadro.",
+      "fit_notes": "Zeer compacte 2,4L drukloze boiler (200 × 200 × 270 mm, 1500W/230V, tot 98 °C) + UF-filter (70 × 70 × 230 mm). Past zeer ruim naast de sifon in het 60 cm gootsteenkastje. €174 goedkoper dan de HOTTO Quadro. Prijs geverifieerd op howat.nl (€409 incl. btw).",
       "is_sample": false,
       "store": "Howat",
       "url": "https://howat.nl/product/3-in-1-kokend-water-kraan-zwart/",
@@ -453,14 +458,17 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": null,
+      "price_eur": 100.0,
       "dimensions_mm": {
         "w": 420,
         "d": 440,
         "h": 900
       },
-      "fit_status": "fits",
-      "is_sample": false
+      "fit_status": "estimate",
+      "is_sample": false,
+      "price_is_average": true,
+      "store": "Gemiddelde schatting (NL)",
+      "fit_notes": "[Gemiddelde NL-prijs: €70–€150 per barkruk (65 cm zithoogte).]"
     },
     {
       "id": "plan-island-stool-ne",
@@ -468,14 +476,17 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": null,
+      "price_eur": 100.0,
       "dimensions_mm": {
         "w": 420,
         "d": 440,
         "h": 900
       },
-      "fit_status": "fits",
-      "is_sample": false
+      "fit_status": "estimate",
+      "is_sample": false,
+      "price_is_average": true,
+      "store": "Gemiddelde schatting (NL)",
+      "fit_notes": "[Gemiddelde NL-prijs: €70–€150 per barkruk (65 cm zithoogte).]"
     },
     {
       "id": "plan-island-stool-sw",
@@ -483,14 +494,17 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": null,
+      "price_eur": 100.0,
       "dimensions_mm": {
         "w": 420,
         "d": 440,
         "h": 900
       },
-      "fit_status": "fits",
-      "is_sample": false
+      "fit_status": "estimate",
+      "is_sample": false,
+      "price_is_average": true,
+      "store": "Gemiddelde schatting (NL)",
+      "fit_notes": "[Gemiddelde NL-prijs: €70–€150 per barkruk (65 cm zithoogte).]"
     },
     {
       "id": "plan-island-stool-se",
@@ -498,14 +512,17 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": null,
+      "price_eur": 100.0,
       "dimensions_mm": {
         "w": 420,
         "d": 440,
         "h": 900
       },
-      "fit_status": "fits",
-      "is_sample": false
+      "fit_status": "estimate",
+      "is_sample": false,
+      "price_is_average": true,
+      "store": "Gemiddelde schatting (NL)",
+      "fit_notes": "[Gemiddelde NL-prijs: €70–€150 per barkruk (65 cm zithoogte).]"
     },
     {
       "id": "plan-corner-couch",
@@ -513,15 +530,17 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": null,
+      "price_eur": 499.0,
       "dimensions_mm": {
         "w": 1510,
         "d": 2300,
         "h": 860
       },
-      "fit_status": "fits",
-      "fit_notes": "Echte IKEA FRIHETEN afmeting (151×230 cm); alternatief: IKEA LINANÄS (197×145 cm).",
-      "is_sample": false
+      "fit_status": "estimate",
+      "fit_notes": "Echte IKEA FRIHETEN afmeting (151×230 cm); alternatief: IKEA LINANÄS (197×145 cm). [Gemiddelde NL-prijs gebaseerd op IKEA FRIHETEN €449–€549.]",
+      "is_sample": false,
+      "price_is_average": true,
+      "store": "Gemiddelde schatting (NL)"
     },
     {
       "id": "plan-tv-stand",
@@ -537,7 +556,8 @@
       },
       "color_hex": "#111317",
       "fit_status": "fits",
-      "is_sample": false
+      "is_sample": false,
+      "store": "Eigen bezit (ouders)"
     },
     {
       "id": "plan-tv-f-wall",
@@ -545,14 +565,17 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": null,
+      "price_eur": 650.0,
       "dimensions_mm": {
         "w": 1230,
         "d": 60,
         "h": 710
       },
-      "fit_status": "fits",
-      "is_sample": false
+      "fit_status": "estimate",
+      "is_sample": false,
+      "price_is_average": true,
+      "store": "Gemiddelde schatting (NL)",
+      "fit_notes": "[Gemiddelde NL-prijs: €500–€900 voor 55 inch 4K LED/QLED TV.]"
     },
     {
       "id": "plan-reading-chair",
@@ -560,14 +583,17 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": null,
+      "price_eur": 229.0,
       "dimensions_mm": {
         "w": 820,
         "d": 960,
         "h": 1010
       },
-      "fit_status": "fits",
-      "is_sample": false
+      "fit_status": "estimate",
+      "is_sample": false,
+      "price_is_average": true,
+      "store": "Gemiddelde schatting (NL)",
+      "fit_notes": "[Gemiddelde NL-prijs gebaseerd op IKEA STRANDMON €199–€229.]"
     },
     {
       "id": "plan-living-rug",
@@ -575,16 +601,19 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": null,
+      "price_eur": 200.0,
       "dimensions_mm": {
         "w": 1900,
         "d": 2300,
         "h": 15
       },
-      "fit_status": "fits",
+      "fit_status": "estimate",
       "is_sample": false,
       "alternative_group": "living-rug",
-      "color_hex": "#e5dccb"
+      "color_hex": "#e5dccb",
+      "price_is_average": true,
+      "store": "Gemiddelde schatting (NL)",
+      "fit_notes": "[Gemiddelde NL-prijs: €150–€350 voor vloerkleed ~190×230 cm; IKEA STOENSE alternatief €149.]"
     },
     {
       "id": "plan-divider-kallax",
@@ -592,16 +621,19 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": null,
+      "price_eur": 99.99,
       "dimensions_mm": {
         "w": 1470,
         "d": 390,
         "h": 1470
       },
       "color_hex": "#c8a882",
-      "fit_status": "fits",
+      "fit_status": "estimate",
       "is_sample": false,
-      "alternative_group": "divider-kallax"
+      "alternative_group": "divider-kallax",
+      "price_is_average": true,
+      "store": "Gemiddelde schatting (NL)",
+      "fit_notes": "[Gemiddelde NL-prijs gebaseerd op IKEA KALLAX 4×4 referentie: €99,99.]"
     },
     {
       "id": "plan-coffee-table",
@@ -609,16 +641,19 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": null,
+      "price_eur": 225.0,
       "dimensions_mm": {
         "w": 800,
         "d": 800,
         "h": 420
       },
       "color_hex": "#c8a882",
-      "fit_status": "fits",
+      "fit_status": "estimate",
       "is_sample": false,
-      "alternative_group": "coffee-table"
+      "alternative_group": "coffee-table",
+      "price_is_average": true,
+      "store": "Gemiddelde schatting (NL)",
+      "fit_notes": "[Gemiddelde NL-prijs: €150–€300 voor ronde salontafel Ø80 cm eiken/zwart.]"
     },
     {
       "id": "plan-side-table",
@@ -626,16 +661,19 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": null,
+      "price_eur": 45.0,
       "dimensions_mm": {
         "w": 380,
         "d": 380,
         "h": 520
       },
       "color_hex": "#c8a882",
-      "fit_status": "fits",
+      "fit_status": "estimate",
       "is_sample": false,
-      "alternative_group": "side-table"
+      "alternative_group": "side-table",
+      "price_is_average": true,
+      "store": "Gemiddelde schatting (NL)",
+      "fit_notes": "[Gemiddelde NL-prijs: €25–€75 voor ronde bijzettafel Ø38 cm; IKEA GLADOM alternatief €14,99.]"
     },
     {
       "id": "plan-reading-lamp",
@@ -643,16 +681,19 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": null,
+      "price_eur": 110.0,
       "dimensions_mm": {
         "w": 320,
         "d": 480,
         "h": 1580
       },
       "color_hex": "#23262b",
-      "fit_status": "fits",
+      "fit_status": "estimate",
       "is_sample": false,
-      "alternative_group": "reading-lamp"
+      "alternative_group": "reading-lamp",
+      "price_is_average": true,
+      "store": "Gemiddelde schatting (NL)",
+      "fit_notes": "[Gemiddelde NL-prijs: €70–€170 voor vloerleeslamp; IKEA NYMÅNE alternatief €39,99.]"
     },
     {
       "id": "plan-tall-plant",
@@ -671,7 +712,7 @@
       "color_hex": "#d9cfc1",
       "fit_status": "fits",
       "fit_notes": "Grote kamerplant (tot ca. 175 cm incl. keramieken sierpot) bij het raam in de woonkamer.",
-      "url": "https://www.ikea.com/nl/nl/search/?q=STRELITZIA",
+      "url": "https://www.ikea.com/nl/nl/p/strelitzia-plant-paradijsvogelbloem-20466253/",
       "is_sample": false
     },
     {
@@ -680,16 +721,19 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": null,
+      "price_eur": 225.0,
       "dimensions_mm": {
         "w": 2600,
         "d": 140,
         "h": 2580
       },
       "color_hex": "#ebe6dc",
-      "fit_status": "fits",
+      "fit_status": "estimate",
       "is_sample": false,
-      "alternative_group": "living-curtains"
+      "alternative_group": "living-curtains",
+      "price_is_average": true,
+      "store": "Gemiddelde schatting (NL)",
+      "fit_notes": "[Gemiddelde NL-prijs: €120–€350 voor linnen gordijnen 260 cm + matzwarte rail.]"
     },
     {
       "id": "plan-trash-bin-builtin",
@@ -697,14 +741,17 @@
       "category": "kitchen_appliances",
       "layer": "kitchen_appliances",
       "room": "01 woonkamer",
-      "price_eur": null,
+      "price_eur": 95.0,
       "dimensions_mm": {
         "w": 500,
         "d": 450,
         "h": 540
       },
-      "fit_status": "fits",
-      "is_sample": false
+      "fit_status": "estimate",
+      "is_sample": false,
+      "price_is_average": true,
+      "store": "Gemiddelde schatting (NL)",
+      "fit_notes": "[Gemiddelde NL-prijs: €85–€110 voor inbouw prullenbak 2×20L.]"
     },
     {
       "id": "uncle-curtains-navy",
@@ -744,7 +791,8 @@
       "store": "Hornbach",
       "url": "https://www.hornbach.nl/c/vloeren-tegels/pvc-vloeren/klik-pvc/S22687/",
       "alternative_group": "flooring",
-      "included": true
+      "included": true,
+      "price_is_average": true
     },
     {
       "id": "floor-pvc-warm-eiken",
@@ -765,7 +813,8 @@
       "store": "Hornbach",
       "url": "https://www.hornbach.nl/c/vloeren-tegels/pvc-vloeren/klik-pvc/S22687/",
       "alternative_group": "flooring",
-      "included": true
+      "included": true,
+      "price_is_average": true
     },
     {
       "id": "floor-pvc-grijs-eiken",
@@ -781,11 +830,12 @@
         "h": 5
       },
       "fit_status": "fits",
-      "fit_notes": "Circa 62 m² licht grijs-eiken klik-PVC incl. snijverlies voor woonkamer, slaapkamers en hal.",
+      "fit_notes": "Circa 62 m² licht grijs-eiken klik-PVC incl. snijverlies voor woonkamer, slaapkamers en hal. [Gemiddelde schatting] Gamma Manera Klik-PVC kost regulier €39,98/m² en met Voordeelpas-actie ~€19,99–€25/m² (~€1.550 voor 62 m²).",
       "is_sample": false,
       "store": "Gamma",
       "url": "https://www.gamma.nl/assortiment/l/vloeren/pvc-vloeren/klik-pvc",
-      "alternative_group": "flooring"
+      "alternative_group": "flooring",
+      "price_is_average": true
     },
     {
       "id": "ikea-friheten-lichtgrijs",
@@ -793,7 +843,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 449,
+      "price_eur": 549.0,
       "color_hex": "#b8b9b5",
       "dimensions_mm": {
         "w": 1510,
@@ -804,7 +854,7 @@
       "fit_notes": "Past ruim in de zithoek met voldoende loopruimte rondom.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/search/?q=FRIHETEN",
+      "url": "https://www.ikea.com/nl/nl/p/friheten-hoekslaapbank-met-opberger-faringe-lichtgrijs-s29517045/",
       "alternative_group": "corner-couch"
     },
     {
@@ -813,7 +863,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 449,
+      "price_eur": 449.0,
       "color_hex": "#4b4f56",
       "dimensions_mm": {
         "w": 1510,
@@ -824,7 +874,7 @@
       "fit_notes": "Past ruim in de zithoek met voldoende loopruimte rondom.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/search/?q=FRIHETEN",
+      "url": "https://www.ikea.com/nl/nl/p/friheten-hoekslaapbank-met-opberger-skiftebo-donkergrijs-s39216754/",
       "alternative_group": "corner-couch"
     },
     {
@@ -833,7 +883,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 449,
+      "price_eur": 549.0,
       "color_hex": "#9e6847",
       "dimensions_mm": {
         "w": 1510,
@@ -844,7 +894,7 @@
       "fit_notes": "Past ruim in de zithoek met voldoende loopruimte rondom.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/search/?q=FRIHETEN",
+      "url": "https://www.ikea.com/nl/nl/p/friheten-hoekslaapbank-met-opberger-faringe-bruinoranje-s19517041/",
       "alternative_group": "corner-couch"
     },
     {
@@ -853,7 +903,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 229,
+      "price_eur": 199.0,
       "color_hex": "#d4a238",
       "dimensions_mm": {
         "w": 820,
@@ -864,7 +914,7 @@
       "fit_notes": "Past goed in de leeshoek bij het raam.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/search/?q=STRANDMON",
+      "url": "https://www.ikea.com/nl/nl/p/strandmon-oorfauteuil-tibbleby-geel-00613165/",
       "alternative_group": "reading-chair"
     },
     {
@@ -873,7 +923,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 229,
+      "price_eur": 229.0,
       "color_hex": "#8f4a36",
       "dimensions_mm": {
         "w": 820,
@@ -884,7 +934,7 @@
       "fit_notes": "Past goed in de leeshoek bij het raam.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/search/?q=STRANDMON",
+      "url": "https://www.ikea.com/nl/nl/p/strandmon-oorfauteuil-tommaboda-bruinrood-30613164/",
       "alternative_group": "reading-chair"
     },
     {
@@ -893,7 +943,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 229,
+      "price_eur": 229.0,
       "color_hex": "#d2c6b4",
       "dimensions_mm": {
         "w": 820,
@@ -904,7 +954,7 @@
       "fit_notes": "Past goed in de leeshoek bij het raam.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/search/?q=STRANDMON",
+      "url": "https://www.ikea.com/nl/nl/p/strandmon-oorfauteuil-tommaboda-diepbeige-50613163/",
       "alternative_group": "reading-chair"
     },
     {
@@ -924,7 +974,7 @@
       "fit_notes": "Ideaal als open roomdivider tussen zithoek en eethoek/keuken.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/search/?q=KALLAX%204x4",
+      "url": "https://www.ikea.com/nl/nl/p/kallax-open-kast-wit-gelazuurd-eikeneffect-10324513/",
       "alternative_group": "divider-kallax"
     },
     {
@@ -944,7 +994,7 @@
       "fit_notes": "Ideaal als open roomdivider tussen zithoek en eethoek/keuken.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/search/?q=KALLAX%204x4",
+      "url": "https://www.ikea.com/nl/nl/p/kallax-open-kast-zwartbruin-10275862/",
       "alternative_group": "divider-kallax"
     },
     {
@@ -964,7 +1014,7 @@
       "fit_notes": "Ideaal als open roomdivider tussen zithoek en eethoek/keuken.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/search/?q=KALLAX%204x4",
+      "url": "https://www.ikea.com/nl/nl/p/kallax-open-kast-wit-30275861/",
       "alternative_group": "divider-kallax"
     },
     {
@@ -973,7 +1023,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 179,
+      "price_eur": 189.0,
       "color_hex": "#c5a47e",
       "dimensions_mm": {
         "w": 800,
@@ -981,11 +1031,12 @@
         "h": 420
       },
       "fit_status": "fits",
-      "fit_notes": "Ronde vorm (80 cm) laat voldoende doorloopruimte vrij voor de hoekslaapbank.",
+      "fit_notes": "Ronde vorm (80 cm) laat voldoende doorloopruimte vrij voor de hoekslaapbank. [Gemiddelde schatting] De ronde LISTERBY Ø90 cm in eiken is momenteel uit het IKEA NL assortiment (ovale 140×60 cm referentieprijs €189).",
       "is_sample": false,
       "store": "IKEA",
       "url": "https://www.ikea.com/nl/nl/search/?q=LISTERBY%20salontafel",
-      "alternative_group": "coffee-table"
+      "alternative_group": "coffee-table",
+      "price_is_average": true
     },
     {
       "id": "ikea-listerby-donkerbruin",
@@ -993,7 +1044,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 179,
+      "price_eur": 189.0,
       "color_hex": "#5c4230",
       "dimensions_mm": {
         "w": 800,
@@ -1001,10 +1052,10 @@
         "h": 420
       },
       "fit_status": "fits",
-      "fit_notes": "Ronde vorm (80 cm) laat voldoende doorloopruimte vrij voor de hoekslaapbank.",
+      "fit_notes": "Ronde vorm (80 cm) laat voldoende doorloopruimte vrij voor de hoekslaapbank. Let op: IKEA NL biedt momenteel de ovale LISTERBY 140×60 cm aan (€189); de ronde Ø90 cm variant is uit het NL-assortiment.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/search/?q=LISTERBY%20salontafel",
+      "url": "https://www.ikea.com/nl/nl/p/listerby-salontafel-donkerbruin-beukenfineer-90562246/",
       "alternative_group": "coffee-table"
     },
     {
@@ -1024,7 +1075,7 @@
       "fit_notes": "Compacte bijzettafel naast de fauteuil of bank.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/search/?q=GLADOM",
+      "url": "https://www.ikea.com/nl/nl/p/gladom-salontafel-met-dienblad-zwart-50411990/",
       "alternative_group": "side-table"
     },
     {
@@ -1044,7 +1095,7 @@
       "fit_notes": "Compacte bijzettafel naast de fauteuil of bank.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/search/?q=GLADOM",
+      "url": "https://www.ikea.com/nl/nl/p/gladom-salontafel-met-dienblad-donker-grijsgroen-70578451/",
       "alternative_group": "side-table"
     },
     {
@@ -1053,7 +1104,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 149,
+      "price_eur": 149.0,
       "color_hex": "#e6e0d4",
       "dimensions_mm": {
         "w": 1900,
@@ -1064,7 +1115,7 @@
       "fit_notes": "Past mooi onder de zithoek en verbindt bank en salontafel.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/search/?q=STOENSE",
+      "url": "https://www.ikea.com/nl/nl/p/stoense-vloerkleed-laagpolig-ecru-20426808/",
       "alternative_group": "living-rug"
     },
     {
@@ -1073,7 +1124,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 149,
+      "price_eur": 149.0,
       "color_hex": "#cfc3b0",
       "dimensions_mm": {
         "w": 1900,
@@ -1084,7 +1135,7 @@
       "fit_notes": "Past mooi onder de zithoek en verbindt bank en salontafel.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/search/?q=STOENSE",
+      "url": "https://www.ikea.com/nl/nl/p/stoense-vloerkleed-laagpolig-beige-80607684/",
       "alternative_group": "living-rug"
     },
     {
@@ -1104,7 +1155,7 @@
       "fit_notes": "Slanke staande leeslamp naast de oorfauteuil.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/search/?q=NYM%C3%85NE%20staande%20lamp",
+      "url": "https://www.ikea.com/nl/nl/p/nymane-staande-leeslamp-antraciet-50429198/",
       "alternative_group": "reading-lamp"
     },
     {
@@ -1124,7 +1175,7 @@
       "fit_notes": "Slanke staande leeslamp naast de oorfauteuil.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/search/?q=NYM%C3%85NE%20staande%20lamp",
+      "url": "https://www.ikea.com/nl/nl/p/nymane-staande-leeslamp-wit-80336758/",
       "alternative_group": "reading-lamp"
     },
     {
@@ -1141,10 +1192,11 @@
         "h": 620
       },
       "fit_status": "fits",
-      "fit_notes": "Boven de hoekbank aan de oostmuur.",
+      "fit_notes": "Boven de hoekbank aan de oostmuur. MOSSLANDA plank €9,99 + ca. €40 gemiddelde voor 3 ingelijste prints.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/search/?q=MOSSLANDA"
+      "url": "https://www.ikea.com/nl/nl/p/mosslanda-schilderijenplank-eikenpatroon-70586941/",
+      "price_is_average": true
     },
     {
       "id": "ikea-bergshult-shelf",
@@ -1160,10 +1212,11 @@
         "h": 280
       },
       "fit_status": "fits",
-      "fit_notes": "Zwevende wandplank boven het tv-meubel.",
+      "fit_notes": "Zwevende wandplank boven het tv-meubel. BERGSHULT plank 120×20 cm €14,99 + ca. €10 voor plankdragers.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/search/?q=BERGSHULT"
+      "url": "https://www.ikea.com/nl/nl/p/bergshult-plank-walnootpatroon-60534165/",
+      "price_is_average": true
     },
     {
       "id": "hornbach-acoustic-oak",
@@ -1171,7 +1224,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 139,
+      "price_eur": 142.47,
       "color_hex": "#b88b5a",
       "dimensions_mm": {
         "w": 1800,
@@ -1179,10 +1232,10 @@
         "h": 2600
       },
       "fit_status": "fits",
-      "fit_notes": "Achter de tv op de westmuur voor warme akoestiek.",
+      "fit_notes": "Achter de tv op de westmuur voor warme akoestiek. 3× paneel (2600×560 mm) à €47,49 = €142,47 bij HORNBACH.",
       "is_sample": false,
       "store": "HORNBACH",
-      "url": "https://www.hornbach.nl/s/akoestisch%20wandpaneel"
+      "url": "https://www.hornbach.nl/p/3d-akoestisch-paneel-naturel-eiken-2600x560x18-mm/12021858/"
     },
     {
       "id": "ikea-pendant-island",
@@ -1190,7 +1243,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 49.99,
+      "price_eur": 19.99,
       "color_hex": "#f2e6d5",
       "dimensions_mm": {
         "w": 440,
@@ -1201,7 +1254,7 @@
       "fit_notes": "Warme linnen kap boven het keukeneiland.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/search/?q=hanglamp%20linnen"
+      "url": "https://www.ikea.com/nl/nl/p/blastang-havsdjup-hanglamp-beige-wit-s19620340/"
     },
     {
       "id": "ikea-table-lamp",
@@ -1209,7 +1262,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 24.99,
+      "price_eur": 9.99,
       "color_hex": "#d6c7b4",
       "dimensions_mm": {
         "w": 240,
@@ -1220,7 +1273,7 @@
       "fit_notes": "Sfeerlamp op de KALLAX vakkenkast.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/search/?q=tafellamp%20linnen"
+      "url": "https://www.ikea.com/nl/nl/p/storsegel-tafellamp-essen-wit-60573538/"
     },
     {
       "id": "ikea-couch-warm-beige",
@@ -1228,7 +1281,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 499,
+      "price_eur": 499.0,
       "color_hex": "#cfc2ae",
       "dimensions_mm": {
         "w": 2300,
@@ -1236,11 +1289,12 @@
         "h": 660
       },
       "fit_status": "fits",
-      "fit_notes": "Warme beige hoekbank langs de oostmuur.",
+      "fit_notes": "Warme beige hoekbank langs de oostmuur. [Gemiddelde schatting] IKEA NL verkoopt FRIHETEN momenteel in Skiftebo donkergrijs (€449) en Faringe lichtgrijs/bruinoranje (€549); Warm Beige is momenteel niet los op ikea.com/nl.",
       "is_sample": false,
       "store": "IKEA",
       "url": "https://www.ikea.com/nl/nl/search/?q=FRIHETEN",
-      "alternative_group": "corner-couch"
+      "alternative_group": "corner-couch",
+      "price_is_average": true
     },
     {
       "id": "ikea-couch-warm-taupe",
@@ -1248,7 +1302,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 499,
+      "price_eur": 499.0,
       "color_hex": "#a69888",
       "dimensions_mm": {
         "w": 2300,
@@ -1256,11 +1310,12 @@
         "h": 660
       },
       "fit_status": "fits",
-      "fit_notes": "Warme taupe hoekbank langs de oostmuur.",
+      "fit_notes": "Warme taupe hoekbank langs de oostmuur. [Gemiddelde schatting] IKEA NL verkoopt FRIHETEN momenteel in Skiftebo donkergrijs (€449) en Faringe lichtgrijs/bruinoranje (€549); Warm Taupe is momenteel niet los op ikea.com/nl.",
       "is_sample": false,
       "store": "IKEA",
       "url": "https://www.ikea.com/nl/nl/search/?q=FRIHETEN",
-      "alternative_group": "corner-couch"
+      "alternative_group": "corner-couch",
+      "price_is_average": true
     },
     {
       "id": "plan-wall-painting",
@@ -1268,14 +1323,17 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 89,
+      "price_eur": 89.0,
       "dimensions_mm": {
         "w": 1400,
         "d": 35,
         "h": 900
       },
       "fit_status": "fits",
-      "is_sample": false
+      "is_sample": false,
+      "price_is_average": true,
+      "store": "Gemiddelde schatting (NL)",
+      "fit_notes": "[Gemiddelde schatting] Gemiddelde NL-prijs voor groot ingelijst schilderij 140×90 cm (€60–€150)."
     },
     {
       "id": "ikea-vikhammer-north",
@@ -1294,7 +1352,7 @@
       "room": "02 slaapkamer",
       "fit_status": "fits",
       "is_sample": false,
-      "url": "https://www.ikea.com/nl/nl/cat/nachtkastjes-bedtafeltjes-20656/",
+      "url": "https://www.ikea.com/nl/nl/p/vikhammer-nachtkastje-zwart-20388972/",
       "alternative_group": "bedroom-nightstand-north"
     },
     {
@@ -1314,7 +1372,7 @@
       "room": "02 slaapkamer",
       "fit_status": "fits",
       "is_sample": false,
-      "url": "https://www.ikea.com/nl/nl/cat/nachtkastjes-bedtafeltjes-20656/",
+      "url": "https://www.ikea.com/nl/nl/p/vikhammer-nachtkastje-zwart-20388972/",
       "alternative_group": "bedroom-nightstand-south"
     },
     {
@@ -1322,7 +1380,7 @@
       "name": "IKEA PAX / FORSAND Kledingkast (Wit gelazuurd eiken, 200×60×236 cm)",
       "brand": "IKEA",
       "store": "IKEA",
-      "price_eur": 569,
+      "price_eur": 865.0,
       "color_hex": "#d2be9e",
       "dimensions_mm": {
         "w": 2000,
@@ -1334,15 +1392,16 @@
       "room": "02 slaapkamer",
       "fit_status": "fits",
       "is_sample": false,
-      "url": "https://www.ikea.com/nl/nl/cat/pax-systeem-19086/",
-      "alternative_group": "bedroom-wardrobe"
+      "url": "https://www.ikea.com/nl/nl/p/pax-forsand-kledingkastcombinatie-wit-gelazuurd-eikeneffect-wit-gelazuurd-eikeneffect-s79502621/",
+      "alternative_group": "bedroom-wardrobe",
+      "fit_notes": "Complete PAX / FORSAND combinatie incl. KOMPLEMENT interieur (€865 op ikea.com/nl)."
     },
     {
       "id": "ikea-pax-hasvik-200",
       "name": "IKEA PAX / HASVIK Schuifdeurkast (Wit, 200×66×236 cm)",
       "brand": "IKEA",
       "store": "IKEA",
-      "price_eur": 549,
+      "price_eur": 500.0,
       "color_hex": "#f2f2ef",
       "dimensions_mm": {
         "w": 2000,
@@ -1355,7 +1414,7 @@
       "fit_status": "fits",
       "fit_notes": "Schuifdeuren besparen draairuimte in de slaapkamer.",
       "is_sample": false,
-      "url": "https://www.ikea.com/nl/nl/cat/pax-systeem-19086/",
+      "url": "https://www.ikea.com/nl/nl/p/pax-hasvik-kledingkast-wit-wit-s19503162/",
       "alternative_group": "bedroom-wardrobe"
     },
     {
@@ -1401,7 +1460,7 @@
       "name": "IKEA MONSTERA / CLUSIA Kleine Kamerplant Ø12 cm (€4,99) + CHIAFRÖN Pot (€4,99)",
       "brand": "IKEA",
       "store": "IKEA",
-      "price_eur": 9.98,
+      "price_eur": 14.98,
       "color_hex": "#e5dfd5",
       "dimensions_mm": {
         "w": 120,
@@ -1412,8 +1471,8 @@
       "layer": "furniture",
       "room": "02 slaapkamer",
       "fit_status": "fits",
-      "fit_notes": "Compacte kamerplant achterop het noordelijke nachtkastje bij het daglicht, naast de Google Nest Hub en telefoon.",
-      "url": "https://www.ikea.com/nl/nl/search/?q=MONSTERA",
+      "fit_notes": "Compacte kamerplant achterop het noordelijke nachtkastje bij het daglicht, naast de Google Nest Hub en telefoon. IKEA MONSTERA €9,99 + CHIAFRÖN pot €4,99 = €14,98.",
+      "url": "https://www.ikea.com/nl/nl/p/monstera-plant-gatenplant-30349490/",
       "is_sample": false
     },
     {
@@ -1421,7 +1480,7 @@
       "name": "IKEA SPATHIPHYLLUM / HIMALAYAMIX Ø12 cm (€3,99) + DAKSJUS Pot (€4,99)",
       "brand": "IKEA",
       "store": "IKEA",
-      "price_eur": 8.98,
+      "price_eur": 13.98,
       "color_hex": "#c89b7b",
       "dimensions_mm": {
         "w": 140,
@@ -1432,8 +1491,8 @@
       "layer": "furniture",
       "room": "02 slaapkamer",
       "fit_status": "fits",
-      "fit_notes": "Sfeervolle kamerplant op het zuidelijke nachtkastje.",
-      "url": "https://www.ikea.com/nl/nl/search/?q=SPATHIPHYLLUM",
+      "fit_notes": "Sfeervolle kamerplant op het zuidelijke nachtkastje. IKEA SPATHIPHYLLUM €8,99 + DAKSJUS pot €4,99 = €13,98.",
+      "url": "https://www.ikea.com/nl/nl/p/spathiphyllum-plant-lepelplant-16804078/",
       "is_sample": false
     },
     {
@@ -1441,7 +1500,7 @@
       "name": "IKEA HOVET Passpiegel (Zwart, 78×196 cm)",
       "brand": "IKEA",
       "store": "IKEA",
-      "price_eur": 149,
+      "price_eur": 149.0,
       "color_hex": "#1f2226",
       "dimensions_mm": {
         "w": 780,
@@ -1454,7 +1513,7 @@
       "fit_status": "fits",
       "fit_notes": "Op de westmuur bij vak A4/A5 tussen het zuidelijke nachtkastje (29 cm vrij) en de PAX schuifdeurkast (17 cm vrij). Volledige lichaamslengte.",
       "is_sample": false,
-      "url": "https://www.ikea.com/nl/nl/search/?q=HOVET%20spiegel",
+      "url": "https://www.ikea.com/nl/nl/p/hovet-spiegel-zwart-70515915/",
       "alternative_group": "bedroom-mirror"
     },
     {
@@ -1496,7 +1555,7 @@
       "fit_status": "fits",
       "fit_notes": "Compacter en voordeliger alternatief (€99 goedkoper dan HOVET) op de westmuur bij A4/A5.",
       "is_sample": false,
-      "url": "https://www.ikea.com/nl/nl/p/nissedal-spiegel-zwart-50320320/",
+      "url": "https://www.ikea.com/nl/nl/p/nissedal-spiegel-zwart-70320319/",
       "alternative_group": "bedroom-mirror"
     },
     {
@@ -1516,7 +1575,7 @@
       "room": "02 slaapkamer",
       "fit_status": "fits",
       "fit_notes": "In de lichte noordoosthoek naast het raam, vrij van het bed (33 cm speling) en de deur.",
-      "url": "https://www.ikea.com/nl/nl/search/?q=DYPSIS%20LUTESCENS",
+      "url": "https://www.ikea.com/nl/nl/p/dypsis-lutescens-plant-goudpalm-46804005/",
       "is_sample": false
     },
     {
@@ -1524,7 +1583,7 @@
       "name": "IKEA ALEX Ladeblok Links/Noord (Zwartbruin, 36×58×70 cm)",
       "brand": "IKEA",
       "store": "IKEA",
-      "price_eur": 65,
+      "price_eur": 65.0,
       "color_hex": "#2a2623",
       "dimensions_mm": {
         "w": 360,
@@ -1535,9 +1594,9 @@
       "layer": "furniture",
       "room": "03 slaapkamer",
       "fit_status": "fits",
-      "fit_notes": "Draagt de noordzijde van het 200 cm butcher block bureau langs de oostmuur; laat 124 cm beenruimte tussen beide ladeblokken.",
+      "fit_notes": "Draagt de noordzijde van het 200 cm butcher block bureau langs de oostmuur; laat 124 cm beenruimte tussen beide ladeblokken. Let op: Zwartbruin is vervangen door Donkergrijs bij IKEA NL (zelfde maat & prijs €65).",
       "is_sample": false,
-      "url": "https://www.ikea.com/nl/nl/cat/alex-serie-47147/",
+      "url": "https://www.ikea.com/nl/nl/p/alex-ladeblok-met-lades-donkergrijs-60588894/",
       "alternative_group": "gaming-alex-north"
     },
     {
@@ -1545,7 +1604,7 @@
       "name": "IKEA ALEX Ladeblok Links/Noord (Wit, 36×58×70 cm)",
       "brand": "IKEA",
       "store": "IKEA",
-      "price_eur": 65,
+      "price_eur": 65.0,
       "color_hex": "#f2f2ef",
       "dimensions_mm": {
         "w": 360,
@@ -1558,7 +1617,7 @@
       "fit_status": "fits",
       "fit_notes": "Draagt de noordzijde van het 200 cm butcher block bureau langs de oostmuur; laat 124 cm beenruimte tussen beide ladeblokken.",
       "is_sample": false,
-      "url": "https://www.ikea.com/nl/nl/cat/alex-serie-47147/",
+      "url": "https://www.ikea.com/nl/nl/p/alex-ladeblok-met-lades-wit-00473546/",
       "alternative_group": "gaming-alex-north"
     },
     {
@@ -1566,7 +1625,7 @@
       "name": "IKEA ALEX Ladeblok Links/Noord (Donkergrijs, 36×58×70 cm)",
       "brand": "IKEA",
       "store": "IKEA",
-      "price_eur": 65,
+      "price_eur": 65.0,
       "color_hex": "#464b52",
       "dimensions_mm": {
         "w": 360,
@@ -1579,7 +1638,7 @@
       "fit_status": "fits",
       "fit_notes": "Draagt de noordzijde van het 200 cm butcher block bureau langs de oostmuur; laat 124 cm beenruimte tussen beide ladeblokken.",
       "is_sample": false,
-      "url": "https://www.ikea.com/nl/nl/cat/alex-serie-47147/",
+      "url": "https://www.ikea.com/nl/nl/p/alex-ladeblok-met-lades-donkergrijs-60588894/",
       "alternative_group": "gaming-alex-north"
     },
     {
@@ -1587,7 +1646,7 @@
       "name": "IKEA ALEX Ladeblok Rechts/Zuid (Zwartbruin, 36×58×70 cm)",
       "brand": "IKEA",
       "store": "IKEA",
-      "price_eur": 65,
+      "price_eur": 65.0,
       "color_hex": "#2a2623",
       "dimensions_mm": {
         "w": 360,
@@ -1598,9 +1657,9 @@
       "layer": "furniture",
       "room": "03 slaapkamer",
       "fit_status": "fits",
-      "fit_notes": "Draagt de zuidzijde van het 200 cm butcher block bureau strak in hoek F4; volledig vrij van de naar binnen draaiende kamerdeur en maakt 2,20 × 1,49 m (~3,3 m²) open vloerruimte vrij aan de noordelijke raamzijde.",
+      "fit_notes": "Draagt de zuidzijde van het 200 cm butcher block bureau strak in hoek F4; volledig vrij van de naar binnen draaiende kamerdeur en maakt 2,20 × 1,49 m (~3,3 m²) open vloerruimte vrij aan de noordelijke raamzijde. Let op: Zwartbruin is vervangen door Donkergrijs bij IKEA NL (zelfde maat & prijs €65).",
       "is_sample": false,
-      "url": "https://www.ikea.com/nl/nl/cat/alex-serie-47147/",
+      "url": "https://www.ikea.com/nl/nl/p/alex-ladeblok-met-lades-donkergrijs-60588894/",
       "alternative_group": "gaming-alex-south"
     },
     {
@@ -1608,7 +1667,7 @@
       "name": "IKEA ALEX Ladeblok Rechts/Zuid (Wit, 36×58×70 cm)",
       "brand": "IKEA",
       "store": "IKEA",
-      "price_eur": 65,
+      "price_eur": 65.0,
       "color_hex": "#f2f2ef",
       "dimensions_mm": {
         "w": 360,
@@ -1621,7 +1680,7 @@
       "fit_status": "fits",
       "fit_notes": "Draagt de zuidzijde van het 200 cm butcher block bureau; volledig vrij van de naar binnen draaiende kamerdeur.",
       "is_sample": false,
-      "url": "https://www.ikea.com/nl/nl/cat/alex-serie-47147/",
+      "url": "https://www.ikea.com/nl/nl/p/alex-ladeblok-met-lades-wit-00473546/",
       "alternative_group": "gaming-alex-south"
     },
     {
@@ -1629,7 +1688,7 @@
       "name": "IKEA ALEX Ladeblok Rechts/Zuid (Donkergrijs, 36×58×70 cm)",
       "brand": "IKEA",
       "store": "IKEA",
-      "price_eur": 65,
+      "price_eur": 65.0,
       "color_hex": "#464b52",
       "dimensions_mm": {
         "w": 360,
@@ -1642,7 +1701,7 @@
       "fit_status": "fits",
       "fit_notes": "Draagt de zuidzijde van het 200 cm butcher block bureau; volledig vrij van de naar binnen draaiende kamerdeur.",
       "is_sample": false,
-      "url": "https://www.ikea.com/nl/nl/cat/alex-serie-47147/",
+      "url": "https://www.ikea.com/nl/nl/p/alex-ladeblok-met-lades-donkergrijs-60588894/",
       "alternative_group": "gaming-alex-south"
     },
     {
@@ -1663,7 +1722,7 @@
       "fit_status": "fits",
       "fit_notes": "Massief eiken keuken-/werkblad (standaard 240 cm via Hornbach zaagservice op exact 200 cm ingekort). Rust op twee IKEA ALEX ladeblokken strak in hoek F4 langs de oostmuur en laat de noordoosthoek vrij voor de sim-rig.",
       "is_sample": false,
-      "url": "https://www.hornbach.nl/s/massief%20houten%20werkblad%20eiken",
+      "url": "https://www.hornbach.nl/p/aanrechtblad-met-afgeronde-kant-eiken-geolied-2400x635x27-mm/6244873/",
       "alternative_group": "gaming-desk-top"
     },
     {
@@ -1692,7 +1751,7 @@
       "name": "HORNBACH Massief Beuken Werkblad / Butcher Block (200×63,5 cm)",
       "brand": "HORNBACH",
       "store": "HORNBACH",
-      "price_eur": 119,
+      "price_eur": 112.0,
       "color_hex": "#c9a276",
       "dimensions_mm": {
         "w": 2000,
@@ -1705,7 +1764,7 @@
       "fit_status": "fits",
       "fit_notes": "Budgetvriendelijk massief beuken butcher block werkblad op 200 cm breedte.",
       "is_sample": false,
-      "url": "https://www.hornbach.nl/s/massief%20houten%20werkblad%20beuken",
+      "url": "https://www.hornbach.nl/p/aanrechtblad-met-afgeronde-kant-beuken-2400x635x27-mm/6424962/",
       "alternative_group": "gaming-desk-top"
     },
     {
@@ -1790,7 +1849,7 @@
       "name": "IKEA MARKUS Bureaustoel (Vissle donkergrijs)",
       "brand": "IKEA",
       "store": "IKEA",
-      "price_eur": 179,
+      "price_eur": 159.0,
       "color_hex": "#3b3f46",
       "dimensions_mm": {
         "w": 620,
@@ -1801,7 +1860,7 @@
       "layer": "furniture",
       "room": "03 slaapkamer",
       "fit_status": "fits",
-      "fit_notes": "156 cm ruimte tussen voorkant bureau en westmuur geeft 75+ cm vrije loopruimte achter de stoel en blijft vrij van de kamerdeur.",
+      "fit_notes": "156 cm ruimte tussen voorkant bureau en westmuur geeft 75+ cm vrije loopruimte achter de stoel en blijft vrij van de kamerdeur. Reguliere prijs €159 (IKEA Family actieprijs €139 geverifieerd op ikea.com/nl).",
       "is_sample": false,
       "url": "https://www.ikea.com/nl/nl/p/markus-bureaustoel-vissle-donkergrijs-70261150/",
       "alternative_group": "gaming-chair"
@@ -1811,7 +1870,7 @@
       "name": "Next Level Racing Victory Simulator Cockpit (incl. stoel, tot 10 Nm DD)",
       "brand": "Next Level Racing",
       "store": "Next Level Racing / Bol.com",
-      "price_eur": 299,
+      "price_eur": 299.0,
       "color_hex": "#1d2026",
       "dimensions_mm": {
         "w": 680,
@@ -1822,17 +1881,18 @@
       "layer": "furniture",
       "room": "03 slaapkamer",
       "fit_status": "fits",
-      "fit_notes": "Compacte GT-cockpit incl. stoel, geschikt voor Moza R9 (9 Nm). Geplaatst in vak E1–F2 met 65 cm instapruimte aan de westzijde en korte kabels naar de PC.",
+      "fit_notes": "Compacte GT-cockpit incl. stoel, geschikt voor Moza R9 (9 Nm). Geplaatst in vak E1–F2 met 65 cm instapruimte aan de westzijde en korte kabels naar de PC. [Gemiddelde schatting] Adviesprijs NL ~€299–€312 (NLR directe link leidt om naar nieuwere RC Foldable €349; controleer actuele voorraad bij simrace-webshops/Bol/Coolblue).",
       "is_sample": false,
       "url": "https://nextlevelracing.com/en-int/racing-cockpits/",
-      "alternative_group": "sim-rig"
+      "alternative_group": "sim-rig",
+      "price_is_average": true
     },
     {
       "id": "simlab-gt1-evo-rig",
       "name": "Sim-Lab GT1 Evo 8020 Aluminium Cockpit + Kuipstoel (Bundel)",
       "brand": "Sim-Lab",
       "store": "Sim-Lab",
-      "price_eur": 599,
+      "price_eur": 778.0,
       "color_hex": "#181a1f",
       "dimensions_mm": {
         "w": 680,
@@ -1843,9 +1903,9 @@
       "layer": "furniture",
       "room": "03 slaapkamer",
       "fit_status": "fits",
-      "fit_notes": "Ultrastijve Nederlandse 8020 aluminium sim-rig + kuipstoel voor maximale stabiliteit met Moza R9 + load-cell pedalen.",
+      "fit_notes": "Ultrastijve Nederlandse 8020 aluminium sim-rig + kuipstoel voor maximale stabiliteit met Moza R9 + load-cell pedalen. GT1 Evo cockpit (€379) + S1 Enduro GT kuipstoel incl. brackets (€778 totaal op sim-lab.eu).",
       "is_sample": false,
-      "url": "https://sim-lab.eu/products/gt1-evo-sim-racing-cockpit",
+      "url": "https://sim-lab.eu/en-nl/products/gt1-evo-sim-racing-cockpit",
       "alternative_group": "sim-rig"
     },
     {
@@ -1853,7 +1913,7 @@
       "name": "Samsung Odyssey G5 34\" Curved Ultrawide Gaming Monitor (165Hz, 1000R)",
       "brand": "Samsung",
       "store": "Coolblue",
-      "price_eur": 279,
+      "price_eur": 274.0,
       "color_hex": "#14171c",
       "dimensions_mm": {
         "w": 810,
@@ -1874,7 +1934,7 @@
       "name": "LG UltraGear 34\" Curved Ultrawide Gaming Monitor (160Hz)",
       "brand": "LG",
       "store": "Coolblue",
-      "price_eur": 349,
+      "price_eur": 911.0,
       "color_hex": "#14171c",
       "dimensions_mm": {
         "w": 810,
@@ -1885,9 +1945,9 @@
       "layer": "furniture",
       "room": "03 slaapkamer",
       "fit_status": "fits",
-      "fit_notes": "34 inch curved ultrawide (160Hz) alternatief op de sim-rig met 30,5 cm speling tot het bureau.",
+      "fit_notes": "34 inch curved ultrawide (160Hz) alternatief op de sim-rig met 30,5 cm speling tot het bureau. Coolblue voert momenteel de LG UltraGear 34GX900A-B WOLED Curved (€911); het oudere €349 VA-model is niet meer leverbaar.",
       "is_sample": false,
-      "url": "https://www.coolblue.nl/zoeken?query=LG+UltraGear+34+curved",
+      "url": "https://www.coolblue.nl/product/969792/lg-ultragear-34gx900a-b-woled-curved.html",
       "alternative_group": "sim-curved-monitor"
     },
     {
@@ -1895,7 +1955,7 @@
       "name": "Samsung Odyssey G9 49\" Super-Ultrawide Curved Monitor (32:9, 1000R)",
       "brand": "Samsung",
       "store": "Coolblue",
-      "price_eur": 899,
+      "price_eur": 733.0,
       "color_hex": "#14171c",
       "dimensions_mm": {
         "w": 1150,
@@ -1906,7 +1966,7 @@
       "layer": "furniture",
       "room": "03 slaapkamer",
       "fit_status": "tight",
-      "fit_notes": "49 inch super-ultrawide (115 cm breed) past nog net naast het bureau met ~12 cm marge.",
+      "fit_notes": "49 inch super-ultrawide (115 cm breed) past nog net naast het bureau met ~12 cm marge. Actuele Coolblue prijs €733 (momenteel tijdelijk uitverkocht).",
       "is_sample": false,
       "url": "https://www.coolblue.nl/product/963662/samsung-odyssey-g9-g91f-ls49fg916euxen-curved.html",
       "alternative_group": "sim-curved-monitor"
@@ -1939,7 +1999,8 @@
       "fit_status": "estimate",
       "is_sample": false,
       "url": "https://www.hornbach.nl/c/behang-verf-wandbekleding/behang-verfbenodigdheden/wandvoorbereiding-reiniging/schuurmateriaal/S4859/",
-      "fit_notes": "Ruim naar boven afgeronde schatting voor het schuren, vullen en ontvetten van alle nieuwbouwwanden (~160 m²)."
+      "fit_notes": "Ruim naar boven afgeronde schatting voor het schuren, vullen en ontvetten van alle nieuwbouwwanden (~160 m²).",
+      "price_is_average": true
     },
     {
       "id": "paint-voorstrijk-20l",
@@ -1954,7 +2015,8 @@
       "fit_status": "estimate",
       "is_sample": false,
       "url": "https://www.hornbach.nl/c/behang-verf-wandbekleding/verf/muurverf/voorstrijk-muurverf/S27457/",
-      "fit_notes": "2 emmers van 10L voorstrijk (ruim berekend voor ~160 m² sterk zuigende nieuwbouwwanden; ±€40–60 per 10L, naar boven afgerond)."
+      "fit_notes": "2 emmers van 10L voorstrijk (ruim berekend voor ~160 m² sterk zuigende nieuwbouwwanden; ±€40–60 per 10L, naar boven afgerond).",
+      "price_is_average": true
     },
     {
       "id": "paint-muurverf-wit-30l",
@@ -1969,7 +2031,8 @@
       "fit_status": "estimate",
       "is_sample": false,
       "url": "https://www.hornbach.nl/s/muurverf%20wit%2010l",
-      "fit_notes": "3 emmers van 10L kwaliteits-muurverf (bijv. HORNBACH Meister Polar / Pearl of Histor Monodek) voor 2 dekkende lagen door het hele appartement, ruim naar boven afgerond."
+      "fit_notes": "3 emmers van 10L kwaliteits-muurverf (bijv. HORNBACH Meister Polar / Pearl of Histor Monodek) voor 2 dekkende lagen door het hele appartement, ruim naar boven afgerond.",
+      "price_is_average": true
     },
     {
       "id": "paint-accent-woonkamer",
@@ -1984,7 +2047,8 @@
       "fit_status": "estimate",
       "is_sample": false,
       "url": "https://www.hornbach.nl/s/muurverf%20mengen",
-      "fit_notes": "2 blikken van 2,5L gemengde kwaliteits-muurverf voor de oost- en westmuur van de woonkamer (2 lagen), ruim naar boven afgerond."
+      "fit_notes": "2 blikken van 2,5L gemengde kwaliteits-muurverf voor de oost- en westmuur van de woonkamer (2 lagen), ruim naar boven afgerond.",
+      "price_is_average": true
     },
     {
       "id": "paint-tools-supplies",
@@ -1999,14 +2063,15 @@
       "fit_status": "estimate",
       "is_sample": false,
       "url": "https://www.hornbach.nl/c/behang-verf-wandbekleding/behang-verfbenodigdheden/verfgereedschap/S28767/",
-      "fit_notes": "Ruim naar boven afgeronde schatting voor complete schilderset, goede afplaktape en vloerbescherming voor het hele appartement."
+      "fit_notes": "Ruim naar boven afgeronde schatting voor complete schilderset, goede afplaktape en vloerbescherming voor het hele appartement.",
+      "price_is_average": true
     },
     {
       "id": "ikea-osterild-deurmat-donkergrijs",
       "name": "IKEA ÖSTERILD Deurmat / Schoonloopmat (Donkergrijs, 60×90 cm)",
       "brand": "IKEA",
       "store": "IKEA",
-      "price_eur": 14.99,
+      "price_eur": 4.99,
       "color_hex": "#35393f",
       "dimensions_mm": {
         "w": 880,

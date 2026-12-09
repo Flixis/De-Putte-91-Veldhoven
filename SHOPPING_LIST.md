@@ -2,15 +2,17 @@
 
 All active items below map to `scenes/plan-v1.json` (**Mijn Plan v1**) and `shopping_list.json`. Selectable alternatives (`alternative_group`) can be switched directly in the 3D app's **Boodschappen & Budget** drawer.
 
+> **Link- & prijscontrole uitgevoerd op 9 december 2026** via live browsercontrole op IKEA NL, Coolblue, HORNBACH, Howat en Sim-Lab. Prijzen gemarkeerd met **`~` *(gemiddelde)*** zijn Nederlandse online gemiddelden / schattingen (zie ook de [Controlelijst onderaan](#controlelijst-eigen-bezit-000--gemiddelde-schattingen)).
+
 ---
 
 ## Flooring (Actief)
 
 | Item | Room(s) | Dimensions (mm) | Cost (€) | Fit Status | Store |
 | :--- | :--- | :--- | ---: | :--- | :--- |
-| Hornbach Klik-PVC Warm Gerookt Eiken (~62 m²) | 01 woonkamer, 02 slaapkamer, 03 slaapkamer, 04 hal | 190 × 1220 × 5 | €1,612.00 | `fits` | [Hornbach](https://www.hornbach.nl/c/vloeren-tegels/pvc-vloeren/klik-pvc/S22687/) |
+| Hornbach Klik-PVC Warm Gerookt Eiken (~62 m²) | 01 woonkamer, 02 slaapkamer, 03 slaapkamer, 04 hal | 190 × 1220 × 5 | ~€1,612.00 *(gemiddelde)* | `fits` | [HORNBACH](https://www.hornbach.nl/c/vloeren-tegels/pvc-vloeren/klik-pvc/S22687/) |
 
-**Flooring Subtotal:** €1,612.00 *(alternatieven: [Naturel Eiken](https://www.hornbach.nl/c/vloeren-tegels/pvc-vloeren/klik-pvc/S22687/) €1,488.00 / [Gamma Licht Grijs-Eiken](https://www.gamma.nl/assortiment/l/vloeren/pvc-vloeren/klik-pvc) €1,550.00)*
+**Flooring Subtotal:** ~€1,612.00 *(gemiddelde; alternatieven: [Naturel Eiken](https://www.hornbach.nl/c/vloeren-tegels/pvc-vloeren/klik-pvc/S22687/) ~€1,488.00 / [Gamma Licht Grijs-Eiken](https://www.gamma.nl/assortiment/l/vloeren/pvc-vloeren/klik-pvc) ~€1,550.00)*
 
 ---
 
@@ -18,13 +20,13 @@ All active items below map to `scenes/plan-v1.json` (**Mijn Plan v1**) and `shop
 
 | Item | Coverage / Scope | Cost (€) | Fit Status | Store |
 | :--- | :--- | ---: | :--- | :--- |
-| Schuurmateriaal & Muurvoorbereiding (~160 m² wanden: schuurblok, schuurpapier K120–K180, muurvuller, plamuurmes, ontvetter) | Hele appartement (~160 m²) | €90.00 | `estimate` | [HORNBACH](https://www.hornbach.nl/c/behang-verf-wandbekleding/behang-verfbenodigdheden/wandvoorbereiding-reiniging/schuurmateriaal/S4859/) |
-| Voorstrijk Nieuwbouwmuren (2× 10L = 20L, Alabastine / MODULAN voor ~160–200 m²) | Hele appartement (~160–200 m²) | €120.00 | `estimate` | [HORNBACH](https://www.hornbach.nl/c/behang-verf-wandbekleding/verf/muurverf/voorstrijk-muurverf/S27457/) |
-| Muurverf Wit Basis (3× 10L = 30L, Schrobklasse 1 voor 2 lagen over ~160 m²) | Hele appartement (2 lagen) | €225.00 | `estimate` | [HORNBACH](https://www.hornbach.nl/s/muurverf%20wit%2010l) |
-| Kleurverf Accentmuren Woonkamer (2× 2,5L op kleur: Warm Zand `#cbb49d` & Warm Crème `#e5d9c8`) | Oost- & westmuur `01 woonkamer` (2 lagen) | €130.00 | `estimate` | [HORNBACH](https://www.hornbach.nl/s/muurverf%20mengen) |
-| Schildersbenodigdheden Compleet (stucloper/afdekfolie, Frogtape, rollers + steel, kwasten, verfbakjes) | Hele appartement | €120.00 | `estimate` | [HORNBACH](https://www.hornbach.nl/c/behang-verf-wandbekleding/behang-verfbenodigdheden/verfgereedschap/S28767/) |
+| Schuurmateriaal & Muurvoorbereiding (~160 m² wanden: schuurblok, schuurpapier K120–K180, muurvuller, plamuurmes, ontvetter) | Hele appartement (~160 m²) | ~€90.00 *(gemiddelde)* | `estimate` | [HORNBACH](https://www.hornbach.nl/c/behang-verf-wandbekleding/behang-verfbenodigdheden/wandvoorbereiding-reiniging/schuurmateriaal/S4859/) |
+| Voorstrijk Nieuwbouwmuren (2× 10L = 20L, Alabastine / MODULAN voor ~160–200 m²) | Hele appartement (~160–200 m²) | ~€120.00 *(gemiddelde)* | `estimate` | [HORNBACH](https://www.hornbach.nl/c/behang-verf-wandbekleding/verf/muurverf/voorstrijk-muurverf/S27457/) |
+| Muurverf Wit Basis (3× 10L = 30L, Schrobklasse 1 voor 2 lagen over ~160 m²) | Hele appartement (2 lagen) | ~€225.00 *(gemiddelde)* | `estimate` | [HORNBACH](https://www.hornbach.nl/s/muurverf%20wit%2010l) |
+| Kleurverf Accentmuren Woonkamer (2× 2,5L op kleur: Warm Zand `#cbb49d` & Warm Crème `#e5d9c8`) | Oost- & westmuur `01 woonkamer` (2 lagen) | ~€130.00 *(gemiddelde)* | `estimate` | [HORNBACH](https://www.hornbach.nl/s/muurverf%20mengen) |
+| Schildersbenodigdheden Compleet (stucloper/afdekfolie, Frogtape, rollers + steel, kwasten, verfbakjes) | Hele appartement | ~€120.00 *(gemiddelde)* | `estimate` | [HORNBACH](https://www.hornbach.nl/c/behang-verf-wandbekleding/behang-verfbenodigdheden/verfgereedschap/S28767/) |
 
-**Wall Prep & Paint Subtotal:** €685.00 *(conservatief / ruim naar boven afgerond voor volledige nieuwbouwafwerking)*
+**Wall Prep & Paint Subtotal:** ~€685.00 *(gemiddelde / conservatief naar boven afgerond voor volledige nieuwbouwafwerking)*
 
 ---
 
@@ -35,12 +37,12 @@ All active items below map to `scenes/plan-v1.json` (**Mijn Plan v1**) and `shop
 | Samsung MC28H5015AW Combimagnetron (Wit, 28L, 900W) | 517 × 475 × 310 | €195.00 | `fits` | [Coolblue](https://www.coolblue.nl/product/450254/samsung-mc28h5015aw-wit.html) |
 | Samsung RB34C605CS9/EF Koel-Vriescombinatie (Zilver, 185,3 cm) | 595 × 658 × 1853 | €579.00 | `tight` | [Coolblue](https://www.coolblue.nl/product/927235/samsung-rb34c605cs9-ef.html) |
 | Beko BDFN26440MG Vaatwasser (Manhattan Grey, 44 dB) | 598 × 600 × 820 | €439.00 | `fits` | [Coolblue](https://www.coolblue.nl/product/980568/beko-bdfn26440mg.html) |
-| ETNA KIF360ZT Inductiekookplaat 60 cm (Zwart Glas, Flexzone) | 590 × 520 × 62 | €288.00 | `fits` | [Coolblue](https://www.coolblue.nl/product/954480/etna-kif360zt.html) |
+| ETNA KIF360ZT Inductiekookplaat 60 cm (Zwart Glas, Flexzone) | 590 × 520 × 62 | €296.00 | `fits` | [Coolblue](https://www.coolblue.nl/product/954480/etna-kif360zt.html) |
 | HOTTO Quadro 3-in-1 Kokendwaterkraan Chroom + 5L Solo Boiler | 220 × 220 × 370 | €529.00 | `fits` | [HORNBACH](https://www.hornbach.nl/p/hotto-kokendwaterkraan-quadro-3-in-1-chroom-met-5-l-solo-boiler/10153234/) |
 
-- **Alternatief Kokendwaterkraan (`boiling-water-tap`):** [Howat 3-in-1 Kokendwaterkraan (Mat Zwart) + 2,4L Boiler](https://howat.nl/product/3-in-1-kokend-water-kraan-zwart/) — **€355.00** (`200 × 200 × 270 mm`, `fits`, €174 goedkoper dan HOTTO).
+- **Alternatief Kokendwaterkraan (`boiling-water-tap`):** [Howat 3-in-1 Kokendwaterkraan (Mat Zwart) + 2,4L Boiler](https://howat.nl/product/3-in-1-kokend-water-kraan-zwart/) — **€409.00** (`200 × 200 × 270 mm`, `fits`, €120 goedkoper dan HOTTO).
 
-**Kitchen Appliances Subtotal:** €2,030.00 *(€1,856.00 met Howat Mat Zwart)*
+**Kitchen Appliances Subtotal:** €2,038.00 *(€1,918.00 met Howat Mat Zwart)*
 
 ---
 
@@ -48,23 +50,33 @@ All active items below map to `scenes/plan-v1.json` (**Mijn Plan v1**) and `shop
 
 | Item | Dimensions (W × D × H mm) | Cost (€) | Fit Status | Store |
 | :--- | :--- | ---: | :--- | :--- |
-| Zwevend Maatwerk Keukeneiland (130 × 80 cm) | 1300 × 800 × 900 | n.t.b. | `estimate` | — |
-| Keukenkolomkast bij wand (60 × 60 × 135 cm) | 600 × 600 × 1350 | n.t.b. | `estimate` | — |
-| 4× Barkruk Keukeneiland (65 cm zithoogte, merkloos) | 420 × 440 × 900 | n.t.b. | `fits` | — |
-| Vloerkleed Woonkamer (190 × 230 cm) | 1900 × 2300 × 15 | n.t.b. | `fits` | — |
-| FRIHETEN Hoekbank Warm Beige | 2300 × 1510 × 660 | €499.00 | `fits` | [IKEA](https://www.ikea.com/nl/nl/search/?q=FRIHETEN) |
-| TV-meubel Zwart Glas & Staal (van ouders, 160 × 40 cm) | 1600 × 400 × 500 | €0.00 | `fits` | Eigen bezit |
-| IKEA STRANDMON Oorfauteuil (Tommaboda bruinrood) | 820 × 960 × 1010 | €229.00 | `fits` | [IKEA](https://www.ikea.com/nl/nl/search/?q=STRANDMON) |
-| Wand-TV 55 inch (123 cm) | 1230 × 60 × 710 | n.t.b. | `fits` | — |
-| Open Boekenkast 4×4 (KALLAX maat, 147 × 39 × 147 cm) | 1470 × 390 × 1470 | n.t.b. | `fits` | — |
-| Ronde Salontafel (Ø 80 cm, eiken/zwart) | 800 × 800 × 420 | n.t.b. | `fits` | — |
-| IKEA GLADOM Dienbladtafel (Zwart) | 380 × 380 × 520 | €14.99 | `fits` | [IKEA](https://www.ikea.com/nl/nl/search/?q=GLADOM) |
-| Vloerleeslamp (matzwart met warme kap) | 320 × 480 × 1580 | n.t.b. | `fits` | — |
-| IKEA STRELITZIA Grote Kamerplant 140 cm (€49,99) + Keramieken Sierpot (€19,99) | 550 × 550 × 1750 | €69.98 | `fits` | [IKEA](https://www.ikea.com/nl/nl/search/?q=STRELITZIA) |
+| Zwevend Maatwerk Keukeneiland (130 × 80 cm) | 1300 × 800 × 900 | ~€3,500.00 *(gemiddelde)* | `estimate` | Gemiddelde schatting (NL) |
+| Keukenkolomkast bij wand (60 × 60 × 135 cm) | 600 × 600 × 1350 | ~€1,500.00 *(gemiddelde)* | `estimate` | Gemiddelde schatting (NL) |
+| 4× Barkruk Keukeneiland (65 cm zithoogte, merkloos — ~€100 p.st.) | 420 × 440 × 900 | ~€400.00 *(gemiddelde)* | `estimate` | Gemiddelde schatting (NL) |
+| Vloerkleed Woonkamer (190 × 230 cm) | 1900 × 2300 × 15 | ~€200.00 *(gemiddelde)* | `estimate` | Gemiddelde schatting (NL) |
+| FRIHETEN Hoekbank Warm Beige *(kleur niet op IKEA NL; gemiddelde €449–€549)* | 2300 × 1510 × 660 | ~€499.00 *(gemiddelde)* | `fits` | [IKEA](https://www.ikea.com/nl/nl/search/?q=FRIHETEN) |
+| TV-meubel Zwart Glas & Staal (van ouders, 160 × 40 cm) | 1600 × 400 × 500 | €0.00 | `fits` | Eigen bezit (ouders) |
+| IKEA STRANDMON Oorfauteuil (Tommaboda bruinrood) | 820 × 960 × 1010 | €229.00 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/strandmon-oorfauteuil-tommaboda-bruinrood-30613164/) |
+| Wand-TV 55 inch (123 cm) | 1230 × 60 × 710 | ~€650.00 *(gemiddelde)* | `estimate` | Gemiddelde schatting (NL) |
+| Open Boekenkast 4×4 (KALLAX maat, 147 × 39 × 147 cm) | 1470 × 390 × 1470 | ~€99.99 *(gemiddelde)* | `estimate` | Gemiddelde schatting (NL) |
+| Ronde Salontafel (Ø 80 cm, eiken/zwart) | 800 × 800 × 420 | ~€225.00 *(gemiddelde)* | `estimate` | Gemiddelde schatting (NL) |
+| IKEA GLADOM Dienbladtafel (Zwart) | 380 × 380 × 520 | €14.99 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/gladom-salontafel-met-dienblad-zwart-50411990/) |
+| Vloerleeslamp (matzwart met warme kap) | 320 × 480 × 1580 | ~€110.00 *(gemiddelde)* | `estimate` | Gemiddelde schatting (NL) |
+| IKEA STRELITZIA Grote Kamerplant 140 cm (€49,99) + Keramieken Sierpot (€19,99) | 550 × 550 × 1750 | €69.98 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/strelitzia-plant-paradijsvogelbloem-20466253/) |
 | Donkerblauwe Gordijnen (van oom) + Rails (260 × 258 cm) | 2600 × 140 × 2580 | €0.00 | `fits` | Eigen bezit (oom) |
-| Groot Ingelijst Schilderij (140 × 90 cm, warme tinten) | 1400 × 35 × 900 | €89.00 | `fits` | — |
+| Groot Ingelijst Schilderij (140 × 90 cm, warme tinten) | 1400 × 35 × 900 | ~€89.00 *(gemiddelde)* | `fits` | Gemiddelde schatting (NL) |
 
-**Living Room Priced Subtotal:** €901.97
+- **Alternatieven `01 woonkamer` (directe productlinks):**
+  - **Hoekbank (`corner-couch`):** [IKEA FRIHETEN Skiftebo donkergrijs](https://www.ikea.com/nl/nl/p/friheten-hoekslaapbank-met-opberger-skiftebo-donkergrijs-s39216754/) (€449.00) · [IKEA FRIHETEN Faringe lichtgrijs](https://www.ikea.com/nl/nl/p/friheten-hoekslaapbank-met-opberger-faringe-lichtgrijs-s29517045/) (€549.00) · [IKEA FRIHETEN Faringe bruinoranje](https://www.ikea.com/nl/nl/p/friheten-hoekslaapbank-met-opberger-faringe-bruinoranje-s19517041/) (€549.00)
+  - **Oorfauteuil (`reading-chair`):** [IKEA STRANDMON Tibbleby geel](https://www.ikea.com/nl/nl/p/strandmon-oorfauteuil-tibbleby-geel-00613165/) (€199.00) · [IKEA STRANDMON Tommaboda diepbeige](https://www.ikea.com/nl/nl/p/strandmon-oorfauteuil-tommaboda-diepbeige-50613163/) (€229.00)
+  - **Open Kast 4×4 (`divider-kallax`):** [IKEA KALLAX Wit](https://www.ikea.com/nl/nl/p/kallax-open-kast-wit-30275861/) (€99.99) · [IKEA KALLAX Zwartbruin](https://www.ikea.com/nl/nl/p/kallax-open-kast-zwartbruin-10275862/) (€99.99) · [IKEA KALLAX Wit gelazuurd eiken](https://www.ikea.com/nl/nl/p/kallax-open-kast-wit-gelazuurd-eikeneffect-10324513/) (€99.99)
+  - **Salontafel (`coffee-table`):** [IKEA LISTERBY Donkerbruin beukenfineer 140×60 cm](https://www.ikea.com/nl/nl/p/listerby-salontafel-donkerbruin-beukenfineer-90562246/) (€189.00 — ronde Ø90 cm uit NL assortiment)
+  - **Bijzettafel (`side-table`):** [IKEA GLADOM Donker grijsgroen](https://www.ikea.com/nl/nl/p/gladom-salontafel-met-dienblad-donker-grijsgroen-70578451/) (€14.99)
+  - **Vloerkleed (`living-rug`):** [IKEA STOENSE Ecru 200×300 cm](https://www.ikea.com/nl/nl/p/stoense-vloerkleed-laagpolig-ecru-20426808/) (€149.00) · [IKEA STOENSE Beige 200×300 cm](https://www.ikea.com/nl/nl/p/stoense-vloerkleed-laagpolig-beige-80607684/) (€149.00)
+  - **Vloerleeslamp (`reading-lamp`):** [IKEA NYMÅNE Antraciet](https://www.ikea.com/nl/nl/p/nymane-staande-leeslamp-antraciet-50429198/) (€39.99) · [IKEA NYMÅNE Wit](https://www.ikea.com/nl/nl/p/nymane-staande-leeslamp-wit-80336758/) (€39.99)
+  - **Optionele decoratie / accessoires:** [HORNBACH 3D Akoestisch Paneel Eiken (3× €47,49)](https://www.hornbach.nl/p/3d-akoestisch-paneel-naturel-eiken-2600x560x18-mm/12021858/) (€142.47) · [IKEA MOSSLANDA 115 cm + prints](https://www.ikea.com/nl/nl/p/mosslanda-schilderijenplank-eikenpatroon-70586941/) (~€49.99) · [IKEA BERGSHULT 120×20 cm](https://www.ikea.com/nl/nl/p/bergshult-plank-walnootpatroon-60534165/) (~€24.99) · [IKEA BLÅSTÅNG / HAVSDJUP Hanglamp](https://www.ikea.com/nl/nl/p/blastang-havsdjup-hanglamp-beige-wit-s19620340/) (€19.99) · [IKEA STORSEGEL Tafellamp](https://www.ikea.com/nl/nl/p/storsegel-tafellamp-essen-wit-60573538/) (€9.99)
+
+**Living Room Subtotal:** €7,586.96 *(€313.97 exacte winkelprijzen + €7,272.99 gemiddelde schattingen)*
 
 ---
 
@@ -75,22 +87,22 @@ All active items below map to `scenes/plan-v1.json` (**Mijn Plan v1**) and `shop
 | Tweepersoonsbed 160 × 200 cm (Eigen bezit) | 1700 × 2100 × 950 | €0.00 | `fits` | Eigen bezit |
 | IKEA STORKLINTA Nachtkastje Noord (2 lades, Donkerbruin eikenpatroon) | 400 × 500 × 530 | €49.99 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/storklinta-ladekast-2-lades-donkerbruin-eikenpatroon-60631411/) |
 | IKEA STORKLINTA Nachtkastje Zuid (2 lades, Donkerbruin eikenpatroon) | 400 × 500 × 530 | €49.99 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/storklinta-ladekast-2-lades-donkerbruin-eikenpatroon-60631411/) |
-| IKEA PAX / HASVIK Schuifdeurkast (Wit, 200 × 66 × 236 cm) | 2000 × 660 × 2360 | €549.00 | `fits` | [IKEA](https://www.ikea.com/nl/nl/cat/pax-systeem-19086/) |
-| IKEA STOENSE Vloerkleed Laagpolig (Ecru, 170 × 240 cm) | 1700 × 2400 × 15 | €89.99 | `fits` | [IKEA](https://www.ikea.com/nl/nl/cat/vloerkleden-10653/) |
+| IKEA PAX / HASVIK Schuifdeurkast (Wit, 200 × 66 × 236 cm) | 2000 × 660 × 2360 | €500.00 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/pax-hasvik-kledingkast-wit-wit-s19503162/) |
+| IKEA STOENSE Vloerkleed Laagpolig (Ecru, 170 × 240 cm) | 1700 × 2400 × 15 | €89.99 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/stoense-vloerkleed-laagpolig-ecru-50425529/) |
 | Google Nest Hub (2e generatie, 7" scherm, Eigen bezit) | 177 × 70 × 120 | €0.00 | `fits` | [Eigen bezit](https://store.google.com/nl/product/nest_hub_2nd_gen) |
 | Smartphone + Draadloze Oplader (Eigen bezit) | 95 × 165 × 18 | €0.00 | `fits` | Eigen bezit |
-| IKEA MONSTERA / CLUSIA Kleine Kamerplant Ø12 cm (€4,99) + CHIAFRÖN Pot (€4,99) | 120 × 120 × 220 | €9.98 | `fits` | [IKEA](https://www.ikea.com/nl/nl/search/?q=MONSTERA) |
-| IKEA SPATHIPHYLLUM / HIMALAYAMIX Ø12 cm (€3,99) + DAKSJUS Pot (€4,99) | 140 × 140 × 260 | €8.98 | `fits` | [IKEA](https://www.ikea.com/nl/nl/search/?q=SPATHIPHYLLUM) |
-| IKEA DYPSIS LUTESCENS Goudpalm 120 cm (€19,99) + Keramieken Sierpot (€14,99) | 420 × 420 × 1250 | €34.98 | `fits` | [IKEA](https://www.ikea.com/nl/nl/search/?q=DYPSIS%20LUTESCENS) |
-| IKEA HOVET Passpiegel (Zwart, 78 × 196 cm) | 780 × 35 × 1960 | €149.00 | `fits` | [IKEA](https://www.ikea.com/nl/nl/search/?q=HOVET%20spiegel) |
+| IKEA MONSTERA Kamerplant (€9,99) + CHIAFRÖN Pot (€4,99) | 120 × 120 × 220 | €14.98 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/monstera-plant-gatenplant-30349490/) |
+| IKEA SPATHIPHYLLUM Kamerplant (€8,99) + DAKSJUS Pot (€4,99) | 140 × 140 × 260 | €13.98 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/spathiphyllum-plant-lepelplant-16804078/) |
+| IKEA DYPSIS LUTESCENS Goudpalm 120 cm (€19,99) + Keramieken Sierpot (€14,99) | 420 × 420 × 1250 | €34.98 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/dypsis-lutescens-plant-goudpalm-46804005/) |
+| IKEA HOVET Passpiegel (Zwart, 78 × 196 cm) | 780 × 35 × 1960 | €149.00 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/hovet-spiegel-zwart-70515915/) |
 
 - **Alternatieven `02 slaapkamer`:**
-  - **Nachtkastjes (`bedroom-nightstand-north` / `south`):** [IKEA VIKHAMMER Zwart](https://www.ikea.com/nl/nl/cat/nachtkastjes-bedtafeltjes-20656/) (€59.99 p.st.)
-  - **Kledingkast (`bedroom-wardrobe`):** [IKEA PAX / FORSAND Wit](https://www.ikea.com/nl/nl/cat/pax-systeem-19086/) (€549.00) · [IKEA PAX / FORSAND Wit gelazuurd eiken](https://www.ikea.com/nl/nl/cat/pax-systeem-19086/) (€569.00)
-  - **Vloerkleed (`bedroom-rug`):** [IKEA STOENSE Beige 170 × 240 cm](https://www.ikea.com/nl/nl/cat/vloerkleden-10653/) (€89.99)
-  - **Passpiegel (`bedroom-mirror`):** [IKEA HOVET Passpiegel Aluminium 78 × 196 cm](https://www.ikea.com/nl/nl/p/hovet-spiegel-aluminium-50038213/) (€149.00) · [IKEA NISSEDAL Spiegel Zwart 65 × 150 cm](https://www.ikea.com/nl/nl/p/nissedal-spiegel-zwart-50320320/) (€49.99)
+  - **Nachtkastjes (`bedroom-nightstand-north` / `south`):** [IKEA VIKHAMMER Zwart](https://www.ikea.com/nl/nl/p/vikhammer-nachtkastje-zwart-20388972/) (€59.99 p.st.)
+  - **Kledingkast (`bedroom-wardrobe`):** [IKEA PAX / FORSAND Wit (PAX-planner)](https://www.ikea.com/nl/nl/cat/pax-systeem-19086/) (~€549.00 gemiddelde) · [IKEA PAX / FORSAND Wit gelazuurd eiken incl. KOMPLEMENT](https://www.ikea.com/nl/nl/p/pax-forsand-kledingkastcombinatie-wit-gelazuurd-eikeneffect-wit-gelazuurd-eikeneffect-s79502621/) (€865.00)
+  - **Vloerkleed (`bedroom-rug`):** [IKEA STOENSE Beige 170 × 240 cm](https://www.ikea.com/nl/nl/p/stoense-vloerkleed-laagpolig-beige-10607668/) (€89.99)
+  - **Passpiegel (`bedroom-mirror`):** [IKEA HOVET Passpiegel Aluminium 78 × 196 cm](https://www.ikea.com/nl/nl/p/hovet-spiegel-aluminium-50038213/) (€149.00) · [IKEA NISSEDAL Spiegel Zwart 65 × 150 cm](https://www.ikea.com/nl/nl/p/nissedal-spiegel-zwart-70320319/) (€49.99)
 
-**Master Bedroom Subtotal:** €941.91
+**Master Bedroom Subtotal:** €902.91
 
 ---
 
@@ -98,24 +110,24 @@ All active items below map to `scenes/plan-v1.json` (**Mijn Plan v1**) and `shop
 
 | Item | Dimensions (W × D × H mm) | Cost (€) | Fit Status | Store |
 | :--- | :--- | ---: | :--- | :--- |
-| IKEA ALEX Ladeblok Links/Noord (Zwartbruin, 36 × 58 × 70 cm) | 360 × 580 × 700 | €65.00 | `fits` | [IKEA](https://www.ikea.com/nl/nl/cat/alex-serie-47147/) |
-| IKEA ALEX Ladeblok Rechts/Zuid (Zwartbruin, 36 × 58 × 70 cm) | 360 × 580 × 700 | €65.00 | `fits` | [IKEA](https://www.ikea.com/nl/nl/cat/alex-serie-47147/) |
-| HORNBACH Massief Eiken Werkblad / Butcher Block (Geolied, 240→200 × 63,5 cm) | 2000 × 635 × 38 | €168.50 | `fits` | [HORNBACH](https://www.hornbach.nl/s/massief%20houten%20werkblad%20eiken) |
+| IKEA ALEX Ladeblok Links/Noord (Donkergrijs/Zwartbruin, 36 × 58 × 70 cm) | 360 × 580 × 700 | €65.00 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/alex-ladeblok-met-lades-donkergrijs-60588894/) |
+| IKEA ALEX Ladeblok Rechts/Zuid (Donkergrijs/Zwartbruin, 36 × 58 × 70 cm) | 360 × 580 × 700 | €65.00 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/alex-ladeblok-met-lades-donkergrijs-60588894/) |
+| HORNBACH Massief Eiken Werkblad / Butcher Block (Geolied, 240→200 × 63,5 cm) | 2000 × 635 × 38 | €168.50 | `fits` | [HORNBACH](https://www.hornbach.nl/p/aanrechtblad-met-afgeronde-kant-eiken-geolied-2400x635x27-mm/6244873/) |
 | Dual Monitor Desk Setup (27" Horizontaal + 27" Verticaal Rechts + Toetsenbord & Muis, Eigen bezit) | 1220 × 460 × 670 | €0.00 | `fits` | Eigen bezit |
 | Normale ATX Mid-Tower PC op Zware Wandplank (PC Eigen bezit + Wandplank & Steunen) | 560 × 280 × 500 | €45.00 | `fits` | [HORNBACH](https://www.hornbach.nl/c/ijzerwaren/plankdragers-wandplanken/plankdragers/S4777/) |
 | Ergonomische Gaming / Bureaustoel (Eigen bezit) | 660 × 660 × 1240 | €0.00 | `fits` | Eigen bezit |
-| Next Level Racing Victory Simulator Cockpit (incl. stoel, tot 10 Nm DD) | 680 × 1420 × 1120 | €299.00 | `fits` | [Next Level Racing](https://nextlevelracing.com/en-int/racing-cockpits/) |
-| Samsung Odyssey G5 34" Curved Ultrawide Gaming Monitor (165Hz, 1000R) | 810 × 200 × 365 | €279.00 | `fits` | [Coolblue](https://www.coolblue.nl/product/874223/samsung-odyssey-g5-lc34g55twwpxen-curved.html) |
+| Next Level Racing Victory Simulator Cockpit (incl. stoel, tot 10 Nm DD) | 680 × 1420 × 1120 | ~€299.00 *(gemiddelde)* | `fits` | [Next Level Racing](https://nextlevelracing.com/en-int/racing-cockpits/) |
+| Samsung Odyssey G5 34" Curved Ultrawide Gaming Monitor (165Hz, 1000R) | 810 × 200 × 365 | €274.00 | `fits` | [Coolblue](https://www.coolblue.nl/product/874223/samsung-odyssey-g5-lc34g55twwpxen-curved.html) |
 | Moza R9 Direct Drive Wheelbase + Moza KS Stuurwiel + Pedalen (Eigen bezit) | — | €0.00 | `fits` | Eigen bezit |
 
 - **Alternatieven `03 slaapkamer`:**
-  - **ALEX Ladeblokken (`gaming-alex-north` / `south`):** [IKEA ALEX Wit](https://www.ikea.com/nl/nl/cat/alex-serie-47147/) (€65.00 p.st.) · [IKEA ALEX Donkergrijs](https://www.ikea.com/nl/nl/cat/alex-serie-47147/) (€65.00 p.st.)
-  - **Bureaublad 200 cm (`gaming-desk-top`):** [IKEA KARLBY Walnoot Fineer 246→200 cm](https://www.ikea.com/nl/nl/p/karlby-werkblad-walnoot-fineer-00335201/) (€279.00) · [HORNBACH Massief Beuken Butcher Block 200 cm](https://www.hornbach.nl/s/massief%20houten%20werkblad%20beuken) (€119.00)
-  - **Gaming / Bureaustoel (`gaming-chair`):** [IKEA MATCHSPEL Bomstad zwart](https://www.ikea.com/nl/nl/p/matchspel-gamingstoel-bomstad-zwart-80507608/) (€159.00) · [IKEA MARKUS Vissle donkergrijs](https://www.ikea.com/nl/nl/p/markus-bureaustoel-vissle-donkergrijs-70261150/) (€179.00)
-  - **Sim Rig (`sim-rig`):** [Sim-Lab GT1 Evo 8020 Aluminium Cockpit + Kuipstoel (Bundel)](https://sim-lab.eu/products/gt1-evo-sim-racing-cockpit) (€599.00)
-  - **Curved Sim Monitor (`sim-curved-monitor`):** [LG UltraGear 34" Curved Ultrawide (160Hz)](https://www.coolblue.nl/zoeken?query=LG+UltraGear+34+curved) (€349.00) · [Samsung Odyssey G9 49" Super-Ultrawide (32:9, 1000R)](https://www.coolblue.nl/product/963662/samsung-odyssey-g9-g91f-ls49fg916euxen-curved.html) (€899.00, `tight`)
+  - **ALEX Ladeblokken (`gaming-alex-north` / `south`):** [IKEA ALEX Wit](https://www.ikea.com/nl/nl/p/alex-ladeblok-met-lades-wit-00473546/) (€65.00 p.st.) · [IKEA ALEX Donkergrijs](https://www.ikea.com/nl/nl/p/alex-ladeblok-met-lades-donkergrijs-60588894/) (€65.00 p.st.)
+  - **Bureaublad 200 cm (`gaming-desk-top`):** [IKEA KARLBY Walnoot Fineer 246→200 cm](https://www.ikea.com/nl/nl/p/karlby-werkblad-walnoot-fineer-00335201/) (€279.00) · [HORNBACH Massief Beuken Werkblad 240→200 cm](https://www.hornbach.nl/p/aanrechtblad-met-afgeronde-kant-beuken-2400x635x27-mm/6424962/) (€112.00)
+  - **Gaming / Bureaustoel (`gaming-chair`):** [IKEA MATCHSPEL Bomstad zwart](https://www.ikea.com/nl/nl/p/matchspel-gamingstoel-bomstad-zwart-80507608/) (€159.00) · [IKEA MARKUS Vissle donkergrijs](https://www.ikea.com/nl/nl/p/markus-bureaustoel-vissle-donkergrijs-70261150/) (€159.00; IKEA Family €139.00)
+  - **Sim Rig (`sim-rig`):** [Sim-Lab GT1 Evo 8020 Aluminium Cockpit + S1 Enduro GT Kuipstoel (Bundel)](https://sim-lab.eu/en-nl/products/gt1-evo-sim-racing-cockpit) (€778.00 — cockpit zonder stoel €379.00)
+  - **Curved Sim Monitor (`sim-curved-monitor`):** [LG UltraGear 34GX900A-B 34" WOLED Curved](https://www.coolblue.nl/product/969792/lg-ultragear-34gx900a-b-woled-curved.html) (€911.00) · [Samsung Odyssey G9 49" Super-Ultrawide (32:9, 1000R)](https://www.coolblue.nl/product/963662/samsung-odyssey-g9-g91f-ls49fg916euxen-curved.html) (€733.00, `tight`, tijdelijk uitverkocht bij Coolblue)
 
-**Gaming & Racing Sim Room Subtotal:** €921.50
+**Gaming & Racing Sim Room Subtotal:** €916.50 *(€617.50 exacte winkelprijzen + €299.00 gemiddelde schatting)*
 
 ---
 
@@ -123,7 +135,7 @@ All active items below map to `scenes/plan-v1.json` (**Mijn Plan v1**) and `shop
 
 | Item | Dimensions (W × D × H mm) | Cost (€) | Fit Status | Store |
 | :--- | :--- | ---: | :--- | :--- |
-| IKEA ÖSTERILD Deurmat / Schoonloopmat (Donkergrijs, 60×90 cm) | 880 × 580 × 14 | €14.99 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/osterild-deurmat-binnen-donkergrijs-30495207/) |
+| IKEA ÖSTERILD Deurmat / Schoonloopmat (Donkergrijs, 60×90 cm) | 880 × 580 × 14 | €4.99 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/osterild-deurmat-binnen-donkergrijs-30495207/) |
 | IKEA TJUSIG Schoenenrek (Zwart, 79×32×37 cm) | 790 × 320 × 370 | €19.99 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/tjusig-schoenenrek-zwart-10152639/) |
 | IKEA TJUSIG Hoedenplank / Wandkapstok (Zwart, 79×32×25 cm) | 790 × 320 × 250 | €29.99 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/tjusig-kapstok-zwart-20152634/) |
 
@@ -132,16 +144,73 @@ All active items below map to `scenes/plan-v1.json` (**Mijn Plan v1**) and `shop
   - **Schoenenrek (`hall-shoe-rack`):** [IKEA TJUSIG Schoenenrek (Wit, 79×32×37 cm)](https://www.ikea.com/nl/nl/p/tjusig-schoenenrek-wit-30152638/) (€19.99)
   - **Hoedenplank / Wandkapstok (`hall-coat-rack`):** [IKEA TJUSIG Hoedenplank / Wandkapstok (Wit, 79×32×25 cm)](https://www.ikea.com/nl/nl/p/tjusig-kapstok-wit-40152633/) (€29.99)
 
-**Hallway Subtotal:** €64.97
+**Hallway Subtotal:** €54.97
 
 ---
 
-## Summary (`Mijn Plan v1` Active Priced Total)
+## Summary (`Mijn Plan v1` Active Total)
 
-| Category | Total (€) |
-| :--- | ---: |
-| Flooring (`flooring`) | €1,612.00 |
-| Wall Prep & Paint (`wall_paint`) | €685.00 |
-| Kitchen Appliances (`kitchen_appliances`) | €2,030.00 |
-| Furniture (Living Room €901.97 + Master Bedroom €941.91 + Gaming & Racing Sim Room €921.50 + Entrance / Hallway €64.97) | €2,830.35 |
-| **Grand Total (geprijsde items)** | **€7,157.35** |
+| Category | Exacte Winkelprijzen (€) | Gemiddelde Schattingen (€) | Totaal (€) |
+| :--- | ---: | ---: | ---: |
+| Flooring (`flooring`) | €0.00 | ~€1,612.00 | **€1,612.00** |
+| Wall Prep & Paint (`wall_paint`) | €0.00 | ~€685.00 | **€685.00** |
+| Kitchen Appliances (`kitchen_appliances`) | €2,038.00 | €0.00 | **€2,038.00** |
+| Living Room Furniture (`01 woonkamer`) | €313.97 | ~€7,272.99 | **€7,586.96** |
+| Master Bedroom (`02 slaapkamer`) | €902.91 | €0.00 | **€902.91** |
+| Gaming & Racing Sim Room (`03 slaapkamer`) | €617.50 | ~€299.00 | **€916.50** |
+| Entrance / Hallway (`04 hal`) | €54.97 | €0.00 | **€54.97** |
+| **Grand Total (`Mijn Plan v1`)** | **€3,927.35** | **~€9,868.99** | **€13,796.34** |
+
+---
+
+## Controlelijst: Eigen Bezit (€0,00) & Gemiddelde Schattingen
+
+Gebruik deze lijst om te controleren of (A) alle €0-items inderdaad mee verhuizen en (B) welke items op basis van een Nederlands online gemiddelde zijn begroot waar je eventueel nog een eigen winkel/offerte voor wilt kiezen.
+
+### A. Items gemarkeerd als `€0,00` (Eigen bezit / meenemen)
+
+| Item | Room | Status / Bron | Actief in Plan v1? |
+| :--- | :--- | :--- | :--- |
+| Tweepersoonsbed 160 × 200 cm | `02 slaapkamer` | Eigen bezit | Ja |
+| TV-meubel Zwart Glas & Staal (160 × 40 cm) | `01 woonkamer` | Eigen bezit (van ouders) | Ja |
+| Donkerblauwe Gordijnen + Rails (260 × 258 cm) | `01 woonkamer` | Eigen bezit (van oom) | Ja |
+| Google Nest Hub (2e generatie, 7") | `02 slaapkamer` | Eigen bezit | Ja |
+| Smartphone + Draadloze Oplader | `02 slaapkamer` | Eigen bezit | Ja |
+| Dual Monitor Desk Setup (2× 27" + toetsenbord & muis) | `03 slaapkamer` | Eigen bezit | Ja |
+| Ergonomische Gaming / Bureaustoel | `03 slaapkamer` | Eigen bezit *(IKEA alternatieven beschikbaar)* | Ja |
+| Moza R9 Direct Drive Wheelbase + Moza KS Stuurwiel + Pedalen | `03 slaapkamer` | Eigen bezit | Ja (op sim rig) |
+
+### B. Voorheen ongeprijsde items (`n.t.b.`) — nu ingevuld met Nederlands gemiddelde
+
+| Item | Room | Ingevuld Gemiddelde (€) | NL Prijsrange / Toelichting | Winkelalternatief in 3D-app |
+| :--- | :--- | ---: | :--- | :--- |
+| Zwevend Maatwerk Keukeneiland (130 × 80 cm) | `01 woonkamer` | ~€3,500.00 | €2.000–€5.500 maatwerk (excl. apparatuur/leidingwerk) | Offerte keukenbouwer / meubelmaker |
+| Keukenkolomkast bij wand (60 × 60 × 135 cm) | `01 woonkamer` | ~€1,500.00 | €1.000–€2.500 maatwerk halfhoge kast | Offerte keukenbouwer / IKEA METOD |
+| 4× Barkruk Keukeneiland (65 cm zithoogte) | `01 woonkamer` | ~€400.00 *(4× €100)* | €70–€150 per stuk | Eigen keuze (bijv. IKEA, Leen Bakker, Woonexpress) |
+| Wand-TV 55 inch (123 cm) | `01 woonkamer` | ~€650.00 | €500–€900 (4K LED/QLED; OLED vanaf €1.000+) | Eigen keuze (of meenemen indien al in bezit) |
+| Vloerkleed Woonkamer (190 × 230 cm) | `01 woonkamer` | ~€200.00 | €150–€350 gemiddeld | IKEA STOENSE Ecru/Beige (€149.00) |
+| Open Boekenkast 4×4 (KALLAX maat) | `01 woonkamer` | ~€99.99 | Referentieprijs IKEA KALLAX 4×4 | IKEA KALLAX Wit/Zwartbruin/Eiken (€99.99) |
+| Ronde Salontafel (Ø 80 cm, eiken/zwart) | `01 woonkamer` | ~€225.00 | €150–€300 gemiddeld | IKEA LISTERBY 140×60 cm (€189.00) |
+| Vloerleeslamp (matzwart met warme kap) | `01 woonkamer` | ~€110.00 | €70–€170 gemiddeld | IKEA NYMÅNE Antraciet/Wit (€39.99) |
+| Groot Ingelijst Schilderij (140 × 90 cm) | `01 woonkamer` | ~€89.00 | €60–€150 gemiddeld | Eigen keuze |
+| *(Alternatief)* Ronde Bijzettafel (Ø 38 cm) | `01 woonkamer` | ~€45.00 | €25–€75 gemiddeld *(actief: IKEA GLADOM €14,99)* | IKEA GLADOM (€14.99) |
+| *(Alternatief)* Linnen Gordijnen + Rail (260 cm) | `01 woonkamer` | ~€225.00 | €120–€350 gemiddeld *(actief: gordijnen van oom €0)* | Eigen bezit (oom) actief |
+| *(Optioneel)* Inbouw Prullenbak (2× 20L) | `01 woonkamer` | ~€95.00 | €85–€110 gemiddeld *(niet actief in Plan v1)* | Brabantia / Hailo / Praxis / HORNBACH |
+
+### C. Overige schattingen & aandachtspunten uit de controle
+
+- **Vloer (`flooring` — ~€1,612.00)** en **Muurverf & Voorbereiding (`wall_paint` — ~€685.00):** Gebaseerd op HORNBACH categorieprijzen × benodigde m² (~62 m² vloer, ~160 m² wanden).
+- **FRIHETEN Warm Beige (~€499.00):** IKEA NL verkoopt FRIHETEN momenteel in Skiftebo donkergrijs (€449), Faringe lichtgrijs (€549) en Faringe bruinoranje (€549); "Warm Beige" staat momenteel niet op `ikea.com/nl`.
+- **IKEA ALEX Zwartbruin (€65.00):** Vervangen door **Donkergrijs** op IKEA NL (zelfde maat & prijs €65; directe link bijgewerkt).
+- **Next Level Racing Victory Cockpit (~€299.00):** De directe NLR-productpagina leidt om naar de nieuwere *RC Foldable (€349)*; de Victory (NLR-S042) ligt bij NL simrace-webshops rond €299–€312 (controleer actuele voorraad).
+- **Prijswijzigingen verwerkt (t.o.v. eerdere lijst):**
+  - `IKEA PAX / HASVIK Wit 200×66×236`: €549 → **€500** (−€49)
+  - `IKEA ÖSTERILD Deurmat`: €14,99 → **€4,99** (−€10)
+  - `Samsung Odyssey G5 34"`: €279 → **€274** (−€5)
+  - `ETNA KIF360ZT Inductiekookplaat`: €288 → **€296** (+€8)
+  - `IKEA MONSTERA + CHIAFRÖN` / `SPATHIPHYLLUM + DAKSJUS`: €9,98 / €8,98 → **€14,98 / €13,98**
+  - `Howat 3-in-1 Mat Zwart` (alt): €355 → **€409**
+  - `Sim-Lab GT1 Evo + Kuipstoel Bundel` (alt): €599 → **€778** (cockpit alleen €379)
+  - `Samsung Odyssey G9 49"` (alt): €899 → **€733** *(tijdelijk uitverkocht bij Coolblue)*
+  - `LG UltraGear 34"` (alt): €349 → **€911** *(Coolblue voert nu de 34GX900A-B WOLED)*
+  - `IKEA NISSEDAL Zwart 65×150 cm` (alt): kapotte/verkeerde link (was 65×65 cm `50320320`) gefixt naar **`70320319`** (€49,99).
