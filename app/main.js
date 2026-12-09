@@ -9,10 +9,10 @@ const ROOMS = [
   { id: '02 slaapkamer', label: '02 slaapkamer', center: [1.25, 0.95, 1.90], cam: [2.45, 2.15, 3.85] },
   { id: '03 slaapkamer', label: '03 slaapkamer', center: [4.55, 0.90, 1.65], cam: [3.25, 2.30, 3.25] },
   { id: '04 hal', label: '04 hal', center: [3.65, 0.95, 7.40], cam: [3.15, 2.15, 5.10] },
-  { id: '05 badk.', label: '05 badk.', center: [4.85, 1.00, 5.80], cam: [4.60, 2.10, 6.40] },
-  { id: '06 toilet', label: '06 toilet', center: [2.15, 0.90, 5.44], cam: [2.50, 1.90, 5.50] },
+  { id: '05 badk.', label: '05 badk.', center: [4.90, 1.05, 5.40], cam: [4.85, 2.25, 6.60] },
+  { id: '06 toilet', label: '06 toilet', center: [2.05, 0.78, 5.20], cam: [2.46, 2.05, 5.92] },
   { id: '07 techniek', label: '07 techniek', center: [0.80, 1.00, 6.60], cam: [1.20, 2.10, 7.20] },
-  { id: '08 berging', label: '08 berging', center: [2.10, 1.00, 7.05], cam: [2.30, 2.10, 7.40] },
+  { id: '08 berging', label: '08 berging', center: [1.05, 0.75, 7.55], cam: [1.85, 2.35, 6.28] },
 ];
 
 async function fetchJSON(url, fallback = null) {
@@ -44,11 +44,13 @@ async function init() {
   const [
     { buildApartment },
     { buildAdditions },
+    { buildAdditions: buildCoeussssAdditions },
     { initUI },
     { buildGridAndCompassOverlay, createPinManager, findRoomAndWallDistances, formatPinText },
   ] = await Promise.all([
     import(`./apartment-builder.js${assetVersion}`),
     import(`./additions-builder.js${assetVersion}`),
+    import(`./coeussss-additions-builder.js${assetVersion}`),
     import(`./ui.js${assetVersion}`),
     import(`./interaction-tools.js${assetVersion}`),
   ]);
@@ -150,8 +152,14 @@ async function init() {
   const apartment = buildApartment(dimensions);
   scene.add(apartment.group);
 
+  function buildAdditionsForVersion(verId, sceneData) {
+    const usePbrBuilder = verId === 'plan-v2' || verId === 'plan-v5-coeussss';
+    const fn = usePbrBuilder ? buildCoeussssAdditions : buildAdditions;
+    return fn(sceneData, shoppingData, baseData);
+  }
+
   const defaultVerId = manifest.default_version || 'plan-v1';
-  let additions = buildAdditions(versionScenes[defaultVerId], shoppingData, baseData);
+  let additions = buildAdditionsForVersion(defaultVerId, versionScenes[defaultVerId]);
   scene.add(additions.group);
 
   const gridOverlay = buildGridAndCompassOverlay();
@@ -285,7 +293,7 @@ async function init() {
       additions.dispose();
     }
     const activeScene = state.activeVersionId === 'base' ? null : versionScenes[state.activeVersionId];
-    additions = buildAdditions(activeScene, shoppingData, baseData);
+    additions = buildAdditionsForVersion(state.activeVersionId, activeScene);
     additions.group.visible = state.activeVersionId !== 'base';
     Object.entries(state.layers).forEach(([k, v]) => additions.setLayerVisible(k, v));
     scene.add(additions.group);

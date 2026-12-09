@@ -1,5 +1,5 @@
 {
-  "default_version": "plan-v1",
+  "default_version": "plan-v2",
   "versions": [
     {
       "id": "base",
@@ -13,19 +13,14 @@
       "file": "./scenes/plan-v1.json"
     },
     {
-      "id": "plan-v2-eettafel",
-      "name": "v2: Open Eettafel (< €8k)",
-      "file": "./scenes/plan-v2-eettafel.json"
+      "id": "plan-v2",
+      "name": "Mijn Plan v2 (PBR & Sfeer)",
+      "file": "./scenes/plan-v2.json"
     },
     {
-      "id": "plan-v3-eiland-sim",
-      "name": "v3: Eiland + Sim Rig (< €10k)",
-      "file": "./scenes/plan-v3-eiland-sim.json"
-    },
-    {
-      "id": "plan-v4-compact-luxe",
-      "name": "v4: Warm Luxe & Studio (< €10k)",
-      "file": "./scenes/plan-v4-compact-luxe.json"
+      "id": "plan-v5-coeussss",
+      "name": "Coeussss Design",
+      "file": "./scenes/plan-v5-coeussss.json"
     }
   ]
 }

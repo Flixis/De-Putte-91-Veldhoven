@@ -826,6 +826,78 @@
         "h": 250
       },
       "color_hex": "#22252a"
+    },
+    {
+      "id": "plan-washing-machine",
+      "layer": "kitchen_appliances",
+      "shopping_item_id": "plan-washing-machine",
+      "room": "08 berging",
+      "position_m": {
+        "x": 0.35,
+        "y": 0,
+        "z": 7.6
+      },
+      "rotation_deg": 180,
+      "size_mm": {
+        "w": 600,
+        "d": 600,
+        "h": 850
+      },
+      "color_hex": "#f5f6f8"
+    },
+    {
+      "id": "plan-dryer",
+      "layer": "kitchen_appliances",
+      "shopping_item_id": "plan-dryer",
+      "room": "08 berging",
+      "position_m": {
+        "x": 0.35,
+        "y": 0.86,
+        "z": 7.6
+      },
+      "rotation_deg": 180,
+      "size_mm": {
+        "w": 600,
+        "d": 600,
+        "h": 850
+      },
+      "color_hex": "#f5f6f8"
+    },
+    {
+      "id": "plan-freezer",
+      "layer": "kitchen_appliances",
+      "shopping_item_id": "plan-freezer",
+      "room": "08 berging",
+      "position_m": {
+        "x": 0.96,
+        "y": 0,
+        "z": 7.62
+      },
+      "rotation_deg": 180,
+      "size_mm": {
+        "w": 550,
+        "d": 550,
+        "h": 850
+      },
+      "color_hex": "#f3f4f6"
+    },
+    {
+      "id": "plan-drying-rack",
+      "layer": "furniture",
+      "shopping_item_id": "plan-drying-rack",
+      "room": "08 berging",
+      "position_m": {
+        "x": 1.92,
+        "y": 0,
+        "z": 7.56
+      },
+      "rotation_deg": 0,
+      "size_mm": {
+        "w": 1050,
+        "d": 550,
+        "h": 920
+      },
+      "color_hex": "#eef0f2"
     }
   ],
   "wall_paint": [

@@ -51,8 +51,9 @@ const I18N = {
     categories: {
       flooring: 'Vloer',
       wall_paint: 'Muurverf',
-      kitchen_appliances: 'Keukenapparatuur',
+      kitchen_appliances: 'Apparatuur',
       furniture: 'Meubels',
+      lighting: 'Verlichting',
       other: 'Overig',
     },
     fit: {
@@ -182,8 +183,9 @@ const I18N = {
     categories: {
       flooring: 'Flooring',
       wall_paint: 'Wall Paint',
-      kitchen_appliances: 'Kitchen Appliances',
+      kitchen_appliances: 'Appliances',
       furniture: 'Furniture',
+      lighting: 'Lighting',
       other: 'Other',
     },
     fit: {
@@ -274,7 +276,7 @@ const CAMERA_MODES = [
   { id: 'walkthrough', label: 'Rondlopen' },
 ];
 
-const CATEGORY_ORDER = ['kitchen_appliances', 'furniture', 'flooring', 'wall_paint'];
+const CATEGORY_ORDER = ['kitchen_appliances', 'furniture', 'lighting', 'flooring', 'wall_paint'];
 
 function getDict(lang) {
   return I18N[lang === 'en' ? 'en' : 'nl'];

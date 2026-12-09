@@ -150,18 +150,34 @@ All active items below map to `scenes/plan-v1.json` (**Mijn Plan v1**) and `shop
 
 ---
 
+## Utility / Laundry Room (`08 berging` — Zuidwand apparatenblok)
+
+> **Opstelling (`x = 0,05–2,45 m`, `z = 7,29–7,90 m`, 1,08–1,20 m loopruimte):** Wasmachine (onder) + droger (gestapeld met tussenstuk tot `1,71 m` hoogte) als compacte **was-droogzuil** op de `wm`-aansluiting links tegen de zuidwand, een compacte **tafelmodel vriezer (85 cm)** direct ernaast (`x = 0,69–1,24 m`), en ruimte voor een **inklapbaar wasrek** (`105 × 55 cm`, `x = 1,40–2,45 m`) in de zuidoosthoek — volledig vrij van de draaicirkel van de deur (`z = 6,25–7,10 m`). Alleen de wasmachine en het wasrek zijn begroot; droger en vriezer staan op `€0,00` als gereserveerde plekken in 3D.
+
+| Item | Dimensions (W × D × H mm) | Cost (€) | Fit Status | Store |
+| :--- | :--- | ---: | :--- | :--- |
+| Wasmachine 8–9 kg (1400 rpm, Wit) | 600 × 600 × 850 | ~€549.00 *(gemiddelde)* | `fits` | [Coolblue](https://www.coolblue.nl/wasmachines) |
+| Warmtepompdroger 8 kg *(Gereserveerde plek / optioneel, ~€550–€650 bij latere aanschaf)* | 600 × 600 × 850 | €0.00 | `fits` | [Optioneel](https://www.coolblue.nl/wasdrogers/warmtepompdrogers) |
+| Tafelmodel Vrieskast 85 cm *(Gereserveerde plek / optioneel, ~€220–€280 bij latere aanschaf)* | 550 × 550 × 850 | €0.00 | `fits` | [Optioneel](https://www.coolblue.nl/vriezers/vrieskasten) |
+| Inklapbaar Wasrek / Droogrek (Wit/Staal, 105 × 55 cm) | 1050 × 550 × 920 | ~€24.99 *(gemiddelde)* | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/frost-droogrek-binnen-buiten-wit-40244831/) |
+
+**Utility / Laundry Room Subtotal:** ~€573.99 *(wasmachine + wasrek begroot; droger & tafelmodel vriezer als €0 gereserveerde plek in 3D)*
+
+---
+
 ## Summary (`Mijn Plan v1` Active Total)
 
 | Category | Exacte Winkelprijzen (€) | Gemiddelde Schattingen (€) | Totaal (€) |
 | :--- | ---: | ---: | ---: |
 | Flooring (`flooring`) | €0.00 | ~€1,612.00 | **€1,612.00** |
 | Wall Prep & Paint (`wall_paint`) | €0.00 | ~€685.00 | **€685.00** |
-| Kitchen Appliances (`kitchen_appliances`) | €2,038.00 | €0.00 | **€2,038.00** |
+| Kitchen Appliances (`kitchen_appliances` — `01 woonkamer`) | €2,038.00 | €0.00 | **€2,038.00** |
+| Utility / Laundry (`08 berging` — wasmachine + wasrek) | €0.00 | ~€573.99 | **€573.99** |
 | Living Room Furniture (`01 woonkamer`) | €313.97 | ~€7,272.99 | **€7,586.96** |
 | Master Bedroom (`02 slaapkamer`) | €902.91 | €0.00 | **€902.91** |
 | Gaming & Racing Sim Room (`03 slaapkamer`) | €617.50 | ~€299.00 | **€916.50** |
 | Entrance / Hallway (`04 hal`) | €54.97 | €0.00 | **€54.97** |
-| **Grand Total (`Mijn Plan v1`)** | **€3,927.35** | **~€9,868.99** | **€13,796.34** |
+| **Grand Total (`Mijn Plan v1`)** | **€3,927.35** | **~€10,442.98** | **€14,370.33** |
 
 ---
 
@@ -219,13 +235,12 @@ Gebruik deze lijst om te controleren of (A) alle €0-items inderdaad mee verhui
 
 ---
 
-## Indelingsvarianten binnen €10.000 Budget (3D-app Versies)
+## 3D-app Versies (Vergelijking)
 
-In de 3D-app kun je linksboven schakelen tussen **Mijn Plan v1** en drie nieuwe indelingsvarianten die ruim binnen het **€10.000 budget** blijven (alle versies inclusief C-wand hal-opstelling, vloer, volledige muurverf €685 en alle keukenapparatuur):
+In de 3D-app kun je linksboven schakelen tussen **Basis (Opgeleverd)**, **Mijn Plan v1**, **Mijn Plan v2 (PBR & Sfeer)** en **Coeussss Design**:
 
-| Versie | Bestand | Vloer | Muurverf | Keukenapp. | Meubels | **Totaal (€)** | Ruimte onder €10k | Belangrijkste indeling & keuzes |
-| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
-| **Mijn Plan v1** *(referentie)* | `scenes/plan-v1.json` | €1,612.00 | €685.00 | €2,038.00 | €6,083.34 | **€10,418.34** | −€418.34 | Oorspronkelijk plan (sim rig uitgeschakeld) + C-wand hal-fix |
-| **v2: Open Eettafel (< €8k)** | `scenes/plan-v2-eettafel.json` | €1,488.00 | €685.00 | €1,918.00 | €3,516.75 | **€7,607.75** | **+€2,392.25** | **Feng Shui + Open Zichtlijn:** Hoekbank in Commanding Position op oostwand, TV + akoestische eiken lattenwand op westwand (Hout-element), ronde salontafel, open 4-persoons LISABO eettafel + hanglamp (78–141 cm loopruimte), bed in Commanding Position (west) met spiegel buiten bedzicht + nachtlampje, bureau op oostwand + KALLAX west (`03`) |
-| **v3: Eiland + Sim Rig (< €10k)** | `scenes/plan-v3-eiland-sim.json` | €1,488.00 | €685.00 | €1,918.00 | €5,119.78 | **€9,210.78** | **+€789.22** | **Feng Shui + Eiland + Sim Rig:** Behoudt keukeneiland + 4 barkrukken + transparante KALLAX roomdivider via **IKEA VADHOLMA (€549)** + **METOD kolom (€499)** + Howat kraan (€409), plus akoestische lattenwand achter TV, 3-laags verlichting (hanglamp + leeslamp + KALLAX-lampje) én **Sim-Lab GT1 Evo (€778) + Samsung 34" Curved (€274)** binnen budget |
-| **v4: Warm Luxe & Studio (< €10k)** | `scenes/plan-v4-compact-luxe.json` | €1,612.00 | €685.00 | €2,038.00 | €4,802.25 | **€9,137.25** | **+€862.75** | **Feng Shui + Warm Luxe:** Warm Eiken PVC + HOTTO kraan, **PAX Eiken (€865)** + **VIKHAMMER**, ergonomische eettafel (`83,5–117,5 cm` stoelruimte) & KALLAX buffet met accentlampje, akoestische lattenwand achter TV, en **KARLBY Walnoot** oostwand-bureau (geen rug naar deur) + **NLR Victory (€299) + 34" Curved (€274)** in `03` |
+| Versie | Bestand | Vloer | Muurverf | Apparatuur | Meubels & Verlichting | **Totaal (€)** | Belangrijkste indeling & keuzes |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
+| **Mijn Plan v1** | `scenes/plan-v1.json` | €1,612.00 | €685.00 | €2,587.00 | €6,108.33 | **€10,992.33** | Oorspronkelijk plan + C-wand hal + gestapelde was-/droogzuil, tafelmodel vriezer & wasrek (`08 berging`) |
+| **Mijn Plan v2 (PBR & Sfeer)** *(standaard)* | `scenes/plan-v2.json` | €1,612.00 | — *(accentwanden)* | €2,587.00 | €5,114.06 *(incl. €360,88 verlichting)* | **€9,313.06** | **Eigen indeling + Coeussss PBR & sfeerelementen:** Sculpted bed, geweven tapijten & lopers (hal/keuken), plafondlampen in alle kamers + lineaire hanglamp boven keukeneiland, nachtlampjes, TV-LED, plant-uplight, kunstgalerij (slaapkamer, hal, keuken, gamingkamer), gordijnen & rolgordijn, keuken-styling, badmat, plus `08 berging` was-/vries-/wasrek-blok |
+| **Coeussss Design** | `scenes/plan-v5-coeussss.json` | €1,488.00 | — *(accentwanden)* | €2,467.00 | €5,597.59 *(incl. €400,87 verlichting)* | **€9,552.59** | **Geïmporteerd ontwerp van Coeussss (fork):** Studio-bureau & curved sim-rig (`03`), volledig PBR verlichtingsplan, kunstgalerij, hal-/keuken-/badkamer-styling, plus `08 berging` was-/droog-/vries-/wasrek-blok |
