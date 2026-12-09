@@ -304,7 +304,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 1500,
+      "price_eur": 500,
       "dimensions_mm": {
         "w": 1300,
         "d": 800,
@@ -322,7 +322,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 1500,
+      "price_eur": 500,
       "dimensions_mm": {
         "w": 600,
         "d": 600,
@@ -429,7 +429,8 @@
       "store": "HORNBACH",
       "url": "https://www.hornbach.nl/p/hotto-kokendwaterkraan-quadro-3-in-1-chroom-met-5-l-solo-boiler/10153234/",
       "color_hex": "#c8cdd3",
-      "alternative_group": "boiling-water-tap"
+      "alternative_group": "boiling-water-tap",
+      "included": true
     },
     {
       "id": "howat-3in1-zwart",
@@ -450,7 +451,8 @@
       "is_sample": false,
       "store": "Howat",
       "url": "https://howat.nl/product/3-in-1-kokend-water-kraan-zwart/",
-      "alternative_group": "boiling-water-tap"
+      "alternative_group": "boiling-water-tap",
+      "included": true
     },
     {
       "id": "plan-island-stool-nw",
