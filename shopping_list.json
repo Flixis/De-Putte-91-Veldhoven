@@ -282,7 +282,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "02 slaapkamer",
-      "price_eur": 549.0,
+      "price_eur": 549,
       "dimensions_mm": {
         "w": 2000,
         "d": 600,
@@ -304,7 +304,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 3500.0,
+      "price_eur": 1500,
       "dimensions_mm": {
         "w": 1300,
         "d": 800,
@@ -322,7 +322,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 1500.0,
+      "price_eur": 1500,
       "dimensions_mm": {
         "w": 600,
         "d": 600,
@@ -398,7 +398,7 @@
       "category": "kitchen_appliances",
       "layer": "kitchen_appliances",
       "room": "01 woonkamer",
-      "price_eur": 296.0,
+      "price_eur": 296,
       "dimensions_mm": {
         "w": 590,
         "d": 520,
@@ -438,7 +438,7 @@
       "category": "kitchen_appliances",
       "layer": "kitchen_appliances",
       "room": "01 woonkamer",
-      "price_eur": 409.0,
+      "price_eur": 409,
       "color_hex": "#1f2226",
       "dimensions_mm": {
         "w": 200,
@@ -458,7 +458,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 100.0,
+      "price_eur": 100,
       "dimensions_mm": {
         "w": 420,
         "d": 440,
@@ -476,7 +476,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 100.0,
+      "price_eur": 100,
       "dimensions_mm": {
         "w": 420,
         "d": 440,
@@ -494,7 +494,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 100.0,
+      "price_eur": 100,
       "dimensions_mm": {
         "w": 420,
         "d": 440,
@@ -512,7 +512,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 100.0,
+      "price_eur": 100,
       "dimensions_mm": {
         "w": 420,
         "d": 440,
@@ -530,7 +530,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 499.0,
+      "price_eur": 499,
       "dimensions_mm": {
         "w": 1510,
         "d": 2300,
@@ -565,7 +565,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 650.0,
+      "price_eur": 0,
       "dimensions_mm": {
         "w": 1230,
         "d": 60,
@@ -583,7 +583,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 229.0,
+      "price_eur": 229,
       "dimensions_mm": {
         "w": 820,
         "d": 960,
@@ -601,7 +601,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 200.0,
+      "price_eur": 200,
       "dimensions_mm": {
         "w": 1900,
         "d": 2300,
@@ -641,7 +641,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 225.0,
+      "price_eur": 225,
       "dimensions_mm": {
         "w": 800,
         "d": 800,
@@ -661,7 +661,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 45.0,
+      "price_eur": 45,
       "dimensions_mm": {
         "w": 380,
         "d": 380,
@@ -681,7 +681,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 110.0,
+      "price_eur": 0,
       "dimensions_mm": {
         "w": 320,
         "d": 480,
@@ -721,7 +721,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 225.0,
+      "price_eur": 225,
       "dimensions_mm": {
         "w": 2600,
         "d": 140,
@@ -741,7 +741,7 @@
       "category": "kitchen_appliances",
       "layer": "kitchen_appliances",
       "room": "01 woonkamer",
-      "price_eur": 95.0,
+      "price_eur": 95,
       "dimensions_mm": {
         "w": 500,
         "d": 450,
@@ -843,7 +843,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 549.0,
+      "price_eur": 549,
       "color_hex": "#b8b9b5",
       "dimensions_mm": {
         "w": 1510,
@@ -863,7 +863,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 449.0,
+      "price_eur": 449,
       "color_hex": "#4b4f56",
       "dimensions_mm": {
         "w": 1510,
@@ -883,7 +883,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 549.0,
+      "price_eur": 549,
       "color_hex": "#9e6847",
       "dimensions_mm": {
         "w": 1510,
@@ -903,7 +903,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 199.0,
+      "price_eur": 199,
       "color_hex": "#d4a238",
       "dimensions_mm": {
         "w": 820,
@@ -923,7 +923,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 229.0,
+      "price_eur": 229,
       "color_hex": "#8f4a36",
       "dimensions_mm": {
         "w": 820,
@@ -943,7 +943,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 229.0,
+      "price_eur": 229,
       "color_hex": "#d2c6b4",
       "dimensions_mm": {
         "w": 820,
@@ -1023,7 +1023,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 189.0,
+      "price_eur": 189,
       "color_hex": "#c5a47e",
       "dimensions_mm": {
         "w": 800,
@@ -1044,7 +1044,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 189.0,
+      "price_eur": 189,
       "color_hex": "#5c4230",
       "dimensions_mm": {
         "w": 800,
@@ -1104,7 +1104,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 149.0,
+      "price_eur": 149,
       "color_hex": "#e6e0d4",
       "dimensions_mm": {
         "w": 1900,
@@ -1124,7 +1124,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 149.0,
+      "price_eur": 149,
       "color_hex": "#cfc3b0",
       "dimensions_mm": {
         "w": 1900,
@@ -1281,7 +1281,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 499.0,
+      "price_eur": 499,
       "color_hex": "#cfc2ae",
       "dimensions_mm": {
         "w": 2300,
@@ -1302,7 +1302,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 499.0,
+      "price_eur": 499,
       "color_hex": "#a69888",
       "dimensions_mm": {
         "w": 2300,
@@ -1323,7 +1323,7 @@
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 89.0,
+      "price_eur": 89,
       "dimensions_mm": {
         "w": 1400,
         "d": 35,
@@ -1380,7 +1380,7 @@
       "name": "IKEA PAX / FORSAND Kledingkast (Wit gelazuurd eiken, 200×60×236 cm)",
       "brand": "IKEA",
       "store": "IKEA",
-      "price_eur": 865.0,
+      "price_eur": 865,
       "color_hex": "#d2be9e",
       "dimensions_mm": {
         "w": 2000,
@@ -1401,7 +1401,7 @@
       "name": "IKEA PAX / HASVIK Schuifdeurkast (Wit, 200×66×236 cm)",
       "brand": "IKEA",
       "store": "IKEA",
-      "price_eur": 500.0,
+      "price_eur": 500,
       "color_hex": "#f2f2ef",
       "dimensions_mm": {
         "w": 2000,
@@ -1500,7 +1500,7 @@
       "name": "IKEA HOVET Passpiegel (Zwart, 78×196 cm)",
       "brand": "IKEA",
       "store": "IKEA",
-      "price_eur": 149.0,
+      "price_eur": 149,
       "color_hex": "#1f2226",
       "dimensions_mm": {
         "w": 780,
@@ -1583,7 +1583,7 @@
       "name": "IKEA ALEX Ladeblok Links/Noord (Zwartbruin, 36×58×70 cm)",
       "brand": "IKEA",
       "store": "IKEA",
-      "price_eur": 65.0,
+      "price_eur": 65,
       "color_hex": "#2a2623",
       "dimensions_mm": {
         "w": 360,
@@ -1604,7 +1604,7 @@
       "name": "IKEA ALEX Ladeblok Links/Noord (Wit, 36×58×70 cm)",
       "brand": "IKEA",
       "store": "IKEA",
-      "price_eur": 65.0,
+      "price_eur": 65,
       "color_hex": "#f2f2ef",
       "dimensions_mm": {
         "w": 360,
@@ -1625,7 +1625,7 @@
       "name": "IKEA ALEX Ladeblok Links/Noord (Donkergrijs, 36×58×70 cm)",
       "brand": "IKEA",
       "store": "IKEA",
-      "price_eur": 65.0,
+      "price_eur": 65,
       "color_hex": "#464b52",
       "dimensions_mm": {
         "w": 360,
@@ -1646,7 +1646,7 @@
       "name": "IKEA ALEX Ladeblok Rechts/Zuid (Zwartbruin, 36×58×70 cm)",
       "brand": "IKEA",
       "store": "IKEA",
-      "price_eur": 65.0,
+      "price_eur": 65,
       "color_hex": "#2a2623",
       "dimensions_mm": {
         "w": 360,
@@ -1667,7 +1667,7 @@
       "name": "IKEA ALEX Ladeblok Rechts/Zuid (Wit, 36×58×70 cm)",
       "brand": "IKEA",
       "store": "IKEA",
-      "price_eur": 65.0,
+      "price_eur": 65,
       "color_hex": "#f2f2ef",
       "dimensions_mm": {
         "w": 360,
@@ -1688,7 +1688,7 @@
       "name": "IKEA ALEX Ladeblok Rechts/Zuid (Donkergrijs, 36×58×70 cm)",
       "brand": "IKEA",
       "store": "IKEA",
-      "price_eur": 65.0,
+      "price_eur": 65,
       "color_hex": "#464b52",
       "dimensions_mm": {
         "w": 360,
@@ -1751,7 +1751,7 @@
       "name": "HORNBACH Massief Beuken Werkblad / Butcher Block (200×63,5 cm)",
       "brand": "HORNBACH",
       "store": "HORNBACH",
-      "price_eur": 112.0,
+      "price_eur": 112,
       "color_hex": "#c9a276",
       "dimensions_mm": {
         "w": 2000,
@@ -1789,7 +1789,7 @@
       "id": "plan-gaming-pc",
       "name": "Normale ATX Mid-Tower PC op Zware Wandplank (PC Eigen bezit + Wandplank & Steunen)",
       "store": "HORNBACH",
-      "price_eur": 45,
+      "price_eur": 0,
       "color_hex": "#1b1e23",
       "dimensions_mm": {
         "w": 560,
@@ -1849,7 +1849,7 @@
       "name": "IKEA MARKUS Bureaustoel (Vissle donkergrijs)",
       "brand": "IKEA",
       "store": "IKEA",
-      "price_eur": 159.0,
+      "price_eur": 159,
       "color_hex": "#3b3f46",
       "dimensions_mm": {
         "w": 620,
@@ -1870,7 +1870,7 @@
       "name": "Next Level Racing Victory Simulator Cockpit (incl. stoel, tot 10 Nm DD)",
       "brand": "Next Level Racing",
       "store": "Next Level Racing / Bol.com",
-      "price_eur": 299.0,
+      "price_eur": 799,
       "color_hex": "#1d2026",
       "dimensions_mm": {
         "w": 680,
@@ -1885,14 +1885,15 @@
       "is_sample": false,
       "url": "https://nextlevelracing.com/en-int/racing-cockpits/",
       "alternative_group": "sim-rig",
-      "price_is_average": true
+      "price_is_average": true,
+      "included": false
     },
     {
       "id": "simlab-gt1-evo-rig",
       "name": "Sim-Lab GT1 Evo 8020 Aluminium Cockpit + Kuipstoel (Bundel)",
       "brand": "Sim-Lab",
       "store": "Sim-Lab",
-      "price_eur": 778.0,
+      "price_eur": 778,
       "color_hex": "#181a1f",
       "dimensions_mm": {
         "w": 680,
@@ -1913,7 +1914,7 @@
       "name": "Samsung Odyssey G5 34\" Curved Ultrawide Gaming Monitor (165Hz, 1000R)",
       "brand": "Samsung",
       "store": "Coolblue",
-      "price_eur": 274.0,
+      "price_eur": 274,
       "color_hex": "#14171c",
       "dimensions_mm": {
         "w": 810,
@@ -1927,14 +1928,15 @@
       "fit_notes": "34 inch 1000R curved ultrawide (81 cm breed) direct gemonteerd op de sim-rig richting de bestuurder; laat 30,5 cm vrij tot het bureau en 37,5 cm tot de noordmuur. Conservatieve reguliere prijs €279 (vaak in aanbieding rond €229).",
       "is_sample": false,
       "url": "https://www.coolblue.nl/product/874223/samsung-odyssey-g5-lc34g55twwpxen-curved.html",
-      "alternative_group": "sim-curved-monitor"
+      "alternative_group": "sim-curved-monitor",
+      "included": false
     },
     {
       "id": "lg-ultragear-34-curved",
       "name": "LG UltraGear 34\" Curved Ultrawide Gaming Monitor (160Hz)",
       "brand": "LG",
       "store": "Coolblue",
-      "price_eur": 911.0,
+      "price_eur": 911,
       "color_hex": "#14171c",
       "dimensions_mm": {
         "w": 810,
@@ -1955,7 +1957,7 @@
       "name": "Samsung Odyssey G9 49\" Super-Ultrawide Curved Monitor (32:9, 1000R)",
       "brand": "Samsung",
       "store": "Coolblue",
-      "price_eur": 733.0,
+      "price_eur": 733,
       "color_hex": "#14171c",
       "dimensions_mm": {
         "w": 1150,
