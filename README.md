@@ -4,6 +4,7 @@
 
 - **Live App (GitHub Pages):** `https://flixis.github.io/De-Putte-91-Veldhoven/`
 - **Local Preview (Recommended with Auto-Save):** Run `python dev_server.py` from repo root and open `http://localhost:8080/` (or `python -m http.server 8080` for read-only preview).
+- **Claude Code Preview:** [.claude/launch.json](.claude/launch.json) defines `putte-readonly` (read-only `http.server` on `http://127.0.0.1:8091/`) for the desktop app's browser pane.
 
 ---
 
@@ -12,16 +13,20 @@
 - **[index.html](index.html)** — Static ES-module Three.js (`0.170.0`) entry point (no bundler required).
 - **[dev_server.py](dev_server.py)** — Local HTTP server with auto-save endpoints (`POST /api/save-scene`, `POST /api/save-shopping`) for live editing.
 - **[app/](app/)** — 3D Engine & Responsive UI:
-  - [app/main.js](app/main.js) — Three.js scene, `Base` ↔ `View New` toggle (`B` hotkey), `3D Dollhouse` / `2D Plan` / `Walkthrough` (`1.70 m` eye level) cameras, Room Jumps, raycast inspector, and `controller` API.
+  - [app/main.js](app/main.js) — Three.js scene, version switching (built versions are cached and idle-prewarmed, with a fixed point-light budget so switching never recompiles shaders), `Base` ↔ `View New` toggle (`B` hotkey), `3D Dollhouse` / `2D Plan` / `Walkthrough` (`1.70 m` eye level) cameras, Room Jumps, raycast inspector, and `controller` API.
   - [app/apartment-builder.js](app/apartment-builder.js) — Immutable 1:1 `Base` Type G1 generator (all 8 indoor rooms + `09 balkon`, `2.64 m` uniform ceiling, ceiling-high doors with transoms, recessed windows, detailed 3×60 cm south-wall kitchen, bathroom, toilet, and utility room).
-  - [app/additions-builder.js](app/additions-builder.js) — `View New` layer renderer (`flooring`, `wall_paint`, `kitchen_appliances`, `furniture`) with procedural 3D models.
+  - [app/additions-builder.js](app/additions-builder.js) — `View New` layer renderer (`flooring`, `wall_paint`, `kitchen_appliances`, `furniture`) with procedural 3D models (used by `plan-v1`).
+  - [app/coeussss-additions-builder.js](app/coeussss-additions-builder.js) — PBR `View New` renderer with detailed procedural models; used by `plan-v2`, `plan-v5-coeussss`, `plan-v6-feng-shui` and `plan-v6b-feng-shui-eettafel` (falls back to `additions-builder.js` for unknown items).
+  - [app/materials.js](app/materials.js) — Procedural PBR texture/material factory (wood, fabric, plaster, metal, …) and PMREM environment; textures are seeded, tileable, cached and shared across rebuilds.
   - [app/interaction-tools.js](app/interaction-tools.js) — Spatial tools: `Raster & Kompas` (`G`), `Prik punt` (`P` / `Shift+Click`), and `Verplaatsen` (`M`) with `90°` rotation (`R`) and arrow-key nudging.
   - [app/ui.js](app/ui.js) & [app/style.css](app/style.css) — Translucent HUD, NL/EN language switcher (Dutch default), room-jump bar, layer toggles, collapsible **Shopping & Budget** drawer (filters, include/exclude toggles, inline CRUD, and selectable 3D alternatives via `alternative_group`), and **Product Inspector** card.
 - **[scenes/](scenes/)** — Scene definitions:
   - [scenes/manifest.json](scenes/manifest.json) — Version registry for `View New` presets.
   - [scenes/base.json](scenes/base.json) — Immutable as-delivered apartment specification.
   - [scenes/new-starter.json](scenes/new-starter.json) — Starter `View New` preset (oak laminate flooring, appliances, furniture).
-  - [scenes/plan-v1.json](scenes/plan-v1.json) — Active `Mijn Plan v1` scene with live product additions and `alternative_group` options.
+  - [scenes/plan-v1.json](scenes/plan-v1.json) — `Mijn Plan v1` scene with live product additions and `alternative_group` options.
+  - [scenes/plan-v2.json](scenes/plan-v2.json) — `Mijn Plan v2 (PBR & Sfeer)`: **default version**, PBR materials and lighting.
+  - [scenes/plan-v5-coeussss.json](scenes/plan-v5-coeussss.json) — `Coeussss Design`: imported Coeussss design.
   - [scenes/plan-v6-feng-shui.json](scenes/plan-v6-feng-shui.json) — `Mijn Plan v6 (Feng Shui < €10k)`: feng-shui-optimized v2 (review in [docs/FENG_SHUI_REVIEW.md](docs/FENG_SHUI_REVIEW.md)).
   - [scenes/plan-v6b-feng-shui-eettafel.json](scenes/plan-v6b-feng-shui-eettafel.json) — `Mijn Plan v6b`: v6 with a round LISABO dining table instead of the kitchen island.
 - **[dimensions.json](dimensions.json)** — Machine-readable room areas, official millimeter dimensions, field measurements, and constraints.
@@ -49,6 +54,7 @@
   - Dishwasher recess (east): `x: [8.140, 8.890]` (`750 × 850 × 600 mm`)
 
 ### 2. Core Invariants
+- **Cache-busting:** After changing files under `app/`, bump the asset version in `index.html` so GitHub Pages visitors get the new modules.
 - **Dutch UI Language:** All user-facing text in the web app (`index.html`, `app/ui.js`, 3D labels in `app/apartment-builder.js`, version names in `scenes/manifest.json`) MUST be in **Dutch (Nederlands)**. Code identifiers, JSON keys, and technical documentation may remain in English.
 - **Never alter `Base` for additions:** All flooring, appliances, and furniture belong in `scenes/*.json` and `shopping_list.json`.
 - **GitHub Pages subpath compatibility:** Always use relative paths (`./dimensions.json`, `./scenes/...`, `./app/...`) so the app works under `/De-Putte-91-Veldhoven/`.
@@ -70,6 +76,6 @@
 - **Live Browser Inspection:** Enable Chrome remote debugging at `chrome://inspect/#remote-debugging` so browser agents can inspect `http://localhost:8080/` interactively.
 - **Quick Validation Commands:**
   ```powershell
-  node --check app/main.js; node --check app/apartment-builder.js; node --check app/additions-builder.js; node --check app/interaction-tools.js; node --check app/ui.js
-  python -c "import json; m=json.load(open('scenes/manifest.json')); s=json.load(open('shopping_list.json')); ids={i['id'] for i in s['items']}; [assert_all := all(i['shopping_item_id'] in ids for i in json.load(open(f))['items']) for f in ['scenes/new-starter.json', 'scenes/plan-v1.json']]; print('OK', len(m.get('versions', [])), 'versions')"
+  node --check app/main.js; node --check app/apartment-builder.js; node --check app/additions-builder.js; node --check app/coeussss-additions-builder.js; node --check app/materials.js; node --check app/interaction-tools.js; node --check app/ui.js
+  python -c "import json; m=json.load(open('scenes/manifest.json')); s=json.load(open('shopping_list.json')); ids={i['id'] for i in s['items']}; [assert_all := all(i['shopping_item_id'] in ids for i in json.load(open(f))['items']) for f in ['scenes/new-starter.json'] + [v['file'] for v in m['versions'] if v.get('file')]]; print('OK', len(m.get('versions', [])), 'versions')"
   ```

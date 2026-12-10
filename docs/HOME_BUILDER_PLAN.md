@@ -21,16 +21,18 @@ Official plan for building a 1:1 scale, browser-based **3D Home Builder** for **
 
 - **Engine:** Static ES-module **Three.js** web app (`index.html` at repo root, no bundler required).
 - **Data-Driven:** Reads directly from [dimensions.json](../dimensions.json), `scenes/*.json`, and `shopping_list.json`.
-- **Planned Repository Additions:**
+- **Repository Layout:**
 
 ```text
 .
 ├── index.html                # GitHub Pages entry point
 ├── dev_server.py             # Local HTTP server with auto-save API endpoints
 ├── app/
-│   ├── main.js               # Three.js engine, camera modes, Base ↔ View New toggle
+│   ├── main.js               # Three.js engine, camera modes, Base ↔ View New toggle, cached version switching
 │   ├── apartment-builder.js  # 1:1 Type G1 immutable Base generator
-│   ├── additions-builder.js  # Renders flooring, wall_paint, appliances, furniture layers
+│   ├── additions-builder.js  # Renders flooring, wall_paint, appliances, furniture layers (plan-v1)
+│   ├── coeussss-additions-builder.js # PBR renderer for plan-v2 / v5 / v6 / v6b
+│   ├── materials.js          # Procedural PBR textures, materials & PMREM environment
 │   ├── interaction-tools.js  # Grid/compass, point-pinning, and move/rotate tools
 │   ├── ui.js                 # Toolbar, NL/EN switcher, room jumps, shopping/budget drawer
 │   └── style.css             # Responsive desktop + mobile UI
@@ -38,7 +40,11 @@ Official plan for building a 1:1 scale, browser-based **3D Home Builder** for **
 │   ├── manifest.json         # Version registry for View New presets
 │   ├── base.json             # Immutable as-delivered specification
 │   ├── new-starter.json      # Starter "View New" preset
-│   └── plan-v1.json          # Active "Mijn Plan v1" scene with live product additions
+│   ├── plan-v1.json          # "Mijn Plan v1"
+│   ├── plan-v2.json          # "Mijn Plan v2 (PBR & Sfeer)" — default version
+│   ├── plan-v5-coeussss.json # "Coeussss Design"
+│   ├── plan-v6-feng-shui.json           # "Mijn Plan v6 (Feng Shui < €10k)"
+│   └── plan-v6b-feng-shui-eettafel.json # v6 with round LISABO dining table
 ├── shopping_list.json        # Structured product specs, prices, and fit status
 └── SHOPPING_LIST.md          # Human-readable shopping, cost & fit summary
 ```
@@ -202,3 +208,5 @@ Looking at Page 14 of the official floor plan (`X` = left-to-right, `Z` = top-to
 - **Auto-Save Workflow (`dev_server.py`):** Run `python dev_server.py` locally to enable live persistence from the UI (`POST /api/save-scene`, `POST /api/save-shopping`) when editing item positions, `included` states, or `alternative_group` selections.
 - **Controller API (`app/main.js` → `app/ui.js`):** `getState()`, `setMode(mode)`, `toggleMode()`, `setCameraMode(mode)`, `setCutaway(bool)`, `setHideCeiling(bool)`, `jumpToRoom(roomId)`, `setLayerVisible(layerName, bool)`, `focusItem(id)`, `clearSelection()`, and `on('statechange' | 'itemselect', handler)`.
 - **URL Camera Presets:** `?mode=base|new`, `?preset=kitchen|dollhouse|plan`, `?ui=0` (hides HUD for clean 3D inspection).
+- **Instant Version Switching (`app/main.js`):** Built additions are cached per version (`additionsCache`) instead of disposed on switch; other versions are built and GPU-prewarmed while idle (`schedulePrewarm` → `compileAsync` + a 4×4 offscreen render for geometry/texture upload and shadow shaders); point lights are padded to a fixed budget (`updateLightPadding`) because three.js bakes the light count into every shader. Scene/shopping saves call `invalidateAdditionsCache()`. When adding a new PBR version, add its id to `usePbrBuilder` in `app/main.js` and bump the asset version in `index.html`.
+- **Claude Code Preview:** `.claude/launch.json` → `putte-readonly` serves the repo read-only on port `8091` (use `python dev_server.py` instead when auto-save is needed).
