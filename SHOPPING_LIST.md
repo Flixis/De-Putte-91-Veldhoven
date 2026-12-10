@@ -145,6 +145,7 @@ All active items below map to `scenes/plan-v1.json` (**Mijn Plan v1**) and `shop
   - **Deurmat (`hall-doormat`):** [IKEA TRAMPA Kokos Deurmat (Naturel, 60×90 cm)](https://www.ikea.com/nl/nl/p/trampa-deurmat-naturel-20052187/) (€9.99)
   - **Schoenenrek (`hall-shoe-rack`):** [IKEA TJUSIG Schoenenrek (Wit, 79×32×37 cm)](https://www.ikea.com/nl/nl/p/tjusig-schoenenrek-wit-30152638/) (€19.99)
   - **Hoedenplank / Wandkapstok (`hall-coat-rack`):** [IKEA TJUSIG Hoedenplank / Wandkapstok (Wit, 79×32×25 cm)](https://www.ikea.com/nl/nl/p/tjusig-kapstok-wit-40152633/) (€29.99)
+  - **Schoenenkast dicht (`hall-shoe-rack`, actief in v6):** [IKEA TRONES Schoenenkast/opberger (Zwart, 52×18×39 cm, 2 st.)](https://www.ikea.com/nl/nl/p/trones-schoenenkast-opberger-zwart-80397313/) (€24.99 per 2)
 
 **Hallway Subtotal:** €54.97
 
@@ -244,3 +245,16 @@ In de 3D-app kun je linksboven schakelen tussen **Basis (Opgeleverd)**, **Mijn P
 | **Mijn Plan v1** | `scenes/plan-v1.json` | €1,612.00 | €685.00 | €2,587.00 | €6,108.33 | **€10,992.33** | Oorspronkelijk plan + C-wand hal + gestapelde was-/droogzuil, tafelmodel vriezer & wasrek (`08 berging`) |
 | **Mijn Plan v2 (PBR & Sfeer)** *(standaard)* | `scenes/plan-v2.json` | €1,612.00 | — *(accentwanden)* | €2,587.00 | €5,114.06 *(incl. €360,88 verlichting)* | **€9,313.06** | **Eigen indeling + Coeussss PBR & sfeerelementen:** Sculpted bed, geweven tapijten & lopers (hal/keuken), plafondlampen in alle kamers + lineaire hanglamp boven keukeneiland, nachtlampjes, TV-LED, plant-uplight, kunstgalerij (slaapkamer, hal, keuken, gamingkamer), gordijnen & rolgordijn, keuken-styling, badmat, plus `08 berging` was-/vries-/wasrek-blok |
 | **Coeussss Design** | `scenes/plan-v5-coeussss.json` | €1,488.00 | — *(accentwanden)* | €2,467.00 | €5,597.59 *(incl. €400,87 verlichting)* | **€9,552.59** | **Geïmporteerd ontwerp van Coeussss (fork):** Studio-bureau & curved sim-rig (`03`), volledig PBR verlichtingsplan, kunstgalerij, hal-/keuken-/badkamer-styling, plus `08 berging` was-/droog-/vries-/wasrek-blok |
+| **Mijn Plan v6 (Feng Shui < €10k)** | `scenes/plan-v6-feng-shui.json` | €1,612.00 | €685.00 | €2,587.00 | €5,032.02 *(incl. €410,84 verlichting)* | **€9,916.02** *(app-totaal incl. muurverf; €83,98 onder €10k)* | **Feng Shui-optimalisatie van v2** (zie [docs/FENG_SHUI_REVIEW.md](docs/FENG_SHUI_REVIEW.md)): HOVET-spiegel uit slaapkamer naar hal (niet langer tegenover deur/bed), schilderij van boven het hoofdeinde naar de wand tegenover het bed, geen planten bij het hoofdeinde, bureau `03` naar westwand (deur in zicht, rug naar muur) + sim rig op oostwand richting deur, dichte TRONES-schoenenkasten + 2× KÄRRNOCKA halverlichting, echte IKEA VADHOLMA-eiland + METOD-kolom i.p.v. €500-placeholders, ROSENTORP houten barkrukken met rugleuning, LISTERBY ronde eiken salontafel |
+
+---
+
+## Nieuwe Items voor `Mijn Plan v6 (Feng Shui < €10k)`
+
+| Item | Dimensions (W × D × H mm) | Cost (€) | Fit Status | Store |
+| :--- | :--- | ---: | :--- | :--- |
+| 4× IKEA ROSENTORP Barkruk met rugleuning (Massief hout, 63 cm) — NW/NO/ZW/ZO | 420 × 470 × 970 | €279.96 *(4× €69,99)* | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/rosentorp-barkruk-met-rugleuning-bladhoogte-wit-50618194/) |
+| IKEA TRONES Schoenenkast/opberger (Zwart, 52×18×39 cm, 2 st. gestapeld) | 520 × 180 × 780 | €24.99 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/trones-schoenenkast-opberger-zwart-80397313/) |
+| 2× IKEA KÄRRNOCKA Plafondlamp Wit 37 cm + E27 LED 2700K (Hal entree + gang) | 370 × 370 × 130 | €49.96 *(2× €24,98; LED-lamp ~€4,99 geschat)* | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/karrnocka-plafondlamp-wit-50599402/) |
+
+Hergebruikt uit bestaande lijst: `ikea-vadholma-eiland-126` (€549), `ikea-metod-column-135` (€499, schatting), `ikea-listerby-eiken` (€189).

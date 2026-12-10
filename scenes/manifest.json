@@ -21,6 +21,11 @@
       "id": "plan-v5-coeussss",
       "name": "Coeussss Design",
       "file": "./scenes/plan-v5-coeussss.json"
+    },
+    {
+      "id": "plan-v6-feng-shui",
+      "name": "Mijn Plan v6 (Feng Shui < €10k)",
+      "file": "./scenes/plan-v6-feng-shui.json"
     }
   ]
 }
