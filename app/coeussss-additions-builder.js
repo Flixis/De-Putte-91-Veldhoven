@@ -5517,6 +5517,31 @@ function createProceduralItemGroup(item, shop, ctx) {
     });
 
   // -------------------------------------------------------------------------
+  // 16a. ROUND DINING TABLE — IKEA LISABO Ø105 (ash veneer, 4 splayed legs)
+  // -------------------------------------------------------------------------
+  } else if (idLower.includes('dining-table-round')) {
+    const woodMat = createWoodFurnitureMaterial(color, { repeat: [2, 2], roughness: 0.46 });
+    const radius = Math.max(0.2, Math.min(w, d) / 2);
+    const topT = 0.03;
+    const top = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius - 0.004, topT, 48), woodMat);
+    top.position.set(0, h - topT / 2, 0);
+    top.castShadow = true;
+    top.receiveShadow = true;
+    grp.add(top);
+    const legH = Math.max(0.1, h - topT);
+    const legGeo = new THREE.CylinderGeometry(0.022, 0.016, legH, 12);
+    const legR = radius * 0.62;
+    [0, 1, 2, 3].forEach((i) => {
+      const a = Math.PI / 4 + (i * Math.PI) / 2;
+      const leg = new THREE.Mesh(legGeo, woodMat);
+      leg.position.set(Math.cos(a) * legR, legH / 2, Math.sin(a) * legR);
+      // splay each leg slightly outward
+      leg.rotation.set(Math.sin(a) * 0.06, 0, -Math.cos(a) * 0.06);
+      leg.castShadow = true;
+      grp.add(leg);
+    });
+
+  // -------------------------------------------------------------------------
   // 16. DINING TABLE / DESK
   // -------------------------------------------------------------------------
   } else if (idLower.includes('table') || idLower.includes('desk')) {

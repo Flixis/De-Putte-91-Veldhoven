@@ -3055,6 +3055,170 @@
       "store": "Coolblue",
       "url": "https://www.coolblue.nl/verlichting/led-strips",
       "included": true
+    },
+    {
+      "id": "ikea-rosentorp-barkruk-nw",
+      "name": "IKEA ROSENTORP Barkruk met rugleuning Noord-West (Massief hout, 63 cm)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 69.99,
+      "color_hex": "#c9a77c",
+      "dimensions_mm": {
+        "w": 420,
+        "d": 470,
+        "h": 970
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "fit_status": "fits",
+      "fit_notes": "63 cm zithoogte past bij het 90 cm hoge VADHOLMA-eiland. Feng Shui: rugleuning = steun in de rug, massief hout = Hout-element. Vervangt de merkloze €100-schatting.",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/rosentorp-barkruk-met-rugleuning-bladhoogte-wit-50618194/"
+    },
+    {
+      "id": "ikea-rosentorp-barkruk-ne",
+      "name": "IKEA ROSENTORP Barkruk met rugleuning Noord-Oost (Massief hout, 63 cm)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 69.99,
+      "color_hex": "#c9a77c",
+      "dimensions_mm": {
+        "w": 420,
+        "d": 470,
+        "h": 970
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "fit_status": "fits",
+      "fit_notes": "63 cm zithoogte past bij het 90 cm hoge VADHOLMA-eiland. Feng Shui: rugleuning = steun in de rug, massief hout = Hout-element. Vervangt de merkloze €100-schatting.",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/rosentorp-barkruk-met-rugleuning-bladhoogte-wit-50618194/"
+    },
+    {
+      "id": "ikea-rosentorp-barkruk-sw",
+      "name": "IKEA ROSENTORP Barkruk met rugleuning Zuid-West (Massief hout, 63 cm)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 69.99,
+      "color_hex": "#c9a77c",
+      "dimensions_mm": {
+        "w": 420,
+        "d": 470,
+        "h": 970
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "fit_status": "fits",
+      "fit_notes": "63 cm zithoogte past bij het 90 cm hoge VADHOLMA-eiland. Feng Shui: rugleuning = steun in de rug, massief hout = Hout-element. Vervangt de merkloze €100-schatting.",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/rosentorp-barkruk-met-rugleuning-bladhoogte-wit-50618194/"
+    },
+    {
+      "id": "ikea-rosentorp-barkruk-se",
+      "name": "IKEA ROSENTORP Barkruk met rugleuning Zuid-Oost (Massief hout, 63 cm)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 69.99,
+      "color_hex": "#c9a77c",
+      "dimensions_mm": {
+        "w": 420,
+        "d": 470,
+        "h": 970
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "fit_status": "fits",
+      "fit_notes": "63 cm zithoogte past bij het 90 cm hoge VADHOLMA-eiland. Feng Shui: rugleuning = steun in de rug, massief hout = Hout-element. Vervangt de merkloze €100-schatting.",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/rosentorp-barkruk-met-rugleuning-bladhoogte-wit-50618194/"
+    },
+    {
+      "id": "ikea-trones-schoenenkast-zwart-2",
+      "name": "IKEA TRONES Schoenenkast/opberger (Zwart, 52×18×39 cm, 2 st. gestapeld)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 24.99,
+      "color_hex": "#22252a",
+      "dimensions_mm": {
+        "w": 520,
+        "d": 180,
+        "h": 780
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "04 hal",
+      "fit_status": "fits",
+      "fit_notes": "Twee TRONES boven elkaar aan de C-wand (85 cm breed); slechts 18 cm diep, dus de hal blijft ruim. Feng Shui: dichte kast = geen schoenenrommel bij de voordeur (de \"mond van de chi\").",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/trones-schoenenkast-opberger-zwart-80397313/",
+      "alternative_group": "hall-shoe-rack"
+    },
+    {
+      "id": "plan-ceiling-hall-entree",
+      "name": "IKEA KÄRRNOCKA Plafondlamp Wit 37 cm + E27 LED 2700K — Hal Entree (bij voordeur)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 24.98,
+      "color_hex": "#f5efe4",
+      "dimensions_mm": {
+        "w": 370,
+        "d": 370,
+        "h": 130
+      },
+      "category": "lighting",
+      "layer": "lighting",
+      "room": "04 hal",
+      "fit_status": "fits",
+      "fit_notes": "KÄRRNOCKA €19,99 + E27 LED-lamp 2700K (~€4,99, schatting). Feng Shui: een heldere, warme entree trekt chi naar binnen; de hal had nog geen verlichting in plan-v2.",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/karrnocka-plafondlamp-wit-50599402/",
+      "included": true
+    },
+    {
+      "id": "plan-ceiling-hall-gang",
+      "name": "IKEA KÄRRNOCKA Plafondlamp Wit 37 cm + E27 LED 2700K — Hal Gang (bij woonkamerdeur)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 24.98,
+      "color_hex": "#f5efe4",
+      "dimensions_mm": {
+        "w": 370,
+        "d": 370,
+        "h": 130
+      },
+      "category": "lighting",
+      "layer": "lighting",
+      "room": "04 hal",
+      "fit_status": "fits",
+      "fit_notes": "KÄRRNOCKA €19,99 + E27 LED-lamp 2700K (~€4,99, schatting). Feng Shui: een heldere, warme entree trekt chi naar binnen; de hal had nog geen verlichting in plan-v2.",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/karrnocka-plafondlamp-wit-50599402/",
+      "included": true
+    },
+    {
+      "id": "ikea-lisabo-rond-105",
+      "name": "IKEA LISABO Tafel Rond (Essenfineer, Ø105×74 cm)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 179,
+      "color_hex": "#c9a87c",
+      "dimensions_mm": {
+        "w": 1050,
+        "d": 1050,
+        "h": 740
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "fit_status": "fits",
+      "fit_notes": "Ronde 4-persoonstafel op de plek van het keukeneiland (midden x 7,15 / z 5,60). Stoelen diagonaal: ~0,9 m looppad tot het aanrecht, vrij van de METOD-kolom. Feng Shui: rond = harmonie, geen scherpe hoeken, iedereen ziet elkaar; essenhout = Hout-element.",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/lisabo-tafel-essenfineer-40416498/",
+      "alternative_group": "dining-table"
     }
   ]
 }

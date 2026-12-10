@@ -152,14 +152,66 @@ async function init() {
   const apartment = buildApartment(dimensions);
   scene.add(apartment.group);
 
+  // Fixed point-light budget. three.js bakes the number of visible point lights into
+  // every shader, so a version (or layer toggle) with a different light count forces
+  // ALL materials — including the apartment shell — to recompile. Padding the scene
+  // with invisible-intensity lights up to a constant count keeps shaders reusable.
+  const POINT_LIGHT_BUDGET = 8;
+  const padLights = [];
+  const lightPadGroup = new THREE.Group();
+  lightPadGroup.name = 'PointLightPadding';
+  for (let i = 0; i < POINT_LIGHT_BUDGET; i++) {
+    const l = new THREE.PointLight(0x000000, 0, 0.01);
+    l.position.set(0, -50, 0);
+    padLights.push(l);
+    lightPadGroup.add(l);
+  }
+  scene.add(lightPadGroup);
+  let lastPadCount = -1;
+  function updateLightPadding() {
+    let n = 0;
+    if (additions?.group.visible) {
+      additions.group.traverseVisible((o) => {
+        if (o.isPointLight) n++;
+      });
+    }
+    const pad = Math.max(0, POINT_LIGHT_BUDGET - n);
+    if (pad === lastPadCount) return;
+    lastPadCount = pad;
+    padLights.forEach((l, i) => {
+      l.visible = i < pad;
+    });
+  }
+
   function buildAdditionsForVersion(verId, sceneData) {
-    const usePbrBuilder = verId === 'plan-v2' || verId === 'plan-v5-coeussss';
+    const usePbrBuilder = verId === 'plan-v2' || verId === 'plan-v5-coeussss' || verId === 'plan-v6-feng-shui' || verId === 'plan-v6b-feng-shui-eettafel';
     const fn = usePbrBuilder ? buildCoeussssAdditions : buildAdditions;
     return fn(sceneData, shoppingData, baseData);
   }
 
+  // Built versions are kept (not disposed) so switching back is instant: no rebuild,
+  // no procedural texture regeneration, no GPU re-upload, no shader recompilation.
+  const additionsCache = new Map();
+  function getOrBuildAdditions(verId) {
+    let built = additionsCache.get(verId);
+    if (!built) {
+      built = buildAdditionsForVersion(verId, verId === 'base' ? null : versionScenes[verId]);
+      additionsCache.set(verId, built);
+    }
+    return built;
+  }
+
+  function invalidateAdditionsCache() {
+    for (const built of additionsCache.values()) {
+      if (built === additions) scene.remove(built.group);
+      built.dispose();
+    }
+    additionsCache.clear();
+    additions = null;
+  }
+
   const defaultVerId = manifest.default_version || 'plan-v1';
-  let additions = buildAdditionsForVersion(defaultVerId, versionScenes[defaultVerId]);
+  let additions = getOrBuildAdditions(defaultVerId);
   scene.add(additions.group);
 
   const gridOverlay = buildGridAndCompassOverlay();
@@ -287,16 +339,92 @@ async function init() {
     return changed;
   }
 
-  function rebuildActiveAdditions() {
-    if (additions) {
-      scene.remove(additions.group);
-      additions.dispose();
+  function activateAdditions(verId) {
+    const next = getOrBuildAdditions(verId);
+    if (additions !== next) {
+      if (additions) {
+        additions.highlightItem(null);
+        scene.remove(additions.group);
+      }
+      additions = next;
+      scene.add(additions.group);
     }
-    const activeScene = state.activeVersionId === 'base' ? null : versionScenes[state.activeVersionId];
-    additions = buildAdditionsForVersion(state.activeVersionId, activeScene);
-    additions.group.visible = state.activeVersionId !== 'base';
+    additions.group.visible = verId !== 'base';
+    additions.highlightItem(null);
     Object.entries(state.layers).forEach(([k, v]) => additions.setLayerVisible(k, v));
-    scene.add(additions.group);
+    // Shopping "included" toggles may have happened while this version was cached.
+    (shoppingData?.items || []).forEach((s) => {
+      if (!s.id || (additions.shoppingItemMeshes && !additions.shoppingItemMeshes.has(s.id))) return;
+      additions.setItemVisible(s.id, s.included !== false);
+    });
+  }
+
+  // Scene / shopping data changed: every cached build may be stale, so drop them all.
+  function rebuildActiveAdditions() {
+    invalidateAdditionsCache();
+    activateAdditions(state.activeVersionId);
+    schedulePrewarm();
+  }
+
+  // Build + compile the other versions while the user is idle, so the first switch
+  // to them doesn't freeze on procedural textures and shader compilation.
+  const rIC = window.requestIdleCallback
+    ? (fn) => window.requestIdleCallback(fn, { timeout: 2500 })
+    : (fn) => setTimeout(fn, 400);
+  let prewarmToken = 0;
+  function schedulePrewarm() {
+    const token = ++prewarmToken;
+    const queue = (state.versions || [])
+      .filter((v) => v.file && !additionsCache.has(v.id))
+      .map((v) => v.id);
+    const step = () => {
+      if (token !== prewarmToken) return;
+      const verId = queue.shift();
+      if (!verId) return;
+      if (additionsCache.has(verId)) return rIC(step);
+      const built = getOrBuildAdditions(verId);
+      prewarmGpu(built).finally(() => rIC(step));
+    };
+    rIC(step);
+  }
+
+  let prewarmTarget = null;
+  async function prewarmGpu(built) {
+    if (!built || built === additions) return;
+    // Hide the build's own point lights so the compile sees the same (padded) light
+    // count it will have once activated → the compiled programs are reused as-is.
+    const hiddenLights = [];
+    built.group.traverse((o) => {
+      if (o.isPointLight && o.visible) {
+        o.visible = false;
+        hiddenLights.push(o);
+      }
+    });
+    const wasVisible = built.group.visible;
+    built.group.visible = true;
+    try {
+      // Parallel (non-blocking where KHR_parallel_shader_compile is available).
+      await renderer.compileAsync(built.group, activeCam, scene);
+      const stillCached = [...additionsCache.values()].includes(built);
+      if (stillCached && built !== additions) {
+        // One throwaway render into a tiny target uploads geometry + textures and
+        // compiles the shadow-depth shaders, which compileAsync does not cover.
+        prewarmTarget ||= new THREE.WebGLRenderTarget(4, 4);
+        const prevTarget = renderer.getRenderTarget();
+        scene.add(built.group);
+        renderer.setRenderTarget(prewarmTarget);
+        renderer.render(scene, activeCam);
+        renderer.setRenderTarget(prevTarget);
+        scene.remove(built.group);
+      }
+    } catch (err) {
+      console.warn('Prewarm failed:', err);
+    } finally {
+      hiddenLights.forEach((o) => {
+        o.visible = true;
+      });
+      if (built !== additions) built.group.visible = wasVisible;
+    }
   }
 
   // Undo / Redo history for item transforms
@@ -403,7 +531,7 @@ async function init() {
       state.selectedItemId = null;
       undoStack.length = 0;
       redoStack.length = 0;
-      rebuildActiveAdditions();
+      activateAdditions(ver.id);
       emit('itemselect', null);
       emit('statechange', controller.getState());
     },
@@ -1115,6 +1243,7 @@ async function init() {
     }
     emit('compass', -headingDeg);
 
+    updateLightPadding();
     renderer.render(scene, activeCam);
   }
   animate();
@@ -1157,6 +1286,7 @@ async function init() {
   }
 
   if (loadingOverlay) loadingOverlay.style.display = 'none';
+  schedulePrewarm();
 
   // Detect local auto-save server
   if (isLocalhost) {

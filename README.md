@@ -22,6 +22,8 @@
   - [scenes/base.json](scenes/base.json) — Immutable as-delivered apartment specification.
   - [scenes/new-starter.json](scenes/new-starter.json) — Starter `View New` preset (oak laminate flooring, appliances, furniture).
   - [scenes/plan-v1.json](scenes/plan-v1.json) — Active `Mijn Plan v1` scene with live product additions and `alternative_group` options.
+  - [scenes/plan-v6-feng-shui.json](scenes/plan-v6-feng-shui.json) — `Mijn Plan v6 (Feng Shui < €10k)`: feng-shui-optimized v2 (review in [docs/FENG_SHUI_REVIEW.md](docs/FENG_SHUI_REVIEW.md)).
+  - [scenes/plan-v6b-feng-shui-eettafel.json](scenes/plan-v6b-feng-shui-eettafel.json) — `Mijn Plan v6b`: v6 with a round LISABO dining table instead of the kitchen island.
 - **[dimensions.json](dimensions.json)** — Machine-readable room areas, official millimeter dimensions, field measurements, and constraints.
 - **[shopping_list.json](shopping_list.json)** & **[SHOPPING_LIST.md](SHOPPING_LIST.md)** — Structured product specs, EUR prices, fit statuses, and budget summary.
 - **[docs/](docs/)** — Specifications, Plans & Official PDFs:
