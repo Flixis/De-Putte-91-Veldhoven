@@ -1122,9 +1122,9 @@
       "shopping_item_id": "plan-art-office",
       "room": "03 slaapkamer",
       "position_m": {
-        "x": 5.276,
+        "x": 5.25,
         "y": 1.48,
-        "z": 2.42
+        "z": 1.3
       },
       "rotation_deg": 270,
       "size_mm": {
