@@ -71,6 +71,27 @@ The sim rig (€799) and 34" curved monitor (€274) stay **excluded**, as in v2
 ---
 
 ## 3. Left out / open options
-- **Round dining table instead of the island.** This is the textbook feng shui choice (everyone sees each other, no corners). Plan v2 chose the island, so v6 keeps it. A LISABO table + 4 KARLJAN chairs (~€379, both already in `shopping_list.json`) would save another ~€450 compared with VADHOLMA + stools, or ~€950 if the METOD column is dropped too.
+- **Round dining table instead of the island:** now built as **v6b**. See section 4 below.
 - **Stainless splashback behind the cooktop** (~€40): mirrors the room for the cook. Not added, to keep a budget buffer.
 - **Prices to verify before buying:** the METOD column (estimate), the E27 LED bulbs (~€4.99 estimate), and the ROSENTORP colour (the IKEA NL listing is "bladhoogte/wit").
+
+---
+
+## 4. Variant `Mijn Plan v6b (Feng Shui Ronde Eettafel < €10k)`
+
+Scene: [scenes/plan-v6b-feng-shui-eettafel.json](../scenes/plan-v6b-feng-shui-eettafel.json). In the app, select **v6b: Feng Shui Ronde Eettafel (< €10k)**.
+
+Identical to v6, except for the kitchen/dining zone:
+
+| Change | Why (feng shui) | € vs v6 |
+| :--- | :--- | ---: |
+| VADHOLMA island + 4 ROSENTORP stools → **IKEA LISABO round table Ø105** (ash veneer, €179) | Round = harmony with no sharp corners. Everyone faces each other: the "family table" that feeds the home | −€649.96 |
+| **4 IKEA KARLJAN chairs** (€49.99) placed **diagonally** around the table | Every chair has a backrest. With diagonal seating no one sits with their back straight to the hall door, and a ~0.9 m walkway stays free to the kitchen counter | +€199.96 |
+| Linear 3-light bar pendant → **one round linen pendant** (€19.99) centred above the table | A round light above a round table brings focus and calm | −€70.00 |
+| METOD column + microwave **kept** | Storage and the microwave spot don't change | €0 |
+| **Total** | | **−€520.00** → **€9,396.02** |
+
+**Trade-off:** you lose the island's extra prep surface (the kitchen has 3 base bays plus the cooktop on the dishwasher recess). The table can double as prep space.
+
+**Budget headroom:** €603.98 under €10k. That isn't enough to switch on the €799 sim rig + €274 monitor (€1,073).
+

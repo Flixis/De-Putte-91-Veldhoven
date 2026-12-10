@@ -153,7 +153,7 @@ async function init() {
   scene.add(apartment.group);
 
   function buildAdditionsForVersion(verId, sceneData) {
-    const usePbrBuilder = verId === 'plan-v2' || verId === 'plan-v5-coeussss' || verId === 'plan-v6-feng-shui';
+    const usePbrBuilder = verId === 'plan-v2' || verId === 'plan-v5-coeussss' || verId === 'plan-v6-feng-shui' || verId === 'plan-v6b-feng-shui-eettafel';
     const fn = usePbrBuilder ? buildCoeussssAdditions : buildAdditions;
     return fn(sceneData, shoppingData, baseData);
   }

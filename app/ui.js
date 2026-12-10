@@ -13,6 +13,7 @@ const I18N = {
       'plan-v3-eiland-sim': 'v3: Eiland + Sim Rig (< €10k)',
       'plan-v4-compact-luxe': 'v4: Warm Luxe & Studio (< €10k)',
       'plan-v6-feng-shui': 'v6: Feng Shui (< €10k)',
+      'plan-v6b-feng-shui-eettafel': 'v6b: Feng Shui Ronde Eettafel (< €10k)',
     },
     cameraModes: {
       dollhouse: '3D Overzicht',
@@ -146,6 +147,7 @@ const I18N = {
       'plan-v3-eiland-sim': 'v3: Island + Sim Rig (< €10k)',
       'plan-v4-compact-luxe': 'v4: Warm Luxe & Studio (< €10k)',
       'plan-v6-feng-shui': 'v6: Feng Shui (< €10k)',
+      'plan-v6b-feng-shui-eettafel': 'v6b: Feng Shui Round Dining (< €10k)',
     },
     cameraModes: {
       dollhouse: '3D Overview',

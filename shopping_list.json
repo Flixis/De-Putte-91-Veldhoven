@@ -3198,6 +3198,27 @@
       "is_sample": false,
       "url": "https://www.ikea.com/nl/nl/p/karrnocka-plafondlamp-wit-50599402/",
       "included": true
+    },
+    {
+      "id": "ikea-lisabo-rond-105",
+      "name": "IKEA LISABO Tafel Rond (Essenfineer, Ø105×74 cm)",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 179,
+      "color_hex": "#c9a87c",
+      "dimensions_mm": {
+        "w": 1050,
+        "d": 1050,
+        "h": 740
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "fit_status": "fits",
+      "fit_notes": "Ronde 4-persoonstafel op de plek van het keukeneiland (midden x 7,15 / z 5,60). Stoelen diagonaal: ~0,9 m looppad tot het aanrecht, vrij van de METOD-kolom. Feng Shui: rond = harmonie, geen scherpe hoeken, iedereen ziet elkaar; essenhout = Hout-element.",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/lisabo-tafel-essenfineer-40416498/",
+      "alternative_group": "dining-table"
     }
   ]
 }
