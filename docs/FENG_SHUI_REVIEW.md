@@ -1,5 +1,7 @@
 # Feng Shui Review & Optimized Layout — `Mijn Plan v6 (Feng Shui < €10k)`
 
+> **Current plans (12 Dec 2026):** the variants below were merged into two plans. [`plan-v1`](../scenes/plan-v1.json) = v6b (round dining table) + the v7 gaming lab; [`plan-v2`](../scenes/plan-v2.json) (default) = v7 (v6 with the kitchen island + gaming lab). The v6/v6b/v7 scene files no longer exist; the sections below are kept as the design history.
+
 Scene: [scenes/plan-v6-feng-shui.json](../scenes/plan-v6-feng-shui.json) — derived from `Mijn Plan v2 (PBR & Sfeer)`. In the 3D app, select **v6: Feng Shui (< €10k)**.
 
 **Budget (as the app's Shopping & Budget drawer computes it, incl. €685 wall paint):**
@@ -95,3 +97,22 @@ Identical to v6, except for the kitchen/dining zone:
 
 **Budget headroom:** €603.98 under €10k. That isn't enough to switch on the €799 sim rig + €274 monitor (€1,073).
 
+## 5. Variant `Mijn Plan v7 (Feng Shui Gaming-Lab)`
+
+Scene: [scenes/plan-v7-feng-shui-gaming-lab.json](../scenes/plan-v7-feng-shui-gaming-lab.json). In the app, select **v7: Feng Shui Gaming-Lab**.
+
+Identical to v6, except for `03 slaapkamer` (2.2 × 3.5 m, door at the south-west, window in the north wall):
+
+| Change | Why (feng shui) | € vs v6 |
+| :--- | :--- | ---: |
+| Sim rig moved from the south-east corner to the **north-east corner** (x 4.535–5.215, z 0.18–1.60), driver facing south, with **one Samsung Odyssey G5 34" ultrawide** (21:9, 81 cm) | The driver now faces the door diagonally instead of having it behind them; the rig no longer blocks the corner next to the entrance. One wide screen instead of three keeps the rig visually calm | +€274 (monitor) |
+| Desk **cut to 160 cm** (z 0.95–2.55, chair at z 1.75) for the real 27" + vertical 24" setup (~95 cm wide), still on 2 ALEX blocks (~88 cm legroom) | The chair stays clear of the rig and its monitor. The freed north-west corner opens the walkway into the rig | €0 |
+| **Tall plant** (~140 cm) in the freed north-west corner by the window | Living wood element softens the rig and the electronics, and has good daylight | +€39.98 |
+| **L-shaped oak lab bench** in the freed south-east corner: 125 cm along the south wall + 75 cm along the east wall, cut from one 200 cm butcher block | One swivel chair serves desk and bench. At the south bench you face the door wall, so the door stays in view at your side instead of behind you | +€208.50 |
+| **SKÅDIS pegboard** above the south bench | Tools hang on the wall, so the bench stays clear. Clutter right next to the entrance blocks chi | +€65.00 |
+| ESD mat + fume extractor; own oscilloscope, bench PSU and soldering station (€0) | Clean air in a small room. Fire-element equipment sits in the south-east (wealth) corner, balanced by the oak (wood) bench | +€65.00 |
+| **Total** (the €799 rig itself is switched on separately) | | **+€652.48** → **€11,367.50** incl. rig |
+
+**Kept from v6:** the desk on the west wall (seated, the door is about 75° to your left, so it stays in peripheral view), the north-wall curtains and blind, and the art on the east wall. A small mirror next to the monitors is an optional extra remedy and isn't modelled.
+
+**Trade-off:** the chair rolls about 1.2 m between the desk and the lab corner, and the bench's working space is about 65 × 100 cm in front of the L. That's enough for one person on one chair.

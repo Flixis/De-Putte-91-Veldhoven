@@ -65,7 +65,7 @@ async function init() {
       default_version: 'plan-v2',
       versions: [
         { id: 'base', name: 'Basis (Opgeleverd)', file: null, is_base: true },
-        { id: 'plan-v2', name: 'Mijn Plan v2 (PBR & Sfeer)', file: './scenes/plan-v2.json' },
+        { id: 'plan-v2', name: 'Mijn Plan v2 (Feng Shui, Keukeneiland)', file: './scenes/plan-v2.json' },
       ],
     }),
     fetchJSON('./shopping_list.json', { items: [] }),
@@ -184,7 +184,7 @@ async function init() {
   }
 
   function buildAdditionsForVersion(verId, sceneData) {
-    const usePbrBuilder = verId === 'plan-v2' || verId === 'plan-v6-feng-shui' || verId === 'plan-v6b-feng-shui-eettafel';
+    const usePbrBuilder = verId !== 'base';
     const fn = usePbrBuilder ? buildCoeussssAdditions : buildAdditions;
     return fn(sceneData, shoppingData, baseData);
   }

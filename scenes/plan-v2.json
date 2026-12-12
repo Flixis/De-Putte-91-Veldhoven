@@ -1,5 +1,5 @@
 {
-  "name": "Mijn Plan v2 (PBR & Sfeer)",
+  "name": "Mijn Plan v2 (Feng Shui, Keukeneiland)",
   "layers": [
     "flooring",
     "wall_paint",
@@ -111,7 +111,7 @@
     {
       "id": "plan-kitchen-island",
       "layer": "furniture",
-      "shopping_item_id": "plan-kitchen-island",
+      "shopping_item_id": "ikea-vadholma-eiland-126",
       "room": "01 woonkamer",
       "position_m": {
         "x": 7.675,
@@ -120,16 +120,16 @@
       },
       "rotation_deg": 0,
       "size_mm": {
-        "w": 1300,
-        "d": 800,
+        "w": 1260,
+        "d": 790,
         "h": 900
       },
-      "color_hex": "#f4f4f2"
+      "color_hex": "#2b2b2b"
     },
     {
       "id": "plan-kitchen-column",
       "layer": "furniture",
-      "shopping_item_id": "plan-kitchen-column",
+      "shopping_item_id": "ikea-metod-column-135",
       "room": "01 woonkamer",
       "position_m": {
         "x": 8.625,
@@ -237,7 +237,7 @@
     {
       "id": "plan-island-stool-nw",
       "layer": "furniture",
-      "shopping_item_id": "plan-island-stool-nw",
+      "shopping_item_id": "ikea-rosentorp-barkruk-nw",
       "room": "01 woonkamer",
       "position_m": {
         "x": 7.38,
@@ -247,15 +247,15 @@
       "rotation_deg": 0,
       "size_mm": {
         "w": 420,
-        "d": 440,
-        "h": 900
+        "d": 470,
+        "h": 970
       },
-      "color_hex": "#4b5563"
+      "color_hex": "#c9a77c"
     },
     {
       "id": "plan-island-stool-ne",
       "layer": "furniture",
-      "shopping_item_id": "plan-island-stool-ne",
+      "shopping_item_id": "ikea-rosentorp-barkruk-ne",
       "room": "01 woonkamer",
       "position_m": {
         "x": 7.98,
@@ -265,15 +265,15 @@
       "rotation_deg": 0,
       "size_mm": {
         "w": 420,
-        "d": 440,
-        "h": 900
+        "d": 470,
+        "h": 970
       },
-      "color_hex": "#4b5563"
+      "color_hex": "#c9a77c"
     },
     {
       "id": "plan-island-stool-sw",
       "layer": "furniture",
-      "shopping_item_id": "plan-island-stool-sw",
+      "shopping_item_id": "ikea-rosentorp-barkruk-sw",
       "room": "01 woonkamer",
       "position_m": {
         "x": 7.38,
@@ -283,15 +283,15 @@
       "rotation_deg": 180,
       "size_mm": {
         "w": 420,
-        "d": 440,
-        "h": 900
+        "d": 470,
+        "h": 970
       },
-      "color_hex": "#4b5563"
+      "color_hex": "#c9a77c"
     },
     {
       "id": "plan-island-stool-se",
       "layer": "furniture",
-      "shopping_item_id": "plan-island-stool-se",
+      "shopping_item_id": "ikea-rosentorp-barkruk-se",
       "room": "01 woonkamer",
       "position_m": {
         "x": 7.98,
@@ -301,10 +301,10 @@
       "rotation_deg": 180,
       "size_mm": {
         "w": 420,
-        "d": 440,
-        "h": 900
+        "d": 470,
+        "h": 970
       },
-      "color_hex": "#4b5563"
+      "color_hex": "#c9a77c"
     },
     {
       "id": "plan-living-rug",
@@ -417,7 +417,7 @@
     {
       "id": "plan-coffee-table",
       "layer": "furniture",
-      "shopping_item_id": "plan-coffee-table",
+      "shopping_item_id": "ikea-listerby-eiken",
       "room": "01 woonkamer",
       "position_m": {
         "x": 7.05,
@@ -559,60 +559,6 @@
       "color_hex": "#23262b"
     },
     {
-      "id": "plan-nightstand-plant-north",
-      "layer": "furniture",
-      "shopping_item_id": "plan-nightstand-plant-north",
-      "room": "02 slaapkamer",
-      "position_m": {
-        "x": 0.14,
-        "y": 0.53,
-        "z": 0.23
-      },
-      "rotation_deg": 0,
-      "size_mm": {
-        "w": 120,
-        "d": 120,
-        "h": 220
-      },
-      "color_hex": "#e5dfd5"
-    },
-    {
-      "id": "plan-nightstand-plant-south",
-      "layer": "furniture",
-      "shopping_item_id": "plan-nightstand-plant-south",
-      "room": "02 slaapkamer",
-      "position_m": {
-        "x": 0.26,
-        "y": 0.53,
-        "z": 2.58
-      },
-      "rotation_deg": 0,
-      "size_mm": {
-        "w": 140,
-        "d": 140,
-        "h": 260
-      },
-      "color_hex": "#c89b7b"
-    },
-    {
-      "id": "plan-bedroom-mirror",
-      "layer": "furniture",
-      "shopping_item_id": "ikea-hovet-zwart",
-      "room": "02 slaapkamer",
-      "position_m": {
-        "x": 0.02,
-        "y": 0.14,
-        "z": 3.44
-      },
-      "rotation_deg": 90,
-      "size_mm": {
-        "w": 780,
-        "d": 35,
-        "h": 1960
-      },
-      "color_hex": "#1f2226"
-    },
-    {
       "id": "plan-bedroom-plant",
       "layer": "furniture",
       "shopping_item_id": "plan-bedroom-plant",
@@ -636,11 +582,11 @@
       "shopping_item_id": "ikea-alex-zwartbruin-north",
       "room": "03 slaapkamer",
       "position_m": {
-        "x": 4.99,
+        "x": 3.41,
         "y": 0,
-        "z": 1.69
+        "z": 1.13
       },
-      "rotation_deg": 270,
+      "rotation_deg": 90,
       "size_mm": {
         "w": 360,
         "d": 580,
@@ -654,11 +600,11 @@
       "shopping_item_id": "ikea-alex-zwartbruin-south",
       "room": "03 slaapkamer",
       "position_m": {
-        "x": 4.99,
+        "x": 3.41,
         "y": 0,
-        "z": 3.29
+        "z": 2.37
       },
-      "rotation_deg": 270,
+      "rotation_deg": 90,
       "size_mm": {
         "w": 360,
         "d": 580,
@@ -672,17 +618,35 @@
       "shopping_item_id": "hornbach-butcher-block-eiken-200",
       "room": "03 slaapkamer",
       "position_m": {
-        "x": 4.972,
+        "x": 3.428,
         "y": 0.7,
-        "z": 2.49
+        "z": 1.75
       },
-      "rotation_deg": 270,
+      "rotation_deg": 90,
       "size_mm": {
-        "w": 2000,
+        "w": 1600,
         "d": 635,
         "h": 38
       },
       "color_hex": "#a87e51"
+    },
+    {
+      "id": "plan-office-tall-plant",
+      "layer": "furniture",
+      "shopping_item_id": "plan-office-tall-plant",
+      "room": "03 slaapkamer",
+      "position_m": {
+        "x": 3.33,
+        "y": 0,
+        "z": 0.48
+      },
+      "rotation_deg": 0,
+      "size_mm": {
+        "w": 420,
+        "d": 420,
+        "h": 1400
+      },
+      "color_hex": "#4f7a45"
     },
     {
       "id": "plan-gaming-dual-monitor",
@@ -690,13 +654,13 @@
       "shopping_item_id": "plan-gaming-dual-monitor",
       "room": "03 slaapkamer",
       "position_m": {
-        "x": 4.972,
+        "x": 3.428,
         "y": 0.738,
-        "z": 2.49
+        "z": 1.69
       },
-      "rotation_deg": 270,
+      "rotation_deg": 90,
       "size_mm": {
-        "w": 1220,
+        "w": 950,
         "d": 460,
         "h": 670
       },
@@ -708,11 +672,11 @@
       "shopping_item_id": "plan-gaming-pc",
       "room": "03 slaapkamer",
       "position_m": {
-        "x": 5.15,
+        "x": 3.25,
         "y": 1.44,
-        "z": 2.49
+        "z": 1.45
       },
-      "rotation_deg": 270,
+      "rotation_deg": 90,
       "size_mm": {
         "w": 560,
         "d": 280,
@@ -726,11 +690,11 @@
       "shopping_item_id": "plan-gaming-chair",
       "room": "03 slaapkamer",
       "position_m": {
-        "x": 4.24,
+        "x": 4.16,
         "y": 0,
-        "z": 2.49
+        "z": 1.75
       },
-      "rotation_deg": 90,
+      "rotation_deg": 270,
       "size_mm": {
         "w": 660,
         "d": 660,
@@ -744,11 +708,11 @@
       "shopping_item_id": "nlr-victory-sim-rig",
       "room": "03 slaapkamer",
       "position_m": {
-        "x": 4.5,
+        "x": 4.875,
         "y": 0,
-        "z": 0.5
+        "z": 0.89
       },
-      "rotation_deg": 90,
+      "rotation_deg": 0,
       "size_mm": {
         "w": 680,
         "d": 1420,
@@ -759,14 +723,14 @@
     {
       "id": "plan-sim-curved-monitor",
       "layer": "furniture",
-      "shopping_item_id": "samsung-odyssey-g5-34-curved",
+      "shopping_item_id": "samsung-odyssey-g5-34-budget",
       "room": "03 slaapkamer",
       "position_m": {
-        "x": 4.85,
+        "x": 4.875,
         "y": 0.78,
-        "z": 0.5
+        "z": 1.24
       },
-      "rotation_deg": 270,
+      "rotation_deg": 180,
       "size_mm": {
         "w": 810,
         "d": 200,
@@ -795,18 +759,18 @@
     {
       "id": "plan-hall-shoe-rack",
       "layer": "furniture",
-      "shopping_item_id": "ikea-tjusig-schoenenrek-zwart",
+      "shopping_item_id": "ikea-trones-schoenenkast-zwart-2",
       "room": "04 hal",
       "position_m": {
-        "x": 2.86,
+        "x": 2.8,
         "y": 0,
         "z": 7.52
       },
       "rotation_deg": 90,
       "size_mm": {
-        "w": 790,
-        "d": 320,
-        "h": 370
+        "w": 520,
+        "d": 180,
+        "h": 780
       },
       "color_hex": "#22252a"
     },
@@ -1068,11 +1032,11 @@
       "shopping_item_id": "plan-art-bedroom",
       "room": "02 slaapkamer",
       "position_m": {
-        "x": 0.02,
+        "x": 2.98,
         "y": 1.24,
         "z": 1.45
       },
-      "rotation_deg": 90,
+      "rotation_deg": 270,
       "size_mm": {
         "w": 1200,
         "d": 32,
@@ -1124,7 +1088,7 @@
       "position_m": {
         "x": 5.25,
         "y": 1.48,
-        "z": 1.3
+        "z": 0.75
       },
       "rotation_deg": 270,
       "size_mm": {
@@ -1187,6 +1151,150 @@
         "h": 820
       },
       "color_hex": "#efeae0"
+    },
+    {
+      "id": "plan-lab-desk-south",
+      "layer": "furniture",
+      "shopping_item_id": "hornbach-butcher-block-eiken-200-lab",
+      "room": "03 slaapkamer",
+      "position_m": {
+        "x": 4.675,
+        "y": 0,
+        "z": 3.2
+      },
+      "rotation_deg": 0,
+      "size_mm": {
+        "w": 1250,
+        "d": 600,
+        "h": 738
+      },
+      "color_hex": "#a87e51"
+    },
+    {
+      "id": "plan-lab-desk-east",
+      "layer": "furniture",
+      "shopping_item_id": "hornbach-butcher-block-eiken-200-lab",
+      "room": "03 slaapkamer",
+      "position_m": {
+        "x": 5,
+        "y": 0,
+        "z": 2.525
+      },
+      "rotation_deg": 90,
+      "size_mm": {
+        "w": 750,
+        "d": 600,
+        "h": 738
+      },
+      "color_hex": "#a87e51"
+    },
+    {
+      "id": "plan-lab-pegboard",
+      "layer": "furniture",
+      "shopping_item_id": "ikea-skadis-lab",
+      "room": "03 slaapkamer",
+      "position_m": {
+        "x": 4.675,
+        "y": 1,
+        "z": 3.485
+      },
+      "rotation_deg": 180,
+      "size_mm": {
+        "w": 1120,
+        "d": 30,
+        "h": 560
+      },
+      "color_hex": "#e9e4da"
+    },
+    {
+      "id": "plan-lab-esd-mat",
+      "layer": "furniture",
+      "shopping_item_id": "lab-esd-mat",
+      "room": "03 slaapkamer",
+      "position_m": {
+        "x": 4.42,
+        "y": 0.738,
+        "z": 3.12
+      },
+      "rotation_deg": 0,
+      "size_mm": {
+        "w": 600,
+        "d": 400,
+        "h": 3
+      },
+      "color_hex": "#3f5d6e"
+    },
+    {
+      "id": "plan-lab-oscilloscope",
+      "layer": "furniture",
+      "shopping_item_id": "plan-lab-oscilloscope",
+      "room": "03 slaapkamer",
+      "position_m": {
+        "x": 5.02,
+        "y": 0.738,
+        "z": 3.28
+      },
+      "rotation_deg": 180,
+      "size_mm": {
+        "w": 360,
+        "d": 130,
+        "h": 170
+      },
+      "color_hex": "#2b2f35"
+    },
+    {
+      "id": "plan-lab-bench-psu",
+      "layer": "furniture",
+      "shopping_item_id": "plan-lab-bench-psu",
+      "room": "03 slaapkamer",
+      "position_m": {
+        "x": 4.72,
+        "y": 0.738,
+        "z": 3.32
+      },
+      "rotation_deg": 180,
+      "size_mm": {
+        "w": 130,
+        "d": 260,
+        "h": 160
+      },
+      "color_hex": "#2a2d31"
+    },
+    {
+      "id": "plan-lab-soldering-station",
+      "layer": "furniture",
+      "shopping_item_id": "plan-lab-soldering-station",
+      "room": "03 slaapkamer",
+      "position_m": {
+        "x": 5.08,
+        "y": 0.738,
+        "z": 2.4
+      },
+      "rotation_deg": 270,
+      "size_mm": {
+        "w": 170,
+        "d": 150,
+        "h": 100
+      },
+      "color_hex": "#30343a"
+    },
+    {
+      "id": "plan-lab-fume-extractor",
+      "layer": "furniture",
+      "shopping_item_id": "lab-fume-extractor",
+      "room": "03 slaapkamer",
+      "position_m": {
+        "x": 5.12,
+        "y": 0.738,
+        "z": 2.74
+      },
+      "rotation_deg": 270,
+      "size_mm": {
+        "w": 200,
+        "d": 140,
+        "h": 260
+      },
+      "color_hex": "#26292d"
     },
     {
       "id": "plan-kitchen-styling",
@@ -1259,6 +1367,60 @@
         "h": 24
       },
       "color_hex": "#9c6b43"
+    },
+    {
+      "id": "plan-hall-mirror",
+      "layer": "furniture",
+      "shopping_item_id": "ikea-hovet-zwart",
+      "room": "04 hal",
+      "position_m": {
+        "x": 4.75,
+        "y": 0.14,
+        "z": 4.7
+      },
+      "rotation_deg": 180,
+      "size_mm": {
+        "w": 780,
+        "d": 35,
+        "h": 1960
+      },
+      "color_hex": "#1f2226"
+    },
+    {
+      "id": "plan-ceiling-hall-entree",
+      "layer": "lighting",
+      "shopping_item_id": "plan-ceiling-hall-entree",
+      "room": "04 hal",
+      "position_m": {
+        "x": 3.375,
+        "y": 2.51,
+        "z": 6.4
+      },
+      "rotation_deg": 0,
+      "size_mm": {
+        "w": 370,
+        "d": 370,
+        "h": 130
+      },
+      "color_hex": "#f5efe4"
+    },
+    {
+      "id": "plan-ceiling-hall-gang",
+      "layer": "lighting",
+      "shopping_item_id": "plan-ceiling-hall-gang",
+      "room": "04 hal",
+      "position_m": {
+        "x": 4.3,
+        "y": 2.51,
+        "z": 4.16
+      },
+      "rotation_deg": 0,
+      "size_mm": {
+        "w": 370,
+        "d": 370,
+        "h": 130
+      },
+      "color_hex": "#f5efe4"
     }
   ],
   "wall_paint": [

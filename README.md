@@ -16,7 +16,7 @@
   - [app/main.js](app/main.js) — Three.js scene, version switching (built versions are cached and idle-prewarmed, with a fixed point-light budget so switching never recompiles shaders), `Base` ↔ `View New` toggle (`B` hotkey), `3D Dollhouse` / `2D Plan` / `Walkthrough` (`1.70 m` eye level) cameras, Room Jumps, raycast inspector, and `controller` API.
   - [app/apartment-builder.js](app/apartment-builder.js) — Immutable 1:1 `Base` Type G1 generator (all 8 indoor rooms + `09 balkon`, `2.64 m` uniform ceiling, ceiling-high doors with transoms, recessed windows, detailed 3×60 cm south-wall kitchen, bathroom, toilet, and utility room).
   - [app/additions-builder.js](app/additions-builder.js) — `View New` layer renderer (`flooring`, `wall_paint`, `kitchen_appliances`, `furniture`) with procedural 3D models (used as fallback by the PBR renderer).
-  - [app/coeussss-additions-builder.js](app/coeussss-additions-builder.js) — PBR `View New` renderer with detailed procedural models; used by `plan-v2`, `plan-v6-feng-shui` and `plan-v6b-feng-shui-eettafel` (falls back to `additions-builder.js` for unknown items).
+  - [app/coeussss-additions-builder.js](app/coeussss-additions-builder.js) — PBR `View New` renderer with detailed procedural models; used by `plan-v1` and `plan-v2` (falls back to `additions-builder.js` for unknown items).
   - [app/materials.js](app/materials.js) — Procedural PBR texture/material factory (wood, fabric, plaster, metal, …) and PMREM environment; textures are seeded, tileable, cached and shared across rebuilds.
   - [app/interaction-tools.js](app/interaction-tools.js) — Spatial tools: `Raster & Kompas` (`G`), `Prik punt` (`P` / `Shift+Click`), and `Verplaatsen` (`M`) with `90°` rotation (`R`) and arrow-key nudging.
   - [app/ui.js](app/ui.js) & [app/style.css](app/style.css) — Translucent HUD, NL/EN language switcher (Dutch default), room-jump bar, layer toggles, collapsible **Shopping & Budget** drawer (filters, include/exclude toggles, inline CRUD, and selectable 3D alternatives via `alternative_group`), and **Product Inspector** card.
@@ -24,9 +24,8 @@
   - [scenes/manifest.json](scenes/manifest.json) — Version registry for `View New` presets.
   - [scenes/base.json](scenes/base.json) — Immutable as-delivered apartment specification.
   - [scenes/new-starter.json](scenes/new-starter.json) — Starter `View New` preset (oak laminate flooring, appliances, furniture).
-  - [scenes/plan-v2.json](scenes/plan-v2.json) — `Mijn Plan v2 (PBR & Sfeer)`: **default version**, PBR materials and lighting.
-  - [scenes/plan-v6-feng-shui.json](scenes/plan-v6-feng-shui.json) — `Mijn Plan v6 (Feng Shui < €10k)`: feng-shui-optimized v2 (review in [docs/FENG_SHUI_REVIEW.md](docs/FENG_SHUI_REVIEW.md)).
-  - [scenes/plan-v6b-feng-shui-eettafel.json](scenes/plan-v6b-feng-shui-eettafel.json) — `Mijn Plan v6b`: v6 with a round LISABO dining table instead of the kitchen island.
+  - [scenes/plan-v1.json](scenes/plan-v1.json) — `Mijn Plan v1 (Feng Shui, Ronde Eettafel)`: feng-shui layout (review in [docs/FENG_SHUI_REVIEW.md](docs/FENG_SHUI_REVIEW.md)) with a round LISABO dining table, plus the gaming lab in `03 slaapkamer` (sim rig with 34" ultrawide in the north-east corner facing the door, 160 cm desk, L-shaped electronics bench).
+  - [scenes/plan-v2.json](scenes/plan-v2.json) — `Mijn Plan v2 (Feng Shui, Keukeneiland)`: **default version**, same as v1 but with the VADHOLMA kitchen island and bar stools instead of the round table.
 - **[dimensions.json](dimensions.json)** — Machine-readable room areas, official millimeter dimensions, field measurements, and constraints.
 - **[shopping_list.json](shopping_list.json)** & **[SHOPPING_LIST.md](SHOPPING_LIST.md)** — Structured product specs, EUR prices, fit statuses, and budget summary.
 - **[docs/](docs/)** — Specifications, Plans & Official PDFs:

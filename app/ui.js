@@ -8,11 +8,8 @@ const I18N = {
     liveTitle: 'Automatisch bijwerken bij wijzigingen op localhost',
     versions: {
       base: 'Basis (Opgeleverd)',
-      'plan-v2-eettafel': 'v2: Open Eettafel (< €8k)',
-      'plan-v3-eiland-sim': 'v3: Eiland + Sim Rig (< €10k)',
-      'plan-v4-compact-luxe': 'v4: Warm Luxe & Studio (< €10k)',
-      'plan-v6-feng-shui': 'v6: Feng Shui (< €10k)',
-      'plan-v6b-feng-shui-eettafel': 'v6b: Feng Shui Ronde Eettafel (< €10k)',
+      'plan-v1': 'v1: Ronde Eettafel',
+      'plan-v2': 'v2: Keukeneiland',
     },
     cameraModes: {
       dollhouse: '3D Overzicht',
@@ -141,11 +138,8 @@ const I18N = {
     liveTitle: 'Auto-refresh on localhost changes',
     versions: {
       base: 'Base (As-Delivered)',
-      'plan-v2-eettafel': 'v2: Open Dining (< €8k)',
-      'plan-v3-eiland-sim': 'v3: Island + Sim Rig (< €10k)',
-      'plan-v4-compact-luxe': 'v4: Warm Luxe & Studio (< €10k)',
-      'plan-v6-feng-shui': 'v6: Feng Shui (< €10k)',
-      'plan-v6b-feng-shui-eettafel': 'v6b: Feng Shui Round Dining (< €10k)',
+      'plan-v1': 'v1: Round Dining Table',
+      'plan-v2': 'v2: Kitchen Island',
     },
     cameraModes: {
       dollhouse: '3D Overview',

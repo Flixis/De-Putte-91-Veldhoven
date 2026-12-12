@@ -7713,6 +7713,105 @@ function createProceduralItemGroup(item, shop, ctx) {
   // -------------------------------------------------------------------------
   // 33. FALLBACK GENERIC ITEM
   // -------------------------------------------------------------------------
+  // -------------------------------------------------------------------------
+  // LAB CORNER (v7) — pegboard, bench instruments, soldering gear. Front = local +Z.
+  // -------------------------------------------------------------------------
+  } else if (idLower.includes('pegboard')) {
+    const holeCanvas = document.createElement('canvas');
+    holeCanvas.width = 256;
+    holeCanvas.height = 128;
+    const hc = holeCanvas.getContext('2d');
+    hc.fillStyle = color;
+    hc.fillRect(0, 0, 256, 128);
+    hc.fillStyle = '#4a4640';
+    for (let gx = 8; gx < 256; gx += 16) {
+      for (let gy = 8; gy < 128; gy += 16) {
+        hc.fillRect(gx - 2, gy - 4, 4, 8);
+      }
+    }
+    const holeTex = new THREE.CanvasTexture(holeCanvas);
+    holeTex.colorSpace = THREE.SRGBColorSpace;
+    holeTex.wrapS = holeTex.wrapT = THREE.RepeatWrapping;
+    holeTex.repeat.set(w / 0.5, h / 0.25);
+    const boardMat = new THREE.MeshStandardMaterial({ map: holeTex, roughness: 0.7, metalness: 0.02 });
+    addRoundedBox(grp, w, h, 0.012, 0, h / 2, 0, boardMat, 0.003, 2);
+    // Hanging tools: pliers, cutters, solder spool, probe leads
+    const toolY = h * 0.62;
+    [-0.42, -0.34, -0.26].forEach((tx, i) => {
+      addBox(grp, 0.018, 0.17 - i * 0.02, 0.012, tx, toolY, 0.02, i === 1 ? darkMat : matteBlackSteel, false);
+    });
+    const spool = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.04, 20), chromeMat);
+    spool.rotation.x = Math.PI / 2;
+    spool.position.set(-0.08, toolY, 0.035);
+    grp.add(spool);
+    const leadMat = new THREE.MeshStandardMaterial({ color: 0xc0392b, roughness: 0.6 });
+    const leadMat2 = new THREE.MeshStandardMaterial({ color: 0x1f1f1f, roughness: 0.6 });
+    addBox(grp, 0.01, 0.30, 0.01, 0.12, toolY - 0.05, 0.02, leadMat, false);
+    addBox(grp, 0.01, 0.30, 0.01, 0.15, toolY - 0.05, 0.02, leadMat2, false);
+    addRoundedBox(grp, 0.22, 0.09, 0.08, 0.36, h * 0.28, 0.045, darkMat, 0.006, 2);
+  } else if (idLower.includes('oscilloscope')) {
+    addRoundedBox(grp, w, h, d, 0, h / 2, 0, mainMat, 0.01, 2);
+    const scopeScreen = new THREE.MeshStandardMaterial({
+      color: 0x0b1a24,
+      emissive: new THREE.Color('#1f6f8b'),
+      emissiveIntensity: 0.55,
+      roughness: 0.2,
+    });
+    addBox(grp, w * 0.55, h * 0.7, 0.004, -w * 0.18, h * 0.52, d / 2 + 0.002, scopeScreen, false);
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 3; c++) {
+        const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.012, 14), darkMat);
+        knob.rotation.x = Math.PI / 2;
+        knob.position.set(w * 0.2 + c * 0.032, h * 0.28 + r * 0.04, d / 2 + 0.006);
+        grp.add(knob);
+      }
+    }
+  } else if (idLower.includes('bench-psu')) {
+    addRoundedBox(grp, w, h, d, 0, h / 2, 0, mainMat, 0.008, 2);
+    const segMat = new THREE.MeshStandardMaterial({
+      color: 0x1a0d05,
+      emissive: new THREE.Color('#ff7a1a'),
+      emissiveIntensity: 0.7,
+    });
+    addBox(grp, w * 0.7, 0.022, 0.004, 0, h * 0.78, d / 2 + 0.002, segMat, false);
+    addBox(grp, w * 0.7, 0.022, 0.004, 0, h * 0.62, d / 2 + 0.002, segMat, false);
+    [-0.03, 0.03].forEach((kx) => {
+      const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.016, 16), darkMat);
+      knob.rotation.x = Math.PI / 2;
+      knob.position.set(kx, h * 0.38, d / 2 + 0.008);
+      grp.add(knob);
+    });
+    const jackRed = new THREE.MeshStandardMaterial({ color: 0xc0392b, roughness: 0.5 });
+    [[-0.035, jackRed], [0.035, darkMat]].forEach(([jx, m]) => {
+      const jack = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.012, 12), m);
+      jack.rotation.x = Math.PI / 2;
+      jack.position.set(jx, h * 0.15, d / 2 + 0.006);
+      grp.add(jack);
+    });
+  } else if (idLower.includes('soldering-station')) {
+    addRoundedBox(grp, w * 0.6, h * 0.8, d, -w * 0.2, h * 0.4, 0, mainMat, 0.008, 2);
+    const tempMat = new THREE.MeshStandardMaterial({
+      color: 0x05100a,
+      emissive: new THREE.Color('#2ecc71'),
+      emissiveIntensity: 0.6,
+    });
+    addBox(grp, w * 0.4, 0.02, 0.004, -w * 0.2, h * 0.55, d / 2 + 0.002, tempMat, false);
+    // Iron holder cone + iron
+    const holder = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.022, 0.08, 16, 1, true), chromeMat);
+    holder.position.set(w * 0.3, 0.05, 0);
+    holder.rotation.z = 0.5;
+    grp.add(holder);
+    const iron = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.006, 0.17, 12), darkMat);
+    iron.position.set(w * 0.33, 0.08, 0);
+    iron.rotation.z = 0.5;
+    grp.add(iron);
+    const sponge = new THREE.MeshStandardMaterial({ color: 0xd4b86a, roughness: 0.9 });
+    addBox(grp, 0.05, 0.012, 0.05, w * 0.3, 0.006, d * 0.3, sponge, false);
+  } else if (idLower.includes('fume-extractor')) {
+    addRoundedBox(grp, w, h * 0.12, d, 0, h * 0.06, 0, mainMat, 0.006, 2);
+    addRoundedBox(grp, w, h * 0.8, 0.06, 0, h * 0.12 + h * 0.4, -d * 0.2, mainMat, 0.008, 2);
+    const filterMat = new THREE.MeshStandardMaterial({ color: 0x3a3a3a, roughness: 0.95 });
+    addBox(grp, w * 0.8, h * 0.62, 0.004, 0, h * 0.12 + h * 0.4, -d * 0.2 + 0.032, filterMat, false);
   } else {
     addRoundedBox(grp, w, h, d, 0, h / 2, 0, mainMat, 0.008, 2);
   }

@@ -1,6 +1,6 @@
 # Shopping List — De Putte 91, Veldhoven (Type G1)
 
-Item details below are kept in `shopping_list.json`; the active plan is `scenes/plan-v2.json` (**Mijn Plan v2 (PBR & Sfeer)**), with variants v6 and v6b. Selectable alternatives (`alternative_group`) can be switched directly in the 3D app's **Boodschappen & Budget** drawer.
+Item details below are kept in `shopping_list.json`; there are two plans: `scenes/plan-v1.json` (**Mijn Plan v1 (Feng Shui, Ronde Eettafel)**) and `scenes/plan-v2.json` (**Mijn Plan v2 (Feng Shui, Keukeneiland)**, default). They differ only in the kitchen/dining zone. Selectable alternatives (`alternative_group`) can be switched directly in the 3D app's **Boodschappen & Budget** drawer.
 
 > **Link- & prijscontrole uitgevoerd op 9 december 2026** via live browsercontrole op IKEA NL, Coolblue, HORNBACH, Howat en Sim-Lab. Prijzen gemarkeerd met **`~` *(gemiddelde)*** zijn Nederlandse online gemiddelden / schattingen (zie ook de [Controlelijst onderaan](#controlelijst-eigen-bezit-000--gemiddelde-schattingen)).
 
@@ -238,17 +238,16 @@ Gebruik deze lijst om te controleren of (A) alle €0-items inderdaad mee verhui
 
 ## 3D-app Versies (Vergelijking)
 
-In de 3D-app kun je linksboven schakelen tussen **Basis (Opgeleverd)**, **Mijn Plan v2 (PBR & Sfeer)**, **Mijn Plan v6** en **Mijn Plan v6b**:
+In de 3D-app kun je linksboven schakelen tussen **Basis (Opgeleverd)**, **Mijn Plan v1** en **Mijn Plan v2**:
 
 | Versie | Bestand | Vloer | Muurverf | Apparatuur | Meubels & Verlichting | **Totaal (€)** | Belangrijkste indeling & keuzes |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| **Mijn Plan v2 (PBR & Sfeer)** *(standaard)* | `scenes/plan-v2.json` | €1,612.00 | — *(accentwanden)* | €2,587.00 | €5,114.06 *(incl. €360,88 verlichting)* | **€9,313.06** | **Eigen indeling + Coeussss PBR & sfeerelementen:** Sculpted bed, geweven tapijten & lopers (hal/keuken), plafondlampen in alle kamers + lineaire hanglamp boven keukeneiland, nachtlampjes, TV-LED, plant-uplight, kunstgalerij (slaapkamer, hal, keuken, gamingkamer), gordijnen & rolgordijn, keuken-styling, badmat, plus `08 berging` was-/vries-/wasrek-blok |
-| **Mijn Plan v6 (Feng Shui < €10k)** | `scenes/plan-v6-feng-shui.json` | €1,612.00 | €685.00 | €2,587.00 | €5,032.02 *(incl. €410,84 verlichting)* | **€9,916.02** *(app-totaal incl. muurverf; €83,98 onder €10k)* | **Feng Shui-optimalisatie van v2** (zie [docs/FENG_SHUI_REVIEW.md](docs/FENG_SHUI_REVIEW.md)): HOVET-spiegel uit slaapkamer naar hal (niet langer tegenover deur/bed), schilderij van boven het hoofdeinde naar de wand tegenover het bed, geen planten bij het hoofdeinde, bureau `03` naar westwand (deur in zicht, rug naar muur) + sim rig op oostwand richting deur, dichte TRONES-schoenenkasten + 2× KÄRRNOCKA halverlichting, echte IKEA VADHOLMA-eiland + METOD-kolom i.p.v. €500-placeholders, ROSENTORP houten barkrukken met rugleuning, LISTERBY ronde eiken salontafel |
-| **Mijn Plan v6b (Feng Shui Ronde Eettafel < €10k)** | `scenes/plan-v6b-feng-shui-eettafel.json` | €1,612.00 | €685.00 | €2,587.00 | €4,512.02 *(incl. €340,84 verlichting)* | **€9,396.02** *(app-totaal incl. muurverf; €603,98 onder €10k)* | **Als v6, maar** ronde IKEA LISABO Ø105 eettafel + 4 KARLJAN stoelen (diagonaal, ~0,9 m looppad tot aanrecht) + ronde linnen hanglamp i.p.v. VADHOLMA-eiland, ROSENTORP-krukken en lineaire hanglamp; METOD-kolom blijft |
+| **Mijn Plan v1 (Feng Shui, Ronde Eettafel)** | `scenes/plan-v1.json` | €1,612.00 | €685.00 | €2,587.00 | €5,963.50 *(incl. sim rig €799 en 34" monitor €274)* | **€10,847.50** *(app-totaal incl. muurverf)* | **Feng Shui-indeling** (zie [docs/FENG_SHUI_REVIEW.md](docs/FENG_SHUI_REVIEW.md)): HOVET-spiegel naar de hal, schilderij tegenover het bed, dichte TRONES-schoenenkasten + KÄRRNOCKA halverlichting, LISTERBY salontafel; ronde IKEA LISABO Ø105 eettafel + 4 KARLJAN stoelen + ronde linnen hanglamp; `03 slaapkamer` als gaming-lab: sim rig in de noordoosthoek richting deur met Samsung Odyssey G5 34" ultrawide, 160 cm bureau met 2 ALEX-blokken (27" + 24" verticaal), plant in de noordwesthoek, L-vormige eiken lab-werkbank met SKÅDIS-gaatjesbord, ESD-mat en dampafzuiger |
+| **Mijn Plan v2 (Feng Shui, Keukeneiland)** *(standaard)* | `scenes/plan-v2.json` | €1,612.00 | €685.00 | €2,587.00 | €6,483.50 *(incl. sim rig €799 en 34" monitor €274)* | **€11,367.50** *(app-totaal incl. muurverf)* | **Als v1, maar** IKEA VADHOLMA-keukeneiland + 4 ROSENTORP barkrukken + lineaire hanglamp i.p.v. de ronde eettafel |
 
 ---
 
-## Nieuwe Items voor `Mijn Plan v6 (Feng Shui < €10k)`
+## Feng Shui-items (v1 & v2)
 
 | Item | Dimensions (W × D × H mm) | Cost (€) | Fit Status | Store |
 | :--- | :--- | ---: | :--- | :--- |
@@ -257,6 +256,23 @@ In de 3D-app kun je linksboven schakelen tussen **Basis (Opgeleverd)**, **Mijn P
 | 2× IKEA KÄRRNOCKA Plafondlamp Wit 37 cm + E27 LED 2700K (Hal entree + gang) | 370 × 370 × 130 | €49.96 *(2× €24,98; LED-lamp ~€4,99 geschat)* | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/karrnocka-plafondlamp-wit-50599402/) |
 
 Hergebruikt uit bestaande lijst: `ikea-vadholma-eiland-126` (€549), `ikea-metod-column-135` (€499, schatting), `ikea-listerby-eiken` (€189).
-| IKEA LISABO Tafel Rond (Essenfineer, Ø105×74 cm) — *alleen v6b* | 1050 × 1050 × 740 | €179.00 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/lisabo-tafel-essenfineer-40416498/) |
+| IKEA LISABO Tafel Rond (Essenfineer, Ø105×74 cm) — *alleen v1* | 1050 × 1050 × 740 | €179.00 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/lisabo-tafel-essenfineer-40416498/) |
 
-v6b hergebruikt verder `ikea-karljan-stoel-nw/ne/sw/se` (4× €49,99) en `ikea-pendant-island` (€19,99).
+v1 gebruikt verder `ikea-karljan-stoel-nw/ne/sw/se` (4× €49,99) en `ikea-pendant-island` (€19,99).
+
+---
+
+## Gaming-lab items (`03 slaapkamer`, v1 & v2)
+
+| Item | Dimensions (W × D × H mm) | Cost (€) | Fit Status | Store |
+| :--- | :--- | ---: | :--- | :--- |
+| Lab-werkbank L-vorm: HORNBACH Butcher Block Eiken 200 cm (gezaagd 125 + 75 cm) + 8× IKEA ADILS poot | 2000 × 600 × 738 | ~€208.50 *(gemiddelde)* | `fits` | HORNBACH + IKEA |
+| IKEA SKÅDIS Gaatjesbord 2× 56×56 cm + accessoireset | 1120 × 30 × 560 | ~€65.00 *(gemiddelde)* | `fits` | IKEA |
+| Antistatische ESD-werkmat 60×40 cm + polsband | 600 × 400 × 3 | ~€25.00 *(gemiddelde)* | `fits` | Online |
+| Soldeerdampafzuiger met koolstoffilter | 200 × 140 × 260 | ~€40.00 *(gemiddelde)* | `fits` | Online |
+| Oscilloscoop | 360 × 130 × 170 | €0.00 | `fits` | Eigen bezit |
+| Labvoeding / Bench Power Supply | 130 × 260 × 160 | €0.00 | `fits` | Eigen bezit |
+| Soldeerstation | 170 × 150 × 100 | €0.00 | `fits` | Eigen bezit |
+| IKEA DRACAENA Kamerplant ~140 cm + Sierpot (noordwesthoek) | 420 × 420 × 1400 | ~€39.98 *(gemiddelde)* | `fits` | IKEA |
+
+In v1 en v2 staat de sim rig (`nlr-victory-sim-rig`, €799) tegen de oostmuur in de noordoosthoek (x 4,535–5,215 m) met één **Samsung Odyssey G5 34" ultrawide** (`samsung-odyssey-g5-34-budget`, €274, 81 cm breed, 21:9). 34" 21:9 is volgens de meeste sim-racing gidsen de sweet spot: duidelijk breder beeld dan 16:9, maar veel lichter voor de GPU en het bureau dan een 49" 32:9. Daardoor past een **160 cm** bureau met **2 ALEX-blokken** (~88 cm beenruimte) op z 0,95–2,55 m met de stoel op z 1,75 m, vrij van rig en monitor. In de noordwesthoek staat een plant naast de instap van de rig. Het 40 cm restant van het blad kan als wandplank dienen.

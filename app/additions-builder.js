@@ -2171,12 +2171,12 @@ export function createProceduralItemGroup(item, shop) {
     });
 
     if (idLower.includes('dual-monitor')) {
-      // Active dual-monitor desk setup: 1 horizontal 27" main monitor + 1 VERTICAL portrait 27" monitor on RIGHT (+X)
+      // Active dual-monitor desk setup: 1 horizontal 27" main monitor + 1 VERTICAL portrait 24" 1080p monitor on RIGHT (+X)
       const mainX = -0.06;
       const mainY = 0.32;
-      const vMonW = monH; // 0.355 m wide
-      const vMonH = monW; // 0.610 m tall
-      const vMonY = 0.365; // bottom bezel 6 cm above desk, top bezel 67 cm above desk
+      const vMonW = 0.32; // 24" 16:9 panel incl. bezel, rotated to portrait
+      const vMonH = 0.54;
+      const vMonY = 0.33; // bottom bezel 6 cm above desk, top bezel 60 cm above desk
       const rightAngle = -0.38; // -22 deg inward toward seated user
       const hingeX = mainX + monW / 2 + 0.008; // +0.253 m
 

@@ -8,19 +8,14 @@
       "is_base": true
     },
     {
+      "id": "plan-v1",
+      "name": "Mijn Plan v1 (Feng Shui, Ronde Eettafel)",
+      "file": "./scenes/plan-v1.json"
+    },
+    {
       "id": "plan-v2",
-      "name": "Mijn Plan v2 (PBR & Sfeer)",
+      "name": "Mijn Plan v2 (Feng Shui, Keukeneiland)",
       "file": "./scenes/plan-v2.json"
-    },
-    {
-      "id": "plan-v6-feng-shui",
-      "name": "Mijn Plan v6 (Feng Shui < €10k)",
-      "file": "./scenes/plan-v6-feng-shui.json"
-    },
-    {
-      "id": "plan-v6b-feng-shui-eettafel",
-      "name": "Mijn Plan v6b (Feng Shui Ronde Eettafel < €10k)",
-      "file": "./scenes/plan-v6b-feng-shui-eettafel.json"
     }
   ]
 }

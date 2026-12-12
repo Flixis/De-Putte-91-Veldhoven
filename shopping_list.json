@@ -1771,12 +1771,12 @@
     },
     {
       "id": "plan-gaming-dual-monitor",
-      "name": "Dual Monitor Desk Setup (27\" Horizontaal + 27\" Verticaal Rechts + Toetsenbord & Muis, Eigen bezit)",
+      "name": "Dual Monitor Desk Setup (27\" Horizontaal + 24\" 1080p Verticaal Rechts + Toetsenbord & Muis, Eigen bezit)",
       "store": "Eigen bezit",
       "price_eur": 0,
       "color_hex": "#181b20",
       "dimensions_mm": {
-        "w": 1220,
+        "w": 950,
         "d": 460,
         "h": 670
       },
@@ -1784,7 +1784,7 @@
       "layer": "furniture",
       "room": "03 slaapkamer",
       "fit_status": "fits",
-      "fit_notes": "27 inch hoofdscherm horizontaal + 27 inch tweede scherm verticaal aan de rechterzijde (totale breedte ca. 122 cm); past ruim op het 200 cm brede butcher block blad zonder raamreflectie.",
+      "fit_notes": "27 inch hoofdscherm horizontaal + 24 inch 1080p tweede scherm verticaal aan de rechterzijde (totale breedte ca. 95 cm); past ruim op het butcher block blad (160 cm).",
       "is_sample": false
     },
     {
@@ -1888,7 +1888,7 @@
       "url": "https://nextlevelracing.com/en-int/racing-cockpits/",
       "alternative_group": "sim-rig",
       "price_is_average": true,
-      "included": false
+      "included": true
     },
     {
       "id": "simlab-gt1-evo-rig",
@@ -2395,7 +2395,7 @@
       "layer": "furniture",
       "room": "03 slaapkamer",
       "fit_status": "fits",
-      "fit_notes": "34\" 1000R curved ultrawide sim-monitor, actief meegenomen binnen het €10.000 budget in v3 en v4.",
+      "fit_notes": "34\" 21:9 1000R curved ultrawide (81 cm breed) op de sim rig in de noordoosthoek; de algemeen aangeraden sweet spot voor sim racing (breder beeld dan 16:9, lichter voor de GPU dan 32:9). Laat de rig dicht tegen de oostmuur staan zodat het 160 cm bureau met 2 ALEX-blokken past.",
       "is_sample": false,
       "url": "https://www.coolblue.nl/product/874223/samsung-odyssey-g5-lc34g55twwpxen-curved.html",
       "included": true
@@ -3219,6 +3219,160 @@
       "is_sample": false,
       "url": "https://www.ikea.com/nl/nl/p/lisabo-tafel-essenfineer-40416498/",
       "alternative_group": "dining-table"
+    },
+    {
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "03 slaapkamer",
+      "is_sample": false,
+      "id": "hornbach-butcher-block-eiken-200-lab",
+      "name": "Lab-werkbank L-vorm: HORNBACH Butcher Block Eiken 200 cm (gezaagd 125 + 75 cm) + 8× IKEA ADILS poot (zwart)",
+      "brand": "HORNBACH / IKEA",
+      "store": "HORNBACH + IKEA",
+      "price_eur": 208.5,
+      "price_is_average": true,
+      "color_hex": "#a87e51",
+      "dimensions_mm": {
+        "w": 2000,
+        "d": 600,
+        "h": 738
+      },
+      "fit_status": "fits",
+      "fit_notes": "Eén 200 cm eiken butcher block, bij HORNBACH op maat gezaagd in 125 cm (zuidmuur, x 4,05–5,30 m) en 75 cm (oostmuur, z 2,15–2,90 m) als L-vormige lab-werkbank in de vrije zuidoosthoek; zelfde eiken als het bureau. [Gemiddelde schatting] Blad €168,50 + 8 ADILS-poten à ~€5 (70 cm, totale werkhoogte ~74 cm). Laat de deurzwaai (x 3,15–4,00 m) vrij.",
+      "url": "https://www.hornbach.nl/"
+    },
+    {
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "03 slaapkamer",
+      "is_sample": false,
+      "id": "ikea-skadis-lab",
+      "name": "IKEA SKÅDIS Gaatjesbord 2× 56×56 cm (wit) + accessoireset",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 65,
+      "price_is_average": true,
+      "color_hex": "#e9e4da",
+      "dimensions_mm": {
+        "w": 1120,
+        "d": 30,
+        "h": 560
+      },
+      "fit_status": "fits",
+      "fit_notes": "Op de zuidmuur boven de lab-werkbank (y 1,00–1,56 m) voor tangen, kniptangen, tinrol, meetsnoeren en probes; houdt het werkblad leeg en rustig (feng shui: geen rommel bij de deur). [Gemiddelde schatting] ~€25 per bord + ~€15 haken/bakjes.",
+      "url": "https://www.ikea.com/nl/nl/cat/skadis-serie-37813/"
+    },
+    {
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "03 slaapkamer",
+      "is_sample": false,
+      "id": "lab-esd-mat",
+      "name": "Antistatische ESD-werkmat 60×40 cm met aardingssnoer + polsband",
+      "store": "Online (Bol.com / Amazon.nl)",
+      "price_eur": 25,
+      "price_is_average": true,
+      "color_hex": "#3f5d6e",
+      "dimensions_mm": {
+        "w": 600,
+        "d": 400,
+        "h": 3
+      },
+      "fit_status": "fits",
+      "fit_notes": "Op het zuidelijke werkblad voor elektronica; beschermt componenten en het eiken blad tegen soldeerspetters. [Gemiddelde schatting]"
+    },
+    {
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "03 slaapkamer",
+      "is_sample": false,
+      "id": "lab-fume-extractor",
+      "name": "Soldeerdampafzuiger met koolstoffilter",
+      "store": "Online (Bol.com / Amazon.nl)",
+      "price_eur": 40,
+      "price_is_average": true,
+      "color_hex": "#26292d",
+      "dimensions_mm": {
+        "w": 200,
+        "d": 140,
+        "h": 260
+      },
+      "fit_status": "fits",
+      "fit_notes": "Naast het soldeerstation op de oostelijke werkbank; kleine kamer (7,7 m²) dus dampafzuiging is aan te raden. [Gemiddelde schatting]"
+    },
+    {
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "03 slaapkamer",
+      "is_sample": false,
+      "id": "plan-lab-oscilloscope",
+      "name": "Oscilloscoop (Eigen bezit)",
+      "store": "Eigen bezit",
+      "price_eur": 0,
+      "color_hex": "#2b2f35",
+      "dimensions_mm": {
+        "w": 360,
+        "d": 130,
+        "h": 170
+      },
+      "fit_status": "fits",
+      "fit_notes": "Bestaande oscilloscoop achter op het zuidelijke werkblad, scherm naar het noorden (naar de stoel). Afmetingen geschat op een typische 4-kanaals benchscope."
+    },
+    {
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "03 slaapkamer",
+      "is_sample": false,
+      "id": "plan-lab-bench-psu",
+      "name": "Labvoeding / Bench Power Supply (Eigen bezit)",
+      "store": "Eigen bezit",
+      "price_eur": 0,
+      "color_hex": "#2a2d31",
+      "dimensions_mm": {
+        "w": 130,
+        "d": 260,
+        "h": 160
+      },
+      "fit_status": "fits",
+      "fit_notes": "Bestaande regelbare labvoeding naast de oscilloscoop op het zuidelijke werkblad. Afmetingen geschat."
+    },
+    {
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "03 slaapkamer",
+      "is_sample": false,
+      "id": "plan-lab-soldering-station",
+      "name": "Soldeerstation (Eigen bezit)",
+      "store": "Eigen bezit",
+      "price_eur": 0,
+      "color_hex": "#30343a",
+      "dimensions_mm": {
+        "w": 170,
+        "d": 150,
+        "h": 100
+      },
+      "fit_status": "fits",
+      "fit_notes": "Bestaand soldeerstation op de oostelijke werkbank, binnen handbereik vanaf de draaistoel. Afmetingen geschat."
+    },
+    {
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "03 slaapkamer",
+      "is_sample": false,
+      "id": "plan-office-tall-plant",
+      "name": "IKEA DRACAENA Kamerplant ~140 cm + Keramieken Sierpot",
+      "brand": "IKEA",
+      "store": "IKEA",
+      "price_eur": 39.98,
+      "price_is_average": true,
+      "color_hex": "#4f7a45",
+      "dimensions_mm": {
+        "w": 420,
+        "d": 420,
+        "h": 1400
+      },
+      "fit_status": "fits",
+      "fit_notes": "in de vrijgekomen noordwesthoek naast het raam (genoeg licht), naast de instap naar de sim rig. [Gemiddelde schatting] plant ~€25 + pot ~€15."
     }
   ]
 }

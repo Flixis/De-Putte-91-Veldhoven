@@ -31,7 +31,7 @@ Official plan for building a 1:1 scale, browser-based **3D Home Builder** for **
 │   ├── main.js               # Three.js engine, camera modes, Base ↔ View New toggle, cached version switching
 │   ├── apartment-builder.js  # 1:1 Type G1 immutable Base generator
 │   ├── additions-builder.js  # Renders flooring, wall_paint, appliances, furniture layers (fallback for PBR renderer)
-│   ├── coeussss-additions-builder.js # PBR renderer for plan-v2 / v6 / v6b
+│   ├── coeussss-additions-builder.js # PBR renderer for plan-v1 / plan-v2
 │   ├── materials.js          # Procedural PBR textures, materials & PMREM environment
 │   ├── interaction-tools.js  # Grid/compass, point-pinning, and move/rotate tools
 │   ├── ui.js                 # Toolbar, NL/EN switcher, room jumps, shopping/budget drawer
@@ -40,9 +40,8 @@ Official plan for building a 1:1 scale, browser-based **3D Home Builder** for **
 │   ├── manifest.json         # Version registry for View New presets
 │   ├── base.json             # Immutable as-delivered specification
 │   ├── new-starter.json      # Starter "View New" preset
-│   ├── plan-v2.json          # "Mijn Plan v2 (PBR & Sfeer)" — default version
-│   ├── plan-v6-feng-shui.json           # "Mijn Plan v6 (Feng Shui < €10k)"
-│   └── plan-v6b-feng-shui-eettafel.json # v6 with round LISABO dining table
+│   ├── plan-v1.json          # "Mijn Plan v1 (Feng Shui, Ronde Eettafel)"
+│   └── plan-v2.json          # "Mijn Plan v2 (Feng Shui, Keukeneiland)" — default version
 ├── shopping_list.json        # Structured product specs, prices, and fit status
 └── SHOPPING_LIST.md          # Human-readable shopping, cost & fit summary
 ```
