@@ -62,10 +62,10 @@ async function init() {
     fetchJSON('./dimensions.json', {}),
     fetchJSON('./scenes/base.json', {}),
     fetchJSON('./scenes/manifest.json', {
-      default_version: 'plan-v1',
+      default_version: 'plan-v2',
       versions: [
         { id: 'base', name: 'Basis (Opgeleverd)', file: null, is_base: true },
-        { id: 'plan-v1', name: 'Mijn Plan v1', file: './scenes/plan-v1.json' },
+        { id: 'plan-v2', name: 'Mijn Plan v2 (PBR & Sfeer)', file: './scenes/plan-v2.json' },
       ],
     }),
     fetchJSON('./shopping_list.json', { items: [] }),
@@ -184,7 +184,7 @@ async function init() {
   }
 
   function buildAdditionsForVersion(verId, sceneData) {
-    const usePbrBuilder = verId === 'plan-v2' || verId === 'plan-v5-coeussss' || verId === 'plan-v6-feng-shui' || verId === 'plan-v6b-feng-shui-eettafel';
+    const usePbrBuilder = verId === 'plan-v2' || verId === 'plan-v6-feng-shui' || verId === 'plan-v6b-feng-shui-eettafel';
     const fn = usePbrBuilder ? buildCoeussssAdditions : buildAdditions;
     return fn(sceneData, shoppingData, baseData);
   }
@@ -210,7 +210,7 @@ async function init() {
     additions = null;
   }
 
-  const defaultVerId = manifest.default_version || 'plan-v1';
+  const defaultVerId = manifest.default_version || 'plan-v2';
   let additions = getOrBuildAdditions(defaultVerId);
   scene.add(additions.group);
 
@@ -240,7 +240,7 @@ async function init() {
     lang: initialLang,
     mode: defaultVerId === 'base' ? 'base' : 'new',
     activeVersionId: defaultVerId,
-    lastNonBaseVersionId: defaultVerId === 'base' ? 'plan-v1' : defaultVerId,
+    lastNonBaseVersionId: defaultVerId === 'base' ? 'plan-v2' : defaultVerId,
     versions: manifest.versions || [],
     cameraMode: 'dollhouse', // 'dollhouse' | 'plan' | 'walkthrough'
     cutaway: false,
@@ -539,7 +539,7 @@ async function init() {
       if (mode === 'base') {
         controller.setVersion('base');
       } else {
-        controller.setVersion(state.lastNonBaseVersionId || 'plan-v1');
+        controller.setVersion(state.lastNonBaseVersionId || 'plan-v2');
       }
     },
     toggleMode() {

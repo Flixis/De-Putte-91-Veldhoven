@@ -8,19 +8,9 @@
       "is_base": true
     },
     {
-      "id": "plan-v1",
-      "name": "Mijn Plan v1",
-      "file": "./scenes/plan-v1.json"
-    },
-    {
       "id": "plan-v2",
       "name": "Mijn Plan v2 (PBR & Sfeer)",
       "file": "./scenes/plan-v2.json"
-    },
-    {
-      "id": "plan-v5-coeussss",
-      "name": "Coeussss Design",
-      "file": "./scenes/plan-v5-coeussss.json"
     },
     {
       "id": "plan-v6-feng-shui",

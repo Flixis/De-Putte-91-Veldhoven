@@ -1,6 +1,6 @@
 # Shopping List — De Putte 91, Veldhoven (Type G1)
 
-All active items below map to `scenes/plan-v1.json` (**Mijn Plan v1**) and `shopping_list.json`. Selectable alternatives (`alternative_group`) can be switched directly in the 3D app's **Boodschappen & Budget** drawer.
+Item details below are kept in `shopping_list.json`; the active plan is `scenes/plan-v2.json` (**Mijn Plan v2 (PBR & Sfeer)**), with variants v6 and v6b. Selectable alternatives (`alternative_group`) can be switched directly in the 3D app's **Boodschappen & Budget** drawer.
 
 > **Link- & prijscontrole uitgevoerd op 9 december 2026** via live browsercontrole op IKEA NL, Coolblue, HORNBACH, Howat en Sim-Lab. Prijzen gemarkeerd met **`~` *(gemiddelde)*** zijn Nederlandse online gemiddelden / schattingen (zie ook de [Controlelijst onderaan](#controlelijst-eigen-bezit-000--gemiddelde-schattingen)).
 
@@ -238,13 +238,11 @@ Gebruik deze lijst om te controleren of (A) alle €0-items inderdaad mee verhui
 
 ## 3D-app Versies (Vergelijking)
 
-In de 3D-app kun je linksboven schakelen tussen **Basis (Opgeleverd)**, **Mijn Plan v1**, **Mijn Plan v2 (PBR & Sfeer)** en **Coeussss Design**:
+In de 3D-app kun je linksboven schakelen tussen **Basis (Opgeleverd)**, **Mijn Plan v2 (PBR & Sfeer)**, **Mijn Plan v6** en **Mijn Plan v6b**:
 
 | Versie | Bestand | Vloer | Muurverf | Apparatuur | Meubels & Verlichting | **Totaal (€)** | Belangrijkste indeling & keuzes |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| **Mijn Plan v1** | `scenes/plan-v1.json` | €1,612.00 | €685.00 | €2,587.00 | €6,108.33 | **€10,992.33** | Oorspronkelijk plan + C-wand hal + gestapelde was-/droogzuil, tafelmodel vriezer & wasrek (`08 berging`) |
 | **Mijn Plan v2 (PBR & Sfeer)** *(standaard)* | `scenes/plan-v2.json` | €1,612.00 | — *(accentwanden)* | €2,587.00 | €5,114.06 *(incl. €360,88 verlichting)* | **€9,313.06** | **Eigen indeling + Coeussss PBR & sfeerelementen:** Sculpted bed, geweven tapijten & lopers (hal/keuken), plafondlampen in alle kamers + lineaire hanglamp boven keukeneiland, nachtlampjes, TV-LED, plant-uplight, kunstgalerij (slaapkamer, hal, keuken, gamingkamer), gordijnen & rolgordijn, keuken-styling, badmat, plus `08 berging` was-/vries-/wasrek-blok |
-| **Coeussss Design** | `scenes/plan-v5-coeussss.json` | €1,488.00 | — *(accentwanden)* | €2,467.00 | €5,597.59 *(incl. €400,87 verlichting)* | **€9,552.59** | **Geïmporteerd ontwerp van Coeussss (fork):** Studio-bureau & curved sim-rig (`03`), volledig PBR verlichtingsplan, kunstgalerij, hal-/keuken-/badkamer-styling, plus `08 berging` was-/droog-/vries-/wasrek-blok |
 | **Mijn Plan v6 (Feng Shui < €10k)** | `scenes/plan-v6-feng-shui.json` | €1,612.00 | €685.00 | €2,587.00 | €5,032.02 *(incl. €410,84 verlichting)* | **€9,916.02** *(app-totaal incl. muurverf; €83,98 onder €10k)* | **Feng Shui-optimalisatie van v2** (zie [docs/FENG_SHUI_REVIEW.md](docs/FENG_SHUI_REVIEW.md)): HOVET-spiegel uit slaapkamer naar hal (niet langer tegenover deur/bed), schilderij van boven het hoofdeinde naar de wand tegenover het bed, geen planten bij het hoofdeinde, bureau `03` naar westwand (deur in zicht, rug naar muur) + sim rig op oostwand richting deur, dichte TRONES-schoenenkasten + 2× KÄRRNOCKA halverlichting, echte IKEA VADHOLMA-eiland + METOD-kolom i.p.v. €500-placeholders, ROSENTORP houten barkrukken met rugleuning, LISTERBY ronde eiken salontafel |
 | **Mijn Plan v6b (Feng Shui Ronde Eettafel < €10k)** | `scenes/plan-v6b-feng-shui-eettafel.json` | €1,612.00 | €685.00 | €2,587.00 | €4,512.02 *(incl. €340,84 verlichting)* | **€9,396.02** *(app-totaal incl. muurverf; €603,98 onder €10k)* | **Als v6, maar** ronde IKEA LISABO Ø105 eettafel + 4 KARLJAN stoelen (diagonaal, ~0,9 m looppad tot aanrecht) + ronde linnen hanglamp i.p.v. VADHOLMA-eiland, ROSENTORP-krukken en lineaire hanglamp; METOD-kolom blijft |
 

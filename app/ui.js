@@ -8,7 +8,6 @@ const I18N = {
     liveTitle: 'Automatisch bijwerken bij wijzigingen op localhost',
     versions: {
       base: 'Basis (Opgeleverd)',
-      'plan-v1': 'Mijn Plan v1',
       'plan-v2-eettafel': 'v2: Open Eettafel (< €8k)',
       'plan-v3-eiland-sim': 'v3: Eiland + Sim Rig (< €10k)',
       'plan-v4-compact-luxe': 'v4: Warm Luxe & Studio (< €10k)',
@@ -142,7 +141,6 @@ const I18N = {
     liveTitle: 'Auto-refresh on localhost changes',
     versions: {
       base: 'Base (As-Delivered)',
-      'plan-v1': 'My Plan v1',
       'plan-v2-eettafel': 'v2: Open Dining (< €8k)',
       'plan-v3-eiland-sim': 'v3: Island + Sim Rig (< €10k)',
       'plan-v4-compact-luxe': 'v4: Warm Luxe & Studio (< €10k)',
