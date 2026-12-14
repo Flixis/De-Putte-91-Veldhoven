@@ -24,6 +24,10 @@ const I18N = {
       showGridTitle: 'Toon/verberg vloerraster (A-I, 1-8) en kompas',
       pinMode: 'Prik punt',
       pinModeTitle: 'Klik of Shift+Klik op de vloer om een locatie te kopiëren',
+      itemMarkers: 'Items',
+      itemMarkersCircle: 'Cirkel',
+      itemMarkersLegacy: 'Legacy',
+      itemMarkersTitle: 'Cirkel: zweef voor naam en prijs, klik voor details. Legacy: alleen klikken, zonder cirkel.',
       moveMode: 'Verplaatsen',
       moveModeTitle: 'Sleep meubels over de vloer of druk op R om te draaien',
       save: 'Opslaan',
@@ -154,6 +158,10 @@ const I18N = {
       showGridTitle: 'Toggle floor grid (A-I, 1-8) and compass',
       pinMode: 'Drop Pin',
       pinModeTitle: 'Click or Shift+Click the floor to copy a location',
+      itemMarkers: 'Items',
+      itemMarkersCircle: 'Circle',
+      itemMarkersLegacy: 'Legacy',
+      itemMarkersTitle: 'Circle: hover for name and price, click for details. Legacy: click only, no circle.',
       moveMode: 'Move',
       moveModeTitle: 'Drag furniture on the floor or press R to rotate',
       save: 'Save',
@@ -443,6 +451,9 @@ export function initUI(controller) {
         <button type="button" class="hud-btn hud-btn-outline" data-toggle="pinMode" aria-pressed="false" title="Klik of Shift+Klik op de vloer om een locatie te kopiëren">
           Prik punt <kbd class="hud-kbd">P</kbd>
         </button>
+        <button type="button" class="hud-btn hud-btn-outline" data-toggle="itemMarkers" aria-pressed="true">
+          Items: Cirkel
+        </button>
         <button type="button" class="hud-btn hud-btn-outline" data-toggle="moveMode" aria-pressed="false" title="Sleep meubels over de vloer of druk op R om te draaien">
           Verplaatsen <kbd class="hud-kbd">M</kbd>
         </button>
@@ -545,6 +556,7 @@ export function initUI(controller) {
     dimsBtn: root.querySelector('[data-toggle="showDimensions"]'),
     gridBtn: root.querySelector('[data-toggle="showGrid"]'),
     pinBtn: root.querySelector('[data-toggle="pinMode"]'),
+    itemMarkersBtn: root.querySelector('[data-toggle="itemMarkers"]'),
     moveBtn: root.querySelector('[data-toggle="moveMode"]'),
     saveBtn: root.querySelector('[data-action="save-scene"]'),
     pinBar: root.querySelector('[data-el="pin-bar"]'),
@@ -1244,6 +1256,14 @@ export function initUI(controller) {
       el.pinBtn.classList.toggle('is-active', Boolean(state.pinMode));
       el.pinBtn.setAttribute('aria-pressed', String(Boolean(state.pinMode)));
     }
+    if (el.itemMarkersBtn) {
+      const isCircle = state.itemMarkers !== 'legacy';
+      const modeLabel = isCircle ? t.toggles.itemMarkersCircle : t.toggles.itemMarkersLegacy;
+      el.itemMarkersBtn.textContent = `${t.toggles.itemMarkers}: ${modeLabel}`;
+      el.itemMarkersBtn.title = t.toggles.itemMarkersTitle;
+      el.itemMarkersBtn.classList.toggle('is-active', isCircle);
+      el.itemMarkersBtn.setAttribute('aria-pressed', String(isCircle));
+    }
     if (el.moveBtn) {
       el.moveBtn.innerHTML = `${escapeHtml(t.toggles.moveMode)} <kbd class="hud-kbd">M</kbd>`;
       el.moveBtn.title = t.toggles.moveModeTitle;
@@ -1338,6 +1358,12 @@ export function initUI(controller) {
   if (el.pinBtn) {
     el.pinBtn.addEventListener('click', () => {
       controller.setPinMode(!controller.getState().pinMode);
+    });
+  }
+  if (el.itemMarkersBtn) {
+    el.itemMarkersBtn.addEventListener('click', () => {
+      const current = controller.getState().itemMarkers;
+      controller.setItemMarkers(current === 'legacy' ? 'circle' : 'legacy');
     });
   }
   if (el.moveBtn) {

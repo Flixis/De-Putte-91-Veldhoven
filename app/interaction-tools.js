@@ -111,6 +111,28 @@ function makeBadgeSprite(text, { bg = 'rgba(15, 23, 42, 0.86)', fg = '#f8fafc', 
   return { sprite, tex, mat };
 }
 
+/** Soft amber circle (filled disc + ring) used as the hover halo behind a pin badge. */
+function makeHaloTexture() {
+  const size = 128;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  const r = size / 2 - 8;
+
+  ctx.beginPath();
+  ctx.arc(size / 2, size / 2, r, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(245, 158, 11, 0.2)';
+  ctx.fill();
+  ctx.lineWidth = 8;
+  ctx.strokeStyle = '#f59e0b';
+  ctx.stroke();
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
 /**
  * Builds the 0.5m / 1.0m Battleship floor grid (A-I, 1-8) and N/O/Z/W compass badges.
  */
@@ -229,6 +251,36 @@ export function createPinManager(scene) {
 
   const pins = [];
   const disposables = [];
+  const markerById = new Map();
+  const haloTex = makeHaloTexture();
+  const raycaster = new THREE.Raycaster();
+  const ndc = new THREE.Vector2();
+  const projected = new THREE.Vector3();
+  let hoveredId = null;
+
+  const bubble = document.createElement('div');
+  bubble.className = 'pin-bubble';
+  bubble.setAttribute('aria-hidden', 'true');
+  const bubbleTitle = document.createElement('div');
+  bubbleTitle.className = 'pin-bubble-title';
+  const bubbleSub = document.createElement('div');
+  bubbleSub.className = 'pin-bubble-sub';
+  bubble.append(bubbleTitle, bubbleSub);
+  document.body.appendChild(bubble);
+
+  function setHover(id) {
+    if (id === hoveredId) return;
+    hoveredId = id;
+    const pin = id ? pins.find((p) => p.id === id) : null;
+    if (!pin) {
+      bubble.classList.remove('is-visible');
+      return;
+    }
+    const cellPart = pin.cell && pin.cell !== '—' ? ` · vak ${pin.cell}` : '';
+    bubbleTitle.textContent = `${pin.label} · ${pin.room}${cellPart}`;
+    bubbleSub.textContent = `x ${Number(pin.x).toFixed(2)} m · z ${Number(pin.z).toFixed(2)} m`;
+    bubble.classList.add('is-visible');
+  }
 
   function addPin(x, z, baseData) {
     const rx = round2(x);
@@ -283,19 +335,88 @@ export function createPinManager(scene) {
     sprite.position.y = 0.78;
     marker.add(sprite);
 
+    // Hover halo: an amber circle that fades/grows in behind the badge on hover
+    const haloMat = new THREE.SpriteMaterial({ map: haloTex, depthTest: false, transparent: true, opacity: 0 });
+    const halo = new THREE.Sprite(haloMat);
+    halo.position.y = 0.78;
+    halo.scale.set(0.36, 0.36, 1);
+    halo.renderOrder = 24;
+    marker.add(halo);
+
+    // Invisible sphere that catches the pointer over the badge
+    const hitGeo = new THREE.SphereGeometry(0.24, 12, 12);
+    const hitMat = new THREE.MeshBasicMaterial({ visible: false });
+    const hit = new THREE.Mesh(hitGeo, hitMat);
+    hit.position.y = 0.78;
+    hit.userData.pinId = pinObj.id;
+    marker.add(hit);
+
+    marker.userData = {
+      pinId: pinObj.id,
+      badge: sprite,
+      badgeBase: { x: sprite.scale.x, y: sprite.scale.y },
+      halo,
+      hover: 0,
+    };
+    markerById.set(pinObj.id, marker);
+
     group.add(marker);
-    disposables.push(ringGeo, ringMat, stemGeo, stemMat, tipGeo, tipMat, tex, mat);
+    disposables.push(ringGeo, ringMat, stemGeo, stemMat, tipGeo, tipMat, tex, mat, haloMat, hitGeo, hitMat);
 
     return pinObj;
   }
 
   function clearPins() {
+    setHover(null);
     pins.length = 0;
+    markerById.clear();
     while (group.children.length > 0) {
       group.remove(group.children[0]);
     }
     disposables.forEach((d) => d.dispose?.());
     disposables.length = 0;
+  }
+
+  /**
+   * Call from the canvas pointermove handler. `enabled` is false while dragging or walking.
+   */
+  function handlePointer(e, camera, enabled) {
+    if (!enabled || !camera || group.children.length === 0) {
+      setHover(null);
+      return;
+    }
+    ndc.set((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1);
+    raycaster.setFromCamera(ndc, camera);
+    const hit = raycaster.intersectObjects(group.children, true).find((h) => h.object.userData?.pinId);
+    setHover(hit ? hit.object.userData.pinId : null);
+  }
+
+  /** Animates the hover circle/badge and keeps the bubble next to the hovered pin. */
+  function update(dt, camera) {
+    const k = Math.min(1, dt * 14);
+    for (const marker of group.children) {
+      const d = marker.userData;
+      if (!d?.badge) continue;
+      const target = d.pinId === hoveredId ? 1 : 0;
+      d.hover += (target - d.hover) * k;
+      if (Math.abs(target - d.hover) < 0.001) d.hover = target;
+      const s = 1 + 0.22 * d.hover;
+      d.badge.scale.set(d.badgeBase.x * s, d.badgeBase.y * s, 1);
+      d.halo.material.opacity = d.hover;
+      const haloSize = 0.36 + 0.16 * d.hover;
+      d.halo.scale.set(haloSize, haloSize, 1);
+    }
+
+    if (hoveredId && camera) {
+      const marker = markerById.get(hoveredId);
+      if (marker) {
+        marker.userData.halo.getWorldPosition(projected);
+        projected.project(camera);
+        const x = (projected.x * 0.5 + 0.5) * window.innerWidth;
+        const y = (-projected.y * 0.5 + 0.5) * window.innerHeight;
+        bubble.style.transform = `translate(${Math.round(x + 22)}px, ${Math.round(y - 16)}px)`;
+      }
+    }
   }
 
   return {
@@ -305,8 +426,12 @@ export function createPinManager(scene) {
       return [...pins];
     },
     clearPins,
+    handlePointer,
+    update,
     dispose() {
       clearPins();
+      haloTex.dispose();
+      bubble.remove();
       scene.remove(group);
     },
   };
