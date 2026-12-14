@@ -47,12 +47,14 @@ async function init() {
     { buildAdditions: buildCoeussssAdditions },
     { initUI },
     { buildGridAndCompassOverlay, createPinManager, findRoomAndWallDistances, formatPinText },
+    { createShoppingHoverLayer },
   ] = await Promise.all([
     import(`./apartment-builder.js${assetVersion}`),
     import(`./additions-builder.js${assetVersion}`),
     import(`./coeussss-additions-builder.js${assetVersion}`),
     import(`./ui.js${assetVersion}`),
     import(`./interaction-tools.js${assetVersion}`),
+    import(`./shopping-hover.js${assetVersion}`),
   ]);
 
   const container = document.getElementById('canvas-container');
@@ -217,6 +219,7 @@ async function init() {
   const gridOverlay = buildGridAndCompassOverlay();
   scene.add(gridOverlay.group);
   const pinManager = createPinManager(scene);
+  const shoppingHover = createShoppingHoverLayer();
 
   const isLocalhost = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
   const urlParamsInit = new URLSearchParams(window.location.search);
@@ -247,6 +250,7 @@ async function init() {
     hideCeiling: true,
     showDimensions: false,
     showGrid: true,
+    itemMarkers: 'circle', // 'circle' (hover circle + click, default) | 'legacy' (click only)
     pinMode: false,
     moveMode: false,
     pins: [],
@@ -631,6 +635,10 @@ async function init() {
     setShowGrid(bool) {
       state.showGrid = Boolean(bool);
       gridOverlay.setVisible(state.showGrid);
+      emit('statechange', controller.getState());
+    },
+    setItemMarkers(mode) {
+      state.itemMarkers = mode === 'legacy' ? 'legacy' : 'circle';
       emit('statechange', controller.getState());
     },
     setPinMode(bool) {
@@ -1156,7 +1164,13 @@ async function init() {
     { capture: true }
   );
 
+  renderer.domElement.addEventListener('pointerleave', (e) => {
+    shoppingHover.handlePointer(e, activeCam, additions, false);
+  });
+
   renderer.domElement.addEventListener('pointermove', (e) => {
+    pinManager.handlePointer(e, activeCam, state.cameraMode !== 'walkthrough' && !dragState);
+    shoppingHover.handlePointer(e, activeCam, additions, state.itemMarkers === 'circle' && state.cameraMode !== 'walkthrough' && !dragState);
     if (state.cameraMode === 'walkthrough' && isWalkDragging) {
       const dx = walkLast ? e.clientX - walkLast.x : 0;
       const dy = walkLast ? e.clientY - walkLast.y : 0;
@@ -1276,6 +1290,8 @@ async function init() {
     emit('compass', -headingDeg);
 
     updateLightPadding();
+    pinManager.update(dt, activeCam);
+    shoppingHover.update(dt, activeCam);
     renderer.render(scene, activeCam);
   }
   animate();
