@@ -490,6 +490,32 @@ async function init() {
   let isWalkDragging = false;
   let walkYaw = 0;
   let walkPitch = 0;
+  let walkLast = null;
+
+  // On-screen walk pad (phones/tablets). Holds the same keys as the keyboard.
+  const walkPad = document.createElement('div');
+  walkPad.className = 'hud-walkpad';
+  walkPad.setAttribute('role', 'group');
+  walkPad.setAttribute('aria-label', 'Lopen');
+  walkPad.innerHTML = `
+    <button type="button" class="hud-walk-btn hud-walk-up" data-walk="w" aria-label="Vooruit">&#9650;</button>
+    <button type="button" class="hud-walk-btn hud-walk-left" data-walk="a" aria-label="Links">&#9664;</button>
+    <button type="button" class="hud-walk-btn hud-walk-right" data-walk="d" aria-label="Rechts">&#9654;</button>
+    <button type="button" class="hud-walk-btn hud-walk-down" data-walk="s" aria-label="Achteruit">&#9660;</button>`;
+  document.body.appendChild(walkPad);
+  walkPad.querySelectorAll('[data-walk]').forEach((btn) => {
+    const key = btn.dataset.walk;
+    const release = () => walkKeys.delete(key);
+    btn.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      walkKeys.add(key);
+      btn.setPointerCapture?.(e.pointerId);
+    });
+    btn.addEventListener('pointerup', release);
+    btn.addEventListener('pointercancel', release);
+    btn.addEventListener('lostpointercapture', release);
+  });
+  window.addEventListener('blur', () => walkKeys.clear());
 
   // Controller API
   const controller = {
@@ -547,6 +573,8 @@ async function init() {
     },
     setCameraMode(mode) {
       state.cameraMode = mode;
+      walkKeys.clear();
+      walkPad.classList.toggle('is-active', mode === 'walkthrough');
       if (mode === 'plan') {
         activeCam = orthoCam;
         controls.enabled = true;
@@ -1092,6 +1120,7 @@ async function init() {
       pointerDownPos = { x: e.clientX, y: e.clientY };
       if (state.cameraMode === 'walkthrough') {
         isWalkDragging = true;
+        walkLast = { x: e.clientX, y: e.clientY };
         return;
       }
 
@@ -1129,8 +1158,11 @@ async function init() {
 
   renderer.domElement.addEventListener('pointermove', (e) => {
     if (state.cameraMode === 'walkthrough' && isWalkDragging) {
-      walkYaw -= e.movementX * 0.003;
-      walkPitch = Math.max(-1.2, Math.min(1.2, walkPitch - e.movementY * 0.003));
+      const dx = walkLast ? e.clientX - walkLast.x : 0;
+      const dy = walkLast ? e.clientY - walkLast.y : 0;
+      walkLast = { x: e.clientX, y: e.clientY };
+      walkYaw -= dx * 0.003;
+      walkPitch = Math.max(-1.2, Math.min(1.2, walkPitch - dy * 0.003));
       perspCam.rotation.set(walkPitch, walkYaw, 0);
       return;
     }

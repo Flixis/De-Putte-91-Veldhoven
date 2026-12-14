@@ -462,7 +462,10 @@ export function initUI(controller) {
 
     <aside class="hud-left-rail" aria-label="Ruimtes en lagen">
       <section class="hud-panel hud-section">
-        <h2 class="hud-section-title" data-el="rooms-title">Ruimtes</h2>
+        <div class="hud-section-head">
+          <h2 class="hud-section-title" data-el="rooms-title">Ruimtes</h2>
+          <button type="button" class="hud-btn hud-btn-outline hud-btn-sm hud-mobile-only" data-action="toggle-layers" aria-expanded="false">Lagen</button>
+        </div>
         <div class="hud-room-list" data-el="room-list"></div>
       </section>
 
@@ -1359,6 +1362,15 @@ export function initUI(controller) {
   }
 
   el.drawerToggleBtn.addEventListener('click', () => setDrawerOpen(!drawerOpen));
+
+  // Mobile: the layer list is hidden by default and opened from the top bar.
+  const layersToggleBtn = root.querySelector('[data-action="toggle-layers"]');
+  layersToggleBtn.addEventListener('click', () => {
+    const open = !el.layersPanel.classList.contains('is-mobile-open');
+    el.layersPanel.classList.toggle('is-mobile-open', open);
+    layersToggleBtn.classList.toggle('is-active', open);
+    layersToggleBtn.setAttribute('aria-expanded', String(open));
+  });
   el.drawerCloseBtn.addEventListener('click', () => setDrawerOpen(false));
 
   el.roomList.addEventListener('click', (e) => {

@@ -1040,3 +1040,203 @@
   padding-top: 6px;
   border-top: 1px solid var(--hud-border);
 }
+
+/* ============================================================
+   Mobile-only controls (hidden on desktop)
+   ============================================================ */
+.hud-mobile-only {
+  display: none;
+}
+
+/* Phone layout: keep the 3D model visible; panels are compact and opened on demand.
+   Kept at the end of the file so it overrides the desktop rules above. */
+@media (max-width: 768px) {
+  html,
+  body {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  #ui-root {
+    font-size: 12.5px;
+  }
+
+  /* Top bar: compact rows that never exceed the screen width */
+  .hud-topbar {
+    top: 6px;
+    left: 6px;
+    right: 6px;
+    max-width: calc(100vw - 12px);
+    padding: 6px 8px;
+    gap: 6px;
+  }
+
+  .hud-brand {
+    flex-wrap: wrap;
+    min-width: 0;
+    max-width: 100%;
+    gap: 6px;
+  }
+
+  .hud-title {
+    font-size: 13px;
+  }
+
+  .hud-brand [data-el='version-list'] {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .hud-controls-group {
+    min-width: 0;
+  }
+
+  .hud-live-pill {
+    flex-shrink: 0;
+  }
+
+  /* Room bar at the bottom; layer list only when opened from the room bar */
+  .hud-left-rail {
+    left: 6px;
+    right: 6px;
+    bottom: 6px;
+    gap: 6px;
+    max-height: 46vh;
+    overflow-y: auto;
+  }
+
+  .hud-section {
+    padding: 8px;
+    gap: 6px;
+  }
+
+  .hud-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .hud-mobile-only {
+    display: inline-flex;
+  }
+
+  .hud-layers-panel:not(.is-mobile-open) {
+    display: none;
+  }
+
+  /* Drawer or inspector would overlap the room bar: show one panel at a time */
+  #ui-root:has(.hud-drawer:not(.is-collapsed)) .hud-left-rail,
+  #ui-root:has(.hud-inspector:not(.is-hidden)) .hud-left-rail {
+    display: none;
+  }
+
+  .hud-compass {
+    top: 178px;
+    right: 8px;
+    bottom: auto;
+    width: 52px;
+    height: 52px;
+  }
+
+  .hud-compass-dial {
+    width: 40px;
+    height: 40px;
+  }
+
+  .hud-pin-bar {
+    top: 236px;
+    left: 6px;
+    right: 6px;
+    transform: none;
+    max-width: none;
+  }
+
+  .hud-toast {
+    top: 236px;
+    left: 8px;
+    right: 8px;
+    text-align: center;
+  }
+
+  .hud-inspector {
+    bottom: 6px;
+    width: calc(100vw - 12px);
+    max-height: 60vh;
+    overflow-y: auto;
+  }
+
+  /* Touch-sized targets */
+  .hud-btn {
+    min-height: 36px;
+    padding: 7px 10px;
+  }
+
+  .hud-room-btn {
+    padding: 8px 10px;
+  }
+
+  .hud-filter-pill {
+    padding: 6px 10px;
+  }
+
+  .hud-close-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .hud-icon-btn {
+    padding: 6px 10px;
+  }
+
+  .hud-checkbox-label input[type='checkbox'],
+  .hud-item-check {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* On-screen walk pad for walkthrough mode (touch devices and narrow screens) */
+.hud-walkpad {
+  display: none;
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+  .hud-walkpad.is-active {
+    position: fixed;
+    right: 8px;
+    bottom: 118px;
+    z-index: 22;
+    display: grid;
+    grid-template-columns: repeat(3, 48px);
+    grid-template-rows: repeat(3, 48px);
+    gap: 4px;
+  }
+
+  .hud-walk-btn {
+    appearance: none;
+    border: 1px solid var(--hud-border-strong);
+    background: var(--hud-bg);
+    color: var(--hud-text);
+    border-radius: var(--radius-md);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .hud-walk-btn:active {
+    background: var(--hud-accent-bg);
+    border-color: rgba(56, 189, 248, 0.5);
+  }
+
+  .hud-walk-up { grid-column: 2; grid-row: 1; }
+  .hud-walk-left { grid-column: 1; grid-row: 2; }
+  .hud-walk-right { grid-column: 3; grid-row: 2; }
+  .hud-walk-down { grid-column: 2; grid-row: 3; }
+}
