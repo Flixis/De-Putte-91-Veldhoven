@@ -601,59 +601,6 @@ body {
   background: rgba(56, 189, 248, 0.28);
 }
 
-/* Mobile Responsive Layout */
-@media (max-width: 768px) {
-  .hud-topbar {
-    top: 8px;
-    left: 8px;
-    right: 8px;
-    padding: 8px;
-    gap: 8px;
-  }
-
-  .hud-controls-group {
-    width: 100%;
-    overflow-x: auto;
-    flex-wrap: nowrap;
-    padding-bottom: 2px;
-  }
-
-  .hud-left-rail {
-    left: 8px;
-    right: 8px;
-    bottom: 8px;
-    max-width: none;
-    max-height: 34vh;
-  }
-
-  .hud-room-list {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding-bottom: 2px;
-  }
-
-  .hud-room-btn {
-    white-space: nowrap;
-  }
-
-  .hud-drawer {
-    top: auto;
-    left: 8px;
-    right: 8px;
-    bottom: 8px;
-    width: auto;
-    max-height: 62vh;
-  }
-
-  .hud-drawer.is-collapsed {
-    transform: translateY(calc(100% + 24px));
-  }
-
-  .hud-inspector {
-    bottom: 8px;
-  }
-}
-
 .hud-live-pill {
   display: inline-flex;
   align-items: center;
@@ -1149,95 +1096,194 @@ body {
   display: none;
 }
 
-/* Phone layout: keep the 3D model visible; panels are compact and opened on demand.
+/* Phone layout (upright or sideways): one slim bar at the bottom, everything else in a sheet
+   that opens on demand, so the 3D model keeps the screen.
    Kept at the end of the file so it overrides the desktop rules above. */
-@media (max-width: 768px) {
+.hud-menu {
+  display: contents;
+}
+
+.hud-mobile-bar {
+  display: none;
+}
+
+@media (max-width: 768px), (max-height: 500px) {
+  :root {
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-top: env(safe-area-inset-top, 0px);
+    --bar-space: calc(66px + var(--safe-bottom));
+  }
+
   html,
   body {
     overflow: hidden;
     overscroll-behavior: none;
   }
 
-  #ui-root {
-    font-size: 12.5px;
-  }
-
-  /* Top bar: compact rows that never exceed the screen width */
-  .hud-topbar {
-    top: 6px;
-    left: 6px;
-    right: 6px;
-    max-width: calc(100vw - 12px);
-    padding: 6px 8px;
-    gap: 6px;
-  }
-
-  .hud-brand {
-    flex-wrap: wrap;
-    min-width: 0;
-    max-width: 100%;
-    gap: 6px;
-  }
-
-  .hud-title {
-    font-size: 13px;
-  }
-
-  .hud-brand [data-el='version-list'] {
-    max-width: 100%;
-    overflow-x: auto;
-  }
-
-  .hud-controls-group {
-    min-width: 0;
-  }
-
-  .hud-live-pill {
-    flex-shrink: 0;
-  }
-
-  /* Room bar at the bottom; layer list only when opened from the room bar */
-  .hud-left-rail {
-    left: 6px;
-    right: 6px;
-    bottom: 6px;
-    gap: 6px;
-    max-height: 46vh;
-    overflow-y: auto;
-  }
-
-  .hud-section {
-    padding: 8px;
-    gap: 6px;
-  }
-
-  .hud-section-head {
+  .hud-mobile-bar {
+    position: fixed;
+    left: 50%;
+    bottom: calc(6px + var(--safe-bottom));
+    transform: translateX(-50%);
+    width: min(440px, calc(100vw - 12px));
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 6px;
+    padding: 5px;
+    z-index: 24;
+  }
+
+  .hud-mobile-bar .hud-btn {
+    min-height: 44px;
+    padding: 6px 11px;
+    font-size: 13px;
+    justify-content: center;
+  }
+
+  .hud-mobile-bar .hud-segmented .hud-btn {
+    min-height: 40px;
+    min-width: 42px;
+  }
+
+  /* Menu sheet: the desktop top bar and left rail flow together into one grid */
+  #ui-root:not(.is-menu-open) .hud-menu {
+    display: none;
+  }
+
+  .hud-menu {
+    pointer-events: auto;
+    position: fixed;
+    left: 50%;
+    bottom: var(--bar-space);
+    transform: translateX(-50%);
+    width: min(440px, calc(100vw - 12px));
+    max-height: min(58vh, calc(100vh - var(--bar-space) - 12px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 8px;
+    padding: 0 12px 12px;
+    background: rgba(20, 24, 30, 0.94);
+    border: 1px solid var(--hud-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-hud);
+    z-index: 23;
   }
 
-  .hud-mobile-only {
-    display: inline-flex;
+  .hud-menu .hud-topbar,
+  .hud-menu .hud-controls-group,
+  .hud-menu .hud-left-rail {
+    display: contents;
   }
 
-  .hud-layers-panel:not(.is-mobile-open) {
+  .hud-menu-head,
+  .hud-menu .hud-brand,
+  .hud-menu .hud-section,
+  .hud-menu [data-el='lang-switch'] {
+    grid-column: 1 / -1;
+  }
+
+  .hud-menu-head {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 -12px;
+    padding: 6px 8px 6px 12px;
+    background: rgb(20, 24, 30);
+    z-index: 1;
+  }
+
+  .hud-menu-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .hud-menu .hud-title,
+  .hud-menu .hud-live-pill,
+  .hud-menu .hud-camera-switch,
+  .hud-menu [data-action='toggle-drawer'],
+  .hud-menu .hud-btn.is-hidden,
+  .hud-menu .hud-kbd {
     display: none;
   }
 
-  /* Drawer or inspector would overlap the room bar: show one panel at a time */
-  #ui-root:has(.hud-drawer:not(.is-collapsed)) .hud-left-rail,
-  #ui-root:has(.hud-inspector:not(.is-hidden)) .hud-left-rail {
+  .hud-menu .hud-brand [data-el='version-list'] {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hud-menu .hud-section {
+    order: 1;
+    padding: 4px 0;
+    gap: 8px;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .hud-menu .hud-controls-group > .hud-btn {
+    order: 2;
+  }
+
+  .hud-menu .hud-layers-panel {
+    order: 3;
+  }
+
+  .hud-menu [data-el='lang-switch'] {
+    order: 4;
+  }
+
+  .hud-menu .hud-section-hint {
     display: none;
+  }
+
+  .hud-menu .hud-layer-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 8px;
+  }
+
+  .hud-menu .hud-checkbox-label {
+    min-height: 40px;
+  }
+
+  .hud-menu .hud-btn {
+    min-height: 44px;
+    justify-content: center;
+    font-size: 13px;
+  }
+
+  .hud-menu [data-el='lang-switch'] .hud-btn {
+    flex: 1;
+  }
+
+  .hud-menu .hud-room-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .hud-menu .hud-room-btn {
+    min-height: 44px;
+    padding: 8px 10px;
+    font-size: 13px;
+    text-align: left;
   }
 
   .hud-compass {
-    top: 178px;
+    top: calc(8px + var(--safe-top));
     right: 8px;
     bottom: auto;
-    width: 52px;
-    height: 52px;
+    width: 48px;
+    height: 48px;
   }
 
   .hud-compass-dial {
@@ -1245,26 +1291,51 @@ body {
     height: 40px;
   }
 
-  .hud-pin-bar {
-    top: 236px;
-    left: 6px;
-    right: 6px;
+  .hud-pin-bar,
+  .hud-toast {
+    top: calc(8px + var(--safe-top));
+    left: 8px;
+    right: 64px;
     transform: none;
     max-width: none;
   }
 
+  .hud-pin-bar {
+    flex-wrap: wrap;
+  }
+
   .hud-toast {
-    top: 236px;
-    left: 8px;
-    right: 8px;
     text-align: center;
   }
 
+  .hud-drawer {
+    top: auto;
+    left: 6px;
+    right: 6px;
+    bottom: var(--bar-space);
+    width: auto;
+    max-height: calc(100vh - var(--bar-space) - 64px);
+    background: rgba(20, 24, 30, 0.94);
+    z-index: 23;
+  }
+
+  .hud-drawer.is-collapsed {
+    transform: translateY(calc(100% + var(--bar-space)));
+    visibility: hidden;
+  }
+
   .hud-inspector {
-    bottom: 6px;
-    width: calc(100vw - 12px);
-    max-height: 60vh;
+    bottom: var(--bar-space);
+    width: min(440px, calc(100vw - 12px));
+    max-height: min(44vh, calc(100vh - var(--bar-space) - 12px));
     overflow-y: auto;
+  }
+
+  /* 16px keeps iOS from zooming the page when a field gets focus */
+  .hud-drawer input:not([type='checkbox']):not([type='color']),
+  .hud-drawer select,
+  .hud-drawer textarea {
+    font-size: 16px;
   }
 
   /* Touch-sized targets */
@@ -1273,17 +1344,13 @@ body {
     padding: 7px 10px;
   }
 
-  .hud-room-btn {
-    padding: 8px 10px;
-  }
-
   .hud-filter-pill {
     padding: 6px 10px;
   }
 
   .hud-close-btn {
-    width: 34px;
-    height: 34px;
+    width: 44px;
+    height: 44px;
   }
 
   .hud-icon-btn {
@@ -1294,6 +1361,52 @@ body {
   .hud-item-check {
     width: 20px;
     height: 20px;
+  }
+}
+
+@media (max-width: 359px) {
+  .hud-mobile-bar {
+    gap: 4px;
+  }
+
+  .hud-mobile-bar .hud-btn {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+
+  .hud-mobile-bar .hud-segmented .hud-btn {
+    min-width: 34px;
+  }
+
+  .hud-mobile-bar [data-action='toggle-menu'] [aria-hidden] {
+    display: none;
+  }
+}
+
+/* Sideways phone: too short for a fixed filter block, so the whole drawer scrolls */
+@media (max-height: 500px) {
+  .hud-menu {
+    max-height: calc(100vh - var(--bar-space) - 12px);
+  }
+
+  .hud-drawer {
+    left: auto;
+    width: min(440px, calc(100vw - 12px));
+    max-height: calc(100vh - var(--bar-space) - 8px);
+    overflow-y: auto;
+  }
+
+  .hud-drawer-body {
+    overflow: visible;
+    flex: none;
+  }
+
+  .hud-inspector {
+    left: auto;
+    right: 6px;
+    transform: none;
+    width: 340px;
+    max-height: calc(100vh - var(--bar-space) - 12px);
   }
 }
 
@@ -1340,4 +1453,118 @@ body {
   .hud-walk-left { grid-column: 1; grid-row: 2; }
   .hud-walk-right { grid-column: 3; grid-row: 2; }
   .hud-walk-down { grid-column: 2; grid-row: 3; }
+}
+
+@media (max-width: 768px), (max-height: 500px) {
+  .hud-walkpad.is-active {
+    bottom: calc(var(--bar-space) + 8px);
+    z-index: 12;
+  }
+}
+
+/* Electrical overlay (legend + marker tooltip, built by electrical-overlay.js) */
+.electrical-legend {
+  position: fixed;
+  right: 96px;
+  bottom: 14px;
+  width: 250px;
+  padding: 12px 14px;
+  z-index: 12;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--hud-text);
+}
+
+.electrical-legend.is-hidden,
+.hud-drawer:not(.is-collapsed) ~ .electrical-legend {
+  display: none;
+}
+
+.electrical-legend ul {
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.electrical-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+.electrical-legend p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.electrical-legend .electrical-missing {
+  margin-bottom: 0;
+}
+
+.electrical-dot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.electrical-tip {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 31;
+  max-width: min(300px, calc(100vw - 16px));
+  padding: 8px 10px;
+  border: 1px solid var(--hud-border);
+  border-radius: 8px;
+  background: rgba(18, 16, 14, 0.94);
+  color: var(--hud-text);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.4;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.electrical-tip.is-visible {
+  visibility: visible;
+}
+
+.electrical-tip div + div {
+  margin-top: 8px;
+}
+
+.electrical-tip strong,
+.electrical-tip span {
+  display: block;
+}
+
+@media (max-width: 768px), (max-height: 500px) {
+  .electrical-legend {
+    top: calc(8px + var(--safe-top));
+    left: 8px;
+    right: 64px;
+    bottom: auto;
+    width: auto;
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+
+  .electrical-legend h2,
+  .electrical-legend p,
+  .electrical-legend .electrical-missing {
+    display: none;
+  }
+
+  .electrical-legend ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 12px;
+    margin: 0;
+  }
+
+  .electrical-legend li {
+    gap: 5px;
+  }
 }

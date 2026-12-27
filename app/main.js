@@ -48,6 +48,7 @@ async function init() {
     { initUI },
     { buildGridAndCompassOverlay, createPinManager, findRoomAndWallDistances, formatPinText },
     { createShoppingHoverLayer },
+    { createElectricalOverlay },
   ] = await Promise.all([
     import(`./apartment-builder.js${assetVersion}`),
     import(`./additions-builder.js${assetVersion}`),
@@ -55,12 +56,13 @@ async function init() {
     import(`./ui.js${assetVersion}`),
     import(`./interaction-tools.js${assetVersion}`),
     import(`./shopping-hover.js${assetVersion}`),
+    import(`./electrical-overlay.js${assetVersion}`),
   ]);
 
   const container = document.getElementById('canvas-container');
   const loadingOverlay = document.getElementById('loading-overlay');
 
-  const [dimensions, baseData, manifest, shoppingDataInitial] = await Promise.all([
+  const [dimensions, baseData, manifest, shoppingDataInitial, electricalData] = await Promise.all([
     fetchJSON('./dimensions.json', {}),
     fetchJSON('./scenes/base.json', {}),
     fetchJSON('./scenes/manifest.json', {
@@ -71,6 +73,7 @@ async function init() {
       ],
     }),
     fetchJSON('./shopping_list.json', { items: [] }),
+    fetchJSON('./electrical.json', { points: [] }),
   ]);
 
   let shoppingData = shoppingDataInitial;
@@ -128,6 +131,67 @@ async function init() {
   controls.dampingFactor = 0.07;
   controls.target.set(4.46, 1.0, 3.97);
   controls.maxPolarAngle = Math.PI * 0.495;
+
+  // Framing. A phone held upright is much narrower than the default views assume, so
+  // widen the lens indoors, zoom the plan out and pick an overview that fits the width.
+  const compactScreen = window.matchMedia('(max-width: 768px), (max-height: 500px)');
+  const isNarrow = () => window.innerWidth / window.innerHeight < 1.2;
+  let interiorView = false;
+  let panelOpen = false;
+
+  function updateLens() {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const a = w / h;
+    // Phones: slide the picture up so the bottom bar or an open panel does not cover it.
+    let shift = 0;
+    if (compactScreen.matches) shift = a < 1 ? (panelOpen ? h * 0.24 : 0) : 28;
+    for (const cam of [perspCam, orthoCam]) {
+      if (shift) cam.setViewOffset(w, h, 0, shift, w, h);
+      else cam.clearViewOffset();
+    }
+    perspCam.aspect = a;
+    perspCam.fov = interiorView && a < 1 ? 80 : 50;
+    perspCam.updateProjectionMatrix();
+    const halfHeight = Math.max(orthoSize, 5.6 / a);
+    orthoCam.left = -halfHeight * a;
+    orthoCam.right = halfHeight * a;
+    orthoCam.top = halfHeight;
+    orthoCam.bottom = -halfHeight;
+    orthoCam.updateProjectionMatrix();
+  }
+
+  /** Whole apartment in view; on narrow screens seen from the south, steeper and further away. */
+  function frameOverview() {
+    interiorView = false;
+    updateLens();
+    if (!isNarrow()) {
+      perspCam.position.set(12.5, 9.5, 12.0);
+      controls.target.set(4.46, 1.0, 3.97);
+      controls.update();
+      return;
+    }
+    controls.target.set(4.46, 0.8, 3.97);
+    const azimuth = THREE.MathUtils.degToRad(18);
+    const elevation = THREE.MathUtils.degToRad(54);
+    const direction = new THREE.Vector3(
+      Math.sin(azimuth) * Math.cos(elevation), Math.sin(elevation), Math.cos(azimuth) * Math.cos(elevation)
+    );
+    const corner = new THREE.Vector3();
+    for (let distance = 10; distance <= 45; distance += 0.5) {
+      perspCam.position.copy(controls.target).addScaledVector(direction, distance);
+      perspCam.lookAt(controls.target);
+      perspCam.updateMatrixWorld();
+      let fits = true;
+      for (const x of [0, 8.925]) for (const y of [0, 2.64]) for (const z of [0, 7.95]) {
+        corner.set(x, y, z).project(perspCam);
+        if (Math.abs(corner.x) > 0.96 || Math.abs(corner.y) > 0.8) fits = false;
+      }
+      if (fits) break;
+    }
+    controls.update();
+  }
+  frameOverview();
 
   // Lighting
   const hemi = new THREE.HemisphereLight(0xffffff, 0xc9c3b8, 0.85);
@@ -220,6 +284,7 @@ async function init() {
   scene.add(gridOverlay.group);
   const pinManager = createPinManager(scene);
   const shoppingHover = createShoppingHoverLayer();
+  const electrical = createElectricalOverlay(electricalData, { scene, ceilingGroup: apartment.ceilingGroup });
 
   const isLocalhost = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
   const urlParamsInit = new URLSearchParams(window.location.search);
@@ -249,7 +314,8 @@ async function init() {
     cutaway: false,
     hideCeiling: true,
     showDimensions: false,
-    showGrid: true,
+    showElectrical: false,
+    showGrid: !compactScreen.matches, // off on phones: the grid labels crowd a small screen
     itemMarkers: 'circle', // 'circle' (hover circle + click, default) | 'legacy' (click only)
     pinMode: false,
     moveMode: false,
@@ -521,8 +587,21 @@ async function init() {
   });
   window.addEventListener('blur', () => walkKeys.clear());
 
+  function syncPanelOpen() {
+    const next = menuOpen || Boolean(state.selectedItemId);
+    if (next === panelOpen) return;
+    panelOpen = next;
+    updateLens();
+  }
+
+  let menuOpen = false;
+
   // Controller API
   const controller = {
+    setMenuOpen(open) {
+      menuOpen = Boolean(open);
+      syncPanelOpen();
+    },
     getState() {
       return {
         ...state,
@@ -576,6 +655,7 @@ async function init() {
       controller.setMode(state.activeVersionId === 'base' ? 'new' : 'base');
     },
     setCameraMode(mode) {
+      const previousMode = state.cameraMode;
       state.cameraMode = mode;
       walkKeys.clear();
       walkPad.classList.toggle('is-active', mode === 'walkthrough');
@@ -591,6 +671,8 @@ async function init() {
       } else if (mode === 'walkthrough') {
         activeCam = perspCam;
         controls.enabled = false;
+        interiorView = true;
+        updateLens();
         perspCam.position.set(7.00, 1.70, 3.80);
         walkYaw = 0;
         walkPitch = 0;
@@ -603,7 +685,9 @@ async function init() {
         controls.enabled = true;
         controls.object = perspCam;
         controls.enableRotate = true;
-        controls.update();
+        // On phones the 3D button always brings the whole home back into view.
+        if (compactScreen.matches || previousMode === 'walkthrough') frameOverview();
+        else controls.update();
         apartment.ceilingGroup.visible = !state.hideCeiling;
       }
       emit('statechange', controller.getState());
@@ -630,6 +714,10 @@ async function init() {
       if (apartment.dimensionsGroup) {
         apartment.dimensionsGroup.visible = state.showDimensions;
       }
+      emit('statechange', controller.getState());
+    },
+    setShowElectrical(bool) {
+      state.showElectrical = Boolean(bool);
       emit('statechange', controller.getState());
     },
     setShowGrid(bool) {
@@ -770,6 +858,8 @@ async function init() {
         perspCam.position.set(room.cam[0], 1.70, room.cam[2]);
       } else {
         controller.setCameraMode('dollhouse');
+        interiorView = true;
+        updateLens();
         perspCam.position.set(...room.cam);
         controls.target.set(...room.center);
         controls.update();
@@ -1066,6 +1156,8 @@ async function init() {
       controller.toggleMode();
     } else if (key === 'g') {
       controller.setShowGrid(!state.showGrid);
+    } else if (key === 'e') {
+      controller.setShowElectrical(!state.showElectrical);
     } else if (key === 'p') {
       controller.setPinMode(!state.pinMode);
     } else if (key === 'm') {
@@ -1165,12 +1257,14 @@ async function init() {
   );
 
   renderer.domElement.addEventListener('pointerleave', (e) => {
+    electrical.hideTip();
     shoppingHover.handlePointer(e, activeCam, additions, false);
   });
 
   renderer.domElement.addEventListener('pointermove', (e) => {
     pinManager.handlePointer(e, activeCam, state.cameraMode !== 'walkthrough' && !dragState);
-    shoppingHover.handlePointer(e, activeCam, additions, state.itemMarkers === 'circle' && state.cameraMode !== 'walkthrough' && !dragState);
+    const onElectrical = electrical.handlePointer(e, activeCam, !dragState && !isWalkDragging);
+    shoppingHover.handlePointer(e, activeCam, additions, !onElectrical && state.itemMarkers === 'circle' && state.cameraMode !== 'walkthrough' && !dragState);
     if (state.cameraMode === 'walkthrough' && isWalkDragging) {
       const dx = walkLast ? e.clientX - walkLast.x : 0;
       const dy = walkLast ? e.clientY - walkLast.y : 0;
@@ -1241,6 +1335,8 @@ async function init() {
       return;
     }
 
+    if (electrical.handlePointer(e, activeCam)) return;
+
     if (state.activeVersionId === 'base') return;
     const hits = raycaster.intersectObjects(additions.group.children, true).filter((h) => isObjectVisible(h.object));
     if (hits.length > 0 && hits[0].object.userData?.sceneItemId) {
@@ -1251,13 +1347,14 @@ async function init() {
   });
 
   // Resize
+  let wasNarrow = isNarrow();
   window.addEventListener('resize', () => {
-    const a = window.innerWidth / window.innerHeight;
-    perspCam.aspect = a;
-    perspCam.updateProjectionMatrix();
-    orthoCam.left = -orthoSize * a;
-    orthoCam.right = orthoSize * a;
-    orthoCam.updateProjectionMatrix();
+    updateLens();
+    // Turning the phone needs a different overview; other resizes keep the current view.
+    if (isNarrow() !== wasNarrow) {
+      wasNarrow = !wasNarrow;
+      if (state.cameraMode === 'dollhouse' && !interiorView) frameOverview();
+    }
     renderer.setSize(window.innerWidth, window.innerHeight);
   });
 
@@ -1292,6 +1389,7 @@ async function init() {
     updateLightPadding();
     pinManager.update(dt, activeCam);
     shoppingHover.update(dt, activeCam);
+    electrical.update(activeCam);
     renderer.render(scene, activeCam);
   }
   animate();
@@ -1302,6 +1400,17 @@ async function init() {
   } catch (err) {
     console.warn('UI initialization skipped or failed:', err);
   }
+
+  const syncElectrical = () =>
+    electrical.sync({
+      visible: state.showElectrical,
+      cutaway: state.cutaway,
+      walkthrough: state.cameraMode === 'walkthrough',
+      lang: state.lang,
+    });
+  controller.on('statechange', syncElectrical);
+  controller.on('statechange', syncPanelOpen);
+  syncElectrical();
 
   // Optional URL query parameters
   const params = new URLSearchParams(window.location.search);
@@ -1314,6 +1423,8 @@ async function init() {
     controller.setCameraMode('dollhouse');
     controller.setCutaway(false);
     controller.setHideCeiling(false);
+    interiorView = true;
+    updateLens();
     perspCam.position.set(7.25, 1.45, 4.65);
     controls.target.set(7.25, 1.15, 7.90);
     controls.update();
@@ -1324,6 +1435,9 @@ async function init() {
   }
   if (params.get('dims') === '1') {
     controller.setShowDimensions(true);
+  }
+  if (params.get('elektra') === '1') {
+    controller.setShowElectrical(true);
   }
   if (params.get('ui') === '0') {
     const uiRoot = document.getElementById('ui-root');

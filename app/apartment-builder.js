@@ -400,11 +400,6 @@ export function buildApartment(dimensions = null) {
   placeBox(5.725, 0.000, 7.350, 5.740, 1.550, 7.950, matBacksplashTiled, group);
   placeBox(8.910, 0.000, 7.350, 8.925, 1.550, 7.950, matBacksplashTiled, group);
 
-  // Double wall outlets on backsplash
-  [6.65, 7.80].forEach((ox) => {
-    placeBox(ox - 0.065, 1.080, 7.925, ox + 0.065, 1.155, 7.935, matCabDoor, group);
-  });
-
   // Base cabinets x=[6.340, 8.140], y=[0, 0.850]
   placeBox(6.340, 0.000, 7.410, 8.140, 0.120, 7.950, mats.plinthBlack, group); // recessed toe-kick
   placeBox(6.340, 0.120, 7.368, 8.140, 0.850, 7.950, matCarcassSeam, group);    // dark seam-reveal carcass

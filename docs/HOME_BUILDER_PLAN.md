@@ -34,6 +34,7 @@ Official plan for building a 1:1 scale, browser-based **3D Home Builder** for **
 │   ├── coeussss-additions-builder.js # PBR renderer for plan-v1 / plan-v2
 │   ├── materials.js          # Procedural PBR textures, materials & PMREM environment
 │   ├── interaction-tools.js  # Grid/compass, point-pinning, and move/rotate tools
+│   ├── electrical-overlay.js # Sockets, switches and light points from electrical.json (E hotkey)
 │   ├── ui.js                 # Toolbar, NL/EN switcher, room jumps, shopping/budget drawer
 │   └── style.css             # Responsive desktop + mobile UI
 ├── scenes/
@@ -42,6 +43,7 @@ Official plan for building a 1:1 scale, browser-based **3D Home Builder** for **
 │   ├── new-starter.json      # Starter "View New" preset
 │   ├── plan-v1.json          # "Mijn Plan v1 (Feng Shui, Ronde Eettafel)"
 │   └── plan-v2.json          # "Mijn Plan v2 (Feng Shui, Keukeneiland)" — default version
+├── electrical.json           # Electrical points with source and accuracy (photo / video / builder)
 ├── shopping_list.json        # Structured product specs, prices, and fit status
 └── SHOPPING_LIST.md          # Human-readable shopping, cost & fit summary
 ```
@@ -51,10 +53,10 @@ Official plan for building a 1:1 scale, browser-based **3D Home Builder** for **
 ## 3. Immutable `Base` Model (As-Delivered Type G1)
 
 - **Rooms:** All 8 indoor spaces (`01 woonkamer`, `02 slaapkamer`, `03 slaapkamer`, `04 hal` + `mk`, `05 badk.`, `06 toilet`, `07 techniek`, `08 berging`) at `2.64 m` (`2640 mm`) uniform ceiling height, plus a minimal `09 balkon` exterior wall reference.
-- **As-Delivered Finishes:** Bare grey concrete floors, white plastered walls, kitchen white square backsplash tiles + unpainted upper drywall strip, bathroom/toilet grey floor tiles and white wall tiles.
+- **As-Delivered Finishes:** Bare grey concrete floors; walls suitable for wallpaper (`behangklaar`, not paint-ready, shown in off-white); white kitchen backsplash tiles + unpainted upper drywall strip; bathroom/toilet with grey floor tiles, white wall tiles and spray plaster above. No floor finish, skirting or kitchen appliances are delivered. The bathroom vanity, mirror, towel radiator and rain shower are illustrative.
 - **Installed Kitchen:** 3×60 cm white base cabinets (`1.80 m`) with stainless sink and black plinth, `60 cm` grey-oak wood-look countertop, `75 × 85 × 60 cm` left dishwasher recess, `61.5 × 60 cm` right fridge recess, and 3×60 cm upper cabinets.
 - **Doors & Windows:**
-  - Ceiling-high (`2.64 m`) white interior door frames (`plafondhoge kozijnen`) with `2.315 m` door leaves and ~`0.325 m` transoms (`bovenlicht`) swinging in official directions.
+  - Interior doors swinging in the official directions. In reality the frames are ceiling-high (`2.64 m`) with a transom (`bovenlicht`) and an assumed `2.315 m` leaf. **Known difference:** the model still draws `2.115 m` leaves with solid wall above.
   - Living room French balcony doors (`2.40 × 2.05 m` reveal) and bedroom windows (`1.83 × 1.67 m` and `1.17 × 1.70 m` reveals, using an editable ~`0.80 m` estimated sill height).
 - **Fixed Utilities:** Boxed-in Geberit toilet + handbasin, bathroom shower & sink, heat pump/WTW & `wm` placeholders in `07 techniek`/`08 berging`.
 
@@ -86,7 +88,7 @@ Looking at Page 14 of the official floor plan (`X` = left-to-right, `Z` = top-to
    - **Technical Specs:** Power/voltage, thermal resistance ($R_c$ / $R_m$) for underfloor heating, etc.
 3. **Automated Fit & Constraint Checks** against [dimensions.json](../dimensions.json) & [APARTMENT_SPEC.md](APARTMENT_SPEC.md):
    - **Dimensional fit:** Fridge vs `615 × 600 mm` right recess; dishwasher vs `750 × 850 × 600 mm` left recess; cooktop vs `600 × 600 mm` max; wardrobe vs `2000 mm` wall space; curtains vs `dagkant` reveals.
-   - **Apartment rules:** `vloerverwarming` compatibility + acoustic underlayment + `1 cm` perimeter gap for flooring; 2×230V / max 7,200 W for cooktop; recirculation-only extractor hood; condenser/heat-pump-only dryer.
+   - **Apartment rules:** `vloerverwarming` compatibility + `1 cm` perimeter gap for flooring, plus an acoustic underlay (own choice, not a landlord requirement); 2×230V / max 7,200 W for cooktop; recirculation-only extractor hood; condenser/heat-pump-only dryer.
 4. **Fit Status Labels:**
    - `fits` — Clears dimensions and meets all apartment rules.
    - `tight` — Fits with `< 15 mm` clearance (flagged for careful installation).
@@ -204,6 +206,6 @@ Looking at Page 14 of the official floor plan (`X` = left-to-right, `Z` = top-to
   - `wall_paint`: Layer type in `app/additions-builder.js` for applying wall colors/finishes per room without altering `Base`.
 - **Auto-Save Workflow (`dev_server.py`):** Run `python dev_server.py` locally to enable live persistence from the UI (`POST /api/save-scene`, `POST /api/save-shopping`) when editing item positions, `included` states, or `alternative_group` selections.
 - **Controller API (`app/main.js` → `app/ui.js`):** `getState()`, `setMode(mode)`, `toggleMode()`, `setCameraMode(mode)`, `setCutaway(bool)`, `setHideCeiling(bool)`, `jumpToRoom(roomId)`, `setLayerVisible(layerName, bool)`, `focusItem(id)`, `clearSelection()`, and `on('statechange' | 'itemselect', handler)`.
-- **URL Camera Presets:** `?mode=base|new`, `?preset=kitchen|dollhouse|plan`, `?ui=0` (hides HUD for clean 3D inspection).
+- **URL Camera Presets:** `?mode=base|new`, `?preset=kitchen|dollhouse|plan`, `?elektra=1` (electrical layer on), `?ui=0` (hides HUD for clean 3D inspection).
 - **Instant Version Switching (`app/main.js`):** Built additions are cached per version (`additionsCache`) instead of disposed on switch; other versions are built and GPU-prewarmed while idle (`schedulePrewarm` → `compileAsync` + a 4×4 offscreen render for geometry/texture upload and shadow shaders); point lights are padded to a fixed budget (`updateLightPadding`) because three.js bakes the light count into every shader. Scene/shopping saves call `invalidateAdditionsCache()`. When adding a new PBR version, add its id to `usePbrBuilder` in `app/main.js` and bump the asset version in `index.html`.
 - **Claude Code Preview:** `.claude/launch.json` → `putte-readonly` serves the repo read-only on port `8091` (use `python dev_server.py` instead when auto-save is needed).

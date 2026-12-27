@@ -17,7 +17,8 @@
       "leaf_height_mm": 2315,
       "frame_height_mm": 2640,
       "transom_approx_mm": 325,
-      "standard": "Dutch Bouwbesluit/Bbl ceiling-high frame with bovenlicht"
+      "standard": "Ceiling-high frame with bovenlicht (seen in walkthrough video)",
+      "leaf_height_source": "assumption, not in the builder documents; measure on site"
     },
     "technical": {
       "gasless": true,
@@ -132,7 +133,8 @@
     "flooring_and_acoustics": {
       "perimeter_gap_cm": 1.0,
       "plint_attachment": "wall_only_with_small_gap",
-      "insulation_strip_required": true,
+      "insulation_strip_required": false,
+      "insulation_strip_recommended": true,
       "underfloor_heating_compatible": true
     },
     "missing_measurements": [

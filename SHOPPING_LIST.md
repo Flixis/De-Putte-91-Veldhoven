@@ -10,9 +10,15 @@ Item details below are kept in `shopping_list.json`; there are two plans: `scene
 
 | Item | Room(s) | Dimensions (mm) | Cost (€) | Fit Status | Store |
 | :--- | :--- | :--- | ---: | :--- | :--- |
-| Hornbach Klik-PVC Warm Gerookt Eiken (~62 m²) | 01 woonkamer, 02 slaapkamer, 03 slaapkamer, 04 hal | 190 × 1220 × 5 | ~€1,612.00 *(gemiddelde)* | `fits` | [HORNBACH](https://www.hornbach.nl/c/vloeren-tegels/pvc-vloeren/klik-pvc/S22687/) |
+| HORNBACH PVC Klik 5,0 Botella bruin eiken (35 pakken à 1,76 m² = 61,6 m²) | 01 woonkamer, 02 slaapkamer, 03 slaapkamer, 04 hal | 180 × 1220 × 5 | €1,229.90 | `fits` | [HORNBACH](https://www.hornbach.nl/p/pvc-klik-5-0-botella-1-76-m/12442067/) |
+| Firstfloor Hardbase ondervloer voor klik-PVC, 10 dB (6 pakken, 60 m²) | idem | dikte 1,5 | €371.94 | `estimate` | [GAMMA](https://www.gamma.nl/assortiment/firstfloor-ondervloer-hardbase-voor-click-pvc-en-visgraatlaminaat-10-db-10-m2/p/B133773) |
+| Plinten (~53 m) + isolatieband voor de kier | idem | — | n.t.b. | `estimate` | — |
 
-**Flooring Subtotal:** ~€1,612.00 *(gemiddelde; alternatieven: [Naturel Eiken](https://www.hornbach.nl/c/vloeren-tegels/pvc-vloeren/klik-pvc/S22687/) ~€1,488.00 / [Gamma Licht Grijs-Eiken](https://www.gamma.nl/assortiment/l/vloeren/pvc-vloeren/klik-pvc) ~€1,550.00)*
+**Flooring Subtotal:** €1,601.84 *(excl. plinten, prijs n.t.b.)*
+
+- **Alternatief met ingebouwde ondervloer:** [PEARLS by Eric Kuster Amber](https://www.hornbach.nl/p/pearls-by-eric-kuster-klik-pvc-amber-1-9-m/12089622/) — €3,112.00. Zet dan de losse ondervloer uit.
+- **Oudere schattingen (geen concreet product):** Hornbach Warm Gerookt Eiken ~€1,612.00 · Naturel Eiken ~€1,488.00 · Gamma Licht Grijs-Eiken ~€1,550.00.
+- Aanpak en nog te controleren punten: [docs/FINISHING_GUIDE.md](docs/FINISHING_GUIDE.md).
 
 ---
 
@@ -21,12 +27,17 @@ Item details below are kept in `shopping_list.json`; there are two plans: `scene
 | Item | Coverage / Scope | Cost (€) | Fit Status | Store |
 | :--- | :--- | ---: | :--- | :--- |
 | Schuurmateriaal & Muurvoorbereiding (~160 m² wanden: schuurblok, schuurpapier K120–K180, muurvuller, plamuurmes, ontvetter) | Hele appartement (~160 m²) | ~€90.00 *(gemiddelde)* | `estimate` | [HORNBACH](https://www.hornbach.nl/c/behang-verf-wandbekleding/behang-verfbenodigdheden/wandvoorbereiding-reiniging/schuurmateriaal/S4859/) |
-| Voorstrijk Nieuwbouwmuren (2× 10L = 20L, Alabastine / MODULAN voor ~160–200 m²) | Hele appartement (~160–200 m²) | ~€120.00 *(gemiddelde)* | `estimate` | [HORNBACH](https://www.hornbach.nl/c/behang-verf-wandbekleding/verf/muurverf/voorstrijk-muurverf/S27457/) |
-| Muurverf Wit Basis (3× 10L = 30L, Schrobklasse 1 voor 2 lagen over ~160 m²) | Hele appartement (2 lagen) | ~€225.00 *(gemiddelde)* | `estimate` | [HORNBACH](https://www.hornbach.nl/s/muurverf%20wit%2010l) |
-| Kleurverf Accentmuren Woonkamer (2× 2,5L op kleur: Warm Zand `#cbb49d` & Warm Crème `#e5d9c8`) | Oost- & westmuur `01 woonkamer` (2 lagen) | ~€130.00 *(gemiddelde)* | `estimate` | [HORNBACH](https://www.hornbach.nl/s/muurverf%20mengen) |
+| HORNBACH Diepgrond plus (3× 10 L) | Alle te schilderen muren (~156 m²) | €122.85 | `fits` | [HORNBACH](https://www.hornbach.nl/p/hornbach-diepgrond-plus-10-l/8669939/) |
+| SIGMA Muurverf Wit Mat (2× 10 L) | Muren zonder kleur (~61 m², 2 lagen) | €169.90 | `fits` | [HORNBACH](https://www.hornbach.nl/p/sigma-muurverf-wit-mat-10l/12899016/) |
+| Flexa Pure Extra Mat — Real Sand (7,5 L + 5 L) | Accentmuren `01`, `02`, `03` (~42 m², 2 lagen) | €191.14 | `fits` | [verf.nl](https://www.verf.nl/product/flexa-pure-muurverf-extra-mat) |
+| Flexa Pure Extra Mat — Gentle Sand (2× 7,5 L) | Lichte muren `01`, `02`, `03`, `04 hal` (~53 m², 2 lagen) | €217.10 | `fits` | [verf.nl](https://www.verf.nl/product/flexa-pure-muurverf-extra-mat) |
+| MODULAN 1030 Renovlies 130 g/m² (6 rollen van 1 × 25 m) | Muren `01`, `02`, `03`, `04 hal` (~131 m² + 10%) | €227.70 | `fits` | [HORNBACH](https://www.hornbach.nl/p/modulan-1030-renovlies-130-gr-m2-wit-1x25m/12747571/) |
+| PROFIMUR Lijm voor glasweefsel en renovatievlies (6 pakken van 500 g) | idem, ca. 25 m² per pak | €71.70 | `fits` | [HORNBACH](https://www.hornbach.nl/p/profimur-behanglijm-voor-glasweefsel-en-renovatievlies-500-g/10609827/) |
 | Schildersbenodigdheden Compleet (stucloper/afdekfolie, Frogtape, rollers + steel, kwasten, verfbakjes) | Hele appartement | ~€120.00 *(gemiddelde)* | `estimate` | [HORNBACH](https://www.hornbach.nl/c/behang-verf-wandbekleding/behang-verfbenodigdheden/verfgereedschap/S28767/) |
 
-**Wall Prep & Paint Subtotal:** ~€685.00 *(gemiddelde / conservatief naar boven afgerond voor volledige nieuwbouwafwerking)*
+**Wall Prep & Paint Subtotal:** €1,210.39 *(€1,000.39 winkelprijzen + ~€210.00 schatting)*
+
+- De muren worden behangklaar opgeleverd, niet sausklaar. Daarom zit het renovlies in de begroting.
 
 ---
 
@@ -168,6 +179,8 @@ Item details below are kept in `shopping_list.json`; there are two plans: `scene
 
 ## Summary (`Mijn Plan v1` Active Total)
 
+> **Verouderd:** deze tabel hoort bij een eerdere v1 en eerdere vloer- en verfschattingen. De actuele totalen staan bij [3D-app Versies](#3d-app-versies-vergelijking).
+
 | Category | Exacte Winkelprijzen (€) | Gemiddelde Schattingen (€) | Totaal (€) |
 | :--- | ---: | ---: | ---: |
 | Flooring (`flooring`) | €0.00 | ~€1,612.00 | **€1,612.00** |
@@ -218,7 +231,7 @@ Gebruik deze lijst om te controleren of (A) alle €0-items inderdaad mee verhui
 
 ### C. Overige schattingen & aandachtspunten uit de controle
 
-- **Vloer (`flooring` — ~€1,612.00)** en **Muurverf & Voorbereiding (`wall_paint` — ~€685.00):** Gebaseerd op HORNBACH categorieprijzen × benodigde m² (~62 m² vloer, ~160 m² wanden).
+- **Vloer (€1,601.84) en muurverf (€1,210.39):** concrete producten, gecontroleerd in december 2026. Schuurmateriaal en schildersbenodigdheden zijn schattingen. De GAMMA-ondervloerprijs komt uit een zoekresultaat, niet van de productpagina zelf. Plinten hebben nog geen prijs. Vloer ~55,3 m² + 10%; muren ~156 m².
 - **FRIHETEN Warm Beige (~€499.00):** IKEA NL verkoopt FRIHETEN momenteel in Skiftebo donkergrijs (€449), Faringe lichtgrijs (€549) en Faringe bruinoranje (€549); "Warm Beige" staat momenteel niet op `ikea.com/nl`.
 - **IKEA ALEX Zwartbruin (€65.00):** Vervangen door **Donkergrijs** op IKEA NL (zelfde maat & prijs €65; directe link bijgewerkt).
 - **Next Level Racing Victory Cockpit (~€299.00):** De directe NLR-productpagina leidt om naar de nieuwere *RC Foldable (€349)*; de Victory (NLR-S042) ligt bij NL simrace-webshops rond €299–€312 (controleer actuele voorraad).
@@ -242,8 +255,8 @@ In de 3D-app kun je linksboven schakelen tussen **Basis (Opgeleverd)**, **Mijn P
 
 | Versie | Bestand | Vloer | Muurverf | Apparatuur | Meubels & Verlichting | **Totaal (€)** | Belangrijkste indeling & keuzes |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| **Mijn Plan v1 (Feng Shui, Ronde Eettafel)** | `scenes/plan-v1.json` | €1,612.00 | €685.00 | €2,587.00 | €5,963.50 *(incl. sim rig €799 en 34" monitor €274)* | **€10,847.50** *(app-totaal incl. muurverf)* | **Feng Shui-indeling** (zie [docs/FENG_SHUI_REVIEW.md](docs/FENG_SHUI_REVIEW.md)): HOVET-spiegel naar de hal, schilderij tegenover het bed, dichte TRONES-schoenenkasten + KÄRRNOCKA halverlichting, LISTERBY salontafel; ronde IKEA LISABO Ø105 eettafel + 4 KARLJAN stoelen + ronde linnen hanglamp; `03 slaapkamer` als gaming-lab: sim rig in de noordoosthoek richting deur met Samsung Odyssey G5 34" ultrawide, 160 cm bureau met 2 ALEX-blokken (27" + 24" verticaal), plant in de noordwesthoek, L-vormige eiken lab-werkbank met SKÅDIS-gaatjesbord, ESD-mat en dampafzuiger |
-| **Mijn Plan v2 (Feng Shui, Keukeneiland)** *(standaard)* | `scenes/plan-v2.json` | €1,612.00 | €685.00 | €2,587.00 | €6,483.50 *(incl. sim rig €799 en 34" monitor €274)* | **€11,367.50** *(app-totaal incl. muurverf)* | **Als v1, maar** IKEA VADHOLMA-keukeneiland + 4 ROSENTORP barkrukken + lineaire hanglamp i.p.v. de ronde eettafel |
+| **Mijn Plan v1 (Feng Shui, Ronde Eettafel)** | `scenes/plan-v1.json` | €1,601.84 | €1,210.39 | €2,587.00 | €5,963.50 *(incl. sim rig €799 en 34" monitor €274)* | **€11,362.73** *(app-totaal incl. muurverf)* | **Feng Shui-indeling** (zie [docs/FENG_SHUI_REVIEW.md](docs/FENG_SHUI_REVIEW.md)): HOVET-spiegel naar de hal, schilderij tegenover het bed, dichte TRONES-schoenenkasten + KÄRRNOCKA halverlichting, LISTERBY salontafel; ronde IKEA LISABO Ø105 eettafel + 4 KARLJAN stoelen + ronde linnen hanglamp; `03 slaapkamer` als gaming-lab: sim rig in de noordoosthoek richting deur met Samsung Odyssey G5 34" ultrawide, 160 cm bureau met 2 ALEX-blokken (27" + 24" verticaal), plant in de noordwesthoek, L-vormige eiken lab-werkbank met SKÅDIS-gaatjesbord, ESD-mat en dampafzuiger |
+| **Mijn Plan v2 (Feng Shui, Keukeneiland)** *(standaard)* | `scenes/plan-v2.json` | €1,601.84 | €1,210.39 | €2,587.00 | €6,483.50 *(incl. sim rig €799 en 34" monitor €274)* | **€11,882.73** *(app-totaal incl. muurverf)* | **Als v1, maar** IKEA VADHOLMA-keukeneiland + 4 ROSENTORP barkrukken + lineaire hanglamp i.p.v. de ronde eettafel |
 
 ---
 

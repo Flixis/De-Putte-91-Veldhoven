@@ -1,0 +1,514 @@
+{
+  "units": "meters",
+  "coordinate_system": "x west→east, y floor→ceiling, z north→south; position is on the finished wall or ceiling face",
+  "confidence_levels": {
+    "photo": "Scaled from the frontal kitchen photo (3.20 m wall, 200 × 250 mm tiles); about ±5 cm",
+    "video": "Estimated from the construction walkthrough video; about ±20–30 cm",
+    "builder": "Named in the builder's documents"
+  },
+  "notes": "The builder's floor plans contain no switch or socket symbols (checked G1 and the other 13 variants in the PDF, plus the brochure). Everything here comes from photos and video of the unfinished flat.",
+  "points": [
+    {
+      "id": "k-hood",
+      "type": "socket",
+      "count": 1,
+      "room": "01 woonkamer",
+      "position_m": {
+        "x": 8.495,
+        "y": 1.98,
+        "z": 7.935
+      },
+      "facing": "north",
+      "label_nl": "Stopcontact afzuigkap",
+      "label_en": "Extractor hood socket",
+      "source": "photos/01_kitchen_overview.jpeg",
+      "confidence": "photo"
+    },
+    {
+      "id": "k-worktop-east",
+      "type": "socket",
+      "count": 2,
+      "room": "01 woonkamer",
+      "position_m": {
+        "x": 7.88,
+        "y": 1.25,
+        "z": 7.935
+      },
+      "facing": "north",
+      "label_nl": "Dubbel stopcontact boven werkblad",
+      "label_en": "Double socket above worktop",
+      "source": "photos/01_kitchen_overview.jpeg",
+      "confidence": "photo"
+    },
+    {
+      "id": "k-worktop-west",
+      "type": "socket",
+      "count": 2,
+      "room": "01 woonkamer",
+      "position_m": {
+        "x": 6.7,
+        "y": 1.25,
+        "z": 7.935
+      },
+      "facing": "north",
+      "label_nl": "Dubbel stopcontact boven werkblad",
+      "label_en": "Double socket above worktop",
+      "source": "photos/01_kitchen_overview.jpeg",
+      "confidence": "photo"
+    },
+    {
+      "id": "k-fridge-high",
+      "type": "socket",
+      "count": 1,
+      "room": "01 woonkamer",
+      "position_m": {
+        "x": 6.08,
+        "y": 1.25,
+        "z": 7.935
+      },
+      "facing": "north",
+      "label_nl": "Stopcontact koelkastnis (hoog)",
+      "label_en": "Fridge recess socket (high)",
+      "source": "photos/01_kitchen_overview.jpeg",
+      "confidence": "photo"
+    },
+    {
+      "id": "k-fridge-low",
+      "type": "socket",
+      "count": 1,
+      "room": "01 woonkamer",
+      "position_m": {
+        "x": 6.08,
+        "y": 0.24,
+        "z": 7.935
+      },
+      "facing": "north",
+      "label_nl": "Stopcontact koelkastnis (laag)",
+      "label_en": "Fridge recess socket (low)",
+      "source": "photos/01_kitchen_overview.jpeg",
+      "confidence": "photo"
+    },
+    {
+      "id": "k-cooktop",
+      "type": "power",
+      "count": 1,
+      "room": "01 woonkamer",
+      "position_m": {
+        "x": 8.475,
+        "y": 0.64,
+        "z": 7.935
+      },
+      "facing": "north",
+      "label_nl": "Kookaansluiting (vermoedelijk 2 × 230 V)",
+      "label_en": "Cooktop connection (probably 2 × 230 V)",
+      "source": "photos/01_kitchen_overview.jpeg",
+      "confidence": "photo",
+      "note_nl": "Brochure: 2 × 230 V, maximaal 7.200 W.",
+      "note_en": "Brochure: 2 × 230 V, 7,200 W maximum."
+    },
+    {
+      "id": "k-dishwasher",
+      "type": "socket",
+      "count": 1,
+      "room": "01 woonkamer",
+      "position_m": {
+        "x": 8.33,
+        "y": 0.64,
+        "z": 7.935
+      },
+      "facing": "north",
+      "label_nl": "Stopcontact vaatwassernis",
+      "label_en": "Dishwasher recess socket",
+      "source": "photos/01_kitchen_overview.jpeg",
+      "confidence": "photo",
+      "note_nl": "Brochure noemt alleen een lege buis naar de meterkast. Laat een erkend elektricien controleren of hier spanning op staat.",
+      "note_en": "The brochure only mentions an empty conduit to the meter cupboard. Have a certified electrician check that this is live."
+    },
+    {
+      "id": "w-thermostat",
+      "type": "thermostat",
+      "count": 1,
+      "room": "01 woonkamer",
+      "position_m": {
+        "x": 5.514,
+        "y": 1.5,
+        "z": 3.3
+      },
+      "facing": "east",
+      "label_nl": "Hoofdthermostaat (Henco, digitaal)",
+      "label_en": "Main thermostat (Henco, digital)",
+      "source": "media/walkthrough.mp4 @ 1:43–1:47",
+      "confidence": "video"
+    },
+    {
+      "id": "w-switch",
+      "type": "box",
+      "count": 1,
+      "room": "01 woonkamer",
+      "position_m": {
+        "x": 5.514,
+        "y": 1.0,
+        "z": 3.35
+      },
+      "facing": "east",
+      "label_nl": "Inbouwdoos onder thermostaat (vermoedelijk lichtschakelaar)",
+      "label_en": "Wall box below thermostat (probably light switch)",
+      "source": "media/walkthrough.mp4 @ 1:43–1:45",
+      "confidence": "video"
+    },
+    {
+      "id": "w-light-living",
+      "type": "light",
+      "count": 1,
+      "room": "01 woonkamer",
+      "position_m": {
+        "x": 7.2,
+        "y": 2.64,
+        "z": 2.2
+      },
+      "facing": "down",
+      "label_nl": "Lichtpunt zithoek",
+      "label_en": "Living area ceiling light point",
+      "source": "media/walkthrough.mp4 @ 1:41–2:08",
+      "confidence": "video"
+    },
+    {
+      "id": "w-light-kitchen",
+      "type": "light",
+      "count": 1,
+      "room": "01 woonkamer",
+      "position_m": {
+        "x": 7.3,
+        "y": 2.64,
+        "z": 6.4
+      },
+      "facing": "down",
+      "label_nl": "Lichtpunt keuken / eethoek",
+      "label_en": "Kitchen / dining ceiling light point",
+      "source": "photos/01_kitchen_overview.jpeg",
+      "confidence": "video"
+    },
+    {
+      "id": "m-thermostat",
+      "type": "thermostat",
+      "count": 1,
+      "room": "02 slaapkamer",
+      "position_m": {
+        "x": 3.0,
+        "y": 1.45,
+        "z": 3.5
+      },
+      "facing": "west",
+      "label_nl": "Thermostaat (Henco)",
+      "label_en": "Thermostat (Henco)",
+      "source": "media/walkthrough.mp4 @ 1:00–1:12",
+      "confidence": "video"
+    },
+    {
+      "id": "m-box",
+      "type": "box",
+      "count": 1,
+      "room": "02 slaapkamer",
+      "position_m": {
+        "x": 3.0,
+        "y": 1.45,
+        "z": 3.28
+      },
+      "facing": "west",
+      "label_nl": "Lege inbouwdoos naast thermostaat (functie onbekend)",
+      "label_en": "Empty wall box next to thermostat (purpose unknown)",
+      "source": "media/walkthrough.mp4 @ 1:00–1:12",
+      "confidence": "video"
+    },
+    {
+      "id": "m-light",
+      "type": "light",
+      "count": 1,
+      "room": "02 slaapkamer",
+      "position_m": {
+        "x": 1.5,
+        "y": 2.64,
+        "z": 2.3
+      },
+      "facing": "down",
+      "label_nl": "Lichtpunt plafond",
+      "label_en": "Ceiling light point",
+      "source": "media/walkthrough.mp4 @ 0:55–0:58",
+      "confidence": "video"
+    },
+    {
+      "id": "k3-thermostat",
+      "type": "thermostat",
+      "count": 1,
+      "room": "03 slaapkamer",
+      "position_m": {
+        "x": 4.17,
+        "y": 1.4,
+        "z": 3.5
+      },
+      "facing": "north",
+      "label_nl": "Thermostaat (Henco, draaiknop)",
+      "label_en": "Thermostat (Henco, dial)",
+      "source": "media/walkthrough.mp4 @ 1:20–1:36",
+      "confidence": "video"
+    },
+    {
+      "id": "k3-light",
+      "type": "light",
+      "count": 1,
+      "room": "03 slaapkamer",
+      "position_m": {
+        "x": 4.2,
+        "y": 2.64,
+        "z": 1.75
+      },
+      "facing": "down",
+      "label_nl": "Lichtpunt plafond",
+      "label_en": "Ceiling light point",
+      "source": "media/walkthrough.mp4 @ 1:18, 1:30",
+      "confidence": "video"
+    },
+    {
+      "id": "h-light-north",
+      "type": "light",
+      "count": 1,
+      "room": "04 hal",
+      "position_m": {
+        "x": 3.6,
+        "y": 2.64,
+        "z": 4.3
+      },
+      "facing": "down",
+      "label_nl": "Lichtpunt hal (noord)",
+      "label_en": "Hallway ceiling light point (north)",
+      "source": "media/walkthrough.mp4 @ 1:36",
+      "confidence": "video"
+    },
+    {
+      "id": "h-light-south",
+      "type": "light",
+      "count": 1,
+      "room": "04 hal",
+      "position_m": {
+        "x": 3.4,
+        "y": 2.64,
+        "z": 6.2
+      },
+      "facing": "down",
+      "label_nl": "Lichtpunt hal (entree)",
+      "label_en": "Hallway ceiling light point (entrance)",
+      "source": "media/walkthrough.mp4 @ 1:36",
+      "confidence": "video"
+    },
+    {
+      "id": "h-mk",
+      "type": "panel",
+      "count": 1,
+      "room": "04 hal",
+      "position_m": {
+        "x": 4.05,
+        "y": 1.5,
+        "z": 7.17
+      },
+      "facing": "west",
+      "label_nl": "Meterkast: groepenkast en glasvezel",
+      "label_en": "Meter cupboard: consumer unit and fibre",
+      "source": "docs/Djept-verhuurbrochure.pdf (p. 22) + G1 plattegrond",
+      "confidence": "builder"
+    },
+    {
+      "id": "b-switch",
+      "type": "box",
+      "count": 2,
+      "room": "05 badk.",
+      "position_m": {
+        "x": 4.258,
+        "y": 1.05,
+        "z": 5.35
+      },
+      "facing": "east",
+      "label_nl": "Dubbele inbouwdoos bij de deur (vermoedelijk schakelaar)",
+      "label_en": "Double wall box by the door (probably switch)",
+      "source": "media/walkthrough.mp4 @ 0:39",
+      "confidence": "video"
+    },
+    {
+      "id": "b-mirror-light",
+      "type": "box",
+      "count": 1,
+      "room": "05 badk.",
+      "position_m": {
+        "x": 4.87,
+        "y": 2.05,
+        "z": 4.828
+      },
+      "facing": "south",
+      "label_nl": "Aansluiting boven spiegel (vermoedelijk spiegellicht)",
+      "label_en": "Connection above mirror (probably mirror light)",
+      "source": "media/walkthrough.mp4 @ 0:39–0:42",
+      "confidence": "video"
+    },
+    {
+      "id": "b-socket",
+      "type": "box",
+      "count": 1,
+      "room": "05 badk.",
+      "position_m": {
+        "x": 5.3,
+        "y": 1.25,
+        "z": 4.828
+      },
+      "facing": "south",
+      "label_nl": "Inbouwdoos rechts van wastafel (vermoedelijk stopcontact)",
+      "label_en": "Wall box right of basin (probably socket)",
+      "source": "media/walkthrough.mp4 @ 0:38–0:42",
+      "confidence": "video"
+    },
+    {
+      "id": "b-radiator",
+      "type": "box",
+      "count": 1,
+      "room": "05 badk.",
+      "position_m": {
+        "x": 5.483,
+        "y": 1.0,
+        "z": 5.2
+      },
+      "facing": "west",
+      "label_nl": "Inbouwdoos oostmuur (vermoedelijk handdoekradiator)",
+      "label_en": "Wall box on east wall (probably towel radiator)",
+      "source": "media/walkthrough.mp4 @ 0:37–0:43",
+      "confidence": "video"
+    },
+    {
+      "id": "t-switch",
+      "type": "box",
+      "count": 1,
+      "room": "06 toilet",
+      "position_m": {
+        "x": 2.42,
+        "y": 1.05,
+        "z": 6.072
+      },
+      "facing": "north",
+      "label_nl": "Inbouwdoos naast de deur (vermoedelijk schakelaar)",
+      "label_en": "Wall box beside the door (probably switch)",
+      "source": "media/walkthrough.mp4 @ 0:31",
+      "confidence": "video"
+    },
+    {
+      "id": "t-light",
+      "type": "light",
+      "count": 1,
+      "room": "06 toilet",
+      "position_m": {
+        "x": 2.15,
+        "y": 2.64,
+        "z": 5.5
+      },
+      "facing": "down",
+      "label_nl": "Lichtpunt plafond",
+      "label_en": "Ceiling light point",
+      "source": "media/walkthrough.mp4 @ 0:33",
+      "confidence": "video"
+    },
+    {
+      "id": "s-washer",
+      "type": "box",
+      "count": 1,
+      "room": "08 berging",
+      "position_m": {
+        "x": 0.25,
+        "y": 1.1,
+        "z": 7.95
+      },
+      "facing": "north",
+      "label_nl": "Aansluiting wasmachine",
+      "label_en": "Washing machine connection",
+      "source": "media/walkthrough.mp4 @ 0:13–0:16",
+      "confidence": "video"
+    },
+    {
+      "id": "s-dryer",
+      "type": "box",
+      "count": 1,
+      "room": "08 berging",
+      "position_m": {
+        "x": 0.42,
+        "y": 1.1,
+        "z": 7.95
+      },
+      "facing": "north",
+      "label_nl": "Aansluiting droger",
+      "label_en": "Dryer connection",
+      "source": "media/walkthrough.mp4 @ 0:13–0:16",
+      "confidence": "video"
+    },
+    {
+      "id": "s-heatpump",
+      "type": "power",
+      "count": 1,
+      "room": "07 techniek",
+      "position_m": {
+        "x": 0.6,
+        "y": 1.55,
+        "z": 5.4
+      },
+      "facing": "south",
+      "label_nl": "Voedingskabels installatie (warmtepomp / WTW)",
+      "label_en": "Plant supply cables (heat pump / ventilation)",
+      "source": "media/walkthrough.mp4 @ 0:19–0:22",
+      "confidence": "video"
+    },
+    {
+      "id": "s-wtw",
+      "type": "power",
+      "count": 1,
+      "room": "07 techniek",
+      "position_m": {
+        "x": 1.15,
+        "y": 1.3,
+        "z": 5.4
+      },
+      "facing": "south",
+      "label_nl": "Voedingskabels installatie (warmtepomp / WTW)",
+      "label_en": "Plant supply cables (heat pump / ventilation)",
+      "source": "media/walkthrough.mp4 @ 0:19–0:22",
+      "confidence": "video"
+    },
+    {
+      "id": "s-manifold",
+      "type": "box",
+      "count": 1,
+      "room": "08 berging",
+      "position_m": {
+        "x": 2.6,
+        "y": 0.85,
+        "z": 7.25
+      },
+      "facing": "west",
+      "label_nl": "Inbouwdoos bij verdeler vloerverwarming",
+      "label_en": "Wall box at underfloor heating manifold",
+      "source": "media/walkthrough.mp4 @ 0:26",
+      "confidence": "video"
+    }
+  ],
+  "not_located": [
+    {
+      "nl": "Stopcontacten in 01 woonkamer, 02 slaapkamer, 03 slaapkamer en 04 hal",
+      "en": "Sockets in 01 living room, 02 bedroom, 03 bedroom and 04 hallway"
+    },
+    {
+      "nl": "Lichtschakelaars van 02, 03, 04 hal en 08 berging",
+      "en": "Light switches for 02, 03, 04 hallway and 08 storage"
+    },
+    {
+      "nl": "Internet/tv-punten in 01 en 02 (volgens brochure aanwezig)",
+      "en": "Internet/TV points in 01 and 02 (present according to the brochure)"
+    },
+    {
+      "nl": "Lichtpunt in 08 berging",
+      "en": "Light point in 08 storage"
+    }
+  ]
+}

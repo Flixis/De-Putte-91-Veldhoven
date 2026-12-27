@@ -1,6 +1,6 @@
 # Feng Shui Review & Optimized Layout — `Mijn Plan v6 (Feng Shui < €10k)`
 
-> **Current plans (12 Dec 2026):** the variants below were merged into two plans. [`plan-v1`](../scenes/plan-v1.json) = v6b (round dining table) + the v7 gaming lab; [`plan-v2`](../scenes/plan-v2.json) (default) = v7 (v6 with the kitchen island + gaming lab). The v6/v6b/v7 scene files no longer exist; the sections below are kept as the design history.
+> **Current plans (12 Dec 2026):** the variants below were merged into two plans. [`plan-v1`](../scenes/plan-v1.json) = v6b (round dining table) + the v7 gaming lab; [`plan-v2`](../scenes/plan-v2.json) (default) = v7 (v6 with the kitchen island + gaming lab). The v6/v6b/v7 scene files no longer exist; the sections below are kept as the design history. Amounts below use the floor and paint estimates of that time; current totals are in [SHOPPING_LIST.md](../SHOPPING_LIST.md).
 
 Scene: [scenes/plan-v6-feng-shui.json](../scenes/plan-v6-feng-shui.json) — derived from `Mijn Plan v2 (PBR & Sfeer)`. In the 3D app, select **v6: Feng Shui (< €10k)**.
 
