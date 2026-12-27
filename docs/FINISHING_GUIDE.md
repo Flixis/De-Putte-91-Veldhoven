@@ -16,9 +16,8 @@ Applies to `01 woonkamer`, `02 slaapkamer`, `03 slaapkamer` and `04 hal`. Items 
 | Floor | HORNBACH PVC Klik 5,0 Botella, brown oak | 35 packs (55,3 m² + 10% waste) |
 | Underlay | Firstfloor Hardbase for click PVC, 10 dB | 6 packs of 10 m² |
 | Primer | HORNBACH Diepgrond plus | 3 × 10 L (~156 m²) |
-| White walls | SIGMA Muurverf Wit Mat | 2 × 10 L (~61 m², 2 coats) |
-| Accent walls | Flexa Pure Extra Mat, **Real Sand** | 7,5 L + 5 L (~42 m², 2 coats) |
-| Light walls | Flexa Pure Extra Mat, **Gentle Sand** | 2 × 7,5 L (~53 m², 2 coats) |
+| All other walls | De Muurverffabriek Supreme-dek, **RAL 9010** | 3 × 10 L (~114 m², 2 coats) |
+| Accent walls | Flexa Pure Extra Mat, **Lush Savanna** (`#A47541`) | 2 × 5 L + 1 L (~42 m², 2 coats) |
 | Wall lining | MODULAN 1030 Renovlies | 6 rolls of 25 m² (~131 m² + 10%) |
 | Lining paste | [PROFIMUR paste for glass fabric and renovation fleece](https://www.hornbach.nl/p/profimur-behanglijm-voor-glasweefsel-en-renovatievlies-500-g/10609827/) | 6 packs of 500 g (about 25 m² each) |
 
@@ -39,7 +38,8 @@ Applies to `01 woonkamer`, `02 slaapkamer`, `03 slaapkamer` and `04 hal`. Items 
 
 ## Check before buying
 
-- **Colour:** get a floor sample and a paint sample. Both are approximated on screen.
+- **Colour schemes:** the table lists the default scheme, *Cognac + RAL 9010*. The app's *Muurkleuren* switch also has *Cognac + RAL 9001*; paints and prices are in [SHOPPING_LIST.md](../SHOPPING_LIST.md). The builder's documents do not give the ceiling's RAL colour (RAL 9010 or 9001 is expected), so hold a sample against it first.
+- **Colour:** the app uses the colour values Flexa publishes, but shows them in warm, dimmed light, so walls look darker on screen than the paint in daylight. Judge the colour with a tester: Flexa sells a tester of each colour (€2,99). Mixed paint usually cannot be returned. The floor colour in 3D is an approximation, so get a sample.
 - **Cooling:** the floor's product page confirms warm-water underfloor heating but does not mention cooling. Ask HORNBACH.
 - **Underlay heat resistance:** not confirmed. The floor is 0,032 m²K/W; floor and underlay together should stay under 0,15 m²K/W, and lower is better.
 - **Sound:** the landlord's leaflet gives no decibel requirement. The 10 dB underlay follows general advice for apartments; ask Woonbedrijf whether the lease sets a value.
@@ -50,4 +50,5 @@ Applies to `01 woonkamer`, `02 slaapkamer`, `03 slaapkamer` and `04 hal`. Items 
 - Landlord: [floor instruction](Instructie%20aanbrengen%20vloerafwerking%20ivm%20geluid.pdf), [brochure](Djept-verhuurbrochure.pdf) p. 22–23.
 - `Behangklaar` vs `sausklaar`: [Radar](https://radar.avrotros.nl/artikel/het-verschil-tussen-behang-en-sausklaar-dit-is-waar-je-op-moet-letten-52229).
 - Underlay advice: [Praxis](https://www.praxis.nl/productadvies/ondervloeren).
-- Paint colours on screen: [Real Sand](https://www.verf-plaza.nl/real-sand/), [Gentle Sand](https://www.verf-plaza.nl/gentle-sand/).
+- Official accent colour: Flexa Lush Savanna. RAL colours on screen use the values Flexa publishes for RAL 9010 and 9001.
+- Paint, available on 27 December 2026: De Verfzaak [Lush Savanna](https://www.deverfzaak.nl/flexa-pure-muurverf-extra-mat-lush-savanna.html) (5 L to order), HORNBACH [RAL 9010](https://www.hornbach.nl/p/de-muurverffabriek-supreme-dek-muurverf-ral-9010-10-l/4610009/), [RAL 9001](https://www.hornbach.nl/p/de-muurverffabriek-supreme-dek-muurverf-ral-9001-10-l/4610010/).

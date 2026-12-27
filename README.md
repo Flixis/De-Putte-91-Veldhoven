@@ -19,14 +19,19 @@
   - [app/coeussss-additions-builder.js](app/coeussss-additions-builder.js) — PBR `View New` renderer with detailed procedural models; used by `plan-v1` and `plan-v2` (falls back to `additions-builder.js` for unknown items).
   - [app/materials.js](app/materials.js) — Procedural PBR texture/material factory (wood, fabric, plaster, metal, …) and PMREM environment; textures are seeded, tileable, cached and shared across rebuilds.
   - [app/interaction-tools.js](app/interaction-tools.js) — Spatial tools: `Raster & Kompas` (`G`), `Prik punt` (`P` / `Shift+Click`), and `Verplaatsen` (`M`) with `90°` rotation (`R`) and arrow-key nudging.
+  - Evening view: the `Avondlicht` button (`L`) dims the daylight and turns the lamps on (`setEvening` in `app/main.js`). It is off by default.
   - [app/electrical-overlay.js](app/electrical-overlay.js) — `Elektra` layer (`E`): sockets, wall boxes, thermostats and light points from [electrical.json](electrical.json), with legend and tooltips.
   - [app/ui.js](app/ui.js) & [app/style.css](app/style.css) — Translucent HUD, NL/EN language switcher (Dutch default), room-jump bar, layer toggles, collapsible **Shopping & Budget** drawer (filters, include/exclude toggles, inline CRUD, and selectable 3D alternatives via `alternative_group`), and **Product Inspector** card. On phones (max 768 px wide or 500 px high) only a slim bottom bar stays on screen (3D / 2D / walk, budget, menu); everything else opens in a sheet, and the camera is framed to fit the narrow screen.
 - **[scenes/](scenes/)** — Scene definitions:
   - [scenes/manifest.json](scenes/manifest.json) — Version registry for `View New` presets.
+  - Loading: the bare apartment is drawn first, furniture follows after its shaders are compiled, and wood and fabric pictures fill in after that. A data change rebuilds only the changed items (`sync` in the PBR builder). When changing `app/`, bump every `?v=` in `index.html`.
+  - [scenes/paint-schemes.json](scenes/paint-schemes.json) — Wall colour schemes. Each recolours the `wall_paint` segments with `role` `accent` or `light` in every plan; matching paints in `shopping_list.json` carry `paint_schemes`. `ceiling_match_hex` also tints the bare walls and ceiling.
+  - Sofa colours are the items in `shopping_list.json` with a `sofa_label`. The app swaps product and colour of `plan-corner-couch`; the choice stays in the browser (`?sofa=<id>` also works) and is not saved in the plan.
   - [scenes/base.json](scenes/base.json) — Immutable as-delivered apartment specification.
   - [scenes/new-starter.json](scenes/new-starter.json) — Starter `View New` preset (oak laminate flooring, appliances, furniture).
   - [scenes/plan-v1.json](scenes/plan-v1.json) — `Mijn Plan v1 (Feng Shui, Ronde Eettafel)`: feng-shui layout (review in [docs/FENG_SHUI_REVIEW.md](docs/FENG_SHUI_REVIEW.md)) with a round LISABO dining table, plus the gaming lab in `03 slaapkamer` (sim rig with 34" ultrawide in the north-east corner facing the door, 160 cm desk, L-shaped electronics bench).
-  - [scenes/plan-v2.json](scenes/plan-v2.json) — `Mijn Plan v2 (Feng Shui, Keukeneiland)`: **default version**, same as v1 but with the VADHOLMA kitchen island and bar stools instead of the round table.
+  - [scenes/plan-v2.json](scenes/plan-v2.json) — `Mijn Plan v2 (Feng Shui, Keukeneiland)`: same as v1 but with the VADHOLMA kitchen island and bar stools instead of the round table.
+  - [scenes/plan-v3.json](scenes/plan-v3.json) — `Mijn Plan v3 (Ronde Vormen)`: **default version**, same as v1 with rounded chairs, a rattan pendant, a second worktop beside the microwave, mood lamps, green accents and an arched mirror.
 - **[dimensions.json](dimensions.json)** — Machine-readable room areas, official millimeter dimensions, field measurements, and constraints.
 - **[electrical.json](electrical.json)** — Electrical points with position, source and accuracy. The builder's plans show none, so they come from a photo and the walkthrough video.
 - **[shopping_list.json](shopping_list.json)** & **[SHOPPING_LIST.md](SHOPPING_LIST.md)** — Structured product specs, EUR prices, fit statuses, and budget summary.

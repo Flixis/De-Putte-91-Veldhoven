@@ -28,14 +28,22 @@ Item details below are kept in `shopping_list.json`; there are two plans: `scene
 | :--- | :--- | ---: | :--- | :--- |
 | Schuurmateriaal & Muurvoorbereiding (~160 m² wanden: schuurblok, schuurpapier K120–K180, muurvuller, plamuurmes, ontvetter) | Hele appartement (~160 m²) | ~€90.00 *(gemiddelde)* | `estimate` | [HORNBACH](https://www.hornbach.nl/c/behang-verf-wandbekleding/behang-verfbenodigdheden/wandvoorbereiding-reiniging/schuurmateriaal/S4859/) |
 | HORNBACH Diepgrond plus (3× 10 L) | Alle te schilderen muren (~156 m²) | €122.85 | `fits` | [HORNBACH](https://www.hornbach.nl/p/hornbach-diepgrond-plus-10-l/8669939/) |
-| SIGMA Muurverf Wit Mat (2× 10 L) | Muren zonder kleur (~61 m², 2 lagen) | €169.90 | `fits` | [HORNBACH](https://www.hornbach.nl/p/sigma-muurverf-wit-mat-10l/12899016/) |
-| Flexa Pure Extra Mat — Real Sand (7,5 L + 5 L) | Accentmuren `01`, `02`, `03` (~42 m², 2 lagen) | €191.14 | `fits` | [verf.nl](https://www.verf.nl/product/flexa-pure-muurverf-extra-mat) |
-| Flexa Pure Extra Mat — Gentle Sand (2× 7,5 L) | Lichte muren `01`, `02`, `03`, `04 hal` (~53 m², 2 lagen) | €217.10 | `fits` | [verf.nl](https://www.verf.nl/product/flexa-pure-muurverf-extra-mat) |
+| Flexa Pure Extra Mat — Lush Savanna (2× 5 L + 1 L) | Accentmuren `01`, `02`, `03` (~42 m², 2 lagen) | €220.78 | `fits` | [De Verfzaak](https://www.deverfzaak.nl/flexa-pure-muurverf-extra-mat-lush-savanna.html) |
+| De Muurverffabriek Supreme-dek — Zuiver wit RAL 9010 (3× 10 L) | Alle andere muren (~114 m², 2 lagen) | €110.85 | `fits` | [HORNBACH](https://www.hornbach.nl/p/de-muurverffabriek-supreme-dek-muurverf-ral-9010-10-l/4610009/) |
 | MODULAN 1030 Renovlies 130 g/m² (6 rollen van 1 × 25 m) | Muren `01`, `02`, `03`, `04 hal` (~131 m² + 10%) | €227.70 | `fits` | [HORNBACH](https://www.hornbach.nl/p/modulan-1030-renovlies-130-gr-m2-wit-1x25m/12747571/) |
 | PROFIMUR Lijm voor glasweefsel en renovatievlies (6 pakken van 500 g) | idem, ca. 25 m² per pak | €71.70 | `fits` | [HORNBACH](https://www.hornbach.nl/p/profimur-behanglijm-voor-glasweefsel-en-renovatievlies-500-g/10609827/) |
 | Schildersbenodigdheden Compleet (stucloper/afdekfolie, Frogtape, rollers + steel, kwasten, verfbakjes) | Hele appartement | ~€120.00 *(gemiddelde)* | `estimate` | [HORNBACH](https://www.hornbach.nl/c/behang-verf-wandbekleding/behang-verfbenodigdheden/verfgereedschap/S28767/) |
 
-**Wall Prep & Paint Subtotal:** €1,210.39 *(€1,000.39 winkelprijzen + ~€210.00 schatting)*
+De tabel hierboven is het standaardschema *Cognac + RAL 9010*. *Cognac + RAL 9001* kost evenveel (dezelfde verf in crèmewit). De accentverf kost altijd €220.78.
+
+| Schema | Accentmuren | Overige muren |
+| :--- | :--- | :--- |
+| Cognac + RAL 9010 | [Lush Savanna](https://www.deverfzaak.nl/flexa-pure-muurverf-extra-mat-lush-savanna.html) `#A47541` | [RAL 9010](https://www.hornbach.nl/p/de-muurverffabriek-supreme-dek-muurverf-ral-9010-10-l/4610009/) `#EEEBE1` |
+| Cognac + RAL 9001 | [Lush Savanna](https://www.deverfzaak.nl/flexa-pure-muurverf-extra-mat-lush-savanna.html) `#A47541` | [RAL 9001](https://www.hornbach.nl/p/de-muurverffabriek-supreme-dek-muurverf-ral-9001-10-l/4610010/) `#E7E0D1` |
+
+Van Lush Savanna is de 5 L-pot te bestellen, maar niet op voorraad (27-12-2026).
+
+**Wall Prep & Paint Subtotal:** €963.88 *(€753.88 winkelprijzen + ~€210.00 schatting)*
 
 - De muren worden behangklaar opgeleverd, niet sausklaar. Daarom zit het renovlies in de begroting.
 
@@ -109,7 +117,7 @@ Item details below are kept in `shopping_list.json`; there are two plans: `scene
 
 - **Alternatieven `02 slaapkamer`:**
   - **Nachtkastjes (`bedroom-nightstand-north` / `south`):** [IKEA VIKHAMMER Zwart](https://www.ikea.com/nl/nl/p/vikhammer-nachtkastje-zwart-20388972/) (€59.99 p.st.)
-  - **Kledingkast (`bedroom-wardrobe`):** [IKEA PAX / FORSAND Wit (PAX-planner)](https://www.ikea.com/nl/nl/cat/pax-systeem-19086/) (~€549.00 gemiddelde) · [IKEA PAX / FORSAND Wit gelazuurd eiken incl. KOMPLEMENT](https://www.ikea.com/nl/nl/p/pax-forsand-kledingkastcombinatie-wit-gelazuurd-eikeneffect-wit-gelazuurd-eikeneffect-s79502621/) (€865.00)
+  - **Kledingkast (`bedroom-wardrobe`):** [IKEA PAX / FORSAND Wit (PAX-planner)](https://www.ikea.com/nl/nl/cat/pax-systeem-19086/) (~€699.00 gemiddelde) · [IKEA PAX / FORSAND Wit gelazuurd eiken incl. KOMPLEMENT](https://www.ikea.com/nl/nl/p/pax-forsand-kledingkastcombinatie-wit-gelazuurd-eikeneffect-wit-gelazuurd-eikeneffect-s79502621/) (€865.00)
   - **Vloerkleed (`bedroom-rug`):** [IKEA STOENSE Beige 170 × 240 cm](https://www.ikea.com/nl/nl/p/stoense-vloerkleed-laagpolig-beige-10607668/) (€89.99)
   - **Passpiegel (`bedroom-mirror`):** [IKEA HOVET Passpiegel Aluminium 78 × 196 cm](https://www.ikea.com/nl/nl/p/hovet-spiegel-aluminium-50038213/) (€149.00) · [IKEA NISSEDAL Spiegel Zwart 65 × 150 cm](https://www.ikea.com/nl/nl/p/nissedal-spiegel-zwart-70320319/) (€49.99)
 
@@ -168,7 +176,7 @@ Item details below are kept in `shopping_list.json`; there are two plans: `scene
 
 | Item | Dimensions (W × D × H mm) | Cost (€) | Fit Status | Store |
 | :--- | :--- | ---: | :--- | :--- |
-| Wasmachine 8–9 kg (1400 rpm, Wit) | 600 × 600 × 850 | ~€549.00 *(gemiddelde)* | `fits` | [Coolblue](https://www.coolblue.nl/wasmachines) |
+| Wasmachine 8–9 kg (1400 rpm, Wit) | 600 × 600 × 850 | ~€699.00 *(gemiddelde)* | `fits` | [Coolblue](https://www.coolblue.nl/wasmachines) |
 | Warmtepompdroger 8 kg *(Gereserveerde plek / optioneel, ~€550–€650 bij latere aanschaf)* | 600 × 600 × 850 | €0.00 | `fits` | [Optioneel](https://www.coolblue.nl/wasdrogers/warmtepompdrogers) |
 | Tafelmodel Vrieskast 85 cm *(Gereserveerde plek / optioneel, ~€220–€280 bij latere aanschaf)* | 550 × 550 × 850 | €0.00 | `fits` | [Optioneel](https://www.coolblue.nl/vriezers/vrieskasten) |
 | Inklapbaar Wasrek / Droogrek (Wit/Staal, 105 × 55 cm) | 1050 × 550 × 920 | ~€24.99 *(gemiddelde)* | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/frost-droogrek-binnen-buiten-wit-40244831/) |
@@ -231,8 +239,8 @@ Gebruik deze lijst om te controleren of (A) alle €0-items inderdaad mee verhui
 
 ### C. Overige schattingen & aandachtspunten uit de controle
 
-- **Vloer (€1,601.84) en muurverf (€1,210.39):** concrete producten, gecontroleerd in december 2026. Schuurmateriaal en schildersbenodigdheden zijn schattingen. De GAMMA-ondervloerprijs komt uit een zoekresultaat, niet van de productpagina zelf. Plinten hebben nog geen prijs. Vloer ~55,3 m² + 10%; muren ~156 m².
-- **FRIHETEN Warm Beige (~€499.00):** IKEA NL verkoopt FRIHETEN momenteel in Skiftebo donkergrijs (€449), Faringe lichtgrijs (€549) en Faringe bruinoranje (€549); "Warm Beige" staat momenteel niet op `ikea.com/nl`.
+- **Vloer (€1,601.84) en muurverf (€963.88):** concrete producten, gecontroleerd in december 2026. Schuurmateriaal en schildersbenodigdheden zijn schattingen. De GAMMA-ondervloerprijs komt uit een zoekresultaat, niet van de productpagina zelf. Plinten hebben nog geen prijs. Vloer ~55,3 m² + 10%; muren ~156 m².
+- **FRIHETEN Warm Beige (~€499.00):** IKEA NL verkoopt FRIHETEN momenteel in Skiftebo donkergrijs (€449), Faringe lichtgrijs (€549), Faringe bruinoranje (€549) en Bomstad zwart (€699); "Warm Beige" staat momenteel niet op `ikea.com/nl`.
 - **IKEA ALEX Zwartbruin (€65.00):** Vervangen door **Donkergrijs** op IKEA NL (zelfde maat & prijs €65; directe link bijgewerkt).
 - **Next Level Racing Victory Cockpit (~€299.00):** De directe NLR-productpagina leidt om naar de nieuwere *RC Foldable (€349)*; de Victory (NLR-S042) ligt bij NL simrace-webshops rond €299–€312 (controleer actuele voorraad).
 - **Prijswijzigingen verwerkt (t.o.v. eerdere lijst):**
@@ -251,12 +259,48 @@ Gebruik deze lijst om te controleren of (A) alle €0-items inderdaad mee verhui
 
 ## 3D-app Versies (Vergelijking)
 
-In de 3D-app kun je linksboven schakelen tussen **Basis (Opgeleverd)**, **Mijn Plan v1** en **Mijn Plan v2**:
+In de 3D-app kun je linksboven schakelen tussen **Basis (Opgeleverd)**, **Mijn Plan v1**, **v2** en **v3**:
 
 | Versie | Bestand | Vloer | Muurverf | Apparatuur | Meubels & Verlichting | **Totaal (€)** | Belangrijkste indeling & keuzes |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| **Mijn Plan v1 (Feng Shui, Ronde Eettafel)** | `scenes/plan-v1.json` | €1,601.84 | €1,210.39 | €2,587.00 | €5,963.50 *(incl. sim rig €799 en 34" monitor €274)* | **€11,362.73** *(app-totaal incl. muurverf)* | **Feng Shui-indeling** (zie [docs/FENG_SHUI_REVIEW.md](docs/FENG_SHUI_REVIEW.md)): HOVET-spiegel naar de hal, schilderij tegenover het bed, dichte TRONES-schoenenkasten + KÄRRNOCKA halverlichting, LISTERBY salontafel; ronde IKEA LISABO Ø105 eettafel + 4 KARLJAN stoelen + ronde linnen hanglamp; `03 slaapkamer` als gaming-lab: sim rig in de noordoosthoek richting deur met Samsung Odyssey G5 34" ultrawide, 160 cm bureau met 2 ALEX-blokken (27" + 24" verticaal), plant in de noordwesthoek, L-vormige eiken lab-werkbank met SKÅDIS-gaatjesbord, ESD-mat en dampafzuiger |
-| **Mijn Plan v2 (Feng Shui, Keukeneiland)** *(standaard)* | `scenes/plan-v2.json` | €1,601.84 | €1,210.39 | €2,587.00 | €6,483.50 *(incl. sim rig €799 en 34" monitor €274)* | **€11,882.73** *(app-totaal incl. muurverf)* | **Als v1, maar** IKEA VADHOLMA-keukeneiland + 4 ROSENTORP barkrukken + lineaire hanglamp i.p.v. de ronde eettafel |
+| **Mijn Plan v1 (Feng Shui, Ronde Eettafel)** | `scenes/plan-v1.json` | €1,601.84 | €963.88 | €2,587.00 | €5,963.50 *(incl. sim rig €799 en 34" monitor €274)* | **€11,116.22** *(app-totaal incl. muurverf)* | **Feng Shui-indeling** (zie [docs/FENG_SHUI_REVIEW.md](docs/FENG_SHUI_REVIEW.md)): HOVET-spiegel naar de hal, schilderij tegenover het bed, dichte TRONES-schoenenkasten + KÄRRNOCKA halverlichting, LISTERBY salontafel; ronde IKEA LISABO Ø105 eettafel + 4 KARLJAN stoelen + ronde linnen hanglamp; `03 slaapkamer` als gaming-lab: sim rig in de noordoosthoek richting deur met Samsung Odyssey G5 34" ultrawide, 160 cm bureau met 2 ALEX-blokken (27" + 24" verticaal), plant in de noordwesthoek, L-vormige eiken lab-werkbank met SKÅDIS-gaatjesbord, ESD-mat en dampafzuiger |
+| **Mijn Plan v2 (Feng Shui, Keukeneiland)** | `scenes/plan-v2.json` | €1,601.84 | €963.88 | €2,587.00 | €6,633.50 *(incl. sim rig €799 en 34" monitor €274)* | **€11,786.22** *(app-totaal incl. muurverf)* | **Als v1, maar** IKEA VADHOLMA-keukeneiland + 4 ROSENTORP barkrukken + lineaire hanglamp i.p.v. de ronde eettafel |
+| **Mijn Plan v3 (Ronde Vormen)** *(standaard)* | `scenes/plan-v3.json` | €1,601.84 | €963.88 | €2,587.00 | €6,410.32 | **€11,563.04** *(app-totaal incl. muurverf)* | **Als v1, maar** met ronde vormen: KRYLBO-stoelen, rotan hanglamp, rond dienblad, vaas, bollampen, een tweede werkblad (164 cm) naast de magnetron, extra sfeerlampen, een boogspiegel in de hal en de hoekbank in lichtgrijs, met groene accenten (hangplanten, kussens) en een rail met haken boven het werkblad |
+
+---
+
+## Ronde vormen, werkblad en sfeerlicht (v3)
+
+Vervangen in v3: 4× KARLJAN, linnen hanglamp, 2× nachtlampje en de rechthoekige HOVET-spiegel. Niet meegerekend: lichtbronnen voor NARRKOLV en FADO (E27) en TÄRNABY (E14, dimbaar), USB-adapters voor KABBLEKA, oplaadbare AA-batterijen voor TVÅMASTAD (4 per lamp) en handgrepen voor de KNOXHULT-ladekast.
+
+**Vóór aankoop controleren:** op de oostmuur, bij de magnetron en het tweede werkblad, is geen stopcontact bekend. Zonder stopcontact daar moet een elektricien er een bijplaatsen.
+
+| Item | Dimensions (W × D × H mm) | Cost (€) | Fit Status | Store |
+| :--- | :--- | ---: | :--- | :--- |
+| 4× IKEA KRYLBO Eetkamerstoel (Donkerbeige) | 550 × 510 × 750 | €239.96 *(4× €59,99)* | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/krylbo-eetkamerstoel-tonerud-donkerbeige-60566745/) |
+| IKEA NARRKOLV Hanglamp (Rotan, Ø 56 cm) | 560 × 560 × 1040 | €49.99 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/narrkolv-hanglamp-rotan-00594341/) |
+| IKEA OMBONAD Rond Dienblad (Walnoot, Ø 42 cm) | 420 × 90 × 420 | €34.99 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/ombonad-dienblad-walnoot-50504734/) |
+| IKEA PÄRLHÄGG Vaas (Bruinrood, 22 cm) | 150 × 150 × 220 | €12.99 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/parlhagg-vaas-bruinrood-50630577/) |
+| 2× IKEA FADO Tafellamp (Wit glas, Ø 25 cm) | 250 × 250 × 240 | €29.98 *(2× €14,99)* | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/fado-tafellamp-wit-80096372/) |
+| IKEA LINDBYN Spiegel met Ronde Bovenkant (Goudkleur, 60×170 cm) | 600 × 30 × 1700 | €89.99 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/lindbyn-spiegel-goudkleur-60597959/) |
+| IKEA KNOXHULT Onderkast 120 cm met Werkblad | 1220 × 610 × 910 | €99.00 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/knoxhult-onderkast-met-deuren-en-lade-wit-30326790/) |
+| IKEA KNOXHULT Ladekast 40 cm met Werkblad | 420 × 610 × 910 | €65.00 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/knoxhult-onderkast-met-lades-wit-90326787/) |
+| 2× IKEA LACK Wandplank 110 cm | 1100 × 260 × 50 | €25.98 *(2× €12,99)* | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/lack-wandplank-wit-gelazuurd-eikeneffect-60383519/) |
+| 3× IKEA KABBLEKA Led-strip 3 m (wandplank, bovenkasten, hoofdbord) | 1000 × 10 × 10 | €23.97 *(3× €7,99)* | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/kabbleka-led-strip-met-usb-dimbaar-70594601/) |
+| IKEA VARMBLIXT Led-lamp (Oranje glas, Ø 30 cm) | 300 × 110 × 300 | €49.99 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/varmblixt-led-lamp-tafel-muur-oranje-glas-rond-80499199/) |
+| 2× IKEA TVÅMASTAD Draagbare Lamp (eettafel, hal) | 120 × 120 × 320 | €39.98 *(2× €19,99)* | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/tvamastad-draagbare-led-lamp-op-batterijen-messing-opaalwit-glas-60597780/) |
+| IKEA TÄRNABY Tafellamp dimbaar (Beige, 25 cm) | 150 × 150 × 250 | €17.99 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/tarnaby-tafellamp-dimbaar-beige-60508072/) |
+| 2× IKEA FEJKA Hangende Kunstplant (Scindapsus) | 300 × 300 × 450 | €13.98 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/fejka-kunstplant-binnen-buiten-scindapsus-hangend-40615271/) |
+| IKEA HULTARP Stang 60 cm + 5 haken (Zwart) | 600 × 60 × 110 | €7.98 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/hultarp-stang-zwart-00448769/) |
+| 2× IKEA SANELA Kussenovertrek 50×50 cm (Donkergroen) | 480 × 150 × 480 | €9.98 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/sanela-kussenovertrek-donkergroen-40636004/) |
+
+### Kleur hoekbank (schakelaar "Kleur bank" in de app)
+
+Lichtgrijs staat standaard aan in v3. De originele beige (~€499, geschat) staat ook in de app, maar IKEA verkoopt FRIHETEN niet in die kleur.
+
+| Item | Dimensions (W × D × H mm) | Cost (€) | Fit Status | Store |
+| :--- | :--- | ---: | :--- | :--- |
+| IKEA FRIHETEN Hoekslaapbank (Faringe lichtgrijs) | 2300 × 1510 × 660 | €549.00 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/friheten-hoekslaapbank-met-opberger-faringe-lichtgrijs-s29517045/) |
 
 ---
 
@@ -268,7 +312,7 @@ In de 3D-app kun je linksboven schakelen tussen **Basis (Opgeleverd)**, **Mijn P
 | IKEA TRONES Schoenenkast/opberger (Zwart, 52×18×39 cm, 2 st. gestapeld) | 520 × 180 × 780 | €24.99 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/trones-schoenenkast-opberger-zwart-80397313/) |
 | 2× IKEA KÄRRNOCKA Plafondlamp Wit 37 cm + E27 LED 2700K (Hal entree + gang) | 370 × 370 × 130 | €49.96 *(2× €24,98; LED-lamp ~€4,99 geschat)* | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/karrnocka-plafondlamp-wit-50599402/) |
 
-Hergebruikt uit bestaande lijst: `ikea-vadholma-eiland-126` (€549), `ikea-metod-column-135` (€499, schatting), `ikea-listerby-eiken` (€189).
+Hergebruikt uit bestaande lijst: `ikea-vadholma-eiland-126` (€699), `ikea-metod-column-135` (€499, schatting), `ikea-listerby-eiken` (€189).
 | IKEA LISABO Tafel Rond (Essenfineer, Ø105×74 cm) — *alleen v1* | 1050 × 1050 × 740 | €179.00 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/lisabo-tafel-essenfineer-40416498/) |
 
 v1 gebruikt verder `ikea-karljan-stoel-nw/ne/sw/se` (4× €49,99) en `ikea-pendant-island` (€19,99).

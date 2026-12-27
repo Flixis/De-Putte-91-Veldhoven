@@ -909,66 +909,6 @@
       "fit_notes": "Ca. 48 m muurlengte + 10%. Volgens de instructie van de verhuurder: vloer rondom ca. 1 cm vrij van muur en plint, plint aan de muur bevestigen (niet op de vloer) met een beetje ruimte eronder. Isolatieband in de kier is hun tip."
     },
     {
-      "id": "ikea-friheten-lichtgrijs",
-      "name": "IKEA FRIHETEN Hoekslaapbank (Faringe lichtgrijs)",
-      "category": "furniture",
-      "layer": "furniture",
-      "room": "01 woonkamer",
-      "price_eur": 549,
-      "color_hex": "#b8b9b5",
-      "dimensions_mm": {
-        "w": 1510,
-        "d": 2300,
-        "h": 860
-      },
-      "fit_status": "fits",
-      "fit_notes": "Past ruim in de zithoek met voldoende loopruimte rondom.",
-      "is_sample": false,
-      "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/p/friheten-hoekslaapbank-met-opberger-faringe-lichtgrijs-s29517045/",
-      "alternative_group": "corner-couch"
-    },
-    {
-      "id": "ikea-friheten-donkergrijs",
-      "name": "IKEA FRIHETEN Hoekslaapbank (Skiftebo donkergrijs)",
-      "category": "furniture",
-      "layer": "furniture",
-      "room": "01 woonkamer",
-      "price_eur": 449,
-      "color_hex": "#4b4f56",
-      "dimensions_mm": {
-        "w": 1510,
-        "d": 2300,
-        "h": 860
-      },
-      "fit_status": "fits",
-      "fit_notes": "Past ruim in de zithoek met voldoende loopruimte rondom.",
-      "is_sample": false,
-      "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/p/friheten-hoekslaapbank-met-opberger-skiftebo-donkergrijs-s39216754/",
-      "alternative_group": "corner-couch"
-    },
-    {
-      "id": "ikea-friheten-bruinoranje",
-      "name": "IKEA FRIHETEN Hoekslaapbank (Faringe bruinoranje)",
-      "category": "furniture",
-      "layer": "furniture",
-      "room": "01 woonkamer",
-      "price_eur": 549,
-      "color_hex": "#9e6847",
-      "dimensions_mm": {
-        "w": 1510,
-        "d": 2300,
-        "h": 860
-      },
-      "fit_status": "fits",
-      "fit_notes": "Past ruim in de zithoek met voldoende loopruimte rondom.",
-      "is_sample": false,
-      "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/p/friheten-hoekslaapbank-met-opberger-faringe-bruinoranje-s19517041/",
-      "alternative_group": "corner-couch"
-    },
-    {
       "id": "ikea-strandmon-geel",
       "name": "IKEA STRANDMON Oorfauteuil (Tibbleby geel)",
       "category": "furniture",
@@ -1360,33 +1300,34 @@
         "h": 660
       },
       "fit_status": "fits",
-      "fit_notes": "Warme beige hoekbank langs de oostmuur. [Gemiddelde schatting] IKEA NL verkoopt FRIHETEN momenteel in Skiftebo donkergrijs (€449) en Faringe lichtgrijs/bruinoranje (€549); Warm Beige is momenteel niet los op ikea.com/nl.",
+      "fit_notes": "Warme beige hoekbank langs de oostmuur. [Geschatte prijs] IKEA NL verkoopt FRIHETEN niet in deze kleur.",
       "is_sample": false,
       "store": "IKEA",
       "url": "https://www.ikea.com/nl/nl/search/?q=FRIHETEN",
       "alternative_group": "corner-couch",
-      "price_is_average": true
+      "price_is_average": true,
+      "sofa_label": "Beige (origineel)"
     },
     {
-      "id": "ikea-couch-warm-taupe",
-      "name": "FRIHETEN Hoekbank Warm Taupe",
+      "id": "ikea-friheten-lichtgrijs",
+      "name": "IKEA FRIHETEN Hoekslaapbank (Faringe lichtgrijs)",
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 499,
-      "color_hex": "#a69888",
+      "price_eur": 549,
+      "color_hex": "#b0aaa0",
       "dimensions_mm": {
         "w": 2300,
         "d": 1510,
         "h": 660
       },
       "fit_status": "fits",
-      "fit_notes": "Warme taupe hoekbank langs de oostmuur. [Gemiddelde schatting] IKEA NL verkoopt FRIHETEN momenteel in Skiftebo donkergrijs (€449) en Faringe lichtgrijs/bruinoranje (€549); Warm Taupe is momenteel niet los op ikea.com/nl.",
+      "fit_notes": "Zelfde model en maat als de originele bank, met opbergruimte en slaapfunctie.",
       "is_sample": false,
       "store": "IKEA",
-      "url": "https://www.ikea.com/nl/nl/search/?q=FRIHETEN",
+      "url": "https://www.ikea.com/nl/nl/p/friheten-hoekslaapbank-met-opberger-faringe-lichtgrijs-s29517045/",
       "alternative_group": "corner-couch",
-      "price_is_average": true
+      "sofa_label": "Lichtgrijs"
     },
     {
       "id": "plan-wall-painting",
@@ -2088,48 +2029,543 @@
       "fit_notes": "Voor sterk of ongelijk zuigende binnenmuren; ca. 6 m² per liter, dus 26 L voor ~156 m² muur. €40,95 per 10 L."
     },
     {
-      "id": "paint-muurverf-wit-30l",
+      "id": "ikea-krylbo-stoel-nw",
+      "name": "IKEA KRYLBO Eetkamerstoel NW (Tonerud donkerbeige)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 59.99,
+      "dimensions_mm": {
+        "w": 550,
+        "d": 510,
+        "h": 750
+      },
+      "fit_status": "fits",
+      "is_sample": false,
+      "store": "IKEA",
+      "color_hex": "#a98b6c",
+      "fit_notes": "Ronde rugleuning en zitting. Bij de ronde LISABO-tafel in plan v3.",
+      "url": "https://www.ikea.com/nl/nl/p/krylbo-eetkamerstoel-tonerud-donkerbeige-60566745/"
+    },
+    {
+      "id": "ikea-krylbo-stoel-ne",
+      "name": "IKEA KRYLBO Eetkamerstoel NO (Tonerud donkerbeige)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 59.99,
+      "dimensions_mm": {
+        "w": 550,
+        "d": 510,
+        "h": 750
+      },
+      "fit_status": "fits",
+      "is_sample": false,
+      "store": "IKEA",
+      "color_hex": "#a98b6c",
+      "fit_notes": "Ronde rugleuning en zitting. Bij de ronde LISABO-tafel in plan v3.",
+      "url": "https://www.ikea.com/nl/nl/p/krylbo-eetkamerstoel-tonerud-donkerbeige-60566745/"
+    },
+    {
+      "id": "ikea-krylbo-stoel-sw",
+      "name": "IKEA KRYLBO Eetkamerstoel ZW (Tonerud donkerbeige)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 59.99,
+      "dimensions_mm": {
+        "w": 550,
+        "d": 510,
+        "h": 750
+      },
+      "fit_status": "fits",
+      "is_sample": false,
+      "store": "IKEA",
+      "color_hex": "#a98b6c",
+      "fit_notes": "Ronde rugleuning en zitting. Bij de ronde LISABO-tafel in plan v3.",
+      "url": "https://www.ikea.com/nl/nl/p/krylbo-eetkamerstoel-tonerud-donkerbeige-60566745/"
+    },
+    {
+      "id": "ikea-krylbo-stoel-se",
+      "name": "IKEA KRYLBO Eetkamerstoel ZO (Tonerud donkerbeige)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 59.99,
+      "dimensions_mm": {
+        "w": 550,
+        "d": 510,
+        "h": 750
+      },
+      "fit_status": "fits",
+      "is_sample": false,
+      "store": "IKEA",
+      "color_hex": "#a98b6c",
+      "fit_notes": "Ronde rugleuning en zitting. Bij de ronde LISABO-tafel in plan v3.",
+      "url": "https://www.ikea.com/nl/nl/p/krylbo-eetkamerstoel-tonerud-donkerbeige-60566745/"
+    },
+    {
+      "id": "ikea-narrkolv-hanglamp",
+      "name": "IKEA NARRKOLV Hanglamp (Rotan, Ø 56 cm)",
+      "category": "lighting",
+      "layer": "lighting",
+      "room": "01 woonkamer",
+      "price_eur": 49.99,
+      "dimensions_mm": {
+        "w": 560,
+        "d": 560,
+        "h": 1040
+      },
+      "fit_status": "fits",
+      "is_sample": false,
+      "store": "IKEA",
+      "color_hex": "#b07a45",
+      "fit_notes": "Boven de ronde eettafel. Snoer 1,4 m, E27. Exclusief lichtbron: kies 2700K.",
+      "url": "https://www.ikea.com/nl/nl/p/narrkolv-hanglamp-rotan-00594341/"
+    },
+    {
+      "id": "ikea-ombonad-dienblad",
+      "name": "IKEA OMBONAD Rond Dienblad (Walnoot, Ø 42 cm)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 34.99,
+      "dimensions_mm": {
+        "w": 420,
+        "d": 90,
+        "h": 420
+      },
+      "fit_status": "fits",
+      "is_sample": false,
+      "store": "IKEA",
+      "color_hex": "#5a3a26",
+      "fit_notes": "Staat rechtop tegen de keukenwand.",
+      "url": "https://www.ikea.com/nl/nl/p/ombonad-dienblad-walnoot-50504734/"
+    },
+    {
+      "id": "ikea-parlhagg-vaas",
+      "name": "IKEA PÄRLHÄGG Vaas (Bruinrood, 22 cm)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 12.99,
+      "dimensions_mm": {
+        "w": 150,
+        "d": 150,
+        "h": 220
+      },
+      "fit_status": "fits",
+      "is_sample": false,
+      "store": "IKEA",
+      "color_hex": "#4a1520",
+      "fit_notes": "Op de eettafel. Herhaalt het rood van de leesstoel.",
+      "url": "https://www.ikea.com/nl/nl/p/parlhagg-vaas-bruinrood-50630577/"
+    },
+    {
+      "id": "ikea-knoxhult-120",
+      "name": "IKEA KNOXHULT Onderkast 120 cm met Werkblad",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 99,
+      "dimensions_mm": {
+        "w": 1220,
+        "d": 610,
+        "h": 910
+      },
+      "fit_status": "fits",
+      "is_sample": false,
+      "store": "IKEA",
+      "color_hex": "#f4f4f2",
+      "fit_notes": "Extra werkblad (eikeneffect) naast de magnetron. Werkblad, poten en plint inbegrepen.",
+      "url": "https://www.ikea.com/nl/nl/p/knoxhult-onderkast-met-deuren-en-lade-wit-30326790/",
+      "brand": "IKEA",
+      "included": true
+    },
+    {
+      "id": "ikea-knoxhult-40",
+      "name": "IKEA KNOXHULT Ladekast 40 cm met Werkblad",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 65,
+      "dimensions_mm": {
+        "w": 420,
+        "d": 610,
+        "h": 910
+      },
+      "fit_status": "fits",
+      "is_sample": false,
+      "store": "IKEA",
+      "color_hex": "#f4f4f2",
+      "fit_notes": "Sluit aan op de 120 cm-kast: samen 164 cm werkblad. Handgrepen apart verkocht.",
+      "url": "https://www.ikea.com/nl/nl/p/knoxhult-onderkast-met-lades-wit-90326787/",
+      "brand": "IKEA",
+      "included": true
+    },
+    {
+      "id": "ikea-fejka-scindapsus-2",
+      "name": "2× IKEA FEJKA Hangende Kunstplant (Scindapsus)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 13.98,
+      "dimensions_mm": {
+        "w": 300,
+        "d": 300,
+        "h": 450
+      },
+      "fit_status": "fits",
+      "is_sample": false,
+      "store": "IKEA",
+      "color_hex": "#4f6b3c",
+      "fit_notes": "Op de boekenkast en de bovenste wandplank. Kunstplant: hier komt weinig daglicht. Sierpot apart. € 6,99 per stuk.",
+      "url": "https://www.ikea.com/nl/nl/p/fejka-kunstplant-binnen-buiten-scindapsus-hangend-40615271/",
+      "brand": "IKEA",
+      "included": true
+    },
+    {
+      "id": "ikea-hultarp-stang-60",
+      "name": "IKEA HULTARP Stang 60 cm + 5 haken (Zwart)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 7.98,
+      "dimensions_mm": {
+        "w": 600,
+        "d": 60,
+        "h": 110
+      },
+      "fit_status": "fits",
+      "is_sample": false,
+      "store": "IKEA",
+      "color_hex": "#1c1c1c",
+      "fit_notes": "Onder de wandplank, voor mokken en keukengerei. Stang € 4,99, haken € 2,99.",
+      "url": "https://www.ikea.com/nl/nl/p/hultarp-stang-zwart-00448769/",
+      "brand": "IKEA",
+      "included": true
+    },
+    {
+      "id": "ikea-sanela-groen-2",
+      "name": "2× IKEA SANELA Kussenovertrek 50×50 cm (Donkergroen)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 9.98,
+      "dimensions_mm": {
+        "w": 480,
+        "d": 150,
+        "h": 480
+      },
+      "fit_status": "fits",
+      "is_sample": false,
+      "store": "IKEA",
+      "color_hex": "#2f4a38",
+      "fit_notes": "Op de hoekbank. Binnenkussens apart verkocht. € 4,99 per stuk.",
+      "url": "https://www.ikea.com/nl/nl/p/sanela-kussenovertrek-donkergroen-40636004/",
+      "brand": "IKEA",
+      "included": true
+    },
+    {
+      "id": "ikea-lack-110-laag",
+      "name": "IKEA LACK Wandplank 110 cm (Onder)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 12.99,
+      "dimensions_mm": {
+        "w": 1100,
+        "d": 260,
+        "h": 50
+      },
+      "fit_status": "fits",
+      "is_sample": false,
+      "store": "IKEA",
+      "color_hex": "#cdb692",
+      "fit_notes": "Boven het tweede werkblad.",
+      "url": "https://www.ikea.com/nl/nl/p/lack-wandplank-wit-gelazuurd-eikeneffect-60383519/",
+      "brand": "IKEA",
+      "included": true
+    },
+    {
+      "id": "ikea-lack-110-hoog",
+      "name": "IKEA LACK Wandplank 110 cm (Boven)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 12.99,
+      "dimensions_mm": {
+        "w": 1100,
+        "d": 260,
+        "h": 50
+      },
+      "fit_status": "fits",
+      "is_sample": false,
+      "store": "IKEA",
+      "color_hex": "#cdb692",
+      "fit_notes": "Boven het tweede werkblad.",
+      "url": "https://www.ikea.com/nl/nl/p/lack-wandplank-wit-gelazuurd-eikeneffect-60383519/",
+      "brand": "IKEA",
+      "included": true
+    },
+    {
+      "id": "ikea-kabbleka-plank",
+      "name": "IKEA KABBLEKA Led-strip onder Wandplank",
+      "category": "lighting",
+      "layer": "lighting",
+      "room": "01 woonkamer",
+      "price_eur": 7.99,
+      "dimensions_mm": {
+        "w": 1000,
+        "d": 10,
+        "h": 10
+      },
+      "fit_status": "fits",
+      "is_sample": false,
+      "store": "IKEA",
+      "color_hex": "#ffb15a",
+      "fit_notes": "2700K, dimbaar, 3 m, USB-A 5V. USB-adapter niet inbegrepen.",
+      "url": "https://www.ikea.com/nl/nl/p/kabbleka-led-strip-met-usb-dimbaar-70594601/",
+      "brand": "IKEA",
+      "included": true
+    },
+    {
+      "id": "ikea-kabbleka-keuken",
+      "name": "IKEA KABBLEKA Led-strip onder Bovenkasten",
+      "category": "lighting",
+      "layer": "lighting",
+      "room": "01 woonkamer",
+      "price_eur": 7.99,
+      "dimensions_mm": {
+        "w": 1760,
+        "d": 10,
+        "h": 10
+      },
+      "fit_status": "fits",
+      "is_sample": false,
+      "store": "IKEA",
+      "color_hex": "#ffb15a",
+      "fit_notes": "2700K, dimbaar, 3 m, USB-A 5V. USB-adapter niet inbegrepen.",
+      "url": "https://www.ikea.com/nl/nl/p/kabbleka-led-strip-met-usb-dimbaar-70594601/",
+      "brand": "IKEA",
+      "included": true
+    },
+    {
+      "id": "ikea-kabbleka-bed",
+      "name": "IKEA KABBLEKA Led-strip achter Hoofdbord",
+      "category": "lighting",
+      "layer": "lighting",
+      "room": "02 slaapkamer",
+      "price_eur": 7.99,
+      "dimensions_mm": {
+        "w": 1500,
+        "d": 10,
+        "h": 10
+      },
+      "fit_status": "fits",
+      "is_sample": false,
+      "store": "IKEA",
+      "color_hex": "#ffb15a",
+      "fit_notes": "2700K, dimbaar, 3 m, USB-A 5V. USB-adapter niet inbegrepen.",
+      "url": "https://www.ikea.com/nl/nl/p/kabbleka-led-strip-met-usb-dimbaar-70594601/",
+      "brand": "IKEA",
+      "included": true
+    },
+    {
+      "id": "ikea-varmblixt-donut",
+      "name": "IKEA VARMBLIXT Led-lamp (Oranje glas, Ø 30 cm)",
+      "category": "lighting",
+      "layer": "lighting",
+      "room": "01 woonkamer",
+      "price_eur": 49.99,
+      "dimensions_mm": {
+        "w": 300,
+        "d": 110,
+        "h": 300
+      },
+      "fit_status": "fits",
+      "is_sample": false,
+      "store": "IKEA",
+      "color_hex": "#c8621f",
+      "fit_notes": "Ronde lamp op het tv-meubel. Led ingebouwd, snoer 2 m, niet dimbaar.",
+      "url": "https://www.ikea.com/nl/nl/p/varmblixt-led-lamp-tafel-muur-oranje-glas-rond-80499199/",
+      "brand": "IKEA",
+      "included": true
+    },
+    {
+      "id": "ikea-tvamastad-eettafel",
+      "name": "IKEA TVÅMASTAD Draagbare Lamp (Eettafel)",
+      "category": "lighting",
+      "layer": "lighting",
+      "room": "01 woonkamer",
+      "price_eur": 19.99,
+      "dimensions_mm": {
+        "w": 120,
+        "d": 120,
+        "h": 320
+      },
+      "fit_status": "fits",
+      "is_sample": false,
+      "store": "IKEA",
+      "color_hex": "#c9a45c",
+      "fit_notes": "2700K, snoerloos. Werkt op 4 oplaadbare AA-batterijen (LADDA 2450), apart verkocht.",
+      "url": "https://www.ikea.com/nl/nl/p/tvamastad-draagbare-led-lamp-op-batterijen-messing-opaalwit-glas-60597780/",
+      "brand": "IKEA",
+      "included": true
+    },
+    {
+      "id": "ikea-tvamastad-hal",
+      "name": "IKEA TVÅMASTAD Draagbare Lamp (Hal)",
+      "category": "lighting",
+      "layer": "lighting",
+      "room": "04 hal",
+      "price_eur": 19.99,
+      "dimensions_mm": {
+        "w": 120,
+        "d": 120,
+        "h": 320
+      },
+      "fit_status": "fits",
+      "is_sample": false,
+      "store": "IKEA",
+      "color_hex": "#c9a45c",
+      "fit_notes": "2700K, snoerloos. Werkt op 4 oplaadbare AA-batterijen (LADDA 2450), apart verkocht.",
+      "url": "https://www.ikea.com/nl/nl/p/tvamastad-draagbare-led-lamp-op-batterijen-messing-opaalwit-glas-60597780/",
+      "brand": "IKEA",
+      "included": true
+    },
+    {
+      "id": "ikea-tarnaby",
+      "name": "IKEA TÄRNABY Tafellamp dimbaar (Beige, 25 cm)",
+      "category": "lighting",
+      "layer": "lighting",
+      "room": "01 woonkamer",
+      "price_eur": 17.99,
+      "dimensions_mm": {
+        "w": 150,
+        "d": 150,
+        "h": 250
+      },
+      "fit_status": "fits",
+      "is_sample": false,
+      "store": "IKEA",
+      "color_hex": "#cdbfa8",
+      "fit_notes": "Op het bijzettafeltje. Lichtbron (E14, dimbaar) apart verkocht.",
+      "url": "https://www.ikea.com/nl/nl/p/tarnaby-tafellamp-dimbaar-beige-60508072/",
+      "brand": "IKEA",
+      "included": true
+    },
+    {
+      "id": "ikea-fado-north",
+      "name": "IKEA FADO Tafellamp Noord (Wit glas, Ø 25 cm)",
+      "category": "lighting",
+      "layer": "lighting",
+      "room": "02 slaapkamer",
+      "price_eur": 14.99,
+      "dimensions_mm": {
+        "w": 250,
+        "d": 250,
+        "h": 240
+      },
+      "fit_status": "fits",
+      "is_sample": false,
+      "store": "IKEA",
+      "color_hex": "#f6f1e6",
+      "fit_notes": "Bolvormig nachtlampje. E27, exclusief lichtbron: kies 2700K.",
+      "url": "https://www.ikea.com/nl/nl/p/fado-tafellamp-wit-80096372/"
+    },
+    {
+      "id": "ikea-fado-south",
+      "name": "IKEA FADO Tafellamp Zuid (Wit glas, Ø 25 cm)",
+      "category": "lighting",
+      "layer": "lighting",
+      "room": "02 slaapkamer",
+      "price_eur": 14.99,
+      "dimensions_mm": {
+        "w": 250,
+        "d": 250,
+        "h": 240
+      },
+      "fit_status": "fits",
+      "is_sample": false,
+      "store": "IKEA",
+      "color_hex": "#f6f1e6",
+      "fit_notes": "Bolvormig nachtlampje. E27, exclusief lichtbron: kies 2700K.",
+      "url": "https://www.ikea.com/nl/nl/p/fado-tafellamp-wit-80096372/"
+    },
+    {
+      "id": "ikea-lindbyn-boog-60",
+      "name": "IKEA LINDBYN Spiegel met Ronde Bovenkant (Goudkleur, 60×170 cm)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "04 hal",
+      "price_eur": 89.99,
+      "dimensions_mm": {
+        "w": 600,
+        "d": 30,
+        "h": 1700
+      },
+      "fit_status": "fits",
+      "is_sample": false,
+      "store": "IKEA",
+      "color_hex": "#c2a062",
+      "fit_notes": "Passpiegel in de hal. Vast aan de muur verankeren.",
+      "url": "https://www.ikea.com/nl/nl/p/lindbyn-spiegel-goudkleur-60597959/"
+    },
+    {
+      "id": "paint-supreme-dek-ral-9010",
       "custom": true,
-      "name": "SIGMA Muurverf Wit Mat (2× 10 L)",
+      "name": "De Muurverffabriek Supreme-dek — Zuiver wit RAL 9010 (3× 10 L)",
       "store": "HORNBACH",
-      "price_eur": 169.9,
+      "price_eur": 110.85,
       "category": "wall_paint",
       "layer": "wall_paint",
       "room": "01 woonkamer",
       "fit_status": "fits",
       "is_sample": false,
-      "url": "https://www.hornbach.nl/p/sigma-muurverf-wit-mat-10l/12899016/",
-      "fit_notes": "Voor de ~61 m² muur zonder kleur, 2 lagen. Mat, ca. 11 m² per liter, schrobklasse 2. Eerst voorstrijken. Alternatief voor de hal: HORNBACH Pearl wit (€74,95 per 10 L), schrobklasse 1 maar ca. 6 m² per liter."
+      "url": "https://www.hornbach.nl/p/de-muurverffabriek-supreme-dek-muurverf-ral-9010-10-l/4610009/",
+      "fit_notes": "Voor álle muren zonder accentkleur (~114 m²), 2 lagen à 10 m² per liter = 22,8 L. €36,95 per 10 L. Mat, schrobklasse 2, geschikt voor renovlies. Zelfde RAL-kleur als het plafond: controleer eerst of dat 9010 is. Op kleur gemaakt, dus niet te retourneren.",
+      "color_hex": "#eeebe1",
+      "paint_schemes": [
+        "cognac-9010"
+      ]
     },
     {
-      "id": "paint-flexa-real-sand",
+      "id": "paint-supreme-dek-ral-9001",
       "custom": true,
-      "name": "Flexa Pure Extra Mat — Real Sand (7,5 L + 5 L)",
-      "store": "verf.nl",
-      "price_eur": 191.14,
+      "name": "De Muurverffabriek Supreme-dek — Crèmewit RAL 9001 (3× 10 L)",
+      "store": "HORNBACH",
+      "price_eur": 110.85,
       "category": "wall_paint",
       "layer": "wall_paint",
       "room": "01 woonkamer",
       "fit_status": "fits",
       "is_sample": false,
-      "url": "https://www.verf.nl/product/flexa-pure-muurverf-extra-mat",
-      "fit_notes": "Accentmuren: oostmuur woonkamer, oostmuur 03 en bedmuur 02. Samen ~42 m², 2 lagen à 8 m² per liter = 10,4 L. Schrobklasse 1. Laat de kleur mengen als \"Real Sand\" en test eerst een proefvlak.",
-      "color_hex": "#baaa91"
+      "url": "https://www.hornbach.nl/p/de-muurverffabriek-supreme-dek-muurverf-ral-9001-10-l/4610010/",
+      "fit_notes": "Voor álle muren zonder accentkleur (~114 m²), 2 lagen à 10 m² per liter = 22,8 L. €36,95 per 10 L. Mat, schrobklasse 2, geschikt voor renovlies. Zelfde RAL-kleur als het plafond: controleer eerst of dat 9001 is. Op kleur gemaakt, dus niet te retourneren.",
+      "color_hex": "#e7e0d1",
+      "paint_schemes": [
+        "cognac-9001"
+      ]
     },
     {
-      "id": "paint-flexa-gentle-sand",
+      "id": "paint-flexa-lush-savanna",
       "custom": true,
-      "name": "Flexa Pure Extra Mat — Gentle Sand (2× 7,5 L)",
-      "store": "verf.nl",
-      "price_eur": 217.1,
+      "name": "Flexa Pure Extra Mat — Lush Savanna (2× 5 L + 1 L)",
+      "store": "De Verfzaak",
+      "price_eur": 220.78,
       "category": "wall_paint",
       "layer": "wall_paint",
       "room": "01 woonkamer",
       "fit_status": "fits",
       "is_sample": false,
-      "url": "https://www.verf.nl/product/flexa-pure-muurverf-extra-mat",
-      "fit_notes": "Lichte muren in woonkamer, 02, 03 en hal. Samen ~53 m², 2 lagen à 8 m² per liter = 13,3 L. Schrobklasse 1. Laat de kleur mengen als \"Gentle Sand\" en test eerst een proefvlak.",
-      "color_hex": "#eae2d1"
+      "url": "https://www.deverfzaak.nl/flexa-pure-muurverf-extra-mat-lush-savanna.html",
+      "fit_notes": "Accentmuren: oostmuur woonkamer, oostmuur 03 en bedmuur 02. Samen ~42 m², 2 lagen à 8 m² per liter = 10,4 L. Schrobklasse 1. 5 L kost €97,27 en 1 L €26,24. Officiële Flexa-kleurwaarde #A47541, ook gebruikt in 3D. Test eerst een proefvlak: gemengde verf kan meestal niet terug. De 5 L-pot is te bestellen, maar lag op 27-12-2026 niet op voorraad; 2,5 L (€53,54) wel.",
+      "color_hex": "#a47541",
+      "paint_schemes": [
+        "cognac-9010",
+        "cognac-9001"
+      ]
     },
     {
       "id": "paint-renovlies",
@@ -2307,7 +2743,7 @@
       "name": "IKEA VADHOLMA Keukeneiland (Zwart/Eiken, 126×79×90 cm)",
       "brand": "IKEA",
       "store": "IKEA",
-      "price_eur": 549,
+      "price_eur": 699,
       "color_hex": "#23262b",
       "dimensions_mm": {
         "w": 1260,
@@ -2318,7 +2754,7 @@
       "layer": "furniture",
       "room": "01 woonkamer",
       "fit_status": "fits",
-      "fit_notes": "Vrijstaand keukeneiland met massief eiken blad en open opbergplanken; bespaart ca. €950 t.o.v. maatwerk en biedt ruimte voor barkrukken.",
+      "fit_notes": "Vrijstaand keukeneiland met massief eiken blad en open opbergplanken; goedkoper dan maatwerk en biedt ruimte voor barkrukken.",
       "is_sample": false,
       "url": "https://www.ikea.com/nl/nl/p/vadholma-keukeneiland-zwart-eiken-20359154/",
       "included": true

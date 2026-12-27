@@ -17,7 +17,7 @@ const ROOMS = [
 
 async function fetchJSON(url, fallback = null) {
   try {
-    const res = await fetch(url, { cache: 'no-store' });
+    const res = await fetch(url, { cache: 'no-cache' });
     if (!res.ok) return fallback;
     return await res.json();
   } catch {
@@ -49,6 +49,7 @@ async function init() {
     { buildGridAndCompassOverlay, createPinManager, findRoomAndWallDistances, formatPinText },
     { createShoppingHoverLayer },
     { createElectricalOverlay },
+    { onTextureReady },
   ] = await Promise.all([
     import(`./apartment-builder.js${assetVersion}`),
     import(`./additions-builder.js${assetVersion}`),
@@ -57,12 +58,13 @@ async function init() {
     import(`./interaction-tools.js${assetVersion}`),
     import(`./shopping-hover.js${assetVersion}`),
     import(`./electrical-overlay.js${assetVersion}`),
+    import('./materials.js'),
   ]);
 
   const container = document.getElementById('canvas-container');
   const loadingOverlay = document.getElementById('loading-overlay');
 
-  const [dimensions, baseData, manifest, shoppingDataInitial, electricalData] = await Promise.all([
+  const [dimensions, baseData, manifest, shoppingDataInitial, electricalData, paintData] = await Promise.all([
     fetchJSON('./dimensions.json', {}),
     fetchJSON('./scenes/base.json', {}),
     fetchJSON('./scenes/manifest.json', {
@@ -74,6 +76,7 @@ async function init() {
     }),
     fetchJSON('./shopping_list.json', { items: [] }),
     fetchJSON('./electrical.json', { points: [] }),
+    fetchJSON('./scenes/paint-schemes.json', { schemes: [] }),
   ]);
 
   let shoppingData = shoppingDataInitial;
@@ -83,6 +86,9 @@ async function init() {
       if (savedShopping) {
         const parsed = JSON.parse(savedShopping);
         if (parsed && Array.isArray(parsed.items)) {
+          // Keep the visitor's own changes, but add products that are new since they saved.
+          const known = new Set(parsed.items.map((it) => it.id));
+          parsed.items.push(...(shoppingDataInitial.items || []).filter((it) => !known.has(it.id)));
           shoppingData = parsed;
         }
       }
@@ -97,9 +103,24 @@ async function init() {
     })
   );
 
+  // Sofa colour: swaps the product and colour of the corner sofa. Kept per browser, not saved in the plan.
+  let sofaId = new URLSearchParams(window.location.search).get('sofa');
+  try {
+    sofaId = sofaId || localStorage.getItem('deputte91_sofa');
+  } catch {}
+  function applySofa(scene) {
+    const sofa = (shoppingData?.items || []).find((it) => it.sofa_label && it.id === sofaId);
+    const placed = scene?.items?.find((it) => it.id === 'plan-corner-couch');
+    if (!sofa || !placed || placed.shopping_item_id === sofa.id) return false;
+    placed.shopping_item_id = sofa.id;
+    placed.color_hex = sofa.color_hex;
+    return true;
+  }
+  Object.values(versionScenes).forEach(applySofa);
+
   // Renderer
   const renderer = new THREE.WebGLRenderer({ antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.matchMedia('(max-width: 768px), (max-height: 500px)').matches ? 1.5 : 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -214,6 +235,16 @@ async function init() {
   fillLight.position.set(-10, 8, 12);
   scene.add(fillLight);
 
+  // Evening view: daylight almost off, lamps on. Off by default; daylight values stay as set above.
+  const daylight = { hemi: hemi.intensity, dir: dirLight.intensity, fill: fillLight.intensity, sky: scene.background.getHex() };
+  function applyEvening(on, built) {
+    hemi.intensity = on ? 0.16 : daylight.hemi;
+    dirLight.intensity = on ? 0.05 : daylight.dir;
+    fillLight.intensity = on ? 0.05 : daylight.fill;
+    scene.background.setHex(on ? 0x1a1e29 : daylight.sky);
+    built?.setLightingMood?.(on ? 'evening' : 'day');
+  }
+
   // Build Apartment
   const apartment = buildApartment(dimensions);
   scene.add(apartment.group);
@@ -222,7 +253,7 @@ async function init() {
   // every shader, so a version (or layer toggle) with a different light count forces
   // ALL materials — including the apartment shell — to recompile. Padding the scene
   // with invisible-intensity lights up to a constant count keeps shaders reusable.
-  const POINT_LIGHT_BUDGET = 8;
+  const POINT_LIGHT_BUDGET = 12;
   const padLights = [];
   const lightPadGroup = new THREE.Group();
   lightPadGroup.name = 'PointLightPadding';
@@ -255,28 +286,68 @@ async function init() {
     return fn(sceneData, shoppingData, baseData);
   }
 
-  // Built versions are kept (not disposed) so switching back is instant: no rebuild,
-  // no procedural texture regeneration, no GPU re-upload, no shader recompilation.
+  // Paint schemes recolour the walls that carry a role ('accent' | 'light'); layout and light stay.
+  const paintSchemes = paintData?.schemes || [];
+  const findPaintScheme = (id) => paintSchemes.find((s) => s.id === id);
+  let paintScheme = (() => {
+    let stored = null;
+    try {
+      stored = localStorage.getItem('deputte91_paint');
+    } catch {}
+    return (
+      findPaintScheme(new URLSearchParams(window.location.search).get('paint')) ||
+      findPaintScheme(stored) ||
+      findPaintScheme(paintData?.default) ||
+      paintSchemes[0] ||
+      null
+    );
+  })();
+  function applyPaintScheme(built) {
+    if (!paintScheme) return;
+    built.group.traverse((o) => {
+      const paint = paintScheme[o.userData.paintRole];
+      if (paint) o.material.color.set(paint.color_hex);
+    });
+  }
+
+  // Schemes with one white for everything also tint the shell, so no second white shows next to it.
+  const shellWhites = apartment.whiteMaterials.map((mat) => ({ mat, hex: mat.color.getHex() }));
+  function tintShell(verId) {
+    const match = verId === 'base' ? null : paintScheme?.ceiling_match_hex;
+    shellWhites.forEach(({ mat, hex }) => mat.color.set(match || hex));
+  }
+
+  // Built versions are kept (not disposed). On every use they are synced with the current
+  // data, which rebuilds only the items that changed.
   const additionsCache = new Map();
   function getOrBuildAdditions(verId) {
+    const data = verId === 'base' ? null : versionScenes[verId];
     let built = additionsCache.get(verId);
+    if (built?.sync) {
+      built.highlightItem(null);
+      if (!built.sync(data, shoppingData)) {
+        // Free the old build after the new one has been drawn, so its shaders can be reused.
+        const old = built;
+        setTimeout(() => old.dispose(), 3000);
+        built = null;
+      }
+    }
     if (!built) {
-      built = buildAdditionsForVersion(verId, verId === 'base' ? null : versionScenes[verId]);
+      built = buildAdditionsForVersion(verId, data);
+      applyPaintScheme(built);
       additionsCache.set(verId, built);
     }
     return built;
   }
 
-  function invalidateAdditionsCache() {
-    for (const built of additionsCache.values()) {
-      if (built === additions) scene.remove(built.group);
-      built.dispose();
-    }
-    additionsCache.clear();
-    additions = null;
-  }
-
   const defaultVerId = manifest.default_version || 'plan-v2';
+  // Show the bare apartment first; furniture follows once its shaders are ready.
+  let furnitureReady = false;
+  tintShell(defaultVerId);
+  apartment.ceilingGroup.visible = false;
+  renderer.render(scene, perspCam);
+  loadingOverlay?.classList.add('is-corner');
+  await new Promise((r) => setTimeout(r, 30));
   let additions = getOrBuildAdditions(defaultVerId);
   scene.add(additions.group);
 
@@ -310,11 +381,14 @@ async function init() {
     activeVersionId: defaultVerId,
     lastNonBaseVersionId: defaultVerId === 'base' ? 'plan-v2' : defaultVerId,
     versions: manifest.versions || [],
+    paintSchemes,
+    paintSchemeId: paintScheme?.id || null,
     cameraMode: 'dollhouse', // 'dollhouse' | 'plan' | 'walkthrough'
     cutaway: false,
     hideCeiling: true,
     showDimensions: false,
     showElectrical: false,
+    evening: false,
     showGrid: !compactScreen.matches, // off on phones: the grid labels crowd a small screen
     itemMarkers: 'circle', // 'circle' (hover circle + click, default) | 'legacy' (click only)
     pinMode: false,
@@ -333,11 +407,28 @@ async function init() {
   };
 
   apartment.ceilingGroup.visible = !state.hideCeiling;
-  additions.group.visible = state.activeVersionId !== 'base';
+  additions.group.visible = furnitureReady && state.activeVersionId !== 'base';
+  tintShell(state.activeVersionId);
   gridOverlay.setVisible(state.showGrid);
 
   const listeners = { statechange: [], itemselect: [], toast: [], compass: [] };
+  // Draw only when something can have changed (plus once a second as a safety net). Shadows
+  // are redrawn only when the scene changes, not when just the camera moves.
+  renderer.shadowMap.autoUpdate = false;
+  renderer.shadowMap.needsUpdate = true;
+  let renderUntil = 0;
+  function wake(sceneChanged = true) {
+    renderUntil = performance.now() + 1200;
+    if (sceneChanged) renderer.shadowMap.needsUpdate = true;
+  }
+  ['pointerdown', 'pointermove', 'pointerup', 'wheel', 'touchmove', 'keydown', 'keyup', 'click', 'resize'].forEach((type) =>
+    window.addEventListener(type, () => wake(false), { passive: true, capture: true })
+  );
+
+  onTextureReady(() => wake(false));
+
   function emit(event, payload) {
+    if (event !== 'compass') wake();
     (listeners[event] || []).forEach((fn) => fn(payload));
   }
 
@@ -419,7 +510,9 @@ async function init() {
       additions = next;
       scene.add(additions.group);
     }
-    additions.group.visible = verId !== 'base';
+    additions.group.visible = furnitureReady && verId !== 'base';
+    tintShell(verId);
+    applyEvening(state.evening, additions);
     additions.highlightItem(null);
     Object.entries(state.layers).forEach(([k, v]) => additions.setLayerVisible(k, v));
     // Shopping "included" toggles may have happened while this version was cached.
@@ -429,72 +522,39 @@ async function init() {
     });
   }
 
-  // Scene / shopping data changed: every cached build may be stale, so drop them all.
+  // Scene / shopping data changed: update the items that differ.
   function rebuildActiveAdditions() {
-    invalidateAdditionsCache();
     activateAdditions(state.activeVersionId);
-    schedulePrewarm();
+    wake();
   }
 
-  // Build + compile the other versions while the user is idle, so the first switch
-  // to them doesn't freeze on procedural textures and shader compilation.
-  const rIC = window.requestIdleCallback
-    ? (fn) => window.requestIdleCallback(fn, { timeout: 2500 })
-    : (fn) => setTimeout(fn, 400);
-  let prewarmToken = 0;
-  function schedulePrewarm() {
-    const token = ++prewarmToken;
-    const queue = (state.versions || [])
-      .filter((v) => v.file && !additionsCache.has(v.id))
-      .map((v) => v.id);
-    const step = () => {
-      if (token !== prewarmToken) return;
-      const verId = queue.shift();
-      if (!verId) return;
-      if (additionsCache.has(verId)) return rIC(step);
-      const built = getOrBuildAdditions(verId);
-      prewarmGpu(built).finally(() => rIC(step));
-    };
-    rIC(step);
-  }
-
-  let prewarmTarget = null;
-  async function prewarmGpu(built) {
-    if (!built || built === additions) return;
-    // Hide the build's own point lights so the compile sees the same (padded) light
-    // count it will have once activated → the compiled programs are reused as-is.
-    const hiddenLights = [];
-    built.group.traverse((o) => {
+  /** Compiles the furniture shaders without freezing the page, then shows everything. */
+  async function revealFurniture() {
+    // The compile must see the same light count as the final picture, so hide the real
+    // lights meanwhile; the padding lights stand in for them.
+    const lights = [];
+    const { group } = additions;
+    group.traverse((o) => {
       if (o.isPointLight && o.visible) {
         o.visible = false;
-        hiddenLights.push(o);
+        lights.push(o);
       }
     });
-    const wasVisible = built.group.visible;
-    built.group.visible = true;
+    group.visible = true;
+    const compiled = renderer.compileAsync(group, activeCam, scene);
+    group.visible = false;
     try {
-      // Parallel (non-blocking where KHR_parallel_shader_compile is available).
-      await renderer.compileAsync(built.group, activeCam, scene);
-      const stillCached = [...additionsCache.values()].includes(built);
-      if (stillCached && built !== additions) {
-        // One throwaway render into a tiny target uploads geometry + textures and
-        // compiles the shadow-depth shaders, which compileAsync does not cover.
-        prewarmTarget ||= new THREE.WebGLRenderTarget(4, 4);
-        const prevTarget = renderer.getRenderTarget();
-        scene.add(built.group);
-        renderer.setRenderTarget(prewarmTarget);
-        renderer.render(scene, activeCam);
-        renderer.setRenderTarget(prevTarget);
-        scene.remove(built.group);
-      }
+      await Promise.race([compiled, new Promise((r) => setTimeout(r, 15000))]);
     } catch (err) {
-      console.warn('Prewarm failed:', err);
-    } finally {
-      hiddenLights.forEach((o) => {
-        o.visible = true;
-      });
-      if (built !== additions) built.group.visible = wasVisible;
+      console.warn('Shader compile failed:', err);
     }
+    lights.forEach((o) => {
+      o.visible = true;
+    });
+    furnitureReady = true;
+    additions.group.visible = state.activeVersionId !== 'base';
+    if (loadingOverlay) loadingOverlay.style.display = 'none';
+    wake();
   }
 
   // Undo / Redo history for item transforms
@@ -644,6 +704,27 @@ async function init() {
       emit('itemselect', null);
       emit('statechange', controller.getState());
     },
+    setSofa(id) {
+      sofaId = id;
+      try {
+        localStorage.setItem('deputte91_sofa', id);
+      } catch {}
+      if (!applySofa(state.activeSceneData)) return;
+      rebuildActiveAdditions();
+      emit('statechange', controller.getState());
+    },
+    setPaintScheme(schemeId) {
+      const next = findPaintScheme(schemeId);
+      if (!next || next === paintScheme) return;
+      paintScheme = next;
+      state.paintSchemeId = next.id;
+      try {
+        localStorage.setItem('deputte91_paint', next.id);
+      } catch {}
+      additionsCache.forEach(applyPaintScheme);
+      tintShell(state.activeVersionId);
+      emit('statechange', controller.getState());
+    },
     setMode(mode) {
       if (mode === 'base') {
         controller.setVersion('base');
@@ -718,6 +799,11 @@ async function init() {
     },
     setShowElectrical(bool) {
       state.showElectrical = Boolean(bool);
+      emit('statechange', controller.getState());
+    },
+    setEvening(bool) {
+      state.evening = Boolean(bool);
+      applyEvening(state.evening, additions);
       emit('statechange', controller.getState());
     },
     setShowGrid(bool) {
@@ -1156,6 +1242,8 @@ async function init() {
       controller.toggleMode();
     } else if (key === 'g') {
       controller.setShowGrid(!state.showGrid);
+    } else if (key === 'l') {
+      controller.setEvening(!state.evening);
     } else if (key === 'e') {
       controller.setShowElectrical(!state.showElectrical);
     } else if (key === 'p') {
@@ -1360,6 +1448,8 @@ async function init() {
 
   // Animation Loop
   const clock = new THREE.Clock();
+  let lastPose = '';
+  let lastRender = 0;
   function animate() {
     requestAnimationFrame(animate);
     const dt = Math.min(clock.getDelta(), 0.1);
@@ -1390,6 +1480,15 @@ async function init() {
     pinManager.update(dt, activeCam);
     shoppingHover.update(dt, activeCam);
     electrical.update(activeCam);
+
+    const now = performance.now();
+    activeCam.updateMatrixWorld();
+    const pose = [...activeCam.matrixWorld.elements, ...activeCam.projectionMatrix.elements].join();
+    const idle = now - lastRender > 1000;
+    if (pose === lastPose && now > renderUntil && !idle) return;
+    if (idle || dragState) renderer.shadowMap.needsUpdate = true;
+    lastPose = pose;
+    lastRender = now;
     renderer.render(scene, activeCam);
   }
   animate();
@@ -1447,8 +1546,7 @@ async function init() {
     }
   }
 
-  if (loadingOverlay) loadingOverlay.style.display = 'none';
-  schedulePrewarm();
+  revealFurniture();
 
   // Detect local auto-save server
   if (isLocalhost) {
@@ -1524,6 +1622,7 @@ async function init() {
         const ver = state.versions.find((v) => v.id === state.activeVersionId);
         if (ver?.file) {
           versionScenes[ver.id] = await fetchJSON(ver.file, versionScenes[ver.id]);
+          applySofa(versionScenes[ver.id]);
           state.activeSceneData = versionScenes[ver.id];
           state.layers = deriveLayers(state.activeSceneData);
         }

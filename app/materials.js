@@ -196,7 +196,7 @@ function makeCanvas(width, height) {
   return canvas;
 }
 
-function createSharedCanvasTexture(canvas, { srgb = false, repeatX = 1, repeatY = 1, rotate90 = false, anisotropy = 8 } = {}) {
+function createSharedCanvasTexture(canvas, { source = null, srgb = false, repeatX = 1, repeatY = 1, rotate90 = false, anisotropy = 8 } = {}) {
   const tex = new THREE.CanvasTexture(canvas);
   tex.wrapS = THREE.RepeatWrapping;
   tex.wrapT = THREE.RepeatWrapping;
@@ -208,8 +208,70 @@ function createSharedCanvasTexture(canvas, { srgb = false, repeatX = 1, repeatY 
   tex.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
   tex.anisotropy = anisotropy;
   tex.userData = { ...(tex.userData || {}), shared: true };
-  tex.needsUpdate = true;
+  if (source) {
+    // Same picture with another repeat: share the GPU upload instead of sending it again.
+    tex.source = source;
+    tex.version = 1;
+  } else {
+    tex.needsUpdate = true;
+    canvas._threeSource = tex.source;
+  }
   return tex;
+}
+
+// Drawing the pictures takes long on phones. Materials therefore start with a plain colour
+// and get their real picture a moment later, a few at a time.
+const pendingSets = new Map(); // visualKey → { build, sets: [{ slot: texture }] }
+let onReady = null;
+let filling = false;
+
+/** Calls `fn` each time a delayed picture has been put on its materials. */
+export function onTextureReady(fn) {
+  onReady = fn;
+}
+
+function fillNext() {
+  const start = performance.now();
+  while (pendingSets.size && performance.now() - start < 12) fillOne();
+  onReady?.();
+  filling = pendingSets.size > 0;
+  if (filling) scheduleFill();
+}
+
+function fillOne() {
+  const [visualKey, { build, sets }] = pendingSets.entries().next().value;
+  pendingSets.delete(visualKey);
+  const canvases = build();
+  canvasSetCache.set(visualKey, canvases);
+  for (const [slot, canvas] of Object.entries(canvases)) {
+    if (!canvas._threeSource) {
+      canvas._threeSource = new THREE.Source(canvas);
+      canvas._threeSource.needsUpdate = true;
+    }
+    for (const set of sets) {
+      set[slot].dispose();
+      set[slot].source = canvas._threeSource;
+      set[slot].version++;
+    }
+  }
+}
+
+function scheduleFill() {
+  filling = true;
+  setTimeout(fillNext, 25);
+}
+
+const PLAIN = { bumpMap: '#808080', roughnessMap: '#d8d8d8' };
+function plainCanvas(color) {
+  const key = `plain:${color}`;
+  if (!canvasSetCache.has(key)) {
+    const canvas = makeCanvas(1, 1);
+    const c = canvas.getContext('2d');
+    c.fillStyle = color;
+    c.fillRect(0, 0, 1, 1);
+    canvasSetCache.set(key, canvas);
+  }
+  return canvasSetCache.get(key);
 }
 
 /**
@@ -230,6 +292,7 @@ function getCachedTextureSet(visualKey, buildCanvases, config) {
     repeatY = 1,
     rotate90 = false,
     anisotropy = 8,
+    plain = null,
   } = config;
 
   const fullKey = `${visualKey}|r=${repeatX.toFixed(3)},${repeatY.toFixed(3)}|rot=${rotate90 ? 1 : 0}|a=${anisotropy}`;
@@ -237,7 +300,13 @@ function getCachedTextureSet(visualKey, buildCanvases, config) {
   if (cachedTex) return cachedTex;
 
   let canvases = canvasSetCache.get(visualKey);
-  if (!canvases) {
+  let pending = null;
+  if (!canvases && plain) {
+    pending = pendingSets.get(visualKey) || { build: buildCanvases, sets: [] };
+    pendingSets.set(visualKey, pending);
+    canvases = Object.fromEntries(Object.entries({ ...PLAIN, ...plain }).filter(([, v]) => v).map(([k, v]) => [k, plainCanvas(v)]));
+    if (!filling) scheduleFill();
+  } else if (!canvases) {
     canvases = buildCanvases();
     canvasSetCache.set(visualKey, canvases);
   }
@@ -246,6 +315,7 @@ function getCachedTextureSet(visualKey, buildCanvases, config) {
   const textures = {};
   for (const [slot, canvas] of Object.entries(canvases)) {
     textures[slot] = createSharedCanvasTexture(canvas, {
+      source: canvas._threeSource,
       srgb: srgbSet.has(slot),
       repeatX,
       repeatY,
@@ -254,6 +324,7 @@ function getCachedTextureSet(visualKey, buildCanvases, config) {
     });
   }
 
+  pending?.sets.push(textures);
   textureSetCache.set(fullKey, textures);
   return textures;
 }
@@ -671,6 +742,7 @@ export function createWoodPlankMaterial(hexColor = '#cca87c', opts = {}) {
       repeatX,
       repeatY,
       rotate90,
+      plain: { map: base.hex },
       anisotropy: 8,
     }
   );
@@ -691,22 +763,26 @@ export function createWoodPlankMaterial(hexColor = '#cca87c', opts = {}) {
 // 3. Continuous Furniture & Countertop Wood Material
 // ---------------------------------------------------------------------------
 
-function buildWoodFurnitureCanvases(baseRgb, seed) {
+// The grain is the slow part and does not depend on the colour, so two grains serve all woods.
+const woodGrains = [];
+function getWoodGrain(variant) {
+  return (woodGrains[variant] ||= buildWoodGrain(hashString(`woodGrain:${variant}`)));
+}
+
+function buildWoodGrain(seed) {
   const SIZE = 512;
 
-  const mapCanvas = makeCanvas(SIZE, SIZE);
   const bumpCanvas = makeCanvas(SIZE, SIZE);
   const roughCanvas = makeCanvas(SIZE, SIZE);
 
-  const mapCtx = mapCanvas.getContext('2d');
   const bumpCtx = bumpCanvas.getContext('2d');
   const roughCtx = roughCanvas.getContext('2d');
 
-  const mapImg = mapCtx.createImageData(SIZE, SIZE);
   const bumpImg = bumpCtx.createImageData(SIZE, SIZE);
   const roughImg = roughCtx.createImageData(SIZE, SIZE);
 
-  const md = mapImg.data;
+  // Per pixel: fixed shade, shade that scales with contrast, warm pull
+  const tone = new Float32Array(SIZE * SIZE * 3);
   const bd = bumpImg.data;
   const rd = roughImg.data;
 
@@ -729,11 +805,6 @@ function buildWoodFurnitureCanvases(baseRgb, seed) {
   }));
 
   const TWO_PI = Math.PI * 2;
-  // Relative tint warmth scales gently with base luminance so both dark walnut
-  // (#422b1c), weathered grey-oak (#8f8172), and warm oak (#c5a47e) read richly
-  const luma = (0.299 * baseRgb.r + 0.587 * baseRgb.g + 0.114 * baseRgb.b) / 255;
-  const contrastGain = lerp(1.18, 0.92, clamp(luma, 0, 1));
-
   for (let y = 0; y < SIZE; y++) {
     const v = y / SIZE;
     const rowOffset = y * SIZE;
@@ -783,22 +854,15 @@ function buildWoodFurnitureCanvases(baseRgb, seed) {
       const rayHighlight = rayN > 0.86 ? (rayN - 0.86) / 0.14 * 0.035 : 0;
 
       // Calm, refined Scandinavian oak tone variation
-      let shade = 1.0 + (latewood - 0.5) * 0.11 * contrastGain;
-      shade += (fine - 0.5) * 0.075 * contrastGain;
-      shade += w1 * 0.04;
-      shade += rayHighlight;
-      shade -= pore * 0.10 * contrastGain;
-      shade *= 1 - knotDarken * 0.45;
+      const knot = 1 - knotDarken * 0.45;
+      const t = (rowOffset + x) * 3;
+      tone[t] = (1 + w1 * 0.04 + rayHighlight) * knot;
+      tone[t + 1] = ((latewood - 0.5) * 0.11 + (fine - 0.5) * 0.075 - pore * 0.1) * knot;
 
       // Slight rich dark-brown pull inside latewood & pores without crushing grey-oak
-      const warmPull = (latewood - 0.5) * 2.2;
+      tone[t + 2] = (latewood - 0.5) * 2.2;
 
       const idx = (rowOffset + x) << 2;
-      md[idx] = clampByte(baseRgb.r * shade + warmPull * 0.6);
-      md[idx + 1] = clampByte(baseRgb.g * shade + warmPull * 0.15);
-      md[idx + 2] = clampByte(baseRgb.b * shade - warmPull * 0.55);
-      md[idx + 3] = 255;
-
       const bumpH = clamp(
         0.58 + (latewood - 0.5) * 0.16 + (fine - 0.5) * 0.15 - pore * 0.34 - knotDarken * 0.22,
         0.05,
@@ -824,11 +888,33 @@ function buildWoodFurnitureCanvases(baseRgb, seed) {
     }
   }
 
-  mapCtx.putImageData(mapImg, 0, 0);
   bumpCtx.putImageData(bumpImg, 0, 0);
   roughCtx.putImageData(roughImg, 0, 0);
 
-  return { map: mapCanvas, bumpMap: bumpCanvas, roughnessMap: roughCanvas };
+  return { tone, bumpMap: bumpCanvas, roughnessMap: roughCanvas };
+}
+
+function buildWoodFurnitureCanvases(baseRgb, seed) {
+  const SIZE = 512;
+  const { tone, bumpMap, roughnessMap } = getWoodGrain(seed % 2);
+  const map = makeCanvas(SIZE, SIZE);
+  const ctx = map.getContext('2d');
+  const img = ctx.createImageData(SIZE, SIZE);
+  const md = img.data; // clamps and rounds by itself
+  // Relative tint warmth scales gently with base luminance so both dark walnut
+  // (#422b1c), weathered grey-oak (#8f8172), and warm oak (#c5a47e) read richly
+  const luma = (0.299 * baseRgb.r + 0.587 * baseRgb.g + 0.114 * baseRgb.b) / 255;
+  const contrastGain = lerp(1.18, 0.92, clamp(luma, 0, 1));
+  for (let i = 0, t = 0; i < md.length; i += 4, t += 3) {
+    const shade = tone[t] + tone[t + 1] * contrastGain;
+    const warmPull = tone[t + 2];
+    md[i] = baseRgb.r * shade + warmPull * 0.6;
+    md[i + 1] = baseRgb.g * shade + warmPull * 0.15;
+    md[i + 2] = baseRgb.b * shade - warmPull * 0.55;
+    md[i + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+  return { map, bumpMap, roughnessMap };
 }
 
 /**
@@ -853,6 +939,7 @@ export function createWoodFurnitureMaterial(hexColor = '#c5a47e', opts = {}) {
       repeatX,
       repeatY,
       rotate90,
+      plain: { map: base.hex },
       anisotropy: 8,
     }
   );
@@ -1125,6 +1212,7 @@ export function createButcherBlockMaterial(hexColor = '#5e3e27', opts = {}) {
       repeatX,
       repeatY,
       rotate90,
+      plain: { map: base.hex },
       anisotropy: 8,
     }
   );
@@ -1304,6 +1392,7 @@ export function createFabricMaterial(hexColor = '#cfc2ae', opts = {}) {
       srgbKeys: ['map'],
       repeatX,
       repeatY,
+      plain: { map: base.hex, roughnessMap: null },
       anisotropy: 8,
     }
   );
