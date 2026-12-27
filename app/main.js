@@ -3,6 +3,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const assetVersion = new URL(import.meta.url).search;
 const SHOPPING_STORAGE_KEY = 'deputte91_shopping_list_v1';
+const MIN_DIM = 0.05; // lowest dimmer position
 
 const ROOMS = [
   { id: '01 woonkamer', label: '01 woonkamer', center: [7.20, 1.20, 3.60], cam: [6.00, 2.20, 1.20] },
@@ -50,6 +51,7 @@ async function init() {
     { createShoppingHoverLayer },
     { createElectricalOverlay },
     { onTextureReady },
+    { installLampShaders, createLampLight, dimmerFlux },
   ] = await Promise.all([
     import(`./apartment-builder.js${assetVersion}`),
     import(`./additions-builder.js${assetVersion}`),
@@ -59,7 +61,9 @@ async function init() {
     import(`./shopping-hover.js${assetVersion}`),
     import(`./electrical-overlay.js${assetVersion}`),
     import('./materials.js'),
+    import('./lamp-light.js'),
   ]);
+  installLampShaders();
 
   const container = document.getElementById('canvas-container');
   const loadingOverlay = document.getElementById('loading-overlay');
@@ -235,50 +239,56 @@ async function init() {
   fillLight.position.set(-10, 8, 12);
   scene.add(fillLight);
 
-  // Evening view: daylight almost off, lamps on. Off by default; daylight values stay as set above.
-  const daylight = { hemi: hemi.intensity, dir: dirLight.intensity, fill: fillLight.intensity, sky: scene.background.getHex() };
-  function applyEvening(on, built) {
-    hemi.intensity = on ? 0.16 : daylight.hemi;
-    dirLight.intensity = on ? 0.05 : daylight.dir;
-    fillLight.intensity = on ? 0.05 : daylight.fill;
-    scene.background.setHex(on ? 0x1a1e29 : daylight.sky);
-    built?.setLightingMood?.(on ? 'evening' : 'day');
+  // Evening view: daylight off, lamps on and dimmable. `lighting` is what is on screen; it
+  // glides to the chosen state. Only light values change, so nothing is rebuilt or recompiled.
+  const daylight = { hemi: hemi.intensity, dir: dirLight.intensity, fill: fillLight.intensity, exposure: renderer.toneMappingExposure };
+  const daySky = scene.background.clone();
+  const nightSky = new THREE.Color(0x10131c);
+  const lighting = { mix: 0, level: 1 };
+  function applyLighting() {
+    const { mix, level } = lighting;
+    const lerp = THREE.MathUtils.lerp;
+    hemi.intensity = lerp(daylight.hemi, 0.035, mix);
+    dirLight.intensity = lerp(daylight.dir, 0.02, mix);
+    fillLight.intensity = lerp(daylight.fill, 0.02, mix);
+    scene.background.lerpColors(daySky, nightSky, mix);
+    // Eyes adapt: a dimmed room looks darker, but less so than the light output drops.
+    const adapted = Math.min(2.4, Math.pow(dimmerFlux(level), -0.3));
+    renderer.toneMappingExposure = daylight.exposure * lerp(1, adapted, mix);
+    dirLight.shadow.autoUpdate = mix < 1;
+    additions?.setLighting?.(mix, level);
+    lampLight.setLevel(mix, level);
   }
+  /** One step towards the chosen lighting. Returns true while it still changes. */
+  function stepLighting(dt) {
+    // While the furniture loads it stays day: its lamps are what makes the evening.
+    const target = { mix: state.evening && furnitureReady ? 1 : 0, level: state.dimLevel };
+    if (lighting.mix === target.mix && lighting.level === target.level) return false;
+    const step = reducedMotion.matches ? 1 : dt / 0.4;
+    for (const k of ['mix', 'level']) {
+      const gap = target[k] - lighting[k];
+      lighting[k] = Math.abs(gap) <= step ? target[k] : lighting[k] + Math.sign(gap) * step;
+    }
+    applyLighting();
+    // The sun shadow rests in the evening, so refresh it on the way back to day.
+    if (lighting.mix < 1 && !state.evening) renderer.shadowMap.needsUpdate = true;
+    return true;
+  }
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   // Build Apartment
   const apartment = buildApartment(dimensions);
   scene.add(apartment.group);
 
-  // Fixed point-light budget. three.js bakes the number of visible point lights into
-  // every shader, so a version (or layer toggle) with a different light count forces
-  // ALL materials — including the apartment shell — to recompile. Padding the scene
-  // with invisible-intensity lights up to a constant count keeps shaders reusable.
-  const POINT_LIGHT_BUDGET = 12;
-  const padLights = [];
-  const lightPadGroup = new THREE.Group();
-  lightPadGroup.name = 'PointLightPadding';
-  for (let i = 0; i < POINT_LIGHT_BUDGET; i++) {
-    const l = new THREE.PointLight(0x000000, 0, 0.01);
-    l.position.set(0, -50, 0);
-    padLights.push(l);
-    lightPadGroup.add(l);
-  }
-  scene.add(lightPadGroup);
-  let lastPadCount = -1;
-  function updateLightPadding() {
-    let n = 0;
-    if (additions?.group.visible) {
-      additions.group.traverseVisible((o) => {
-        if (o.isPointLight) n++;
-      });
-    }
-    const pad = Math.max(0, POINT_LIGHT_BUDGET - n);
-    if (pad === lastPadCount) return;
-    lastPadCount = pad;
-    padLights.forEach((l, i) => {
-      l.visible = i < pad;
-    });
-  }
+  let additions = null;
+  const lampLight = createLampLight({
+    scene,
+    apartment,
+    rooms: baseData.rooms || [],
+    electricalPoints: electricalData.points || [],
+    shadowLamps: compactScreen.matches ? 1 : 3,
+    shadowTaps: compactScreen.matches ? 5 : 8,
+  });
 
   function buildAdditionsForVersion(verId, sceneData) {
     const usePbrBuilder = verId !== 'base';
@@ -348,7 +358,7 @@ async function init() {
   renderer.render(scene, perspCam);
   loadingOverlay?.classList.add('is-corner');
   await new Promise((r) => setTimeout(r, 30));
-  let additions = getOrBuildAdditions(defaultVerId);
+  additions = getOrBuildAdditions(defaultVerId);
   scene.add(additions.group);
 
   const gridOverlay = buildGridAndCompassOverlay();
@@ -374,6 +384,14 @@ async function init() {
     : 'nl';
   document.documentElement.lang = initialLang;
 
+  function storedDimLevel() {
+    try {
+      const v = Number(localStorage.getItem('deputte91_dim'));
+      if (v >= MIN_DIM && v <= 1) return v;
+    } catch {}
+    return 0.7;
+  }
+
   // State
   const state = {
     lang: initialLang,
@@ -389,6 +407,7 @@ async function init() {
     showDimensions: false,
     showElectrical: false,
     evening: false,
+    dimLevel: storedDimLevel(),
     showGrid: !compactScreen.matches, // off on phones: the grid labels crowd a small screen
     itemMarkers: 'circle', // 'circle' (hover circle + click, default) | 'legacy' (click only)
     pinMode: false,
@@ -411,7 +430,7 @@ async function init() {
   tintShell(state.activeVersionId);
   gridOverlay.setVisible(state.showGrid);
 
-  const listeners = { statechange: [], itemselect: [], toast: [], compass: [] };
+  const listeners = { statechange: [], dim: [], itemselect: [], toast: [], compass: [] };
   // Draw only when something can have changed (plus once a second as a safety net). Shadows
   // are redrawn only when the scene changes, not when just the camera moves.
   renderer.shadowMap.autoUpdate = false;
@@ -419,7 +438,9 @@ async function init() {
   let renderUntil = 0;
   function wake(sceneChanged = true) {
     renderUntil = performance.now() + 1200;
-    if (sceneChanged) renderer.shadowMap.needsUpdate = true;
+    if (!sceneChanged) return;
+    renderer.shadowMap.needsUpdate = true;
+    lampLight.markDirty();
   }
   ['pointerdown', 'pointermove', 'pointerup', 'wheel', 'touchmove', 'keydown', 'keyup', 'click', 'resize'].forEach((type) =>
     window.addEventListener(type, () => wake(false), { passive: true, capture: true })
@@ -428,7 +449,7 @@ async function init() {
   onTextureReady(() => wake(false));
 
   function emit(event, payload) {
-    if (event !== 'compass') wake();
+    if (event !== 'compass') wake(event !== 'dim');
     (listeners[event] || []).forEach((fn) => fn(payload));
   }
 
@@ -512,7 +533,7 @@ async function init() {
     }
     additions.group.visible = furnitureReady && verId !== 'base';
     tintShell(verId);
-    applyEvening(state.evening, additions);
+    applyLighting();
     additions.highlightItem(null);
     Object.entries(state.layers).forEach(([k, v]) => additions.setLayerVisible(k, v));
     // Shopping "included" toggles may have happened while this version was cached.
@@ -803,8 +824,17 @@ async function init() {
     },
     setEvening(bool) {
       state.evening = Boolean(bool);
-      applyEvening(state.evening, additions);
       emit('statechange', controller.getState());
+    },
+    /** Dimmer position 0.05..1. Turns the evening view on when needed. */
+    setDimLevel(value) {
+      const level = Math.min(1, Math.max(MIN_DIM, Number(value) || MIN_DIM));
+      state.dimLevel = level;
+      try {
+        localStorage.setItem('deputte91_dim', String(level));
+      } catch {}
+      if (!state.evening) controller.setEvening(true);
+      emit('dim', level);
     },
     setShowGrid(bool) {
       state.showGrid = Boolean(bool);
@@ -1244,6 +1274,8 @@ async function init() {
       controller.setShowGrid(!state.showGrid);
     } else if (key === 'l') {
       controller.setEvening(!state.evening);
+    } else if (key === '[' || key === ']') {
+      controller.setDimLevel(Math.round((state.dimLevel + (key === ']' ? 0.1 : -0.1)) * 100) / 100);
     } else if (key === 'e') {
       controller.setShowElectrical(!state.showElectrical);
     } else if (key === 'p') {
@@ -1476,7 +1508,8 @@ async function init() {
     }
     emit('compass', -headingDeg);
 
-    updateLightPadding();
+    if (stepLighting(dt)) wake(false);
+    if (!furnitureReady) lampLight.prebake(additions.group);
     pinManager.update(dt, activeCam);
     shoppingHover.update(dt, activeCam);
     electrical.update(activeCam);
@@ -1489,6 +1522,7 @@ async function init() {
     if (idle || dragState) renderer.shadowMap.needsUpdate = true;
     lastPose = pose;
     lastRender = now;
+    if (furnitureReady && lampLight.update(additions.group)) wake(false);
     renderer.render(scene, activeCam);
   }
   animate();
@@ -1546,6 +1580,9 @@ async function init() {
     }
   }
 
+  // ?licht=40: evening with the lamps at 40%
+  if (params.has('licht')) controller.setDimLevel(Number(params.get('licht')) / 100);
+
   revealFurniture();
 
   // Detect local auto-save server
@@ -1569,6 +1606,7 @@ async function init() {
       './app/apartment-builder.js',
       './app/additions-builder.js',
       './app/interaction-tools.js',
+      './app/lamp-light.js',
       './app/ui.js',
       './app/style.css',
     ];

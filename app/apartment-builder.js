@@ -749,6 +749,9 @@ export function buildApartment(dimensions = null) {
     dimensionsGroup,
     cutawayWalls,
     whiteMaterials: [mats.intWall, mats.extWall, mats.ceiling],
+    wallMaterials: [mats.intWall, mats.extWall],
+    doorMaterial: mats.doorLeaf,
+    mirrorLight: mats.ledWarm,
     dispose() {
       group.traverse((obj) => {
         if (obj.isMesh || obj.isLine) {
