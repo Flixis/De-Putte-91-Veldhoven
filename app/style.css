@@ -1724,3 +1724,145 @@ body {
   margin: 0;
   color: #fff;
 }
+
+/* Lamp dimmer, shown in the evening view */
+.hud-dimmer {
+  display: none;
+}
+
+.is-evening .hud-dimmer {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  width: min(340px, calc(100vw - 24px));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  z-index: 16;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--hud-text);
+}
+
+.is-evening .hud-inspector {
+  bottom: 70px;
+}
+
+.hud-dimmer-label {
+  white-space: nowrap;
+}
+
+.hud-dimmer-value {
+  min-width: 36px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: #ffc98a;
+}
+
+.hud-dimmer input {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.hud-dimmer input::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to right, #ff9a3d, #ffd9a0 var(--level), rgba(255, 255, 255, 0.16) var(--level));
+}
+
+.hud-dimmer input::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to right, #ff9a3d, #ffd9a0 var(--level), rgba(255, 255, 255, 0.16) var(--level));
+}
+
+.hud-dimmer input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -7px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff3df;
+}
+
+.hud-dimmer input::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff3df;
+}
+
+.hud-dimmer input:focus-visible {
+  outline: 2px solid var(--hud-accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Phones: a strip on top of the bottom bar; sheets and the walk pad move up with --bar-space */
+@media (max-width: 768px), (max-height: 500px) {
+  :root.is-evening {
+    --bar-space: calc(124px + var(--safe-bottom));
+  }
+
+  .is-evening .hud-dimmer {
+    bottom: calc(68px + var(--safe-bottom));
+    width: min(440px, calc(100vw - 12px));
+    min-height: 50px;
+    padding: 3px 14px;
+    font-size: 13px;
+  }
+
+  .hud-dimmer input {
+    height: 44px;
+  }
+
+  .hud-dimmer input::-webkit-slider-thumb {
+    width: 26px;
+    height: 26px;
+    margin-top: -10px;
+  }
+
+  .hud-dimmer input::-moz-range-thumb {
+    width: 26px;
+    height: 26px;
+  }
+
+  .is-evening .hud-inspector {
+    bottom: var(--bar-space);
+  }
+}
+
+/* Sideways phone: next to the bottom bar, which leaves the height for the picture */
+@media (max-height: 500px) and (min-width: 700px) {
+  :root.is-evening {
+    --bar-space: calc(66px + var(--safe-bottom));
+  }
+
+  .hud-mobile-bar {
+    max-width: 380px;
+  }
+
+  .is-evening .hud-mobile-bar {
+    left: auto;
+    right: 6px;
+    transform: none;
+  }
+
+  .is-evening .hud-dimmer {
+    left: calc(6px + env(safe-area-inset-left, 0px));
+    bottom: calc(6px + var(--safe-bottom));
+    transform: none;
+    width: min(300px, calc(100vw - 404px));
+  }
+}

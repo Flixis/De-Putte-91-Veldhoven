@@ -29,6 +29,8 @@ const I18N = {
       showElectricalTitle: 'Toon stopcontacten, schakelaars, thermostaten en lichtpunten',
       evening: 'Avondlicht',
       eveningTitle: 'Bekijk het huis in de avond, met alleen de lampen aan',
+      dimmer: 'Lampen dimmen',
+      dimmerTitle: 'Dim alle lampen (toetsen [ en ])',
       showGrid: 'Raster & Kompas',
       showGridTitle: 'Toon/verberg vloerraster (A-I, 1-8) en kompas',
       pinMode: 'Prik punt',
@@ -178,6 +180,8 @@ const I18N = {
       showElectricalTitle: 'Show sockets, switches, thermostats and light points',
       evening: 'Evening light',
       eveningTitle: 'See the home in the evening, with only the lamps on',
+      dimmer: 'Dim lamps',
+      dimmerTitle: 'Dim all lamps (keys [ and ])',
       showGrid: 'Grid & Compass',
       showGridTitle: 'Toggle floor grid (A-I, 1-8) and compass',
       pinMode: 'Drop Pin',
@@ -604,6 +608,12 @@ export function initUI(controller) {
     <div class="hud-panel hud-pin-bar is-hidden" data-el="pin-bar" aria-label="Geprikte punten"></div>
     <div class="hud-toast is-hidden" data-el="toast" role="status" aria-live="polite"></div>
 
+    <label class="hud-panel hud-dimmer" data-el="dimmer">
+      <span class="hud-dimmer-label" data-el="dimmer-label"></span>
+      <input type="range" min="5" max="100" step="1" data-el="dimmer-input" />
+      <output class="hud-dimmer-value" data-el="dimmer-value"></output>
+    </label>
+
     <div class="hud-panel hud-compass" data-el="compass" aria-label="Kompas" title="Noord = Balkonzijde">
       <div class="hud-compass-dial" data-el="compass-dial">
         <span class="hud-compass-n" data-el="compass-n">N</span>
@@ -623,6 +633,10 @@ export function initUI(controller) {
     dimsBtn: root.querySelector('[data-toggle="showDimensions"]'),
     electricalBtn: root.querySelector('[data-toggle="showElectrical"]'),
     eveningBtn: root.querySelector('[data-toggle="evening"]'),
+    dimmer: root.querySelector('[data-el="dimmer"]'),
+    dimmerLabel: root.querySelector('[data-el="dimmer-label"]'),
+    dimmerInput: root.querySelector('[data-el="dimmer-input"]'),
+    dimmerValue: root.querySelector('[data-el="dimmer-value"]'),
     gridBtn: root.querySelector('[data-toggle="showGrid"]'),
     pinBtn: root.querySelector('[data-toggle="pinMode"]'),
     itemMarkersBtn: root.querySelector('[data-toggle="itemMarkers"]'),
@@ -1399,6 +1413,10 @@ export function initUI(controller) {
       el.eveningBtn.classList.toggle('is-active', Boolean(state.evening));
       el.eveningBtn.setAttribute('aria-pressed', String(Boolean(state.evening)));
     }
+    document.documentElement.classList.toggle('is-evening', Boolean(state.evening));
+    el.dimmerLabel.textContent = t.toggles.dimmer;
+    el.dimmer.title = t.toggles.dimmerTitle;
+    renderDimmer(state.dimLevel);
 
     if (el.gridBtn) {
       el.gridBtn.innerHTML = `${escapeHtml(t.toggles.showGrid)} <kbd class="hud-kbd">G</kbd>`;
@@ -1532,6 +1550,14 @@ export function initUI(controller) {
       controller.setEvening(!controller.getState().evening);
     });
   }
+
+  function renderDimmer(level) {
+    const percent = Math.round(level * 100);
+    el.dimmerInput.value = percent;
+    el.dimmerInput.style.setProperty('--level', `${((percent - 5) / 95) * 100}%`);
+    el.dimmerValue.textContent = `${percent}%`;
+  }
+  el.dimmerInput.addEventListener('input', () => controller.setDimLevel(el.dimmerInput.value / 100));
 
   if (el.gridBtn) {
     el.gridBtn.addEventListener('click', () => {
@@ -1799,6 +1825,7 @@ export function initUI(controller) {
   });
 
   controller.on('statechange', renderState);
+  controller.on('dim', renderDimmer);
   controller.on('itemselect', renderInspector);
 
   // Initial render

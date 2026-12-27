@@ -13,13 +13,16 @@
 - **[index.html](index.html)** — Static ES-module Three.js (`0.170.0`) entry point (no bundler required).
 - **[dev_server.py](dev_server.py)** — Local HTTP server with auto-save endpoints (`POST /api/save-scene`, `POST /api/save-shopping`) for live editing.
 - **[app/](app/)** — 3D Engine & Responsive UI:
-  - [app/main.js](app/main.js) — Three.js scene, version switching (built versions are cached and idle-prewarmed, with a fixed point-light budget so switching never recompiles shaders), `Base` ↔ `View New` toggle (`B` hotkey), `3D Dollhouse` / `2D Plan` / `Walkthrough` (`1.70 m` eye level) cameras, Room Jumps, raycast inspector, and `controller` API.
+  - [app/main.js](app/main.js) — Three.js scene, version switching (built versions are cached and idle-prewarmed, with a fixed lamp budget so switching never recompiles shaders), `Base` ↔ `View New` toggle (`B` hotkey), `3D Dollhouse` / `2D Plan` / `Walkthrough` (`1.70 m` eye level) cameras, Room Jumps, raycast inspector, and `controller` API.
   - [app/apartment-builder.js](app/apartment-builder.js) — Immutable 1:1 `Base` Type G1 generator (all 8 indoor rooms + `09 balkon`, `2.64 m` uniform ceiling, interior doors, recessed windows, detailed 3×60 cm south-wall kitchen, bathroom, toilet, and utility room).
   - [app/additions-builder.js](app/additions-builder.js) — `View New` layer renderer (`flooring`, `wall_paint`, `kitchen_appliances`, `furniture`) with procedural 3D models (used as fallback by the PBR renderer).
   - [app/coeussss-additions-builder.js](app/coeussss-additions-builder.js) — PBR `View New` renderer with detailed procedural models; used by `plan-v1` and `plan-v2` (falls back to `additions-builder.js` for unknown items).
   - [app/materials.js](app/materials.js) — Procedural PBR texture/material factory (wood, fabric, plaster, metal, …) and PMREM environment; textures are seeded, tileable, cached and shared across rebuilds.
   - [app/interaction-tools.js](app/interaction-tools.js) — Spatial tools: `Raster & Kompas` (`G`), `Prik punt` (`P` / `Shift+Click`), and `Verplaatsen` (`M`) with `90°` rotation (`R`) and arrow-key nudging.
-  - Evening view: the `Avondlicht` button (`L`) dims the daylight and turns the lamps on (`setEvening` in `app/main.js`). It is off by default.
+  - [app/lamp-light.js](app/lamp-light.js) — Evening light. The `Avondlicht` button (`L`) swaps daylight for the lamps; `Lampen dimmen` (`[` / `]`, or `?licht=40` for 40%) dims them all. Dimmed lamps turn warmer and the exposure adapts like eyes do.
+    - A small light map, baked on the CPU, holds what each lamp can see past walls and ajar doors, plus the light bounced around each room. It is rebuilt only when a lamp moves; dimming just scales it.
+    - Rooms without a lamp in the plan get a bare bulb at their ceiling light point (`05 badk.` uses its lit mirror; the points in `07 techniek` and `08 berging` are assumed).
+    - Keep the lamp count constant (`LAMP_BUDGET`, 20) and the shader loops bounded by uniforms, or loading gets seconds slower. A new lamp needs only a point light via `addMoodLight` in the PBR builder.
   - [app/electrical-overlay.js](app/electrical-overlay.js) — `Elektra` layer (`E`): sockets, wall boxes, thermostats and light points from [electrical.json](electrical.json), with legend and tooltips.
   - [app/ui.js](app/ui.js) & [app/style.css](app/style.css) — Translucent HUD, NL/EN language switcher (Dutch default), room-jump bar, layer toggles, collapsible **Shopping & Budget** drawer (filters, include/exclude toggles, inline CRUD, and selectable 3D alternatives via `alternative_group`), and **Product Inspector** card. On phones (max 768 px wide or 500 px high) only a slim bottom bar stays on screen (3D / 2D / walk, budget, menu); everything else opens in a sheet, and the camera is framed to fit the narrow screen.
 - **[scenes/](scenes/)** — Scene definitions:
@@ -75,14 +78,16 @@
   - `?preset=dollhouse&mode=new` (3D dollhouse in `View New`)
   - `?preset=plan` (2D top-down plan)
   - `?elektra=1` (electrical layer on; combines with the others)
+  - `?licht=40` (evening view with the lamps at 40%; combines with the others)
 - **Interactive Spatial Tools & Hotkeys:**
   - `G` — Toggle `Raster & Kompas` (0.5 m / 1 m `A–I` / `1–8` grid + N/O/Z/W compass)
   - `E` — Toggle `Elektra` (sockets, switches, light points)
+  - `L` — Toggle `Avondlicht`; `[` / `]` dims or brightens the lamps
   - `P` or `Shift + Click` — `Prik punt` (drop numbered pin `P1`, `P2`, ... and copy room + grid + wall distances to clipboard)
   - `M` — `Verplaatsen` (drag furniture/appliances on the floor; `R` rotates 90°, Arrow keys nudge 5 cm / `Shift+Arrow` 1 cm)
 - **Live Browser Inspection:** Enable Chrome remote debugging at `chrome://inspect/#remote-debugging` so browser agents can inspect `http://localhost:8080/` interactively.
 - **Quick Validation Commands:**
   ```powershell
-  node --check app/main.js; node --check app/apartment-builder.js; node --check app/additions-builder.js; node --check app/coeussss-additions-builder.js; node --check app/materials.js; node --check app/interaction-tools.js; node --check app/electrical-overlay.js; node --check app/ui.js
+  node --check app/main.js; node --check app/apartment-builder.js; node --check app/additions-builder.js; node --check app/coeussss-additions-builder.js; node --check app/materials.js; node --check app/interaction-tools.js; node --check app/electrical-overlay.js; node --check app/lamp-light.js; node --check app/ui.js
   python -c "import json; m=json.load(open('scenes/manifest.json')); s=json.load(open('shopping_list.json')); ids={i['id'] for i in s['items']}; bad=[(f, i['shopping_item_id']) for f in ['scenes/new-starter.json'] + [v['file'] for v in m['versions'] if v.get('file')] for i in json.load(open(f))['items'] if i['shopping_item_id'] not in ids]; assert not bad, bad; print('OK', len(m.get('versions', [])), 'versions')"
   ```

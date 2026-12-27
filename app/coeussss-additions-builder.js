@@ -10,6 +10,7 @@ import {
   disposeMaterial,
 } from './materials.js';
 import { createProceduralItemGroup as createLegacyItemGroup } from './additions-builder.js';
+import { dimmerFlux, warmDim } from './lamp-light.js';
 
 // ---------------------------------------------------------------------------
 // Deterministic PRNG & Geometry / Canvas Helpers
@@ -3398,7 +3399,7 @@ function addRattanPendant(parent, w, h, color, cordMat, ctx) {
   const mount = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.05, 20), cordMat);
   mount.position.y = h - 0.025;
   parent.add(mount);
-  if ((ctx?.practicalLights?.filter((e) => e.light).length || 0) < 7) {
+  if ((ctx?.practicalLights?.length || 0) < 12) {
     const light = new THREE.PointLight(0xffb45c, 0.12, 4.2, 1.7);
     parent.add(light);
     ctx?.practicalLights?.push({ type: 'pendant', role: 'pendant', light, shadeMat: rattan, bulbMat });
@@ -7582,19 +7583,8 @@ function createProceduralItemGroup(item, shop, ctx) {
     ceilHalo.position.set(0, h - 0.004, 0);
     grp.add(ceilHalo);
 
-    // Give ceiling-bedroom 1 real warm 2700K PointLight so 02 slaapkamer glows warmly in night mode!
-    if (idLower.includes('ceiling-bedroom')) {
-      const bedLight = new THREE.PointLight(0xffb25a, 0.08, 6.2, 1.6);
-      bedLight.position.set(0, -0.06, 0);
-      grp.add(bedLight);
-      ctx?.practicalLights?.push({
-        type: 'bedroom',
-        role: 'bedroom',
-        light: bedLight,
-        shadeMat,
-        stripMat: diffuserMat,
-      });
-    }
+    const lampRole = ['bedroom', 'lounge', 'office'].find((room) => idLower.includes(room)) || 'hall';
+    addMoodLight(grp, ctx, lampRole, 0, -0.06, 0, 6.2);
 
   // -------------------------------------------------------------------------
   // 29c. LINEAR ISLAND LED PENDANT BAR (pendant-island-bar / linear-pendant)
@@ -7818,8 +7808,8 @@ function createProceduralItemGroup(item, shop, ctx) {
     bulb.position.set(0, 0.11, 0);
     grp.add(bulb);
 
-    const activeLights = ctx?.practicalLights?.filter((e) => e.light).length || 0;
-    if (activeLights < 7) {
+    const activeLights = ctx?.practicalLights?.length || 0;
+    if (activeLights < 12) {
       const pendLight = new THREE.PointLight(0xffb45c, 0.12, 4.2, 1.7);
       pendLight.position.set(0, 0.06, 0);
       grp.add(pendLight);
@@ -8579,7 +8569,7 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
   }
 
   // -------------------------------------------------------------------------
-  // Lighting Mood Control (Day / Golden / Evening / Night — Layered 2700K)
+  // Lamp levels: from day to evening, dimmed as one (2700K, warmer when dimmed)
   // -------------------------------------------------------------------------
   const LIGHTING_PRESETS = {
     day: {
@@ -8591,6 +8581,9 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
         desk: { intensity: 0.14, color: 0xffd292 },
         sim: { intensity: 0.10, color: 0xffcf8c },
         bedroom: { intensity: 0.08, color: 0xffd699 },
+        lounge: { intensity: 0.08, color: 0xffd699 },
+        office: { intensity: 0.08, color: 0xffd699 },
+        hall: { intensity: 0.08, color: 0xffd699 },
         lamp: { intensity: 0.12, color: 0xffd292 },
         pendant: { intensity: 0.12, color: 0xffd699 },
       },
@@ -8605,29 +8598,6 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
         rpm: { intensity: 0.45 },
       },
     },
-    golden: {
-      lights: {
-        'reading-lamp': { intensity: 0.85, color: 0xffbe6a },
-        'tv-bias': { intensity: 0.52, color: 0xffb35a },
-        island: { intensity: 0.78, color: 0xffc272 },
-        kitchen: { intensity: 0.72, color: 0xffca7e },
-        desk: { intensity: 0.75, color: 0xffbd68 },
-        sim: { intensity: 0.62, color: 0xffb860 },
-        bedroom: { intensity: 0.68, color: 0xffc06e },
-        lamp: { intensity: 0.80, color: 0xffbe6a },
-        pendant: { intensity: 0.75, color: 0xffc06e },
-      },
-      emissives: {
-        led: { intensity: 0.72, color: 0xffbc68 },
-        'led-subtle': { intensity: 0.55, color: 0xffb55e },
-        shade: { intensity: 0.64, color: 0xffc070 },
-        amber: { intensity: 0.35, color: 0xff6a1a },
-        bulb: { intensity: 0.75, color: 0xffca7c },
-        halo: { opacity: 0.28 },
-        screen: { intensity: 0.44 },
-        rpm: { intensity: 0.78 },
-      },
-    },
     evening: {
       lights: {
         'reading-lamp': { intensity: 1.85, color: 0xffb45a },
@@ -8637,6 +8607,9 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
         desk: { intensity: 1.60, color: 0xffb358 },
         sim: { intensity: 1.45, color: 0xffb054 },
         bedroom: { intensity: 1.65, color: 0xffb65e },
+        lounge: { intensity: 1.65, color: 0xffb65e },
+        office: { intensity: 1.50, color: 0xffb65e },
+        hall: { intensity: 1.20, color: 0xffb65e },
         lamp: { intensity: 1.80, color: 0xffb45a },
         pendant: { intensity: 1.65, color: 0xffb65e },
       },
@@ -8651,70 +8624,55 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
         rpm: { intensity: 1.18 },
       },
     },
-    night: {
-      lights: {
-        'reading-lamp': { intensity: 2.55, color: 0xffad52 },
-        'tv-bias': { intensity: 1.65, color: 0xffa64a },
-        island: { intensity: 2.45, color: 0xffb35c },
-        kitchen: { intensity: 2.15, color: 0xffb560 },
-        desk: { intensity: 2.35, color: 0xffb158 },
-        sim: { intensity: 2.25, color: 0xffaf54 },
-        bedroom: { intensity: 2.65, color: 0xffb25a },
-        lamp: { intensity: 2.45, color: 0xffad52 },
-        pendant: { intensity: 2.30, color: 0xffb25a },
-      },
-      emissives: {
-        led: { intensity: 2.25, color: 0xffb45c },
-        'led-subtle': { intensity: 1.65, color: 0xffad52 },
-        shade: { intensity: 1.78, color: 0xffb866 },
-        amber: { intensity: 0.8, color: 0xff6a1a },
-        bulb: { intensity: 2.40, color: 0xffc070 },
-        halo: { opacity: 0.86 },
-        screen: { intensity: 0.85 },
-        rpm: { intensity: 1.68 },
-      },
-    },
   };
 
-  function applyMoodToMaterial(mat, intensity, colorHex = null) {
-    if (!mat) return;
-    if (mat.userData?._hlOrigInt !== undefined) {
-      if (typeof intensity === 'number') mat.userData._hlOrigInt = intensity;
-      if (typeof colorHex === 'number') mat.userData._hlOrigHex = colorHex;
+  function applyLampToMaterial(mat, intensity, color) {
+    // A highlighted item gets its lamp values back when the highlight ends.
+    if (mat.userData._hlOrigInt !== undefined) {
+      mat.userData._hlOrigInt = intensity;
+      if (color) mat.userData._hlOrigHex = color.getHex();
     } else {
-      if (typeof intensity === 'number' && 'emissiveIntensity' in mat) {
-        mat.emissiveIntensity = intensity;
-      }
-      if (typeof colorHex === 'number' && mat.emissive) {
-        mat.emissive.setHex(colorHex);
-      }
+      mat.emissiveIntensity = intensity;
+      if (color) mat.emissive.copy(color);
     }
   }
 
-  function setLightingMood(mood = 'day') {
-    const preset = LIGHTING_PRESETS[mood] || LIGHTING_PRESETS.day;
-    for (const entry of practicalLights) {
-      const roleKey = entry.role || entry.type || 'lamp';
-      const lCfg = preset.lights[roleKey] || preset.lights.lamp;
-      if (entry.light && lCfg) {
-        entry.light.intensity = lCfg.intensity;
-        if (lCfg.color) entry.light.color.setHex(lCfg.color);
-      }
+  const NOT_DIMMED = new Set(['screen', 'rpm']);
+  const dayColor = new THREE.Color();
+  const lampColor = new THREE.Color();
+  /**
+   * @param {number} mix 0 = day, 1 = evening
+   * @param {number} level dimmer position 0..1; screens do not follow it
+   */
+  function setLighting(mix, level) {
+    const { day, evening } = LIGHTING_PRESETS;
+    const flux = dimmerFlux(level);
+    // A dimmed bulb gives little light but still looks bright itself.
+    const glow = Math.pow(flux, 0.6);
+    const blend = (a, b) => a + (b - a) * mix;
+    const blendColor = (a, b) => dayColor.setHex(a).lerp(warmDim(lampColor.setHex(b), level), mix);
+    for (const { role, light } of practicalLights) {
+      const from = day.lights[role] || day.lights.lamp;
+      const to = evening.lights[role] || evening.lights.lamp;
+      light.intensity = blend(from.intensity, to.intensity * flux);
+      light.color.copy(blendColor(from.color, to.color));
+      light.userData.role = role;
+      light.userData.full = to.intensity;
     }
-    for (const acc of emissiveAccents) {
-      const eCfg = preset.emissives[acc.role] || preset.emissives.led;
-      if (!eCfg || !acc.mat) continue;
-      if (acc.role === 'halo') {
-        const op = (acc.baseOpacity ?? 0.5) * (eCfg.opacity ?? 0.0);
-        acc.mat.opacity = op;
-        acc.mat.visible = op > 0.004;
+    for (const { mat, role, baseOpacity } of emissiveAccents) {
+      const from = day.emissives[role] || day.emissives.led;
+      const to = evening.emissives[role] || evening.emissives.led;
+      if (role === 'halo') {
+        mat.opacity = baseOpacity * blend(from.opacity, to.opacity * flux);
+        mat.visible = mat.opacity > 0.002;
       } else {
-        applyMoodToMaterial(acc.mat, eCfg.intensity, eCfg.color ?? null);
+        const color = from.color === undefined ? null : blendColor(from.color, to.color);
+        applyLampToMaterial(mat, blend(from.intensity, to.intensity * (NOT_DIMMED.has(role) ? 1 : glow)), color);
       }
     }
   }
 
-  setLightingMood('day');
+  setLighting(0, 1);
 
   // -------------------------------------------------------------------------
   // Highlighting, Visibility & Safe Disposal
@@ -8802,7 +8760,7 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
     setLayerVisible,
     setItemVisible,
     highlightItem,
-    setLightingMood,
+    setLighting,
     sync,
     dispose,
   };
