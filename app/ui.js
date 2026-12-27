@@ -10,6 +10,7 @@ const I18N = {
       base: 'Basis (Opgeleverd)',
       'plan-v1': 'v1: Ronde Eettafel',
       'plan-v2': 'v2: Keukeneiland',
+      'plan-v3': 'v3: Ronde Vormen',
     },
     cameraModes: {
       dollhouse: '3D Overzicht',
@@ -26,6 +27,8 @@ const I18N = {
       showDimensions: 'Afmetingen',
       showElectrical: 'Elektra',
       showElectricalTitle: 'Toon stopcontacten, schakelaars, thermostaten en lichtpunten',
+      evening: 'Avondlicht',
+      eveningTitle: 'Bekijk het huis in de avond, met alleen de lampen aan',
       showGrid: 'Raster & Kompas',
       showGridTitle: 'Toon/verberg vloerraster (A-I, 1-8) en kompas',
       pinMode: 'Prik punt',
@@ -54,6 +57,12 @@ const I18N = {
       '07 techniek': '07 techniek',
       '08 berging': '08 berging',
     },
+    sofaTitle: 'Kleur bank',
+    sofaNotSold: 'kleur niet te koop',
+    sofaLink: 'Bekijk bij IKEA',
+    paintTitle: 'Muurkleuren',
+    paintAccent: 'Accent',
+    paintLight: 'Overig',
     layersTitle: 'Lagen',
     layersHint: 'Schakel lagen aan/uit om indeling en budget te vergelijken',
     categories: {
@@ -150,6 +159,7 @@ const I18N = {
       base: 'Base (As-Delivered)',
       'plan-v1': 'v1: Round Dining Table',
       'plan-v2': 'v2: Kitchen Island',
+      'plan-v3': 'v3: Round Shapes',
     },
     cameraModes: {
       dollhouse: '3D Overview',
@@ -166,6 +176,8 @@ const I18N = {
       showDimensions: 'Dimensions',
       showElectrical: 'Electrical',
       showElectricalTitle: 'Show sockets, switches, thermostats and light points',
+      evening: 'Evening light',
+      eveningTitle: 'See the home in the evening, with only the lamps on',
       showGrid: 'Grid & Compass',
       showGridTitle: 'Toggle floor grid (A-I, 1-8) and compass',
       pinMode: 'Drop Pin',
@@ -194,6 +206,12 @@ const I18N = {
       '07 techniek': '07 utility',
       '08 berging': '08 storage',
     },
+    sofaTitle: 'Sofa colour',
+    sofaNotSold: 'colour not sold',
+    sofaLink: 'View at IKEA',
+    paintTitle: 'Wall colours',
+    paintAccent: 'Accent',
+    paintLight: 'Other',
     layersTitle: 'Layers',
     layersHint: 'Toggle layers to compare layout and budget',
     categories: {
@@ -367,6 +385,8 @@ function getActiveShoppingItems(state) {
   const standaloneGroupsPicked = new Set();
   const layers = state?.layers || {};
   return allItems.filter((item) => {
+    // Paint that belongs to colour schemes only counts while one of those schemes is on.
+    if (item.paint_schemes && !item.paint_schemes.includes(state.paintSchemeId)) return false;
     const isReferenced = referencedIds.has(item.id);
     const isCustomForVersion =
       item.custom === true && (!item.version_id || item.version_id === state.activeVersionId);
@@ -462,6 +482,7 @@ export function initUI(controller) {
         <button type="button" class="hud-btn hud-btn-outline" data-toggle="showDimensions" aria-pressed="false">
           Afmetingen
         </button>
+        <button type="button" class="hud-btn hud-btn-outline" data-toggle="evening" aria-pressed="false"></button>
         <button type="button" class="hud-btn hud-btn-outline" data-toggle="showElectrical" aria-pressed="false">
           Elektra <kbd class="hud-kbd">E</kbd>
         </button>
@@ -497,6 +518,18 @@ export function initUI(controller) {
           <h2 class="hud-section-title" data-el="rooms-title">Ruimtes</h2>
         </div>
         <div class="hud-room-list" data-el="room-list"></div>
+      </section>
+
+      <section class="hud-panel hud-section hud-paint-panel" data-el="paint-panel">
+        <h2 class="hud-section-title" data-el="paint-title">Muurkleuren</h2>
+        <div class="hud-paint-list" data-el="paint-list" role="group"></div>
+        <p class="hud-paint-names" data-el="paint-names" aria-live="polite"></p>
+      </section>
+
+      <section class="hud-panel hud-section hud-paint-panel" data-el="sofa-panel">
+        <h2 class="hud-section-title" data-el="sofa-title">Kleur bank</h2>
+        <div class="hud-paint-list" data-el="sofa-list" role="group"></div>
+        <p class="hud-paint-names" data-el="sofa-names" aria-live="polite"></p>
       </section>
 
       <section class="hud-panel hud-section hud-layers-panel" data-el="layers-panel">
@@ -589,6 +622,7 @@ export function initUI(controller) {
     ceilingBtn: root.querySelector('[data-toggle="hideCeiling"]'),
     dimsBtn: root.querySelector('[data-toggle="showDimensions"]'),
     electricalBtn: root.querySelector('[data-toggle="showElectrical"]'),
+    eveningBtn: root.querySelector('[data-toggle="evening"]'),
     gridBtn: root.querySelector('[data-toggle="showGrid"]'),
     pinBtn: root.querySelector('[data-toggle="pinMode"]'),
     itemMarkersBtn: root.querySelector('[data-toggle="itemMarkers"]'),
@@ -613,6 +647,14 @@ export function initUI(controller) {
     topbarTotal: root.querySelector('[data-el="topbar-total"]'),
     roomsTitle: root.querySelector('[data-el="rooms-title"]'),
     roomList: root.querySelector('[data-el="room-list"]'),
+    paintPanel: root.querySelector('[data-el="paint-panel"]'),
+    sofaPanel: root.querySelector('[data-el="sofa-panel"]'),
+    sofaTitle: root.querySelector('[data-el="sofa-title"]'),
+    sofaList: root.querySelector('[data-el="sofa-list"]'),
+    sofaNames: root.querySelector('[data-el="sofa-names"]'),
+    paintTitle: root.querySelector('[data-el="paint-title"]'),
+    paintList: root.querySelector('[data-el="paint-list"]'),
+    paintNames: root.querySelector('[data-el="paint-names"]'),
     layersPanel: root.querySelector('[data-el="layers-panel"]'),
     layersTitle: root.querySelector('[data-el="layers-title"]'),
     layersHint: root.querySelector('[data-el="layers-hint"]'),
@@ -657,6 +699,42 @@ export function initUI(controller) {
     el.mobileDrawerBtn.setAttribute('aria-expanded', String(open));
     el.drawer.classList.toggle('is-collapsed', !drawerOpen);
     el.drawerToggleBtn.setAttribute('aria-expanded', String(drawerOpen));
+  }
+
+  function renderSofas(state, t) {
+    const placed = state.activeVersionId === 'base' ? null : state.activeSceneData?.items?.find((it) => it.id === 'plan-corner-couch');
+    const sofas = (state.shoppingData?.items || []).filter((it) => it.sofa_label);
+    const active = placed && sofas.find((it) => it.id === placed.shopping_item_id);
+    el.sofaPanel.classList.toggle('is-hidden', !active);
+    if (!active) return;
+    el.sofaTitle.textContent = t.sofaTitle;
+    el.sofaList.setAttribute('aria-label', t.sofaTitle);
+    el.sofaList.innerHTML = sofas
+      .map((s) => {
+        const on = s === active;
+        return `<button type="button" class="hud-paint-btn ${on ? 'is-active' : ''}" data-sofa="${escapeHtml(s.id)}" aria-pressed="${on}" title="${escapeHtml(s.name)}"><span class="hud-paint-swatch" style="background:${escapeHtml(s.color_hex)}"></span>${escapeHtml(s.sofa_label)}</button>`;
+      })
+      .join('');
+    el.sofaNames.innerHTML = active.price_is_average
+      ? `${escapeHtml(active.sofa_label)} · ±€ ${active.price_eur} · ${escapeHtml(t.sofaNotSold)}`
+      : `${escapeHtml(active.sofa_label)} · € ${active.price_eur} · <a href="${escapeHtml(active.url)}" target="_blank" rel="noopener">${escapeHtml(t.sofaLink)}</a>`;
+  }
+
+  function renderPaintSchemes(state, t) {
+    const schemes = state.paintSchemes || [];
+    const active = schemes.find((s) => s.id === state.paintSchemeId);
+    el.paintPanel.classList.toggle('is-hidden', !active || state.activeVersionId === 'base');
+    el.paintTitle.textContent = t.paintTitle;
+    if (!active) return;
+    const nameOf = (s) => s.name[state.lang] || s.name.nl;
+    el.paintList.setAttribute('aria-label', t.paintTitle);
+    el.paintList.innerHTML = schemes
+      .map((s) => {
+        const on = s === active;
+        return `<button type="button" class="hud-paint-btn ${on ? 'is-active' : ''}" data-paint-scheme="${escapeHtml(s.id)}" aria-pressed="${on}" title="${escapeHtml(nameOf(s))}"><span class="hud-paint-swatch" style="background:linear-gradient(90deg, ${escapeHtml(s.accent.color_hex)} 50%, ${escapeHtml(s.light.color_hex)} 50%)"></span>${escapeHtml(nameOf(s))}</button>`;
+      })
+      .join('');
+    el.paintNames.textContent = `${t.paintAccent}: ${active.accent.paint} · ${t.paintLight}: ${active.light.paint}`;
   }
 
   function renderRooms(rooms, lang = 'nl') {
@@ -1315,6 +1393,13 @@ export function initUI(controller) {
       el.electricalBtn.setAttribute('aria-pressed', String(Boolean(state.showElectrical)));
     }
 
+    if (el.eveningBtn) {
+      el.eveningBtn.innerHTML = `${escapeHtml(t.toggles.evening)} <kbd class="hud-kbd">L</kbd>`;
+      el.eveningBtn.title = t.toggles.eveningTitle;
+      el.eveningBtn.classList.toggle('is-active', Boolean(state.evening));
+      el.eveningBtn.setAttribute('aria-pressed', String(Boolean(state.evening)));
+    }
+
     if (el.gridBtn) {
       el.gridBtn.innerHTML = `${escapeHtml(t.toggles.showGrid)} <kbd class="hud-kbd">G</kbd>`;
       el.gridBtn.title = t.toggles.showGridTitle;
@@ -1382,6 +1467,8 @@ export function initUI(controller) {
     el.mobileDrawerBtn.title = t.openShopping;
     if (el.roomsTitle) el.roomsTitle.textContent = t.roomsTitle;
     if (el.layersTitle) el.layersTitle.textContent = t.layersTitle;
+    renderPaintSchemes(state, t);
+    renderSofas(state, t);
     if (el.layersHint) el.layersHint.textContent = t.layersHint;
     if (el.compass) el.compass.title = t.compass.title;
     if (el.compassN) el.compassN.textContent = t.compass.n;
@@ -1440,6 +1527,12 @@ export function initUI(controller) {
     });
   }
 
+  if (el.eveningBtn) {
+    el.eveningBtn.addEventListener('click', () => {
+      controller.setEvening(!controller.getState().evening);
+    });
+  }
+
   if (el.gridBtn) {
     el.gridBtn.addEventListener('click', () => {
       controller.setShowGrid(!controller.getState().showGrid);
@@ -1489,6 +1582,22 @@ export function initUI(controller) {
   // Touching the 3D view puts the menu away.
   document.getElementById('canvas-container')?.addEventListener('pointerdown', () => setMenuOpen(false));
   el.drawerCloseBtn.addEventListener('click', () => setDrawerOpen(false));
+
+  el.sofaList.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-sofa]');
+    if (!btn) return;
+    const id = btn.dataset.sofa;
+    controller.setSofa(id);
+    el.sofaList.querySelector(`[data-sofa="${id}"]`)?.focus({ preventScroll: true });
+  });
+
+  el.paintList.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-paint-scheme]');
+    if (!btn) return;
+    const id = btn.dataset.paintScheme;
+    controller.setPaintScheme(id);
+    el.paintList.querySelector(`[data-paint-scheme="${id}"]`)?.focus({ preventScroll: true });
+  });
 
   el.roomList.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-room-id]');

@@ -1,0 +1,41 @@
+{
+  "default": "cognac-9010",
+  "schemes": [
+    {
+      "id": "cognac-9010",
+      "name": {
+        "nl": "Cognac + RAL 9010",
+        "en": "Cognac + RAL 9010"
+      },
+      "accent": {
+        "paint": "Lush Savanna",
+        "color_hex": "#a47541",
+        "shopping_item_id": "paint-flexa-lush-savanna"
+      },
+      "light": {
+        "paint": "RAL 9010",
+        "color_hex": "#eeebe1",
+        "shopping_item_id": "paint-supreme-dek-ral-9010"
+      },
+      "ceiling_match_hex": "#eeebe1"
+    },
+    {
+      "id": "cognac-9001",
+      "name": {
+        "nl": "Cognac + RAL 9001",
+        "en": "Cognac + RAL 9001"
+      },
+      "accent": {
+        "paint": "Lush Savanna",
+        "color_hex": "#a47541",
+        "shopping_item_id": "paint-flexa-lush-savanna"
+      },
+      "light": {
+        "paint": "RAL 9001",
+        "color_hex": "#e7e0d1",
+        "shopping_item_id": "paint-supreme-dek-ral-9001"
+      },
+      "ceiling_match_hex": "#e7e0d1"
+    }
+  ]
+}

@@ -3138,6 +3138,273 @@ function createChoppingBoardGeometry(w = 0.34, h = 0.24, thickness = 0.022) {
   return geo;
 }
 
+// Upholstered pill shape, optionally bent around the sitter (curve = metres the ends come forward)
+function createPillGeometry(width, height, thickness, curve = 0) {
+  const r = Math.min(height, width) * 0.48;
+  const x = width / 2;
+  const y = height / 2;
+  const shape = new THREE.Shape();
+  shape.moveTo(-x + r, -y);
+  shape.lineTo(x - r, -y);
+  shape.absarc(x - r, -y + r, r, -Math.PI / 2, 0, false);
+  shape.lineTo(x, y - r);
+  shape.absarc(x - r, y - r, r, 0, Math.PI / 2, false);
+  shape.lineTo(-x + r, y);
+  shape.absarc(-x + r, y - r, r, Math.PI / 2, Math.PI, false);
+  shape.lineTo(-x, -y + r);
+  shape.absarc(-x + r, -y + r, r, Math.PI, Math.PI * 1.5, false);
+  const pts = shape.getSpacedPoints(96).slice(0, -1);
+  // Concentric outline rings, front then back, so the bend and the padding stay smooth
+  const front = [[0, 0], [0.2, 0], [0.4, 0.01], [0.6, 0.03], [0.78, 0.08], [0.9, 0.17], [0.97, 0.31], [1, 0.5]];
+  const rings = [...front, ...front.slice(0, -1).reverse().map(([k, t]) => [k, 1 - t])];
+  const pos = [];
+  const idx = [];
+  rings.forEach(([k, t]) => {
+    pts.forEach((p) => pos.push(p.x * k, p.y * k, (t - 0.5) * thickness));
+  });
+  const n = pts.length;
+  for (let a = 0; a < rings.length - 1; a++) {
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n;
+      idx.push(a * n + i, a * n + j, (a + 1) * n + i, a * n + j, (a + 1) * n + j, (a + 1) * n + i);
+    }
+  }
+  for (let i = 0; i < pos.length; i += 3) pos[i + 2] += curve * (pos[i] / x) ** 2;
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(pos.flatMap((v, i) => (i % 3 === 0 ? [v / width + 0.5, pos[i + 1] / height + 0.5] : [])), 2));
+  geo.setIndex(idx);
+  geo.computeVertexNormals();
+  return geo;
+}
+
+/** Potted plant whose vines hang over the front edge (local +Z). */
+function addTrailingPlant(parent, w, drop, color, seed) {
+  const rnd = createSeededRandom(seed * 97);
+  const pot = new THREE.Mesh(createCeramicPotGeometry(0.05, 0.066, 0.068, 0.12), new THREE.MeshStandardMaterial({ color: 0xb5653f, roughness: 0.75 }));
+  pot.castShadow = true;
+  parent.add(pot);
+  const vineMat = new THREE.MeshStandardMaterial({ color: 0x5a6b3a, roughness: 0.8 });
+  const leaves = [0.85, 1.1, 1.4].map((k) => new THREE.MeshStandardMaterial({ color: tintHex(color, k), roughness: 0.6, side: THREE.DoubleSide }));
+  const leafGeo = createOliveLeafGeometry(0.062, 0.046);
+  for (let i = 0; i < 9; i++) {
+    const a = ((i + 0.5) / 9 - 0.5) * Math.PI * 1.15;
+    const reach = 0.13 + rnd() * 0.05;
+    const x = Math.sin(a) * w * 0.62;
+    const fall = i % 3 === 0 ? 0.06 : drop * (0.35 + rnd() * 0.6);
+    const z = Math.max(0.05, Math.cos(a) * reach + 0.06);
+    const curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0, 0.1, 0),
+      new THREE.Vector3(x * 0.4, 0.17, z * 0.5),
+      new THREE.Vector3(x * 0.85, 0.08, z),
+      new THREE.Vector3(x, 0.05 - fall * 0.5, z + 0.02),
+      new THREE.Vector3(x * 1.05 + (rnd() - 0.5) * 0.04, 0.04 - fall, z + 0.01),
+    ]);
+    parent.add(new THREE.Mesh(createTaperedTubeGeometry(curve, 16, 0.003, 0.0015, 5), vineMat));
+    const n = 7 + Math.round(fall * 18);
+    for (let j = 1; j <= n; j++) {
+      const leaf = new THREE.Mesh(leafGeo.clone(), leaves[Math.floor(rnd() * 3)]);
+      leaf.position.copy(curve.getPointAt(j / n));
+      leaf.rotation.set(0.5 + rnd() * 0.7, a + (j % 2 ? 0.9 : -0.9) + (rnd() - 0.5) * 0.5, 0, 'YXZ');
+      leaf.castShadow = true;
+      parent.add(leaf);
+    }
+  }
+}
+
+/** Wall rail with five hooks holding mugs and utensils. */
+function addHookRail(parent, w, h, color) {
+  const metal = new THREE.MeshStandardMaterial({ color, roughness: 0.45, metalness: 0.4 });
+  const wood = createWoodFurnitureMaterial('#b98d5e', { roughness: 0.6 });
+  const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, w, 16), metal);
+  rail.rotation.z = Math.PI / 2;
+  rail.position.set(0, h, 0.04);
+  parent.add(rail);
+  for (const x of [-1, 1]) addBox(parent, 0.014, 0.03, 0.045, x * w * 0.46, h, 0.02, metal);
+  [-0.38, -0.19, 0, 0.19, 0.38].forEach((k, i) => {
+    const x = k * w;
+    addBox(parent, 0.005, 0.05, 0.005, x, h - 0.028, 0.049, metal);
+    if (i < 3) {
+      const glaze = new THREE.MeshStandardMaterial({ color: [0xb5653f, 0xe9dfcc, 0x4c6350][i], roughness: 0.35, side: THREE.DoubleSide });
+      const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.034, 0.075, 28, 1, true), glaze);
+      mug.position.set(x + 0.01, h - 0.105, 0.055);
+      const base = new THREE.Mesh(new THREE.CircleGeometry(0.034, 28), glaze);
+      base.rotation.x = Math.PI / 2;
+      base.position.set(x + 0.01, h - 0.142, 0.055);
+      const ear = new THREE.Mesh(new THREE.TorusGeometry(0.021, 0.005, 10, 20), glaze);
+      ear.position.set(x - 0.028, h - 0.1, 0.055);
+      parent.add(mug, base, ear);
+    } else {
+      addRoundedBox(parent, 0.016, 0.19, 0.008, x, h - 0.14, 0.052, wood, 0.003, 2);
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.028, 20, 14), wood);
+      head.scale.set(1, 1.35, 0.3);
+      head.position.set(x, h - 0.25, 0.052);
+      parent.add(head);
+    }
+  });
+}
+
+/** Lamp glass that follows the day/evening lighting presets. */
+function createGlowMaterial(ctx, color, emissiveHex, role = 'shade') {
+  const mat = new THREE.MeshStandardMaterial({
+    color, roughness: 0.25, emissive: new THREE.Color(emissiveHex), emissiveIntensity: 0.14,
+  });
+  return registerEmissive(ctx, mat, role);
+}
+
+function createHaloMaterial(ctx, strength) {
+  const mat = new THREE.MeshBasicMaterial({
+    map: createRadialGlowTexture(ctx), color: 0xffb35c, transparent: true, opacity: 0,
+    blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide,
+  });
+  return registerEmissive(ctx, mat, 'halo', strength);
+}
+
+function addGlowDisk(parent, ctx, size) {
+  const disk = new THREE.Mesh(new THREE.PlaneGeometry(size, size), createHaloMaterial(ctx, 0.4));
+  disk.rotation.x = -Math.PI / 2;
+  disk.position.y = 0.004;
+  parent.add(disk);
+}
+
+function addMoodLight(parent, ctx, role, x, y, z, range) {
+  const light = new THREE.PointLight(0xffb45c, 0.12, range, 1.7);
+  light.position.set(x, y, z);
+  parent.add(light);
+  ctx?.practicalLights?.push({ type: role, role, light });
+}
+
+/** LED strip against a wall: thin diffuser, glow on the wall and one soft light. */
+function addMoodLedStrip(parent, w, ctx, idLower) {
+  addBox(parent, w, 0.006, 0.01, 0, 0, 0.012, createWarmLedMaterial(ctx, 'led'), false);
+  if (idLower.includes('cabinets')) return; // the kitchen's own under-cabinet light covers this one
+  const up = idLower.includes('headboard');
+  const halo = new THREE.Mesh(new THREE.PlaneGeometry(w * 1.7, up ? 1.0 : 0.7), createHaloMaterial(ctx, 0.32));
+  halo.position.set(0, up ? 0.2 : -0.2, 0.004);
+  parent.add(halo);
+  addMoodLight(parent, ctx, up ? 'bedroom' : 'kitchen', 0, up ? 0.35 : -0.2, 0.55, 3);
+}
+
+/** White base cabinet with oak-look worktop; one door pair with drawer, or three drawers when narrow. */
+function addWorktopCabinet(parent, w, d, h, plinthMat) {
+  const white = new THREE.MeshStandardMaterial({ color: 0xf5f6f4, roughness: 0.34, metalness: 0.03 });
+  const oak = createWoodFurnitureMaterial('#b98d5e', { repeat: [1.6, 1], roughness: 0.5 });
+  const plinth = 0.12;
+  const top = 0.03;
+  const frontT = 0.02;
+  const bodyH = h - plinth - top;
+  const bodyW = w - 0.02;
+  addBox(parent, bodyW, plinth, d - 0.08, 0, plinth / 2, -0.03, plinthMat);
+  addRoundedBox(parent, bodyW, bodyH, d - frontT - 0.02, 0, plinth + bodyH / 2, -frontT / 2 - 0.01, white, 0.004, 2);
+  addRoundedBox(parent, w, top, d, 0, h - top / 2, 0, oak, 0.008, 3);
+  const front = (x, y, fw, fh) => {
+    addRoundedBox(parent, fw - 0.006, fh - 0.006, frontT, x, y, d / 2 - frontT / 2 - 0.01, white, 0.004, 2);
+    addHandleBar(parent, Math.min(0.16, fw * 0.4), 0.011, 0.024, x, y + fh / 2 - 0.045, d / 2 - 0.01, plinthMat, false);
+  };
+  const drawerH = bodyH * 0.24;
+  if (w < 0.6) {
+    const rest = (bodyH - drawerH) / 2;
+    front(0, plinth + bodyH - drawerH / 2, bodyW, drawerH);
+    front(0, plinth + rest * 1.5, bodyW, rest);
+    front(0, plinth + rest / 2, bodyW, rest);
+    return;
+  }
+  for (const side of [-1, 1]) {
+    const x = (side * bodyW) / 4;
+    if (side < 0) front(x, plinth + bodyH - drawerH / 2, bodyW / 2, drawerH);
+    const doorH = side < 0 ? bodyH - drawerH : bodyH;
+    front(x, plinth + doorH / 2, bodyW / 2, doorH);
+  }
+}
+
+/** Floating shelf with some crockery of your own (not in the budget). */
+function addDressedWallShelf(parent, w, d, h, color, low) {
+  addRoundedBox(parent, w, h, d, 0, h / 2, 0, createWoodFurnitureMaterial(color, { repeat: [1.6, 0.6], roughness: 0.5 }), 0.004, 2);
+  const cream = new THREE.MeshStandardMaterial({ color: 0xe9dfcc, roughness: 0.4 });
+  const clay = new THREE.MeshStandardMaterial({ color: 0xa5583a, roughness: 0.55 });
+  const bowl = (r, bh) => new THREE.LatheGeometry(
+    [[0.001, 0], [r * 0.45, 0], [r * 0.8, bh * 0.4], [r, bh], [r * 0.94, bh], [r * 0.72, bh * 0.45], [0.001, bh * 0.14]]
+      .map(([x, y]) => new THREE.Vector2(x, y)), 36);
+  const put = (geo, mat, x, y, z = 0) => {
+    const m = new THREE.Mesh(geo, mat);
+    m.position.set(x, h + y, z);
+    m.castShadow = true;
+    parent.add(m);
+    return m;
+  };
+  if (low) {
+    for (let i = 0; i < 3; i++) put(bowl(0.075, 0.06), i === 1 ? clay : cream, -0.02, i * 0.028);
+    for (let i = 0; i < 4; i++) put(new THREE.CylinderGeometry(0.105, 0.085, 0.014, 40), cream, 0.3, 0.007 + i * 0.015);
+  } else {
+    const plate = put(new THREE.CylinderGeometry(0.13, 0.11, 0.016, 44), clay, -0.28, 0.13, -0.085);
+    plate.rotation.x = Math.PI / 2 - 0.14;
+    put(bowl(0.1, 0.09), cream, 0.05, 0);
+    put(createVaseGeometry(0.03, 0.055, 0.024, 0.2, 28), clay, 0.36, 0);
+  }
+}
+
+// Dining chair with an oval seat and a wrap-around rounded back. Back at local -Z.
+function addRoundShellChair(parent, w, d, h, color) {
+  const fabric = createFabricMaterial(color, { repeat: [2.5, 2.5], sheen: 0.5 });
+  fabric.side = THREE.DoubleSide;
+  const legMat = new THREE.MeshStandardMaterial({ color: 0xcdbfa9, roughness: 0.5, metalness: 0.2 });
+  const seatY = 0.49;
+  const seat = new THREE.Mesh(new THREE.SphereGeometry(0.5, 36, 18), fabric);
+  seat.scale.set(w * 0.9, 0.085, d * 0.86);
+  seat.position.set(0, seatY - 0.04, 0.02);
+  const backH = h - seatY + 0.05;
+  const back = new THREE.Mesh(createPillGeometry(w * 0.94, backH, 0.055, 0.1), fabric);
+  back.position.set(0, h - backH / 2, -d * 0.4);
+  back.rotation.x = -0.1;
+  [seat, back].forEach((m) => {
+    m.castShadow = true;
+    m.receiveShadow = true;
+    parent.add(m);
+  });
+  const up = new THREE.Vector3(0, 1, 0);
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
+    const top = new THREE.Vector3(sx * w * 0.27, seatY - 0.05, sz * d * 0.24);
+    const foot = new THREE.Vector3(sx * w * 0.42, 0, sz * d * 0.44);
+    const dir = top.clone().sub(foot);
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, dir.length(), 12), legMat);
+    leg.position.copy(top).add(foot).multiplyScalar(0.5);
+    leg.quaternion.setFromUnitVectors(up, dir.normalize());
+    leg.castShadow = true;
+    parent.add(leg);
+  });
+}
+
+function addRattanPendant(parent, w, h, color, cordMat, ctx) {
+  const r = w / 2;
+  const shadeH = 0.14;
+  const rattan = createFabricMaterial(color, { repeat: [14, 3], roughness: 0.8, sheen: 0.1 });
+  rattan.side = THREE.DoubleSide;
+  rattan.emissive = new THREE.Color(0xffb866);
+  rattan.emissiveIntensity = 0.1;
+  registerEmissive(ctx, rattan, 'shade');
+  const dome = [[r * 0.94, 0], [r, 0.18], [r * 0.95, 0.42], [r * 0.78, 0.7], [r * 0.5, 0.9], [r * 0.2, 0.99], [0.02, 1]]
+    .map(([x, y]) => new THREE.Vector2(x, y * shadeH));
+  const shade = new THREE.Mesh(new THREE.LatheGeometry(dome, 48), rattan);
+  shade.castShadow = true;
+  parent.add(shade);
+  const bulbMat = new THREE.MeshStandardMaterial({ color: 0xfff3d6, emissive: new THREE.Color(0xffbe6a), emissiveIntensity: 0.22 });
+  registerEmissive(ctx, bulbMat, 'bulb');
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.045, 18, 14), bulbMat);
+  bulb.position.y = 0.06;
+  parent.add(bulb);
+  const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, h - shadeH, 8), cordMat);
+  cord.position.y = shadeH + (h - shadeH) / 2;
+  parent.add(cord);
+  const mount = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.05, 20), cordMat);
+  mount.position.y = h - 0.025;
+  parent.add(mount);
+  if ((ctx?.practicalLights?.filter((e) => e.light).length || 0) < 7) {
+    const light = new THREE.PointLight(0xffb45c, 0.12, 4.2, 1.7);
+    parent.add(light);
+    ctx?.practicalLights?.push({ type: 'pendant', role: 'pendant', light, shadeMat: rattan, bulbMat });
+  }
+}
+
 // ---------------------------------------------------------------------------
 // Procedural Furniture & Appliance Builder
 // ---------------------------------------------------------------------------
@@ -3184,9 +3451,107 @@ function createProceduralItemGroup(item, shop, ctx) {
   }
 
   // -------------------------------------------------------------------------
-  // 1. FRIDGE — Samsung RB34C605CS9/EF Silver/Inox
+  // 0. ROUND SHAPES (v3) — curved chairs, rattan pendant, round rug, tray, vase, globe lamps
   // -------------------------------------------------------------------------
-  if (idLower.includes('fridge')) {
+  if (idLower.includes('round-chair')) {
+    addRoundShellChair(grp, w, d, h, color);
+  } else if (idLower.includes('trailing-greens')) {
+    addTrailingPlant(grp, w, h, color, idLower.length);
+  } else if (idLower.includes('hook-rail')) {
+    addHookRail(grp, w, h, color);
+  } else if (idLower.includes('green-cushion')) {
+    const velvet = createFabricMaterial(color, { repeat: [2, 2], sheen: 0.7 });
+    const cushion = new THREE.Mesh(new THREE.SphereGeometry(0.5, 40, 28), velvet);
+    // Squash a ball into a soft square with pulled-out corners.
+    const p = cushion.geometry.attributes.position;
+    const soft = (v) => Math.sign(v) * Math.pow(Math.abs(v) * 2, 0.5) * 0.5;
+    for (let i = 0; i < p.count; i++) p.setXYZ(i, soft(p.getX(i)) * w, soft(p.getY(i)) * h, p.getZ(i) * d);
+    cushion.geometry.computeVertexNormals();
+    cushion.position.y = h * 0.47;
+    cushion.rotation.x = -0.3;
+    cushion.castShadow = true;
+    cushion.receiveShadow = true;
+    grp.add(cushion);
+  } else if (idLower.includes('rattan-pendant')) {
+    addRattanPendant(grp, w, h, color, matteBlackSteel, ctx);
+  } else if (idLower.includes('worktop-cabinet')) {
+    addWorktopCabinet(grp, w, d, h, matteBlackSteel);
+  } else if (idLower.includes('wall-shelf')) {
+    addDressedWallShelf(grp, w, d, h, color, idLower.includes('low'));
+  } else if (idLower.includes('led-mood')) {
+    addMoodLedStrip(grp, w, ctx, idLower);
+  } else if (idLower.includes('donut-lamp')) {
+    const tube = w * 0.17;
+    const glass = createGlowMaterial(ctx, color, 0xff6a1a, 'amber');
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(w / 2 - tube, tube, 24, 56), glass);
+    ring.position.y = w / 2;
+    ring.castShadow = true;
+    grp.add(ring);
+    addMoodLight(grp, ctx, 'lamp', 0, w / 2, 0.22, 3);
+  } else if (idLower.includes('portable-lamp')) {
+    const brass = createBrushedMetalMaterial(color, { metalness: 0.5, roughness: 0.3 });
+    const foot = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.42, w * 0.45, 0.018, 36), brass);
+    foot.position.y = 0.009;
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, h * 0.66, 16), brass);
+    stem.position.y = h * 0.33;
+    const dome = new THREE.Mesh(
+      new THREE.SphereGeometry(w / 2, 36, 18, 0, Math.PI * 2, 0, Math.PI / 2),
+      createGlowMaterial(ctx, '#f6f1e6', 0xffb866)
+    );
+    dome.material.side = THREE.DoubleSide;
+    dome.scale.y = (h * 0.36) / (w / 2);
+    dome.position.y = h * 0.64;
+    [foot, stem, dome].forEach((m) => { m.castShadow = true; grp.add(m); });
+    addGlowDisk(grp, ctx, w * 5);
+    if (idLower.includes('hall')) addMoodLight(grp, ctx, 'lamp', 0.12, h, 0, 3);
+  } else if (idLower.includes('candle-lamp')) {
+    const metal = new THREE.MeshStandardMaterial({ color, roughness: 0.5, metalness: 0.1 });
+    const foot = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.42, w * 0.5, h * 0.28, 36), metal);
+    foot.position.y = h * 0.14;
+    const glow = new THREE.Mesh(new THREE.CapsuleGeometry(w * 0.2, h * 0.3, 10, 24), createGlowMaterial(ctx, '#f3dcb4', 0xffb866));
+    glow.position.y = h * 0.56;
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.24, w * 0.32, h * 0.08, 32), metal);
+    cap.position.y = h * 0.93;
+    [foot, glow, cap].forEach((m) => { m.castShadow = true; grp.add(m); });
+    for (const side of [-1, 1]) addBox(grp, 0.005, h * 0.65, 0.005, side * w * 0.27, h * 0.6, 0, metal, false);
+    addGlowDisk(grp, ctx, w * 4);
+  } else if (idLower.includes('walnut-tray')) {
+    const r = w / 2;
+    const tray = new THREE.Mesh(
+      new THREE.LatheGeometry(
+        [[0.001, 0], [r - 0.004, 0], [r, 0.004], [r, 0.036], [r - 0.006, 0.036], [r - 0.008, 0.010], [0.001, 0.008]]
+          .map(([x, y]) => new THREE.Vector2(x, y)),
+        56
+      ),
+      createWoodFurnitureMaterial(color, { repeat: [1.5, 1.5], roughness: 0.42 })
+    );
+    // Leans back against the wall, open side to the room (+Z)
+    tray.rotation.x = Math.PI / 2 - 0.16;
+    tray.position.set(0, r * Math.cos(0.16) + 0.004, -0.03);
+    tray.castShadow = true;
+    tray.receiveShadow = true;
+    grp.add(tray);
+  } else if (idLower.includes('bubble-vase')) {
+    const r = w / 2;
+    const profile = [
+      [0.001, 0], [r * 0.52, 0], [r * 0.54, 0.17], [r * 0.9, 0.23], [r, 0.33], [r * 0.9, 0.43], [r * 0.52, 0.5],
+      [r * 0.9, 0.56], [r, 0.66], [r * 0.9, 0.76], [r * 0.56, 0.83], [r * 0.54, 1], [r * 0.46, 1], [r * 0.46, 0.84],
+    ].map(([x, y]) => new THREE.Vector2(x, y * h));
+    const glaze = new THREE.MeshPhysicalMaterial({ color, roughness: 0.18, clearcoat: 0.8, clearcoatRoughness: 0.1, side: THREE.DoubleSide });
+    const vase = new THREE.Mesh(new THREE.LatheGeometry(profile, 40), glaze);
+    vase.castShadow = true;
+    grp.add(vase);
+  } else if (idLower.includes('globe-lamp')) {
+    const glass = new THREE.MeshStandardMaterial({
+      color, roughness: 0.25, emissive: new THREE.Color(0xffb866), emissiveIntensity: 0.14,
+    });
+    registerEmissive(ctx, glass, 'shade');
+    const globe = new THREE.Mesh(new THREE.SphereGeometry(w / 2, 40, 28), glass);
+    globe.scale.y = h / w;
+    globe.position.y = h / 2;
+    globe.castShadow = true;
+    grp.add(globe);
+  } else if (idLower.includes('fridge')) {
     const inoxMat = createBrushedMetalMaterial(tintHex(color, 0.86), { metalness: 0.72, roughness: 0.30, envMapIntensity: 0.72 });
     const sideMat = createBrushedMetalMaterial(tintHex(color, 0.74), { metalness: 0.52, roughness: 0.40, envMapIntensity: 0.62 });
     const plinthH = 0.036;
@@ -7569,14 +7934,15 @@ function createProceduralItemGroup(item, shop, ctx) {
     const mirrorMat = new THREE.MeshPhysicalMaterial({
       color: 0xe6edf4,
       map: mirrorTintTex,
-      metalness: 0.97,
-      roughness: 0.025,
+      // The scene has no environment map, so a fully metallic mirror would render black
+      metalness: 0.25,
+      roughness: 0.12,
       clearcoat: 1.0,
       clearcoatRoughness: 0.02,
       envMapIntensity: 1.55,
     });
 
-    const isTallArched = h > w * 1.4;
+    const isTallArched = idLower.includes('arch');
 
     if (isTallArched) {
       // Sculpted Arched Full-Length Scandinavian Dressing Mirror
@@ -7845,6 +8211,80 @@ function createProceduralItemGroup(item, shop, ctx) {
 /**
  * Builds the View New additions scene graph from sceneData, shoppingData, and baseData.
  */
+/**
+ * Joins the still parts of one item that share a material into one mesh, so the GPU gets
+ * far fewer draw calls. Transparent, instanced and mirrored parts stay separate.
+ */
+function mergeStaticMeshes(root) {
+  root.updateMatrixWorld(true);
+  const toRoot = root.matrixWorld.clone().invert();
+  const buckets = new Map();
+  root.traverseVisible((o) => {
+    const g = o.geometry;
+    const mat = o.material;
+    if (!o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || o.children.length) return;
+    if (!mat || Array.isArray(mat) || mat.transparent || !mat.visible) return;
+    if (!g.attributes.normal || Object.keys(g.attributes).some((k) => !['position', 'normal', 'uv'].includes(k))) return;
+    if (g.groups.length && g.drawRange.start) return;
+    if (o.matrixWorld.determinant() <= 0) return;
+    const key = `${mat.uuid}|${o.castShadow}|${o.receiveShadow}|${o.renderOrder}`;
+    if (!buckets.has(key)) buckets.set(key, []);
+    buckets.get(key).push(o);
+  });
+  const v = new THREE.Vector3();
+  const nm = new THREE.Matrix3();
+  for (const meshes of buckets.values()) {
+    if (meshes.length < 2) continue;
+    let verts = 0;
+    let count = 0;
+    for (const { geometry: g } of meshes) {
+      verts += g.attributes.position.count;
+      count += g.index ? g.index.count : g.attributes.position.count;
+    }
+    const pos = new Float32Array(verts * 3);
+    const nor = new Float32Array(verts * 3);
+    const uv = new Float32Array(verts * 2);
+    const idx = verts > 65535 ? new Uint32Array(count) : new Uint16Array(count);
+    let vo = 0;
+    let io = 0;
+    for (const o of meshes) {
+      const g = o.geometry;
+      const p = g.attributes.position;
+      const m = o.matrixWorld.clone().premultiply(toRoot);
+      nm.getNormalMatrix(m);
+      for (let i = 0; i < p.count; i++) {
+        v.fromBufferAttribute(p, i).applyMatrix4(m).toArray(pos, (vo + i) * 3);
+        v.fromBufferAttribute(g.attributes.normal, i).applyMatrix3(nm).normalize().toArray(nor, (vo + i) * 3);
+        if (g.attributes.uv) {
+          uv[(vo + i) * 2] = g.attributes.uv.getX(i);
+          uv[(vo + i) * 2 + 1] = g.attributes.uv.getY(i);
+        }
+      }
+      const n = g.index ? g.index.count : p.count;
+      for (let i = 0; i < n; i++) idx[io + i] = vo + (g.index ? g.index.getX(i) : i);
+      vo += p.count;
+      io += n;
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+    geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    geo.setIndex(new THREE.BufferAttribute(idx, 1));
+    const first = meshes[0];
+    const merged = new THREE.Mesh(geo, first.material);
+    merged.name = first.name;
+    merged.castShadow = first.castShadow;
+    merged.receiveShadow = first.receiveShadow;
+    merged.renderOrder = first.renderOrder;
+    merged.userData = first.userData;
+    meshes.forEach((o) => {
+      o.removeFromParent();
+      o.geometry.dispose();
+    });
+    root.add(merged);
+  }
+}
+
 export function buildAdditions(sceneData = null, shoppingData = null, baseData = null) {
   const group = new THREE.Group();
   group.name = 'AdditionsNew';
@@ -7989,13 +8429,19 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
       }
       if (mesh) {
         mesh.receiveShadow = true;
+        mesh.userData.paintRole = wp.role || null;
         layerGroups.wall_paint.add(mesh);
       }
     }
   }
 
   // 2. Render Furniture & Appliance Items
-  for (const item of items) {
+  const placed = new Map(); // item object → what it added, so one item can be replaced on its own
+  const shellKey = (data) => JSON.stringify([data?.flooring || null, data?.wall_paint || null]);
+  const builtShell = shellKey(sceneData);
+  const itemKey = (item, shop) => JSON.stringify([item, { ...shop, included: undefined, price_eur: undefined }]);
+
+  function placeItem(item, shop) {
     const layerName = item.layer || 'furniture';
     if (!layerGroups[layerName]) {
       const lg = new THREE.Group();
@@ -8003,20 +8449,77 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
       layerGroups[layerName] = lg;
       group.add(lg);
     }
-    const shop = (item.shopping_item_id && shoppingMap.get(item.shopping_item_id)) || {};
+    const from = [practicalLights.length, emissiveAccents.length, localTextures.length];
     const itemGrp = createProceduralItemGroup(item, shop, buildCtx);
-    if (shop && shop.included === false) {
-      itemGrp.visible = false;
-    }
+    mergeStaticMeshes(itemGrp);
+    if (shop.included === false) itemGrp.visible = false;
     layerGroups[layerName].add(itemGrp);
     if (item.id) itemMeshes.set(item.id, itemGrp);
     if (item.shopping_item_id) {
       registerShoppingMesh(item.shopping_item_id, itemGrp);
-      if (!itemMeshes.has(item.shopping_item_id)) {
-        itemMeshes.set(item.shopping_item_id, itemGrp);
-      }
+      if (!itemMeshes.has(item.shopping_item_id)) itemMeshes.set(item.shopping_item_id, itemGrp);
     }
+    placed.set(item.id || itemGrp.uuid, {
+      key: itemKey(item, shop),
+      grp: itemGrp,
+      lights: practicalLights.slice(from[0]),
+      accents: emissiveAccents.slice(from[1]),
+      textures: localTextures.slice(from[2]),
+    });
   }
+
+  function dropFrom(list, gone) {
+    const kept = list.filter((x) => !gone.includes(x));
+    list.length = 0;
+    list.push(...kept);
+  }
+
+  function removeItem(id) {
+    const { grp, lights, accents, textures } = placed.get(id);
+    grp.removeFromParent();
+    dropFrom(practicalLights, lights);
+    dropFrom(emissiveAccents, accents);
+    dropFrom(localTextures, textures);
+    for (const [k, obj] of itemMeshes) if (obj === grp) itemMeshes.delete(k);
+    for (const [k, list] of shoppingItemMeshes) {
+      dropFrom(list, [grp]);
+      if (!list.length) shoppingItemMeshes.delete(k);
+    }
+    grp.traverse((o) => {
+      if (!o.isMesh) return;
+      o.geometry.dispose();
+      [].concat(o.material).forEach(disposeMaterial);
+    });
+    textures.forEach((t) => t.dispose());
+    placed.delete(id);
+  }
+
+  /** Rebuilds only the items that changed. Returns false when floor or walls changed (full build needed). */
+  function sync(nextScene, nextShopping) {
+    const next = Array.isArray(nextScene?.items) ? nextScene.items : [];
+    if (shellKey(nextScene) !== builtShell || next.some((it) => !it.id)) return false;
+    const shops = new Map((nextShopping?.items || []).map((s) => [s.id, s]));
+    const ids = new Set(next.map((it) => it.id));
+    for (const id of [...placed.keys()]) if (!ids.has(id)) removeItem(id);
+    for (const item of next) {
+      const shop = shops.get(item.shopping_item_id) || {};
+      const old = placed.get(item.id);
+      if (old && old.key === itemKey(item, shop)) {
+        // Unchanged, but the data may have been reloaded: point clicks at the current objects.
+        old.grp.traverse((o) => {
+          if (!o.userData.sceneItem) return;
+          o.userData.sceneItem = item;
+          if (shop.id) o.userData.shoppingItem = shop;
+        });
+        continue;
+      }
+      if (old) removeItem(item.id);
+      placeItem(item, shop);
+    }
+    return true;
+  }
+
+  for (const item of items) placeItem(item, shoppingMap.get(item.shopping_item_id) || {});
 
   // 2b. Warm 2700K Under-Cabinet & Recessed Toe-Kick Plinth Kitchen LED Strips
   if (layerGroups.kitchen_appliances) {
@@ -8095,6 +8598,7 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
         led: { intensity: 0.12, color: 0xffcf88 },
         'led-subtle': { intensity: 0.08, color: 0xffc97e },
         shade: { intensity: 0.12, color: 0xffd292 },
+        amber: { intensity: 0.1, color: 0xff6a1a },
         bulb: { intensity: 0.18, color: 0xffd89c },
         halo: { opacity: 0.0 },
         screen: { intensity: 0.24 },
@@ -8117,6 +8621,7 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
         led: { intensity: 0.72, color: 0xffbc68 },
         'led-subtle': { intensity: 0.55, color: 0xffb55e },
         shade: { intensity: 0.64, color: 0xffc070 },
+        amber: { intensity: 0.35, color: 0xff6a1a },
         bulb: { intensity: 0.75, color: 0xffca7c },
         halo: { opacity: 0.28 },
         screen: { intensity: 0.44 },
@@ -8139,6 +8644,7 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
         led: { intensity: 1.38, color: 0xffb45a },
         'led-subtle': { intensity: 1.12, color: 0xffae52 },
         shade: { intensity: 1.18, color: 0xffb864 },
+        amber: { intensity: 0.6, color: 0xff6a1a },
         bulb: { intensity: 1.40, color: 0xffc272 },
         halo: { opacity: 0.56 },
         screen: { intensity: 0.66 },
@@ -8161,6 +8667,7 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
         led: { intensity: 2.25, color: 0xffb45c },
         'led-subtle': { intensity: 1.65, color: 0xffad52 },
         shade: { intensity: 1.78, color: 0xffb866 },
+        amber: { intensity: 0.8, color: 0xff6a1a },
         bulb: { intensity: 2.40, color: 0xffc070 },
         halo: { opacity: 0.86 },
         screen: { intensity: 0.85 },
@@ -8296,6 +8803,7 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
     setItemVisible,
     highlightItem,
     setLightingMood,
+    sync,
     dispose,
   };
 }
