@@ -16,10 +16,16 @@ const I18N = {
       plan: '2D Plattegrond',
       walkthrough: 'Rondlopen',
     },
+    cameraModesShort: { dollhouse: '3D', plan: '2D', walkthrough: 'Lopen' },
+    menu: 'Menu',
+    closeMenu: 'Sluit menu',
+    openShopping: 'Open boodschappen en budget',
     toggles: {
       cutaway: 'Muren verlagen',
       hideCeiling: 'Plafond verbergen',
       showDimensions: 'Afmetingen',
+      showElectrical: 'Elektra',
+      showElectricalTitle: 'Toon stopcontacten, schakelaars, thermostaten en lichtpunten',
       showGrid: 'Raster & Kompas',
       showGridTitle: 'Toon/verberg vloerraster (A-I, 1-8) en kompas',
       pinMode: 'Prik punt',
@@ -150,10 +156,16 @@ const I18N = {
       plan: '2D Floor Plan',
       walkthrough: 'Walkthrough',
     },
+    cameraModesShort: { dollhouse: '3D', plan: '2D', walkthrough: 'Walk' },
+    menu: 'Menu',
+    closeMenu: 'Close menu',
+    openShopping: 'Open shopping and budget',
     toggles: {
       cutaway: 'Lower Walls',
       hideCeiling: 'Hide Ceiling',
       showDimensions: 'Dimensions',
+      showElectrical: 'Electrical',
+      showElectricalTitle: 'Show sockets, switches, thermostats and light points',
       showGrid: 'Grid & Compass',
       showGridTitle: 'Toggle floor grid (A-I, 1-8) and compass',
       pinMode: 'Drop Pin',
@@ -421,6 +433,11 @@ export function initUI(controller) {
   };
 
   root.innerHTML = `
+    <div class="hud-menu" id="hud-menu" data-el="menu">
+    <div class="hud-menu-head hud-mobile-only">
+      <h2 class="hud-menu-title" data-el="menu-title">Menu</h2>
+      <button type="button" class="hud-close-btn" data-action="close-menu" aria-label="Sluit menu">&times;</button>
+    </div>
     <header class="hud-panel hud-topbar" aria-label="Hoofdbediening">
       <div class="hud-brand">
         <h1 class="hud-title">De Putte 91 — Type G1</h1>
@@ -429,7 +446,7 @@ export function initUI(controller) {
       </div>
 
       <div class="hud-controls-group">
-        <div class="hud-segmented" role="group" aria-label="Cameramodus">
+        <div class="hud-segmented hud-camera-switch" role="group" aria-label="Cameramodus">
           ${CAMERA_MODES.map(
             (m) =>
               `<button type="button" class="hud-btn" data-camera="${m.id}">${m.label}</button>`
@@ -444,6 +461,9 @@ export function initUI(controller) {
         </button>
         <button type="button" class="hud-btn hud-btn-outline" data-toggle="showDimensions" aria-pressed="false">
           Afmetingen
+        </button>
+        <button type="button" class="hud-btn hud-btn-outline" data-toggle="showElectrical" aria-pressed="false">
+          Elektra <kbd class="hud-kbd">E</kbd>
         </button>
         <button type="button" class="hud-btn hud-btn-outline" data-toggle="showGrid" aria-pressed="true" title="Toon/verberg vloerraster (A-I, 1-8) en kompas">
           Raster &amp; Kompas <kbd class="hud-kbd">G</kbd>
@@ -475,7 +495,6 @@ export function initUI(controller) {
       <section class="hud-panel hud-section">
         <div class="hud-section-head">
           <h2 class="hud-section-title" data-el="rooms-title">Ruimtes</h2>
-          <button type="button" class="hud-btn hud-btn-outline hud-btn-sm hud-mobile-only" data-action="toggle-layers" aria-expanded="false">Lagen</button>
         </div>
         <div class="hud-room-list" data-el="room-list"></div>
       </section>
@@ -486,6 +505,21 @@ export function initUI(controller) {
         <div class="hud-layer-list" data-el="layer-list"></div>
       </section>
     </aside>
+    </div>
+
+    <nav class="hud-panel hud-mobile-bar" data-el="mobile-bar" aria-label="Snelle bediening">
+      <div class="hud-segmented" role="group" aria-label="Cameramodus">
+        ${CAMERA_MODES.map(
+          (m) => `<button type="button" class="hud-btn" data-camera="${m.id}" data-short>${m.label}</button>`
+        ).join('')}
+      </div>
+      <button type="button" class="hud-btn hud-btn-outline" data-action="mobile-drawer" aria-expanded="false">
+        <span data-el="mobile-total">€ 0</span>
+      </button>
+      <button type="button" class="hud-btn hud-btn-outline" data-action="toggle-menu" aria-expanded="false" aria-controls="hud-menu">
+        <span aria-hidden="true">&#9776;</span> <span data-el="menu-label">Menu</span>
+      </button>
+    </nav>
 
     <aside class="hud-panel hud-drawer is-collapsed" data-el="drawer" aria-label="Boodschappenlijst en budget">
       <div class="hud-drawer-header">
@@ -554,6 +588,7 @@ export function initUI(controller) {
     cutawayBtn: root.querySelector('[data-toggle="cutaway"]'),
     ceilingBtn: root.querySelector('[data-toggle="hideCeiling"]'),
     dimsBtn: root.querySelector('[data-toggle="showDimensions"]'),
+    electricalBtn: root.querySelector('[data-toggle="showElectrical"]'),
     gridBtn: root.querySelector('[data-toggle="showGrid"]'),
     pinBtn: root.querySelector('[data-toggle="pinMode"]'),
     itemMarkersBtn: root.querySelector('[data-toggle="itemMarkers"]'),
@@ -562,6 +597,12 @@ export function initUI(controller) {
     pinBar: root.querySelector('[data-el="pin-bar"]'),
     toast: root.querySelector('[data-el="toast"]'),
     compassDial: root.querySelector('[data-el="compass-dial"]'),
+    menuToggleBtn: root.querySelector('[data-action="toggle-menu"]'),
+    menuCloseBtn: root.querySelector('[data-action="close-menu"]'),
+    menuTitle: root.querySelector('[data-el="menu-title"]'),
+    menuLabel: root.querySelector('[data-el="menu-label"]'),
+    mobileDrawerBtn: root.querySelector('[data-action="mobile-drawer"]'),
+    mobileTotal: root.querySelector('[data-el="mobile-total"]'),
     drawerToggleBtn: root.querySelector('[data-action="toggle-drawer"]'),
     drawerToggleLabel: root.querySelector('[data-el="drawer-toggle-label"]'),
     langBtns: root.querySelectorAll('[data-lang]'),
@@ -596,8 +637,24 @@ export function initUI(controller) {
     inspector: root.querySelector('[data-el="inspector"]'),
   };
 
+  // Phones: everything except the bottom bar lives in one sheet, opened with Menu.
+  function setMenuOpen(open) {
+    if (root.classList.contains('is-menu-open') === open) return;
+    root.classList.toggle('is-menu-open', open);
+    controller.setMenuOpen(open);
+    el.menuToggleBtn.classList.toggle('is-active', open);
+    el.menuToggleBtn.setAttribute('aria-expanded', String(open));
+    if (open) {
+      setDrawerOpen(false);
+      if (currentSelection) controller.clearSelection();
+    }
+  }
+
   function setDrawerOpen(open) {
     drawerOpen = open;
+    if (open) setMenuOpen(false);
+    el.mobileDrawerBtn.classList.toggle('is-active', open);
+    el.mobileDrawerBtn.setAttribute('aria-expanded', String(open));
     el.drawer.classList.toggle('is-collapsed', !drawerOpen);
     el.drawerToggleBtn.setAttribute('aria-expanded', String(drawerOpen));
   }
@@ -660,6 +717,7 @@ export function initUI(controller) {
     const activeTotal = computeTotal(activeItems);
     const activeTotalText = formatEuro(activeTotal);
     el.topbarTotal.textContent = activeTotalText;
+    el.mobileTotal.textContent = activeTotalText;
 
     if (el.openAddFormBtn) {
       el.openAddFormBtn.textContent = t.drawer.addBtn;
@@ -1226,7 +1284,13 @@ export function initUI(controller) {
     }
 
     el.cameraBtns.forEach((btn) => {
-      btn.textContent = t.cameraModes[btn.dataset.camera] || btn.textContent;
+      const fullLabel = t.cameraModes[btn.dataset.camera] || btn.textContent;
+      if ('short' in btn.dataset) {
+        btn.textContent = t.cameraModesShort[btn.dataset.camera] || fullLabel;
+        btn.setAttribute('aria-label', fullLabel);
+      } else {
+        btn.textContent = fullLabel;
+      }
       btn.classList.toggle('is-active', btn.dataset.camera === state.cameraMode);
     });
 
@@ -1242,6 +1306,13 @@ export function initUI(controller) {
       el.dimsBtn.textContent = t.toggles.showDimensions;
       el.dimsBtn.classList.toggle('is-active', Boolean(state.showDimensions));
       el.dimsBtn.setAttribute('aria-pressed', String(Boolean(state.showDimensions)));
+    }
+
+    if (el.electricalBtn) {
+      el.electricalBtn.innerHTML = `${escapeHtml(t.toggles.showElectrical)} <kbd class="hud-kbd">E</kbd>`;
+      el.electricalBtn.title = t.toggles.showElectricalTitle;
+      el.electricalBtn.classList.toggle('is-active', Boolean(state.showElectrical));
+      el.electricalBtn.setAttribute('aria-pressed', String(Boolean(state.showElectrical)));
     }
 
     if (el.gridBtn) {
@@ -1305,6 +1376,10 @@ export function initUI(controller) {
       }
     }
 
+    el.menuTitle.textContent = t.menu;
+    el.menuLabel.textContent = t.menu;
+    el.menuCloseBtn.setAttribute('aria-label', t.closeMenu);
+    el.mobileDrawerBtn.title = t.openShopping;
     if (el.roomsTitle) el.roomsTitle.textContent = t.roomsTitle;
     if (el.layersTitle) el.layersTitle.textContent = t.layersTitle;
     if (el.layersHint) el.layersHint.textContent = t.layersHint;
@@ -1326,11 +1401,20 @@ export function initUI(controller) {
 
   el.versionList.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-version-id]');
-    if (btn) controller.setVersion(btn.dataset.versionId);
+    if (!btn) return;
+    controller.setVersion(btn.dataset.versionId);
+    setMenuOpen(false);
   });
 
   el.cameraBtns.forEach((btn) => {
-    btn.addEventListener('click', () => controller.setCameraMode(btn.dataset.camera));
+    btn.addEventListener('click', () => {
+      controller.setCameraMode(btn.dataset.camera);
+      if ('short' in btn.dataset) {
+        // Bottom bar: show the view that was asked for, not a panel on top of it.
+        setMenuOpen(false);
+        setDrawerOpen(false);
+      }
+    });
   });
 
   el.cutawayBtn.addEventListener('click', () => {
@@ -1347,6 +1431,12 @@ export function initUI(controller) {
     el.dimsBtn.addEventListener('click', () => {
       const next = !controller.getState().showDimensions;
       controller.setShowDimensions(next);
+    });
+  }
+
+  if (el.electricalBtn) {
+    el.electricalBtn.addEventListener('click', () => {
+      controller.setShowElectrical(!controller.getState().showElectrical);
     });
   }
 
@@ -1389,19 +1479,22 @@ export function initUI(controller) {
 
   el.drawerToggleBtn.addEventListener('click', () => setDrawerOpen(!drawerOpen));
 
-  // Mobile: the layer list is hidden by default and opened from the top bar.
-  const layersToggleBtn = root.querySelector('[data-action="toggle-layers"]');
-  layersToggleBtn.addEventListener('click', () => {
-    const open = !el.layersPanel.classList.contains('is-mobile-open');
-    el.layersPanel.classList.toggle('is-mobile-open', open);
-    layersToggleBtn.classList.toggle('is-active', open);
-    layersToggleBtn.setAttribute('aria-expanded', String(open));
+  el.mobileDrawerBtn.addEventListener('click', () => {
+    const next = !drawerOpen;
+    if (next && currentSelection) controller.clearSelection();
+    setDrawerOpen(next);
   });
+  el.menuToggleBtn.addEventListener('click', () => setMenuOpen(!root.classList.contains('is-menu-open')));
+  el.menuCloseBtn.addEventListener('click', () => setMenuOpen(false));
+  // Touching the 3D view puts the menu away.
+  document.getElementById('canvas-container')?.addEventListener('pointerdown', () => setMenuOpen(false));
   el.drawerCloseBtn.addEventListener('click', () => setDrawerOpen(false));
 
   el.roomList.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-room-id]');
-    if (btn) controller.jumpToRoom(btn.dataset.roomId);
+    if (!btn) return;
+    controller.jumpToRoom(btn.dataset.roomId);
+    setMenuOpen(false);
   });
 
   el.layerList.addEventListener('change', (e) => {

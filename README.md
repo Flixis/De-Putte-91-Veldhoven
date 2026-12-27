@@ -1,6 +1,6 @@
 # De Putte 91, Veldhoven (`Woning type G1`)
 
-1:1 millimeter-accurate **3D Home Builder & Shopping Planner** for **De Putte 91, Veldhoven** (Complex *Land van Djept*, Building *Blok 3 – Rana*, 2nd floor, **Type G1**, ~68.3 m²).
+1:1 millimeter-accurate **3D Home Builder & Shopping Planner** for **De Putte 91, Veldhoven** (Complex *Land van Djept*, Building *Blok 3 – Rana*, 2nd floor, **Type G1**, ~68.3 m² usable area).
 
 - **Live App (GitHub Pages):** `https://flixis.github.io/De-Putte-91-Veldhoven/`
 - **Local Preview (Recommended with Auto-Save):** Run `python dev_server.py` from repo root and open `http://localhost:8080/` (or `python -m http.server 8080` for read-only preview).
@@ -14,12 +14,13 @@
 - **[dev_server.py](dev_server.py)** — Local HTTP server with auto-save endpoints (`POST /api/save-scene`, `POST /api/save-shopping`) for live editing.
 - **[app/](app/)** — 3D Engine & Responsive UI:
   - [app/main.js](app/main.js) — Three.js scene, version switching (built versions are cached and idle-prewarmed, with a fixed point-light budget so switching never recompiles shaders), `Base` ↔ `View New` toggle (`B` hotkey), `3D Dollhouse` / `2D Plan` / `Walkthrough` (`1.70 m` eye level) cameras, Room Jumps, raycast inspector, and `controller` API.
-  - [app/apartment-builder.js](app/apartment-builder.js) — Immutable 1:1 `Base` Type G1 generator (all 8 indoor rooms + `09 balkon`, `2.64 m` uniform ceiling, ceiling-high doors with transoms, recessed windows, detailed 3×60 cm south-wall kitchen, bathroom, toilet, and utility room).
+  - [app/apartment-builder.js](app/apartment-builder.js) — Immutable 1:1 `Base` Type G1 generator (all 8 indoor rooms + `09 balkon`, `2.64 m` uniform ceiling, interior doors, recessed windows, detailed 3×60 cm south-wall kitchen, bathroom, toilet, and utility room).
   - [app/additions-builder.js](app/additions-builder.js) — `View New` layer renderer (`flooring`, `wall_paint`, `kitchen_appliances`, `furniture`) with procedural 3D models (used as fallback by the PBR renderer).
   - [app/coeussss-additions-builder.js](app/coeussss-additions-builder.js) — PBR `View New` renderer with detailed procedural models; used by `plan-v1` and `plan-v2` (falls back to `additions-builder.js` for unknown items).
   - [app/materials.js](app/materials.js) — Procedural PBR texture/material factory (wood, fabric, plaster, metal, …) and PMREM environment; textures are seeded, tileable, cached and shared across rebuilds.
   - [app/interaction-tools.js](app/interaction-tools.js) — Spatial tools: `Raster & Kompas` (`G`), `Prik punt` (`P` / `Shift+Click`), and `Verplaatsen` (`M`) with `90°` rotation (`R`) and arrow-key nudging.
-  - [app/ui.js](app/ui.js) & [app/style.css](app/style.css) — Translucent HUD, NL/EN language switcher (Dutch default), room-jump bar, layer toggles, collapsible **Shopping & Budget** drawer (filters, include/exclude toggles, inline CRUD, and selectable 3D alternatives via `alternative_group`), and **Product Inspector** card.
+  - [app/electrical-overlay.js](app/electrical-overlay.js) — `Elektra` layer (`E`): sockets, wall boxes, thermostats and light points from [electrical.json](electrical.json), with legend and tooltips.
+  - [app/ui.js](app/ui.js) & [app/style.css](app/style.css) — Translucent HUD, NL/EN language switcher (Dutch default), room-jump bar, layer toggles, collapsible **Shopping & Budget** drawer (filters, include/exclude toggles, inline CRUD, and selectable 3D alternatives via `alternative_group`), and **Product Inspector** card. On phones (max 768 px wide or 500 px high) only a slim bottom bar stays on screen (3D / 2D / walk, budget, menu); everything else opens in a sheet, and the camera is framed to fit the narrow screen.
 - **[scenes/](scenes/)** — Scene definitions:
   - [scenes/manifest.json](scenes/manifest.json) — Version registry for `View New` presets.
   - [scenes/base.json](scenes/base.json) — Immutable as-delivered apartment specification.
@@ -27,9 +28,11 @@
   - [scenes/plan-v1.json](scenes/plan-v1.json) — `Mijn Plan v1 (Feng Shui, Ronde Eettafel)`: feng-shui layout (review in [docs/FENG_SHUI_REVIEW.md](docs/FENG_SHUI_REVIEW.md)) with a round LISABO dining table, plus the gaming lab in `03 slaapkamer` (sim rig with 34" ultrawide in the north-east corner facing the door, 160 cm desk, L-shaped electronics bench).
   - [scenes/plan-v2.json](scenes/plan-v2.json) — `Mijn Plan v2 (Feng Shui, Keukeneiland)`: **default version**, same as v1 but with the VADHOLMA kitchen island and bar stools instead of the round table.
 - **[dimensions.json](dimensions.json)** — Machine-readable room areas, official millimeter dimensions, field measurements, and constraints.
+- **[electrical.json](electrical.json)** — Electrical points with position, source and accuracy. The builder's plans show none, so they come from a photo and the walkthrough video.
 - **[shopping_list.json](shopping_list.json)** & **[SHOPPING_LIST.md](SHOPPING_LIST.md)** — Structured product specs, EUR prices, fit statuses, and budget summary.
 - **[docs/](docs/)** — Specifications, Plans & Official PDFs:
   - [docs/APARTMENT_SPEC.md](docs/APARTMENT_SPEC.md) — Master specification combining official floor plan, technical/flooring rules, field measurements, and 3D modeling notes.
+  - [docs/FINISHING_GUIDE.md](docs/FINISHING_GUIDE.md) — Floor and wall paint: products, quantities and working order.
   - [docs/HOME_BUILDER_PLAN.md](docs/HOME_BUILDER_PLAN.md) — Architecture, roadmap, schemas, and agent handoff notes.
   - [docs/Djept-verhuurbrochure.pdf](docs/Djept-verhuurbrochure.pdf)
   - [docs/Instructie aanbrengen vloerafwerking ivm geluid.pdf](docs/Instructie%20aanbrengen%20vloerafwerking%20ivm%20geluid.pdf)
@@ -66,13 +69,15 @@
   - `?preset=kitchen&mode=base&ui=0` (straight-on kitchen close-up, HUD hidden)
   - `?preset=dollhouse&mode=new` (3D dollhouse in `View New`)
   - `?preset=plan` (2D top-down plan)
+  - `?elektra=1` (electrical layer on; combines with the others)
 - **Interactive Spatial Tools & Hotkeys:**
   - `G` — Toggle `Raster & Kompas` (0.5 m / 1 m `A–I` / `1–8` grid + N/O/Z/W compass)
+  - `E` — Toggle `Elektra` (sockets, switches, light points)
   - `P` or `Shift + Click` — `Prik punt` (drop numbered pin `P1`, `P2`, ... and copy room + grid + wall distances to clipboard)
   - `M` — `Verplaatsen` (drag furniture/appliances on the floor; `R` rotates 90°, Arrow keys nudge 5 cm / `Shift+Arrow` 1 cm)
 - **Live Browser Inspection:** Enable Chrome remote debugging at `chrome://inspect/#remote-debugging` so browser agents can inspect `http://localhost:8080/` interactively.
 - **Quick Validation Commands:**
   ```powershell
-  node --check app/main.js; node --check app/apartment-builder.js; node --check app/additions-builder.js; node --check app/coeussss-additions-builder.js; node --check app/materials.js; node --check app/interaction-tools.js; node --check app/ui.js
-  python -c "import json; m=json.load(open('scenes/manifest.json')); s=json.load(open('shopping_list.json')); ids={i['id'] for i in s['items']}; [assert_all := all(i['shopping_item_id'] in ids for i in json.load(open(f))['items']) for f in ['scenes/new-starter.json'] + [v['file'] for v in m['versions'] if v.get('file')]]; print('OK', len(m.get('versions', [])), 'versions')"
+  node --check app/main.js; node --check app/apartment-builder.js; node --check app/additions-builder.js; node --check app/coeussss-additions-builder.js; node --check app/materials.js; node --check app/interaction-tools.js; node --check app/electrical-overlay.js; node --check app/ui.js
+  python -c "import json; m=json.load(open('scenes/manifest.json')); s=json.load(open('shopping_list.json')); ids={i['id'] for i in s['items']}; bad=[(f, i['shopping_item_id']) for f in ['scenes/new-starter.json'] + [v['file'] for v in m['versions'] if v.get('file')] for i in json.load(open(f))['items'] if i['shopping_item_id'] not in ids]; assert not bad, bad; print('OK', len(m.get('versions', [])), 'versions')"
   ```

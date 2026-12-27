@@ -9,7 +9,7 @@
   ],
   "flooring": {
     "color_hex": "#9c7a56",
-    "shopping_item_id": "floor-pvc-warm-eiken",
+    "shopping_item_id": "floor-hornbach-klik50-botella",
     "rooms": [
       "01 woonkamer",
       "02 slaapkamer",
@@ -1428,7 +1428,7 @@
       "wall": "east",
       "z_min": 0,
       "z_max": 7.35,
-      "color_hex": "#cbb49d"
+      "color_hex": "#baaa91"
     },
     {
       "wall": "east",
@@ -1436,27 +1436,27 @@
       "z_max": 7.935,
       "y_min": 1.55,
       "y_max": 2.64,
-      "color_hex": "#cbb49d"
+      "color_hex": "#baaa91"
     },
     {
       "wall": "west",
       "z_min": 0,
       "z_max": 3.6,
-      "color_hex": "#e5d9c8"
+      "color_hex": "#eae2d1"
     },
     {
       "wall": "north",
       "x_min": 5.514,
       "x_max": 5.725,
       "z": 4.816,
-      "color_hex": "#e5d9c8"
+      "color_hex": "#eae2d1"
     },
     {
       "wall": "west",
       "x": 5.729,
       "z_min": 4.82,
       "z_max": 7.35,
-      "color_hex": "#e5d9c8"
+      "color_hex": "#eae2d1"
     },
     {
       "wall": "west",
@@ -1465,7 +1465,7 @@
       "z_max": 7.935,
       "y_min": 1.55,
       "y_max": 2.64,
-      "color_hex": "#e5d9c8"
+      "color_hex": "#eae2d1"
     },
     {
       "wall": "south",
@@ -1474,70 +1474,70 @@
       "y_min": 1.55,
       "y_max": 2.64,
       "z": 7.931,
-      "color_hex": "#e5d9c8"
+      "color_hex": "#eae2d1"
     },
     {
       "wall": "east",
       "x": 5.296,
       "z_min": 0,
       "z_max": 3.5,
-      "color_hex": "#cbb49d"
+      "color_hex": "#baaa91"
     },
     {
       "wall": "west",
       "x": 3.104,
       "z_min": 0,
       "z_max": 3.5,
-      "color_hex": "#e5d9c8"
+      "color_hex": "#eae2d1"
     },
     {
       "wall": "west",
       "x": 0.004,
       "z_min": 0,
       "z_max": 4.7,
-      "color_hex": "#cbb49d"
+      "color_hex": "#baaa91"
     },
     {
       "wall": "east",
       "x": 2.996,
       "z_min": 0,
       "z_max": 3.7,
-      "color_hex": "#e5d9c8"
+      "color_hex": "#eae2d1"
     },
     {
       "wall": "south",
       "x_min": 4.01,
       "x_max": 5.41,
       "z": 3.604,
-      "color_hex": "#e5d9c8"
+      "color_hex": "#eae2d1"
     },
     {
       "wall": "north",
       "x_min": 4.15,
       "x_max": 5.41,
       "z": 4.716,
-      "color_hex": "#e5d9c8"
+      "color_hex": "#eae2d1"
     },
     {
       "wall": "east",
       "x": 4.146,
       "z_min": 4.82,
       "z_max": 5.54,
-      "color_hex": "#e5d9c8"
+      "color_hex": "#eae2d1"
     },
     {
       "wall": "east",
       "x": 4.046,
       "z_min": 6.72,
       "z_max": 7.62,
-      "color_hex": "#e5d9c8"
+      "color_hex": "#eae2d1"
     },
     {
       "wall": "west",
       "x": 2.704,
       "z_min": 7.11,
       "z_max": 7.94,
-      "color_hex": "#e5d9c8"
+      "color_hex": "#eae2d1"
     }
   ]
 }
