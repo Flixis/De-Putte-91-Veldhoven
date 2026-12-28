@@ -19,6 +19,7 @@
   - [app/coeussss-additions-builder.js](app/coeussss-additions-builder.js) — PBR `View New` renderer with detailed procedural models; used by `plan-v1` and `plan-v2` (falls back to `additions-builder.js` for unknown items).
   - [app/materials.js](app/materials.js) — Procedural PBR texture/material factory (wood, fabric, plaster, metal, …) and PMREM environment; textures are seeded, tileable, cached and shared across rebuilds.
   - [app/lounge-models.js](app/lounge-models.js) — Models of the v4 living room: recliner, tyre table, stepped table, plants, stripe stickers and framed posters (pictures in [posters/](posters/); the Nordschleife outline is © OpenStreetMap contributors).
+  - [app/kitchen-models.js](app/kitchen-models.js) — Models of the v5 kitchen: cabinet film, wall covering, KNOXHULT cabinets, round table, Skagen chairs, lamp and mat.
   - [app/interaction-tools.js](app/interaction-tools.js) — Spatial tools: `Raster & Kompas` (`G`), `Prik punt` (`P` / `Shift+Click`), and `Verplaatsen` (`M`) with `90°` rotation (`R`) and arrow-key nudging.
   - [app/lamp-light.js](app/lamp-light.js) — Evening light. The `Avondlicht` button (`L`) swaps daylight for the lamps; `Lampen dimmen` (`[` / `]`, or `?licht=40` for 40%) dims them all. Dimmed lamps turn warmer and the exposure adapts like eyes do.
     - A small light map, baked on the CPU, holds what each lamp can see past walls and ajar doors, plus the light bounced around each room. It is rebuilt only when a lamp moves; dimming just scales it.
@@ -29,14 +30,15 @@
 - **[scenes/](scenes/)** — Scene definitions:
   - [scenes/manifest.json](scenes/manifest.json) — Version registry for `View New` presets.
   - Loading: the bare apartment is drawn first, furniture follows after its shaders are compiled, and wood and fabric pictures fill in after that. A data change rebuilds only the changed items (`sync` in the PBR builder). When changing `app/`, bump every `?v=` in `index.html`.
-  - [scenes/paint-schemes.json](scenes/paint-schemes.json) — Wall colour schemes. Each recolours the `wall_paint` segments with `role` `accent` or `light` in every plan; matching paints in `shopping_list.json` carry `paint_schemes`. `ceiling_match_hex` also tints the bare walls and ceiling.
+  - [scenes/paint-schemes.json](scenes/paint-schemes.json) — Wall colour schemes. Each recolours the `wall_paint` segments with `role` `accent` or `light` in every plan; a scheme with `version_ids` is offered only in those plans, and replaces the shared schemes there; matching paints in `shopping_list.json` carry `paint_schemes`. `ceiling_match_hex` also tints the bare walls and ceiling.
   - Sofa colours are the items in `shopping_list.json` with a `sofa_label`. The app swaps product and colour of `plan-corner-couch`; the choice stays in the browser (`?sofa=<id>` also works) and is not saved in the plan.
   - [scenes/base.json](scenes/base.json) — Immutable as-delivered apartment specification.
   - [scenes/new-starter.json](scenes/new-starter.json) — Starter `View New` preset (oak laminate flooring, appliances, furniture).
   - [scenes/plan-v1.json](scenes/plan-v1.json) — `Mijn Plan v1 (Feng Shui, Ronde Eettafel)`: feng-shui layout (review in [docs/FENG_SHUI_REVIEW.md](docs/FENG_SHUI_REVIEW.md)) with a round LISABO dining table, plus the gaming lab in `03 slaapkamer` (sim rig with 34" ultrawide in the north-east corner facing the door, 160 cm desk, L-shaped electronics bench).
   - [scenes/plan-v2.json](scenes/plan-v2.json) — `Mijn Plan v2 (Feng Shui, Keukeneiland)`: same as v1 but with the VADHOLMA kitchen island and bar stools instead of the round table.
   - [scenes/plan-v3.json](scenes/plan-v3.json) — `Mijn Plan v3 (Ronde Vormen)`: same as v1 with rounded chairs, a rattan pendant, a second worktop beside the microwave, mood lamps, green accents and an arched mirror.
-  - [scenes/plan-v4.json](scenes/plan-v4.json) — `Mijn Plan v4 (Groen & Racestrepen)`: **default version**, same as v3 with a new living room (green poster wall, near-black TV wall with racing stripe stickers, recliner, race tyre table). Optional fields: `evening_off` on an item keeps that lamp off in the evening view; `replaces` on a `version_id` product in `shopping_list.json` hides the shared products it takes the place of.
+  - [scenes/plan-v4.json](scenes/plan-v4.json) — `Mijn Plan v4 (Groen & Racestrepen)`: same as v3 with a new living room (green poster wall, near-black TV wall with racing stripe stickers, recliner, race tyre table). Optional fields: `evening_off` on an item keeps that lamp off in the evening view; `replaces` on a `version_id` product in `shopping_list.json` hides the shared products it takes the place of.
+  - [scenes/plan-v5.json](scenes/plan-v5.json) — `Mijn Plan v5 (Donkere Keuken & Groen)`: **default version**, same as v4 with a dark grey kitchen, a dark round table with green chairs, and one green for all accent walls. Labelled picture: [docs/keuken-wat-komt-waar.jpg](docs/keuken-wat-komt-waar.jpg).
 - **[dimensions.json](dimensions.json)** — Machine-readable room areas, official millimeter dimensions, field measurements, and constraints.
 - **[electrical.json](electrical.json)** — Electrical points with position, source and accuracy. The builder's plans show none, so they come from a photo and the walkthrough video.
 - **[shopping_list.json](shopping_list.json)** & **[SHOPPING_LIST.md](SHOPPING_LIST.md)** — Structured product specs, EUR prices, fit statuses, and budget summary.
@@ -65,6 +67,7 @@
   - Dishwasher recess (east): `x: [8.140, 8.890]` (`750 × 850 × 600 mm`)
 
 ### 2. Core Invariants
+- **True colours:** by day the renderer passes colours below 76% brightness unchanged (custom tone mapping in `app/main.js`), so a `color_hex` in the data looks like the real paint or product. Do not go back to ACES tone mapping: it drew everything too dark.
 - **Cache-busting:** After changing files under `app/`, bump the asset version in `index.html` so GitHub Pages visitors get the new modules.
 - **Dutch UI Language:** All user-facing text in the web app (`index.html`, `app/ui.js`, 3D labels in `app/apartment-builder.js`, version names in `scenes/manifest.json`) MUST be in **Dutch (Nederlands)**. Code identifiers, JSON keys, and technical documentation may remain in English.
 - **Never alter `Base` for additions:** All flooring, appliances, and furniture belong in `scenes/*.json` and `shopping_list.json`.
@@ -92,6 +95,6 @@
 - **Live Browser Inspection:** Enable Chrome remote debugging at `chrome://inspect/#remote-debugging` so browser agents can inspect `http://localhost:8080/` interactively.
 - **Quick Validation Commands:**
   ```powershell
-  node --check app/main.js; node --check app/apartment-builder.js; node --check app/additions-builder.js; node --check app/coeussss-additions-builder.js; node --check app/materials.js; node --check app/interaction-tools.js; node --check app/electrical-overlay.js; node --check app/lamp-light.js; node --check app/lounge-models.js; node --check app/ui.js
+  node --check app/main.js; node --check app/apartment-builder.js; node --check app/additions-builder.js; node --check app/coeussss-additions-builder.js; node --check app/materials.js; node --check app/interaction-tools.js; node --check app/electrical-overlay.js; node --check app/lamp-light.js; node --check app/lounge-models.js; node --check app/kitchen-models.js; node --check app/ui.js
   python -c "import json; m=json.load(open('scenes/manifest.json')); s=json.load(open('shopping_list.json')); ids={i['id'] for i in s['items']}; bad=[(f, i['shopping_item_id']) for f in ['scenes/new-starter.json'] + [v['file'] for v in m['versions'] if v.get('file')] for i in json.load(open(f))['items'] if i['shopping_item_id'] not in ids]; assert not bad, bad; print('OK', len(m.get('versions', [])), 'versions')"
   ```

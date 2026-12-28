@@ -36,6 +36,48 @@
         "shopping_item_id": "paint-supreme-dek-ral-9001"
       },
       "ceiling_match_hex": "#e7e0d1"
+    },
+    {
+      "id": "groen-9001",
+      "version_ids": [
+        "plan-v5"
+      ],
+      "name": {
+        "nl": "Groen + RAL 9001",
+        "en": "Green + RAL 9001"
+      },
+      "accent": {
+        "paint": "RAL 6028",
+        "color_hex": "#2c5546",
+        "shopping_item_id": "paint-gamma-ral-6028-v5"
+      },
+      "light": {
+        "paint": "RAL 9001",
+        "color_hex": "#e7e0d1",
+        "shopping_item_id": "paint-supreme-dek-ral-9001"
+      },
+      "ceiling_match_hex": "#e7e0d1"
+    },
+    {
+      "id": "groen-9010",
+      "version_ids": [
+        "plan-v5"
+      ],
+      "name": {
+        "nl": "Groen + RAL 9010",
+        "en": "Green + RAL 9010"
+      },
+      "accent": {
+        "paint": "RAL 6028",
+        "color_hex": "#2c5546",
+        "shopping_item_id": "paint-gamma-ral-6028-v5"
+      },
+      "light": {
+        "paint": "RAL 9010",
+        "color_hex": "#eeebe1",
+        "shopping_item_id": "paint-supreme-dek-ral-9010"
+      },
+      "ceiling_match_hex": "#eeebe1"
     }
   ]
 }

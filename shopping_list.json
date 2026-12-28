@@ -2527,7 +2527,8 @@
       "fit_notes": "Voor álle muren zonder accentkleur (~114 m²), 2 lagen à 10 m² per liter = 22,8 L. €36,95 per 10 L. Mat, schrobklasse 2, geschikt voor renovlies. Zelfde RAL-kleur als het plafond: controleer eerst of dat 9010 is. Op kleur gemaakt, dus niet te retourneren.",
       "color_hex": "#eeebe1",
       "paint_schemes": [
-        "cognac-9010"
+        "cognac-9010",
+        "groen-9010"
       ]
     },
     {
@@ -2545,7 +2546,8 @@
       "fit_notes": "Voor álle muren zonder accentkleur (~114 m²), 2 lagen à 10 m² per liter = 22,8 L. €36,95 per 10 L. Mat, schrobklasse 2, geschikt voor renovlies. Zelfde RAL-kleur als het plafond: controleer eerst of dat 9001 is. Op kleur gemaakt, dus niet te retourneren.",
       "color_hex": "#e7e0d1",
       "paint_schemes": [
-        "cognac-9001"
+        "cognac-9001",
+        "groen-9001"
       ]
     },
     {
@@ -4163,6 +4165,293 @@
       ],
       "custom": true,
       "version_id": "plan-v4"
+    },
+    {
+      "id": "ikea-knoxhult-180",
+      "name": "IKEA KNOXHULT Onderkast 180 cm met Werkblad (Wit, eikeneffect)",
+      "store": "IKEA",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 129,
+      "dimensions_mm": {
+        "w": 1800,
+        "d": 610,
+        "h": 910
+      },
+      "color_hex": "#f4f4f2",
+      "fit_status": "fits",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/knoxhult-onderkast-met-deuren-en-lade-wit-70326788/",
+      "fit_notes": "Vervangt de METOD-kolomkast van €499. Werkblad inbegrepen; grepen apart. Wordt met antraciet folie bekleed, het werkblad blijft hout."
+    },
+    {
+      "id": "ikea-nasinge-rond-120",
+      "name": "IKEA NÄSINGE Ronde Tafel (Donkerbruin, Ø120×74 cm)",
+      "store": "IKEA",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 159,
+      "dimensions_mm": {
+        "w": 1200,
+        "d": 1200,
+        "h": 740
+      },
+      "color_hex": "#4a2f20",
+      "fit_status": "fits",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/nasinge-tafel-donkerbruin-gelazuurd-beukenfineer-90587529/",
+      "fit_notes": "Voor 4 personen; donkerbruin gelazuurd beukenfineer."
+    },
+    {
+      "id": "skagen-stoel-groen-4",
+      "name": "Skagen Eetkamerstoel Velours Groen/Zwart (4 stoelen = 2 sets van 2)",
+      "store": "Hioshop via bol",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 179.8,
+      "dimensions_mm": {
+        "w": 500,
+        "d": 570,
+        "h": 770
+      },
+      "color_hex": "#24543f",
+      "fit_status": "fits",
+      "is_sample": false,
+      "url": "https://www.beslist.nl/p/skagen-eetkamerstoel-velours-groen-zwart/10/5715680000046/",
+      "fit_notes": "€89,90 per set van 2. Zithoogte 46-47 cm, max. 110 kg, levertijd 8+ dagen. Geen onafhankelijke beoordelingen gevonden: bestel eerst één set en stuur die gratis terug als hij niet goed zit."
+    },
+    {
+      "id": "ikea-skurup-38",
+      "name": "IKEA SKURUP Hanglamp (Zwart, Ø38 cm)",
+      "store": "IKEA",
+      "category": "lighting",
+      "layer": "lighting",
+      "room": "01 woonkamer",
+      "price_eur": 19.99,
+      "dimensions_mm": {
+        "w": 380,
+        "d": 380,
+        "h": 1090
+      },
+      "color_hex": "#1c1c1d",
+      "fit_status": "fits",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/skurup-hanglamp-zwart-80407114/",
+      "fit_notes": "Boven de eettafel. Exclusief lamp (E27, kies 2700K), haak en eventueel verlengsnoer."
+    },
+    {
+      "id": "ikea-knoxhult-40-2",
+      "name": "IKEA KNOXHULT Ladekast 40 cm met Werkblad (2e)",
+      "store": "IKEA",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 65,
+      "dimensions_mm": {
+        "w": 420,
+        "d": 610,
+        "h": 910
+      },
+      "color_hex": "#f4f4f2",
+      "fit_status": "fits",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/knoxhult-onderkast-met-lades-wit-90326787/",
+      "fit_notes": "Tweede ladekast: 120 + 40 + 40 cm geeft samen 206 cm werkblad en vervangt de METOD-kolomkast van €499. Wordt met antraciet folie bekleed, het werkblad blijft hout."
+    },
+    {
+      "id": "dcfix-antraciet-film",
+      "name": "d-c-fix Plakfolie Uni Zijdemat Antraciet (8 rollen van 67,5×200 cm)",
+      "store": "HORNBACH",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 70.32,
+      "color_hex": "#404346",
+      "fit_status": "estimate",
+      "is_sample": false,
+      "url": "https://www.hornbach.nl/p/d-c-fix-plakfolie-uni-zijdemat-antraciet-67-5x200-cm/10005820",
+      "fit_notes": "€8,79 per rol. Voor de keukenkasten, vaatwasser, KNOXHULT-kasten en de smalle randen langs de tegels. Verwijderbaar; test eerst op een onopvallende plek. Pasvulstrips naast de vaatwasser zijn niet meegerekend."
+    },
+    {
+      "id": "dcfix-leisteen-tegels",
+      "name": "d-c-fix Zelfklevende Tegels Donker Leisteen 33×33 cm (5 pakken)",
+      "store": "HORNBACH",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 99.75,
+      "color_hex": "#3a3b3c",
+      "fit_status": "estimate",
+      "is_sample": false,
+      "url": "https://www.hornbach.nl/p/d-c-fix-plaktegel-pvc-zelfklevend-steen-antraciet-33x33-cm/12606721",
+      "fit_notes": "€19,95 per pak. Achter de spoelbak en boven het tweede werkblad. Niet direct achter de kookplaat: daar komen de LYSEKIL-panelen."
+    },
+    {
+      "id": "ikea-lysekil-zwart-2",
+      "name": "2× IKEA LYSEKIL Wandpaneel (Zwart, 119,6×55 cm)",
+      "store": "IKEA",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 109.98,
+      "dimensions_mm": {
+        "w": 1196,
+        "d": 5,
+        "h": 550
+      },
+      "color_hex": "#37393a",
+      "fit_status": "fits",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/lysekil-wandpaneel-tweezijdig-zwart-triplexeffect-70609075/",
+      "fit_notes": "€54,99 per stuk. Achter en naast de kookplaat; op maat te zagen. Controleer in de montagehandleiding de vereiste afstand tot de inductiekookplaat."
+    },
+    {
+      "id": "tesa-powerstrips-lysekil",
+      "name": "tesa Powerstrips Groot (2× 10 stuks)",
+      "store": "GAMMA",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 9.78,
+      "color_hex": "#ffffff",
+      "fit_status": "estimate",
+      "is_sample": false,
+      "url": "https://www.gamma.nl/assortiment/tesa-powerstrip-strips-groot-wit-10-stuks/p/B307919",
+      "fit_notes": "€4,89 per 10. Om de LYSEKIL-panelen verwijderbaar op de tegels te bevestigen in plaats van met kit.",
+      "custom": true,
+      "version_id": "plan-v5"
+    },
+    {
+      "id": "ikea-bagganas-143-zwart",
+      "name": "IKEA BAGGANÄS Handgrepen 143 mm Zwart (5 sets van 2)",
+      "store": "IKEA",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 35,
+      "dimensions_mm": {
+        "w": 143,
+        "d": 31,
+        "h": 9
+      },
+      "color_hex": "#1b1b1c",
+      "fit_status": "fits",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/bagganas-handgreep-zwart-80338413/",
+      "fit_notes": "€7 per 2 stuks. Voor de 9 fronten van de KNOXHULT-kasten; één greep blijft over.",
+      "custom": true,
+      "version_id": "plan-v5"
+    },
+    {
+      "id": "ikea-fejka-scindapsus-keuken-3",
+      "name": "3× IKEA FEJKA Hangende Kunstplant op de Keukenkasten (Scindapsus)",
+      "store": "IKEA",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 20.97,
+      "dimensions_mm": {
+        "w": 320,
+        "d": 300,
+        "h": 260
+      },
+      "color_hex": "#4f6b3c",
+      "fit_status": "fits",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/fejka-kunstplant-binnen-buiten-scindapsus-hangend-40615271/",
+      "fit_notes": "€6,99 per stuk. Boven op de bovenkasten."
+    },
+    {
+      "id": "ikea-morum-80x200-donkergrijs",
+      "name": "IKEA MORUM Vloerkleed bij het Aanrecht (Donkergrijs, 80×200 cm)",
+      "store": "IKEA",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 19.99,
+      "dimensions_mm": {
+        "w": 2000,
+        "d": 800,
+        "h": 10
+      },
+      "color_hex": "#46474a",
+      "fit_status": "fits",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/morum-vloerkleed-glad-geweven-bin-buit-donkergrijs-10203573/",
+      "fit_notes": "Glad geweven, ook voor buiten, dus tegen vlekken bestand. Leg er een antislipmat onder."
+    },
+    {
+      "id": "ikea-lack-110-zwartbruin-laag",
+      "name": "IKEA LACK Wandplank 110 cm Zwartbruin (Onder)",
+      "store": "IKEA",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 12.99,
+      "dimensions_mm": {
+        "w": 1100,
+        "d": 260,
+        "h": 50
+      },
+      "color_hex": "#33271f",
+      "fit_status": "fits",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/lack-wandplank-zwartbruin-40103633/",
+      "fit_notes": "Boven het tweede werkblad."
+    },
+    {
+      "id": "ikea-lack-110-zwartbruin-hoog",
+      "name": "IKEA LACK Wandplank 110 cm Zwartbruin (Boven)",
+      "store": "IKEA",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 12.99,
+      "dimensions_mm": {
+        "w": 1100,
+        "d": 260,
+        "h": 50
+      },
+      "color_hex": "#33271f",
+      "fit_status": "fits",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/lack-wandplank-zwartbruin-40103633/",
+      "fit_notes": "Boven het tweede werkblad."
+    },
+    {
+      "id": "paint-gamma-ral-6028-v5",
+      "name": "GAMMA Mengbare muurverf mat — op kleur gemengd, RAL 6028 dennengroen (10 L + 2,5 L)",
+      "store": "GAMMA",
+      "category": "wall_paint",
+      "layer": "wall_paint",
+      "room": "01 woonkamer",
+      "price_eur": 146.99,
+      "color_hex": "#2c5546",
+      "fit_status": "estimate",
+      "is_sample": false,
+      "url": "https://www.gamma.nl/assortiment/gamma-mengbare-muurverf-mat-10-liter/p/B272632",
+      "fit_notes": "Posterwand, boven de keukenkasten, bedmuur 02 en oostmuur 03: ~45 m², 2 lagen à 8 m² per liter = 11,3 L. €105,00 + €41,99; op 28-12-2026 €102,89 met de gratis GAMMA Voordeelpas. Vraag in de winkel of 10 L in RAL 6028 gemengd kan worden en test eerst een proefvlak. Gemengde verf kan meestal niet terug.",
+      "custom": true,
+      "version_id": "plan-v5"
+    },
+    {
+      "id": "paint-flexa-antraciet-v5",
+      "name": "Flexa Strak op de Muur mat — Antraciet (2,5 L)",
+      "store": "GAMMA",
+      "category": "wall_paint",
+      "layer": "wall_paint",
+      "room": "01 woonkamer",
+      "price_eur": 53.99,
+      "color_hex": "#2f3234",
+      "fit_status": "fits",
+      "is_sample": false,
+      "url": "https://www.gamma.nl/assortiment/flexa-strak-op-de-muur-muurverf-mat-antraciet-2-5-liter/p/B373822",
+      "fit_notes": "Tv-wand (~9,5 m², 2 lagen à 10 m² per liter). Op 28-12-2026 €37,79 met GAMMA Voordeelpas. Goed laten drogen voor de stickers erop gaan.",
+      "custom": true,
+      "version_id": "plan-v5"
     }
   ]
 }

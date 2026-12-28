@@ -12,6 +12,7 @@ const I18N = {
       'plan-v2': 'v2: Keukeneiland',
       'plan-v3': 'v3: Ronde Vormen',
       'plan-v4': 'v4: Groen & Racestrepen',
+      'plan-v5': 'v5: Donkere Keuken & Groen',
     },
     cameraModes: {
       dollhouse: '3D Overzicht',
@@ -164,6 +165,7 @@ const I18N = {
       'plan-v2': 'v2: Kitchen Island',
       'plan-v3': 'v3: Round Shapes',
       'plan-v4': 'v4: Green & Racing Stripes',
+      'plan-v5': 'v5: Dark Kitchen & Green',
     },
     cameraModes: {
       dollhouse: '3D Overview',

@@ -81,6 +81,11 @@ body {
   gap: 10px;
 }
 
+/* The list of plans grows: let it take a second row in a narrow window. */
+.hud-brand [data-el='version-list'] {
+  flex-wrap: wrap;
+}
+
 .hud-title {
   margin: 0;
   font-size: 14px;

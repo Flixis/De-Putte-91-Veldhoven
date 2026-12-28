@@ -11,6 +11,7 @@ import {
 } from './materials.js';
 import { createProceduralItemGroup as createLegacyItemGroup } from './additions-builder.js';
 import { dimmerFlux, warmDim } from './lamp-light.js';
+import { addKitchenModel } from './kitchen-models.js';
 import { addLoungeModel } from './lounge-models.js';
 
 // ---------------------------------------------------------------------------
@@ -3455,7 +3456,9 @@ function createProceduralItemGroup(item, shop, ctx) {
   // -------------------------------------------------------------------------
   // 0. ROUND SHAPES (v3) — curved chairs, rattan pendant, round rug, tray, vase, globe lamps
   // -------------------------------------------------------------------------
-  if (addLoungeModel(grp, idLower, { w, h, color, ctx })) {
+  if (addKitchenModel(grp, idLower, { w, d, h, color, ctx }, { registerEmissive, addMoodLight })) {
+    // Plan v5 kitchen, see kitchen-models.js
+  } else if (addLoungeModel(grp, idLower, { w, h, color, ctx })) {
     // Plan v4 living room, see lounge-models.js
   } else if (idLower.includes('round-chair')) {
     addRoundShellChair(grp, w, d, h, color);

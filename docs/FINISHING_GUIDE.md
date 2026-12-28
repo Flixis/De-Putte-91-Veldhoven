@@ -23,6 +23,8 @@ Applies to `01 woonkamer`, `02 slaapkamer`, `03 slaapkamer` and `04 hal`. Items 
 
 Plan v4 differs in `01 woonkamer`: a green poster wall and a near-black TV wall instead of Lush Savanna, which then needs 5 L + 1 L for `02` and `03` only. See the v4 section of [SHOPPING_LIST.md](../SHOPPING_LIST.md).
 
+**Plan v5 (default)** needs no Lush Savanna at all: all accent walls in `01`, `02` and `03` plus the strip above the kitchen cabinets are green **RAL 6028** (GAMMA mixed matt, 10 L + 2,5 L, ~45 m², 2 coats). The TV wall stays anthracite and all other walls are cream **RAL 9001** (same price as RAL 9010).
+
 `07 techniek` and `08 berging` keep their bare concrete floor (5,8 m²) in this plan, but their walls are included in the white paint and primer.
 
 ## Working order
