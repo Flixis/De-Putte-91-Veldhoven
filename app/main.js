@@ -128,8 +128,23 @@ async function init() {
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  // Colours on screen match the paint and product colours by day: everything below 76% brightness
+  // passes unchanged, only the highlights are compressed. (ACES drew all colours too dark.)
+  THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars_fragment.replace(
+    /vec3 CustomToneMapping\( vec3 color \) \{[^}]*\}/,
+    `vec3 CustomToneMapping( vec3 color ) {
+      color *= toneMappingExposure;
+      float peak = max( color.r, max( color.g, color.b ) );
+      if ( peak < 0.76 ) return color;
+      float d = 0.24;
+      float newPeak = 1.0 - d * d / ( peak + d - 0.76 );
+      color *= newPeak / peak;
+      float g = 1.0 - 1.0 / ( 0.15 * ( peak - newPeak ) + 1.0 );
+      return mix( color, vec3( newPeak ), g );
+    }`
+  );
+  renderer.toneMapping = THREE.CustomToneMapping;
+  renderer.toneMappingExposure = 2.0;
   container.appendChild(renderer.domElement);
 
   // Scene
@@ -298,21 +313,28 @@ async function init() {
   }
 
   // Paint schemes recolour the walls that carry a role ('accent' | 'light'); layout and light stay.
-  const paintSchemes = paintData?.schemes || [];
+  // A scheme with `version_ids` belongs to those plans only; the other plans share the rest.
+  let paintSchemes = [];
+  let paintScheme = null;
   const findPaintScheme = (id) => paintSchemes.find((s) => s.id === id);
-  let paintScheme = (() => {
+  const paintStorageKey = () => {
+    const own = paintScheme?.version_ids;
+    return own ? `deputte91_paint_${own.join('_')}` : 'deputte91_paint';
+  };
+  function selectPaintSchemes(verId) {
+    const all = paintData?.schemes || [];
+    const own = all.filter((s) => s.version_ids?.includes(verId));
+    paintSchemes = own.length ? own : all.filter((s) => !s.version_ids);
+    paintScheme = findPaintScheme(paintData?.default) || paintSchemes[0] || null;
     let stored = null;
     try {
-      stored = localStorage.getItem('deputte91_paint');
+      stored = localStorage.getItem(paintStorageKey());
     } catch {}
-    return (
+    paintScheme =
       findPaintScheme(new URLSearchParams(window.location.search).get('paint')) ||
       findPaintScheme(stored) ||
-      findPaintScheme(paintData?.default) ||
-      paintSchemes[0] ||
-      null
-    );
-  })();
+      paintScheme;
+  }
   function applyPaintScheme(built) {
     if (!paintScheme) return;
     built.group.traverse((o) => {
@@ -345,15 +367,16 @@ async function init() {
     }
     if (!built) {
       built = buildAdditionsForVersion(verId, data);
-      applyPaintScheme(built);
       additionsCache.set(verId, built);
     }
+    applyPaintScheme(built);
     return built;
   }
 
   const defaultVerId = manifest.default_version || 'plan-v2';
   // Show the bare apartment first; furniture follows once its shaders are ready.
   let furnitureReady = false;
+  selectPaintSchemes(defaultVerId);
   tintShell(defaultVerId);
   apartment.ceilingGroup.visible = false;
   renderer.render(scene, perspCam);
@@ -722,6 +745,9 @@ async function init() {
       state.selectedItemId = null;
       undoStack.length = 0;
       redoStack.length = 0;
+      selectPaintSchemes(ver.id);
+      state.paintSchemes = paintSchemes;
+      state.paintSchemeId = paintScheme?.id || null;
       activateAdditions(ver.id);
       emit('itemselect', null);
       emit('statechange', controller.getState());
@@ -741,9 +767,9 @@ async function init() {
       paintScheme = next;
       state.paintSchemeId = next.id;
       try {
-        localStorage.setItem('deputte91_paint', next.id);
+        localStorage.setItem(paintStorageKey(), next.id);
       } catch {}
-      additionsCache.forEach(applyPaintScheme);
+      applyPaintScheme(additions);
       tintShell(state.activeVersionId);
       emit('statechange', controller.getState());
     },

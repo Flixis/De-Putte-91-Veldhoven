@@ -2,7 +2,7 @@
 
 What the owner of this apartment likes and dislikes, with examples from pictures they reacted to. Read it before you propose furniture, colours, decoration or a layout, and update it when they react to something new.
 
-This file holds the current state. The history and reasons are in the `**Decision**` comments on GitHub (living room: [issue #8](https://github.com/Flixis/De-Putte-91-Veldhoven/issues/8)).
+This file holds the current state. The history and reasons are in the `**Decision**` comments on GitHub (living room: [issue #8](https://github.com/Flixis/De-Putte-91-Veldhoven/issues/8), kitchen: [issue #10](https://github.com/Flixis/De-Putte-91-Veldhoven/issues/10)).
 
 **How sure is it?** *Settled* = they said so clearly. *Leaning* = they liked it but were unsure, or said it once. Everything else is a guess: ask, or show a picture.
 
@@ -27,10 +27,12 @@ A dark, warm, personal room: deep green and near-black walls, dark wood, plants,
 | Furniture placed at an angle | Leaning | Recliner turned inward, coffee table angled along with it |
 | Dark wall behind the worktops, so stains do not show | Settled | Dark slate stickers with a black IKEA panel at the hob, chosen in kitchen round 3. A pattern should not run on across the wall in between |
 | Stickers and panels that come off easily | Settled | No real tiling work |
-| Dark, simple kitchen: dark wood round table, black lamp, dark shelves | Leaning | Kitchen round 1, "not bad"; the starting point for [issue #10](https://github.com/Flixis/De-Putte-91-Veldhoven/issues/10) |
+| Dark, simple kitchen: dark wood round table, black lamp, dark shelves | Settled | Approved in kitchen round 7 with dark grey cabinets, slate wall and green chairs |
 | Dark grey kitchen cabinets | Leaning | "Gray is better" than black, with a little doubt. The dishwasher should not stand out next to them |
 | The round IKEA KRYLBO dining chair, in dark red | Settled | "Those look good", even though they cost more. IKEA does not sell it in green |
-| Green dining chairs at a decent price | Settled | Prefers green over dark red, if a good one is for sale |
+| Green dining chairs at a decent price | Settled | Prefers green over dark red. The green velvet Skagen chair is in the approved kitchen, but they are not sure yet how good it is |
+| Cream walls (RAL 9001) around the dining table | Settled | "Looking good" next to the green chairs |
+| The same dark green in the bedroom | Settled | Seen in a picture and liked. The office got it too, but they have not reacted to that yet |
 | Terracotta wall at the dining table | Leaning | "Pretty bomb", but too much work to paint for now; the light wall is fine |
 | Wooden table top | Settled | A black table was a no: "keep the wood" |
 | Plants on top of the kitchen cabinets | Settled | Trailing plants along the ceiling |
@@ -73,6 +75,9 @@ A dark, warm, personal room: deep green and near-black walls, dark wood, plants,
 | ![Dark green wall with posters, recliner and angled dark table in the evening](taste/yes-couch-and-posters.jpg) | The approved couch side: green wall, own posters, hanging plants, recliner turned inward, angled dark table with the lamp in the middle of the upper top, warm light. |
 | ![Black TV wall with stripes going up to the ceiling, evening](taste/yes-tv-wall-evening.jpg) | The approved TV wall in the evening. |
 | ![The same TV wall by day](taste/yes-tv-wall-day.jpg) | The same by day. Stripes go up; the tyre with plants stands right in the corner and fills the empty spot. |
+| ![Dark grey kitchen with green chairs at a dark round table, cream wall](taste/yes-kitchen-dining.jpg) | The approved kitchen by day: dark grey cabinets, slate wall, green wall above, dark wood table, green chairs and a cream wall. |
+| ![The same kitchen in the evening](taste/yes-kitchen-evening.jpg) | The worktop side in the evening. The closed 120 + 40 + 40 cm cabinets came after their approval, to keep the look they approved. |
+| ![Bedroom with a green wall behind the bed](taste/yes-green-bedroom.jpg) | The same green in the bedroom: "I like it". |
 | ![Gray-brown recliner with the tyre as coffee table](taste/yes-recliner-gray-brown.jpg) | The recliner colour they picked. They also liked the wood top on the tyre, but the tyre later moved to the corner. |
 
 ### Fine, but not special enough
@@ -97,6 +102,8 @@ A dark, warm, personal room: deep green and near-black walls, dark wood, plants,
 - Only real products, with a link and a price you checked. Say it clearly when something is an estimate.
 - Ready-made over DIY: stickers instead of painted stripes.
 - Keep the total down and point out where to save. A cheaper version is welcome when it still looks good: HOLMERUD replaced a more expensive walnut table, and they liked it.
+- One paint for several rooms is better than an extra colour that has to be bought separately.
+- One shop, preferably Hornbach, but the cheapest price wins.
 - Nice-to-haves can wait. The sim rig and boiling water tap are postponed, but stay in the 3D plan to show that they fit.
 
 ## How to work with them
@@ -117,5 +124,5 @@ From [a 2022 interview with her](https://abttown.com/articles/caroline-winkler/)
 
 ## Not known yet
 
-- Taste for the bedrooms, hallway and bathroom beyond the current plan. The cognac accent walls there were not discussed again when the living room turned green.
+- Taste for the bedrooms, hallway and bathroom beyond the green accent walls.
 - Curtain colour: beige is in the approved pictures, but they never chose it themselves. The navy ones they can get for free are the alternative.

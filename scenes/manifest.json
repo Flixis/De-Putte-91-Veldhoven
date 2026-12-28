@@ -1,5 +1,5 @@
 {
-  "default_version": "plan-v4",
+  "default_version": "plan-v5",
   "versions": [
     {
       "id": "base",
@@ -26,6 +26,11 @@
       "id": "plan-v4",
       "name": "Mijn Plan v4 (Groen & Racestrepen)",
       "file": "./scenes/plan-v4.json"
+    },
+    {
+      "id": "plan-v5",
+      "name": "Mijn Plan v5 (Donkere Keuken & Groen)",
+      "file": "./scenes/plan-v5.json"
     }
   ]
 }

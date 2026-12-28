@@ -1,6 +1,6 @@
 # Shopping List — De Putte 91, Veldhoven (Type G1)
 
-Item details below are kept in `shopping_list.json`; there are four plans, compared under [3D-app Versies](#3d-app-versies-vergelijking); `scenes/plan-v4.json` (**Mijn Plan v4 (Groen & Racestrepen)**) is the default. Selectable alternatives (`alternative_group`) can be switched directly in the 3D app's **Boodschappen & Budget** drawer.
+Item details below are kept in `shopping_list.json`; there are five plans, compared under [3D-app Versies](#3d-app-versies-vergelijking); `scenes/plan-v5.json` (**Mijn Plan v5 (Donkere Keuken & Groen)**) is the default. Start with [the kitchen picture that shows what goes where](#donkere-keuken-v5). Selectable alternatives (`alternative_group`) can be switched directly in the 3D app's **Boodschappen & Budget** drawer.
 
 > **Link- & prijscontrole uitgevoerd op 9 december 2026** via live browsercontrole op IKEA NL, Coolblue, HORNBACH, Howat en Sim-Lab. Prijzen gemarkeerd met **`~` *(gemiddelde)*** zijn Nederlandse online gemiddelden / schattingen (zie ook de [Controlelijst onderaan](#controlelijst-eigen-bezit-000--gemiddelde-schattingen)).
 
@@ -34,7 +34,7 @@ Item details below are kept in `shopping_list.json`; there are four plans, compa
 | PROFIMUR Lijm voor glasweefsel en renovatievlies (6 pakken van 500 g) | idem, ca. 25 m² per pak | €71.70 | `fits` | [HORNBACH](https://www.hornbach.nl/p/profimur-behanglijm-voor-glasweefsel-en-renovatievlies-500-g/10609827/) |
 | Schildersbenodigdheden Compleet (stucloper/afdekfolie, Frogtape, rollers + steel, kwasten, verfbakjes) | Hele appartement | ~€120.00 *(gemiddelde)* | `estimate` | [HORNBACH](https://www.hornbach.nl/c/behang-verf-wandbekleding/behang-verfbenodigdheden/verfgereedschap/S28767/) |
 
-De tabel hierboven is het standaardschema *Cognac + RAL 9010*. *Cognac + RAL 9001* kost evenveel (dezelfde verf in crèmewit). De accentverf kost €220.78 in v1–v3; v4 heeft een eigen verfkeuze voor `01 woonkamer` ([zie v4](#groene-woonkamer-met-racestrepen-v4)).
+De tabel hierboven is het standaardschema *Cognac + RAL 9010*. *Cognac + RAL 9001* kost evenveel (dezelfde verf in crèmewit). De accentverf kost €220.78 in v1–v3; v4 heeft een eigen verfkeuze voor `01 woonkamer` ([zie v4](#groene-woonkamer-met-racestrepen-v4)). v5 gebruikt groen voor alle accentmuren ([zie v5](#donkere-keuken-v5)).
 
 | Schema | Accentmuren | Overige muren |
 | :--- | :--- | :--- |
@@ -259,14 +259,50 @@ Gebruik deze lijst om te controleren of (A) alle €0-items inderdaad mee verhui
 
 ## 3D-app Versies (Vergelijking)
 
-In de 3D-app kun je linksboven schakelen tussen **Basis (Opgeleverd)**, **Mijn Plan v1**, **v2**, **v3** en **v4**:
+In de 3D-app kun je linksboven schakelen tussen **Basis (Opgeleverd)**, **Mijn Plan v1**, **v2**, **v3**, **v4** en **v5**:
 
 | Versie | Bestand | Vloer | Muurverf | Apparatuur | Meubels & Verlichting | **Totaal (€)** | Belangrijkste indeling & keuzes |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
 | **Mijn Plan v1 (Feng Shui, Ronde Eettafel)** | `scenes/plan-v1.json` | €1,601.84 | €963.88 | €2,587.00 | €5,963.50 *(incl. sim rig €799 en 34" monitor €274)* | **€11,116.22** *(app-totaal incl. muurverf)* | **Feng Shui-indeling** (zie [docs/FENG_SHUI_REVIEW.md](docs/FENG_SHUI_REVIEW.md)): HOVET-spiegel naar de hal, schilderij tegenover het bed, dichte TRONES-schoenenkasten + KÄRRNOCKA halverlichting, LISTERBY salontafel; ronde IKEA LISABO Ø105 eettafel + 4 KARLJAN stoelen + ronde linnen hanglamp; `03 slaapkamer` als gaming-lab: sim rig in de noordoosthoek richting deur met Samsung Odyssey G5 34" ultrawide, 160 cm bureau met 2 ALEX-blokken (27" + 24" verticaal), plant in de noordwesthoek, L-vormige eiken lab-werkbank met SKÅDIS-gaatjesbord, ESD-mat en dampafzuiger |
 | **Mijn Plan v2 (Feng Shui, Keukeneiland)** | `scenes/plan-v2.json` | €1,601.84 | €963.88 | €2,587.00 | €6,633.50 *(incl. sim rig €799 en 34" monitor €274)* | **€11,786.22** *(app-totaal incl. muurverf)* | **Als v1, maar** IKEA VADHOLMA-keukeneiland + 4 ROSENTORP barkrukken + lineaire hanglamp i.p.v. de ronde eettafel |
 | **Mijn Plan v3 (Ronde Vormen)** | `scenes/plan-v3.json` | €1,601.84 | €963.88 | €2,587.00 | €6,410.32 | **€11,563.04** *(app-totaal incl. muurverf)* | **Als v1, maar** met ronde vormen: KRYLBO-stoelen, rotan hanglamp, rond dienblad, vaas, bollampen, een tweede werkblad (164 cm) naast de magnetron, extra sfeerlampen, een boogspiegel in de hal en de hoekbank in lichtgrijs, met groene accenten (hangplanten, kussens) en een rail met haken boven het werkblad |
-| **Mijn Plan v4 (Groen & Racestrepen)** *(standaard)* | `scenes/plan-v4.json` | €1,601.84 | €1,004.58 | €2,587.00 | €6,834.05 *(incl. sim rig €799)* | **€12,027.47** *(app-totaal incl. muurverf)* | **Als v3, maar** met een donkergroene posterwand, een zwarte tv-wand met racestrepen, een relaxfauteuil, een racebandtafel met planten in de raamhoek en een donkerbruine salontafel |
+| **Mijn Plan v4 (Groen & Racestrepen)** | `scenes/plan-v4.json` | €1,601.84 | €1,004.58 | €2,587.00 | €6,834.05 *(incl. sim rig €799)* | **€12,027.47** *(app-totaal incl. muurverf)* | **Als v3, maar** met een donkergroene posterwand, een zwarte tv-wand met racestrepen, een relaxfauteuil, een racebandtafel met planten in de raamhoek en een donkerbruine salontafel |
+| **Mijn Plan v5 (Donkere Keuken & Groen)** *(standaard)* | `scenes/plan-v5.json` | €1,601.84 | €944.08 | €2,587.00 | €6,625.69 *(incl. sim rig €799)* | **€11,758.61** *(app-totaal incl. muurverf)* | **Als v4, maar** met een donkergrijze keuken, een donkere ronde eettafel met groene stoelen, groen in plaats van okerbruin in `02` en `03`, en crèmewitte muren (RAL 9001) |
+
+---
+
+## Donkere keuken (v5)
+
+![Wat komt waar in de keuken](docs/keuken-wat-komt-waar.jpg)
+
+Zelfde als v4, maar met een nieuwe keuken en eethoek. Alles is weer te verwijderen: de opgeleverde keuken zelf verandert niet. Vervallen: LISABO-tafel, KRYLBO-stoelen, rotan hanglamp, METOD-kolomkast en de beige loper. De beslissingen en redenen staan in [issue #10](https://github.com/Flixis/De-Putte-91-Veldhoven/issues/10).
+
+| Item | Dimensions (W × D × H mm) | Cost (€) | Fit Status | Store |
+| :--- | :--- | ---: | :--- | :--- |
+| IKEA NÄSINGE Ronde Tafel (Donkerbruin) | 1200 × 1200 × 740 | €159.00 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/nasinge-tafel-donkerbruin-gelazuurd-beukenfineer-90587529/) |
+| Skagen Eetkamerstoel Velours Groen/Zwart (4 stoelen = 2 sets van 2) | 500 × 570 × 770 | €179.80 | `fits` | [Hioshop via bol](https://www.beslist.nl/p/skagen-eetkamerstoel-velours-groen-zwart/10/5715680000046/) |
+| IKEA SKURUP Hanglamp (Zwart, Ø38 cm) | 380 × 380 × 1090 | €19.99 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/skurup-hanglamp-zwart-80407114/) |
+| IKEA KNOXHULT Onderkast 120 cm met Werkblad | 1220 × 610 × 910 | €99.00 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/knoxhult-onderkast-met-deuren-en-lade-wit-30326790/) |
+| 2× IKEA KNOXHULT Ladekast 40 cm met Werkblad | 420 × 610 × 910 | €130.00 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/knoxhult-onderkast-met-lades-wit-90326787/) |
+| IKEA BAGGANÄS Handgrepen 143 mm Zwart (5 sets van 2) | 143 × 31 × 9 | €35.00 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/bagganas-handgreep-zwart-80338413/) |
+| d-c-fix Plakfolie Uni Zijdemat Antraciet (8 rollen van 67,5×200 cm) | – | €70.32 | `estimate` | [HORNBACH](https://www.hornbach.nl/p/d-c-fix-plakfolie-uni-zijdemat-antraciet-67-5x200-cm/10005820) |
+| d-c-fix Zelfklevende Tegels Donker Leisteen 33×33 cm (5 pakken) | – | €99.75 | `estimate` | [HORNBACH](https://www.hornbach.nl/p/d-c-fix-plaktegel-pvc-zelfklevend-steen-antraciet-33x33-cm/12606721) |
+| 2× IKEA LYSEKIL Wandpaneel (Zwart) | 1196 × 5 × 550 | €109.98 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/lysekil-wandpaneel-tweezijdig-zwart-triplexeffect-70609075/) |
+| tesa Powerstrips Groot (2× 10 stuks) | – | €9.78 | `estimate` | [GAMMA](https://www.gamma.nl/assortiment/tesa-powerstrip-strips-groot-wit-10-stuks/p/B307919) |
+| 3× IKEA FEJKA Hangende Kunstplant op de Keukenkasten (Scindapsus) | 320 × 300 × 260 | €20.97 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/fejka-kunstplant-binnen-buiten-scindapsus-hangend-40615271/) |
+| IKEA MORUM Vloerkleed bij het Aanrecht (Donkergrijs) | 2000 × 800 × 10 | €19.99 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/morum-vloerkleed-glad-geweven-bin-buit-donkergrijs-10203573/) |
+| 2× IKEA LACK Wandplank 110 cm Zwartbruin (Onder + Boven) | 1100 × 260 × 50 | €25.98 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/lack-wandplank-zwartbruin-40103633/) |
+| GAMMA Mengbare muurverf mat — op kleur gemengd, RAL 6028 dennengroen (10 L + 2,5 L) | – | €146.99 | `estimate` | [GAMMA](https://www.gamma.nl/assortiment/gamma-mengbare-muurverf-mat-10-liter/p/B272632) |
+| Flexa Strak op de Muur mat — Antraciet (2,5 L) | – | €53.99 | `fits` | [GAMMA](https://www.gamma.nl/assortiment/flexa-strak-op-de-muur-muurverf-mat-antraciet-2-5-liter/p/B373822) |
+
+- **Keuken en eethoek:** €979.56 (tabel zonder verf). Met koelkast, vaatwasser, kookplaat en magnetron (€1,509.00) is dat €2,488.56. v5 is in totaal €268.86 goedkoper dan v4.
+- **Lichte muren:** Supreme-dek RAL 9001 van HORNBACH, €110.85 voor 30 L ([zie muurverf](#wall-prep--paint-muurverf--voorbereiding--hele-appartement-160-m²)).
+- **Groene verf:** met de gratis GAMMA Voordeelpas €102.89 in plaats van €146.99 (actie tot begin januari 2027). Nog niet bevestigd dat GAMMA 10 L in RAL 6028 mengt. Eerst een proefvlak maken.
+- **Stoelen:** geen onafhankelijke beoordelingen gevonden. Eerst één set bestellen en proefzitten; retour is gratis.
+- **Achter de kookplaat** komen de LYSEKIL-panelen, niet de plaktegels: plaktegels zijn daar niet hittebestendig genoeg. Controleer de vereiste afstand in de handleidingen.
+- **Eerst testen:** plak een klein stuk folie en één tegel op een onopvallende plek en kijk of ze netjes loslaten.
+- **Niet meegerekend:** lampen voor de hanglamp, haak en verlengsnoer, pasvulstrips naast de vaatwasser, antislipmat, kit.
+- **Donkere lijst** om het schilderij in de eethoek: zelfde geschatte prijs (€59) als de eiken lijst.
 
 ---
 
