@@ -1440,17 +1440,17 @@
     {
       "id": "plan-microwave-builtin",
       "layer": "kitchen_appliances",
-      "shopping_item_id": "etna-cm225zt",
+      "shopping_item_id": "inventum-imc6125fzwa",
       "room": "01 woonkamer",
       "position_m": {
-        "x": 8.55,
+        "x": 8.545,
         "y": 1.125,
         "z": 4.54
       },
       "rotation_deg": 270,
       "size_mm": {
         "w": 595,
-        "d": 470,
+        "d": 460,
         "h": 460
       },
       "color_hex": "#1b1c1d"

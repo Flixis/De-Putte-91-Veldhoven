@@ -354,6 +354,27 @@
       "url": "https://www.coolblue.nl/product/450254/samsung-mc28h5015aw-wit.html"
     },
     {
+      "id": "inventum-imc6125fzwa",
+      "name": "Inventum IMC6125FZWA Inbouw Combimagnetron (Zwart, 25L, nis 45 cm)",
+      "brand": "Inventum",
+      "category": "kitchen_appliances",
+      "layer": "kitchen_appliances",
+      "room": "01 woonkamer",
+      "price_eur": 219,
+      "dimensions_mm": {
+        "w": 595,
+        "d": 460,
+        "h": 460
+      },
+      "color_hex": "#1b1c1d",
+      "fit_status": "estimate",
+      "fit_notes": "Voor de nis in de hoge kast: 450 × 560 × 550 mm (h × b × d). Magnetron + grill + hetelucht tot 220 °C (vervangt een oven), 5 jaar garantie. €75 goedkoper dan de ETNA CM225ZT. Eerst de nis van de kast opmeten: bij een nis van 38 cm past de Inventum IMC6032FZWA (€229).",
+      "is_sample": false,
+      "store": "bol",
+      "url": "https://www.bol.com/nl/nl/p/inventum-imc6125fzwa-inbouw-combimagnetron-25l-900w-45cm-hetelucht-en-grillfunctie-zwart/9300000341156289/",
+      "alternative_group": "builtin-microwave"
+    },
+    {
       "id": "etna-cm225zt",
       "name": "ETNA CM225ZT Inbouw Combimagnetron (Matzwart, 25L, nis 45 cm)",
       "brand": "ETNA",
@@ -371,7 +392,29 @@
       "fit_notes": "Voor de nis in de hoge kast: 450 × 560 × 550 mm (h × b × d). Magnetron + grill + hetelucht (vervangt een oven). Eerst de nis van de kast opmeten: bij een nis van 38 cm is een ander model nodig.",
       "is_sample": false,
       "store": "bol",
-      "url": "https://www.bol.com/nl/nl/p/etna-cm225zt-combi-magnetron-45cm-matzwart-draaideur-inhoud-25-liter-turbo-hetelucht-timer-draaiplateau/9300000179590385/"
+      "url": "https://www.bol.com/nl/nl/p/etna-cm225zt-combi-magnetron-45cm-matzwart-draaideur-inhoud-25-liter-turbo-hetelucht-timer-draaiplateau/9300000179590385/",
+      "alternative_group": "builtin-microwave"
+    },
+    {
+      "id": "inventum-imc6032fzwa",
+      "name": "Inventum IMC6032FZWA Inbouw Combimagnetron (Zwart, 32L, nis 38 cm)",
+      "brand": "Inventum",
+      "category": "kitchen_appliances",
+      "layer": "kitchen_appliances",
+      "room": "01 woonkamer",
+      "price_eur": 229,
+      "dimensions_mm": {
+        "w": 595,
+        "d": 479,
+        "h": 388
+      },
+      "color_hex": "#1b1c1d",
+      "fit_status": "estimate",
+      "fit_notes": "Alleen als de nis in de hoge kast 38 cm hoog is: 380 × 560 × 550 mm (h × b × d). Magnetron + grill + hetelucht tot 220 °C, 5 jaar garantie. Eerst de nis opmeten.",
+      "is_sample": false,
+      "store": "bol",
+      "url": "https://www.bol.com/nl/nl/p/inventum-imc6032fzwa-inbouw-combimagnetron-32l-1000w-38cm-hetelucht-en-grillfunctie-zwart/9300000338529384/",
+      "alternative_group": "builtin-microwave"
     },
     {
       "id": "plan-fridge-60",
@@ -3029,7 +3072,7 @@
       "fit_notes": "Optionele / gereserveerde plek gestapeld op de wasmachine (was-droogzuil met tussenstuk, y=0,86–1,71 m, x=0,05–0,65 m). Voorlopig €0 in budget (reken op ~€550–€650 bij latere aanschaf).",
       "is_sample": false,
       "url": "https://www.coolblue.nl/wasdrogers/warmtepompdrogers",
-      "included": true
+      "included": false
     },
     {
       "id": "plan-freezer",
@@ -3051,7 +3094,7 @@
       "fit_notes": "Compacte tafelmodel vriezer (85 cm hoog, gelijke hoogte met wasmachine) direct naast de was-droogzuil (x=0,69–1,24 m), waardoor er 1,36 m vrij blijft voor het wasrek. Voorlopig €0 in budget (~€220–€280 bij latere aanschaf).",
       "is_sample": false,
       "url": "https://www.coolblue.nl/vriezers/vrieskasten",
-      "included": true
+      "included": false
     },
     {
       "id": "plan-drying-rack",

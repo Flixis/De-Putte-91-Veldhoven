@@ -106,6 +106,8 @@ A dark, warm, personal room: deep green and near-black walls, dark wood, plants,
 - One paint for several rooms is better than an extra colour that has to be bought separately.
 - One shop, preferably Hornbach, but the cheapest price wins.
 - Nice-to-haves can wait. The sim rig and boiling water tap are postponed, but stay in the 3D plan to show that they fit.
+- No dryer and no extra freezer for now: nice to have, not required.
+- Appliances: the Samsung fridge is fine. One brand for everything would be nice, but not Samsung: they heard bad things about it.
 
 ## How to work with them
 

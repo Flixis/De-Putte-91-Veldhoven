@@ -52,7 +52,7 @@ De tabel hierboven is het standaardschema *Groen + RAL 9001*. *Groen + RAL 9010*
 
 | Item | Dimensions (W × D × H mm) | Cost (€) | Fit Status | Store |
 | :--- | :--- | ---: | :--- | :--- |
-| ETNA CM225ZT Inbouw Combimagnetron (Matzwart, 25L, nis 45 cm) | 595 × 470 × 460 | €294.00 | `estimate` | [bol](https://www.bol.com/nl/nl/p/etna-cm225zt-combi-magnetron-45cm-matzwart-draaideur-inhoud-25-liter-turbo-hetelucht-timer-draaiplateau/9300000179590385/) |
+| Inventum IMC6125FZWA Inbouw Combimagnetron (Zwart, 25L, nis 45 cm) | 595 × 460 × 460 | €219.00 | `estimate` | [bol](https://www.bol.com/nl/nl/p/inventum-imc6125fzwa-inbouw-combimagnetron-25l-900w-45cm-hetelucht-en-grillfunctie-zwart/9300000341156289/) |
 | Samsung RB34C605CS9/EF Koel-Vriescombinatie (Zilver, 185,3 cm) | 595 × 658 × 1853 | €579.00 | `tight` | [Coolblue](https://www.coolblue.nl/product/927235/samsung-rb34c605cs9-ef.html) |
 | Beko BDFN26440MG Vaatwasser (Manhattan Grey, 44 dB) | 598 × 600 × 820 | €439.00 | `fits` | [Coolblue](https://www.coolblue.nl/product/980568/beko-bdfn26440mg.html) |
 | ETNA KIF360ZT Inductiekookplaat 60 cm (Zwart Glas, Flexzone) | 590 × 520 × 62 | €296.00 | `fits` | [Coolblue](https://www.coolblue.nl/product/954480/etna-kif360zt.html) |
@@ -61,7 +61,9 @@ De tabel hierboven is het standaardschema *Groen + RAL 9001*. *Groen + RAL 9010*
 
 - **Alternatief Kokendwaterkraan (`boiling-water-tap`):** [Howat 3-in-1 Kokendwaterkraan (Mat Zwart) + 2,4L Boiler](https://howat.nl/product/3-in-1-kokend-water-kraan-zwart/) — **€409.00** (`200 × 200 × 270 mm`, `fits`, €120 goedkoper dan HOTTO).
 
-**Kitchen Appliances Subtotal:** €2,234.95 *(€2,114.95 met Howat Mat Zwart)*
+- **Alternatieven inbouw-combimagnetron (`builtin-microwave`):** [Inventum IMC6032FZWA](https://www.bol.com/nl/nl/p/inventum-imc6032fzwa-inbouw-combimagnetron-32l-1000w-38cm-hetelucht-en-grillfunctie-zwart/9300000338529384/) — €229.00, voor een nis van 38 cm · [ETNA CM225ZT](https://www.bol.com/nl/nl/p/etna-cm225zt-combi-magnetron-45cm-matzwart-draaideur-inhoud-25-liter-turbo-hetelucht-timer-draaiplateau/9300000179590385/) — €294.00, nis 45 cm. Prijzen van 28 december 2026.
+
+**Kitchen Appliances Subtotal:** €2,159.95 *(€2,039.95 met Howat Mat Zwart)*
 
 ---
 
@@ -177,11 +179,11 @@ De tabel hierboven is het standaardschema *Groen + RAL 9001*. *Groen + RAL 9010*
 | Item | Dimensions (W × D × H mm) | Cost (€) | Fit Status | Store |
 | :--- | :--- | ---: | :--- | :--- |
 | Wasmachine 8–9 kg (1400 rpm, Wit) | 600 × 600 × 850 | ~€699.00 *(gemiddelde)* | `fits` | [Coolblue](https://www.coolblue.nl/wasmachines) |
-| Warmtepompdroger 8 kg *(Gereserveerde plek / optioneel, ~€550–€650 bij latere aanschaf)* | 600 × 600 × 850 | €0.00 | `fits` | [Optioneel](https://www.coolblue.nl/wasdrogers/warmtepompdrogers) |
-| Tafelmodel Vrieskast 85 cm *(Gereserveerde plek / optioneel, ~€220–€280 bij latere aanschaf)* | 550 × 550 × 850 | €0.00 | `fits` | [Optioneel](https://www.coolblue.nl/vriezers/vrieskasten) |
+| Warmtepompdroger 8 kg *(uitgeschakeld, extra ~€550–€650 bij latere aanschaf)* | 600 × 600 × 850 | €0.00 | `fits` | [Optioneel](https://www.coolblue.nl/wasdrogers/warmtepompdrogers) |
+| Tafelmodel Vrieskast 85 cm *(uitgeschakeld, extra ~€220–€280 bij latere aanschaf)* | 550 × 550 × 850 | €0.00 | `fits` | [Optioneel](https://www.coolblue.nl/vriezers/vrieskasten) |
 | Inklapbaar Wasrek / Droogrek (Wit/Staal, 105 × 55 cm) | 1050 × 550 × 920 | ~€24.99 *(gemiddelde)* | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/frost-droogrek-binnen-buiten-wit-40244831/) |
 
-**Utility / Laundry Room Subtotal:** ~€573.99 *(wasmachine + wasrek begroot; droger & tafelmodel vriezer als €0 gereserveerde plek in 3D)*
+**Utility / Laundry Room Subtotal:** ~€573.99 *(wasmachine + wasrek; droger en vriezer zijn uitgeschakeld en stonden al voor €0 in het totaal)*
 
 ---
 
@@ -263,8 +265,8 @@ In de 3D-app kun je linksboven schakelen tussen **Basis (Opgeleverd)**, **Mijn P
 
 | Versie | Bestand | Vloer | Muurverf | Apparatuur | Meubels & Verlichting | **Totaal (€)** | Belangrijkste indeling & keuzes |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| **Mijn Plan v1 (Ronde Eettafel)** *(standaard)* | `scenes/plan-v1.json` | €1,601.84 | €944.08 | €2,783.95 | €6,496.90 *(incl. sim rig €799)* | **€11,826.77** *(app-totaal incl. muurverf)* | Donkergrijze keuken, donkere ronde eettafel met 4 groene stoelen, groene accentmuren in `01`, `02` en `03`, crèmewitte muren (RAL 9001), zwarte tv-wand met racestrepen, relaxfauteuil en gaming-lab in `03` |
-| **Mijn Plan v2 (Keukeneiland)** | `scenes/plan-v2.json` | €1,601.84 | €944.08 | €2,783.95 | €7,017.07 *(incl. sim rig €799)* | **€12,346.94** *(app-totaal incl. muurverf)* | **Als v1, maar** met het IKEA VADHOLMA-keukeneiland, 2 zwarte ROSENTORP-barkrukken en 2 SKURUP-hanglampen in plaats van de eettafel, 4 stoelen en 1 hanglamp |
+| **Mijn Plan v1 (Ronde Eettafel)** *(standaard)* | `scenes/plan-v1.json` | €1,601.84 | €944.08 | €2,708.95 | €6,496.90 *(incl. sim rig €799)* | **€11,751.77** *(app-totaal incl. muurverf)* | Donkergrijze keuken, donkere ronde eettafel met 4 groene stoelen, groene accentmuren in `01`, `02` en `03`, crèmewitte muren (RAL 9001), zwarte tv-wand met racestrepen, relaxfauteuil en gaming-lab in `03` |
+| **Mijn Plan v2 (Keukeneiland)** | `scenes/plan-v2.json` | €1,601.84 | €944.08 | €2,708.95 | €7,017.07 *(incl. sim rig €799)* | **€12,271.94** *(app-totaal incl. muurverf)* | **Als v1, maar** met het IKEA VADHOLMA-keukeneiland, 2 zwarte ROSENTORP-barkrukken en 2 SKURUP-hanglampen in plaats van de eettafel, 4 stoelen en 1 hanglamp |
 
 ---
 
@@ -292,9 +294,9 @@ In v1 en v2. De tabel toont v1; v2 heeft een [keukeneiland](#keukeneiland-v2) in
 | GAMMA Mengbare muurverf mat — op kleur gemengd, RAL 6028 dennengroen (10 L + 2,5 L) | – | €146.99 | `estimate` | [GAMMA](https://www.gamma.nl/assortiment/gamma-mengbare-muurverf-mat-10-liter/p/B272632) |
 | Flexa Strak op de Muur mat — Antraciet (2,5 L) | – | €53.99 | `fits` | [GAMMA](https://www.gamma.nl/assortiment/flexa-strak-op-de-muur-muurverf-mat-antraciet-2-5-liter/p/B373822) |
 
-- **Keuken en eethoek:** €850.77 (tabel zonder verf). Met koelkast, vaatwasser, kookplaat, afzuigkap en magnetron (€1,705.95) is dat €2,556.72.
+- **Keuken en eethoek:** €850.77 (tabel zonder verf). Met koelkast, vaatwasser, kookplaat, afzuigkap en magnetron (€1,630.95) is dat €2,481.72.
 - **Afzuigkap:** filtert de lucht en blaast die terug de kamer in; een afvoer naar buiten is er niet. De koolstoffilters moeten af en toe worden vervangen (niet meegerekend).
-- **Hoge kast eerst opmeten:** breedte (tot ongeveer 80 cm past), hoogte, diepte en de nis voor de magnetron. De gekozen magnetron vraagt een nis van 45 cm hoog, 56 cm breed en 55 cm diep; bij een nis van 38 cm is een ander model nodig.
+- **Hoge kast eerst opmeten:** breedte (tot ongeveer 80 cm past), hoogte, diepte en de nis voor de magnetron. De gekozen magnetron vraagt een nis van 45 cm hoog, 56 cm breed en 55 cm diep; bij een nis van 38 cm past de Inventum IMC6032FZWA (€229).
 - **Hoge kast plaatsen:** uit één stuk kan een kast van 60 cm diep alleen rechtop worden gezet als hij lager is dan ongeveer 257 cm. Zet hem vast aan de muur.
 - **Lichte muren:** Supreme-dek RAL 9001 van HORNBACH, €110.85 voor 30 L ([zie muurverf](#wall-prep--paint-muurverf--voorbereiding--hele-appartement-160-m²)).
 - **Groene verf:** met de gratis GAMMA Voordeelpas €102.89 in plaats van €146.99 (actie tot begin januari 2027). Nog niet bevestigd dat GAMMA 10 L in RAL 6028 mengt. Eerst een proefvlak maken.
@@ -337,7 +339,7 @@ In v1 en v2. De beslissingen en redenen staan in [issue #8](https://github.com/F
 | IKEA KABBLEKA Led-strip achter Hoekbank | 2000 × 10 × 10 | €7.99 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/kabbleka-led-strip-met-usb-dimbaar-70594601/) |
 | Posterwand: 7 lijsten (IKEA FISKBO) | – | €83.93 | `estimate` | [IKEA](https://www.ikea.com/nl/nl/p/fiskbo-fotolijst-zwart-50297961/) |
 
-- **Voorlopig niet kopen:** sim rig (€799) en kokendwaterkraan (€529). Ze blijven in 3D en in het totaal staan om te laten zien dat ze passen. Zonder deze twee is v1 €10,498.77.
+- **Voorlopig niet kopen:** sim rig (€799) en kokendwaterkraan (€529). Ze blijven in 3D en in het totaal staan om te laten zien dat ze passen. Zonder deze twee is v1 €10,423.77.
 - **Stickers:** 2× recht 52×120 cm (€53,99) + 1× kwartcirkel 56×56 cm versie B (€38,99) + verzending vanaf €5,90. Eerst navragen of de strepen van beide stickers precies aansluiten.
 - **Niet meegerekend:** drukken van de posters, verzending van de bandtafel, sierpotten, koord en haken, USB-adapter.
 

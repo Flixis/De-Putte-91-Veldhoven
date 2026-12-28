@@ -185,7 +185,7 @@ function addTallCabinet(grp, w, d, h, color) {
   add(grp, flat(w, 0.045, 0.018), front, 0, h - 0.0225, d / 2 - 0.012);
 }
 
-/** ETNA CM225ZT: matt black built-in frame, door with a window and the controls on the right. Front faces +Z. */
+/** Inventum IMC6125FZWA: black built-in frame, door with a window and the controls on the right. Front faces +Z. */
 function addBuiltInMicrowave(grp, w, d, h, color) {
   const frame = plain(color, 0.6);
   const door = plain('#121314', 0.35);
