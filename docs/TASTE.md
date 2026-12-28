@@ -21,6 +21,7 @@ A dark, warm, personal room: deep green and near-black walls, dark wood, plants,
 | Posters of their own interests | Settled | Racing, WEC, F1, Honda CBR600R, The Witcher 3, Apex Legends, League of Legends; has also played Overwatch |
 | The Nordschleife | Settled | The track to use when a track is needed |
 | A real reading chair | Settled | Thick and soft, leans back, footrest folds out: RULLERUM in dark gray-brown |
+| A reading chair that works by hand | Leaning | They did not know RULLERUM is electric and asked for a normal one with a footrest |
 | Hanging plants, and more plants in general | Settled | Four at the window. Low maintenance only: snake plant, ZZ plant, pothos |
 | Mood lighting | Settled | Several small warm lamps, ceiling lamp off |
 | Rounded shapes | Settled | A kitchen of only squares bothered them; this led to the round shapes (round table, curved chairs, arched mirror) |
