@@ -354,6 +354,26 @@
       "url": "https://www.coolblue.nl/product/450254/samsung-mc28h5015aw-wit.html"
     },
     {
+      "id": "etna-cm225zt",
+      "name": "ETNA CM225ZT Inbouw Combimagnetron (Matzwart, 25L, nis 45 cm)",
+      "brand": "ETNA",
+      "category": "kitchen_appliances",
+      "layer": "kitchen_appliances",
+      "room": "01 woonkamer",
+      "price_eur": 294,
+      "dimensions_mm": {
+        "w": 595,
+        "d": 470,
+        "h": 460
+      },
+      "color_hex": "#1b1c1d",
+      "fit_status": "estimate",
+      "fit_notes": "Voor de nis in de hoge kast: 450 × 560 × 550 mm (h × b × d). Magnetron + grill + hetelucht (vervangt een oven). Eerst de nis van de kast opmeten: bij een nis van 38 cm is een ander model nodig.",
+      "is_sample": false,
+      "store": "bol",
+      "url": "https://www.bol.com/nl/nl/p/etna-cm225zt-combi-magnetron-45cm-matzwart-draaideur-inhoud-25-liter-turbo-hetelucht-timer-draaiplateau/9300000179590385/"
+    },
+    {
       "id": "plan-fridge-60",
       "name": "Samsung RB34C605CS9/EF Koel-Vriescombinatie (Zilver, 185,3 cm, 35 dB, NoFrost)",
       "brand": "Samsung",
@@ -2177,10 +2197,28 @@
       "is_sample": false,
       "store": "IKEA",
       "color_hex": "#f4f4f2",
-      "fit_notes": "Extra werkblad (eikeneffect) naast de magnetron. Werkblad, poten en plint inbegrepen.",
+      "fit_notes": "Tweede werkblad (eikeneffect), 122 cm, naast de hoge kast. Werkblad, poten en plint inbegrepen. Wordt met antraciet folie bekleed, het werkblad blijft hout.",
       "url": "https://www.ikea.com/nl/nl/p/knoxhult-onderkast-met-deuren-en-lade-wit-30326790/",
       "brand": "IKEA",
       "included": true
+    },
+    {
+      "id": "tall-cabinet-secondhand",
+      "name": "Hoge Keukenkast tot het Plafond met Magnetronnis (tweedehands, wit)",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 0,
+      "dimensions_mm": {
+        "w": 600,
+        "d": 600,
+        "h": 2635
+      },
+      "color_hex": "#f4f4f2",
+      "fit_status": "estimate",
+      "fit_notes": "Gratis over te nemen, maten nog niet opgemeten. Er is plaats voor ongeveer 80 cm breed. Wordt met antraciet folie bekleed. Uit één stuk kan een kast van 60 cm diep alleen rechtop worden gezet als hij lager is dan ongeveer 257 cm (plafond 264 cm).",
+      "is_sample": false,
+      "store": "Tweedehands"
     },
     {
       "id": "ikea-knoxhult-40",
@@ -4225,26 +4263,26 @@
     },
     {
       "id": "dcfix-antraciet-film",
-      "name": "d-c-fix Plakfolie Uni Zijdemat Antraciet (8 rollen van 67,5×200 cm)",
+      "name": "d-c-fix Plakfolie Uni Zijdemat Antraciet (12 rollen van 67,5×200 cm)",
       "store": "HORNBACH",
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 70.32,
+      "price_eur": 105.48,
       "color_hex": "#404346",
       "fit_status": "estimate",
       "is_sample": false,
       "url": "https://www.hornbach.nl/p/d-c-fix-plakfolie-uni-zijdemat-antraciet-67-5x200-cm/10005820",
-      "fit_notes": "€8,79 per rol. Voor de keukenkasten, vaatwasser, KNOXHULT-kasten en de smalle randen langs de tegels. Verwijderbaar; test eerst op een onopvallende plek. Pasvulstrips naast de vaatwasser zijn niet meegerekend."
+      "fit_notes": "€8,79 per rol. Voor de keukenkasten, vaatwasser, KNOXHULT-kast, de hoge kast (ongeveer 4 rollen) en de smalle randen langs de tegels. Verwijderbaar; test eerst op een onopvallende plek. Pasvulstrips naast de vaatwasser zijn niet meegerekend."
     },
     {
       "id": "dcfix-leisteen-tegels",
-      "name": "d-c-fix Zelfklevende Tegels Donker Leisteen 33×33 cm (5 pakken)",
+      "name": "d-c-fix Zelfklevende Tegels Donker Leisteen 33×33 cm (4 pakken)",
       "store": "HORNBACH",
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 99.75,
+      "price_eur": 79.8,
       "color_hex": "#3a3b3c",
       "fit_status": "estimate",
       "is_sample": false,
@@ -4287,12 +4325,12 @@
     },
     {
       "id": "ikea-bagganas-143-zwart",
-      "name": "IKEA BAGGANÄS Handgrepen 143 mm Zwart (5 sets van 2)",
+      "name": "IKEA BAGGANÄS Handgrepen 143 mm Zwart (3 sets van 2)",
       "store": "IKEA",
       "category": "furniture",
       "layer": "furniture",
       "room": "01 woonkamer",
-      "price_eur": 35,
+      "price_eur": 21,
       "dimensions_mm": {
         "w": 143,
         "d": 31,
@@ -4302,7 +4340,7 @@
       "fit_status": "fits",
       "is_sample": false,
       "url": "https://www.ikea.com/nl/nl/p/bagganas-handgreep-zwart-80338413/",
-      "fit_notes": "€7 per 2 stuks. Voor de 9 fronten van de KNOXHULT-kasten; één greep blijft over.",
+      "fit_notes": "€7 per 2 stuks. Voor de 3 fronten van de KNOXHULT-kast en 3 deuren van de hoge kast.",
       "custom": true
     },
     {

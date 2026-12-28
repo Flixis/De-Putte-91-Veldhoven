@@ -157,6 +157,51 @@ function addKnoxhult(grp, w, d, h, color) {
   door(width / 2, 0.76, 1, width);
 }
 
+/** Second-hand tall cabinet in film, floor to ceiling, with an opening for the built-in microwave. Fronts face +Z. */
+const NICHE = { bottom: 1.13, top: 1.58 };
+function addTallCabinet(grp, w, d, h, color) {
+  const body = plain(color, 0.6);
+  const front = plain(color, 0.55);
+  const inside = plain('#151617', 0.8);
+  const handle = blackMetal();
+  const plinth = 0.12;
+  const depth = d - 0.022;
+  const z = -0.011;
+  add(grp, flat(w - 0.004, plinth, d - 0.09), body, 0, plinth / 2, -0.035);
+  for (const [from, to] of [[plinth, NICHE.bottom], [NICHE.top, h]]) {
+    add(grp, flat(w, to - from, depth), body, 0, (from + to) / 2, z);
+  }
+  for (const side of [-1, 1]) {
+    add(grp, flat(0.018, NICHE.top - NICHE.bottom, depth), body, side * (w / 2 - 0.009), (NICHE.top + NICHE.bottom) / 2, z);
+  }
+  add(grp, flat(w - 0.036, NICHE.top - NICHE.bottom, 0.01), inside, 0, (NICHE.top + NICHE.bottom) / 2, -d / 2 + 0.006);
+  // Doors, with a filler strip against the ceiling. Handles sit on the side of the worktop.
+  const doors = [[plinth, NICHE.bottom, 0.2], [NICHE.top, 2.08, -0.2], [2.08, h - 0.05, -0.17]];
+  for (const [from, to, grip] of doors) {
+    add(grp, rounded(w - 0.006, to - from - 0.005, 0.02), front, 0, (from + to) / 2, d / 2 - 0.01);
+    const y = grip > 0 ? to - grip : from - grip;
+    add(grp, rounded(0.011, 0.143, 0.012), handle, w / 2 - 0.05, y, d / 2 + 0.024);
+  }
+  add(grp, flat(w, 0.045, 0.018), front, 0, h - 0.0225, d / 2 - 0.012);
+}
+
+/** ETNA CM225ZT: matt black built-in frame, door with a window and the controls on the right. Front faces +Z. */
+function addBuiltInMicrowave(grp, w, d, h, color) {
+  const frame = plain(color, 0.6);
+  const door = plain('#121314', 0.35);
+  const glass = plain('#07080a', 0.12, 0.1);
+  const front = d / 2;
+  add(grp, flat(0.53, 0.4, d - 0.03), frame, 0, h / 2, -0.015);
+  add(grp, rounded(w, h, 0.018, 0.003), frame, 0, h / 2, front - 0.009);
+  add(grp, rounded(0.5, 0.3, 0.014, 0.003), door, 0, h / 2, front + 0.004);
+  add(grp, rounded(0.27, 0.2, 0.004, 0.002), glass, -0.075, h / 2, front + 0.012);
+  add(grp, rounded(0.085, 0.024, 0.003, 0.001), plain('#0b2a33', 0.3), 0.18, h / 2 + 0.105, front + 0.012);
+  for (const y of [0.035, -0.075]) {
+    const knob = add(grp, cylinder(0.019, 0.021, 0.018, 24), blackMetal(), 0.18, h / 2 + y, front + 0.019);
+    knob.rotation.x = Math.PI / 2;
+  }
+}
+
 /** IKEA NÄSINGE, round 120 cm: wooden apron and tapered legs. */
 function addDiningTable(grp, r, h, color) {
   const wood = createWoodFurnitureMaterial(color, { repeat: [1.6, 1.6], roughness: 0.45 });
@@ -329,6 +374,8 @@ function addWovenMat(grp, w, d, color, ctx) {
 export function addKitchenModel(grp, id, { w, d, h, color, ctx }, lights) {
   if (id.includes('kitchen-film')) addCabinetFilm(grp, color);
   else if (id.includes('splashback')) addSplashback(grp, id, w, h, color, ctx);
+  else if (id.includes('tall-cabinet')) addTallCabinet(grp, w, d, h, color);
+  else if (id.includes('microwave-builtin')) addBuiltInMicrowave(grp, w, d, h, color);
   else if (id.includes('knoxhult')) addKnoxhult(grp, w, d, h, color);
   else if (id.includes('nasinge')) addDiningTable(grp, w / 2, h, color);
   else if (id.includes('skagen-chair')) addSkagenChair(grp, w, d, h, color);

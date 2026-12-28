@@ -978,7 +978,7 @@
       "position_m": {
         "x": 8.78,
         "y": 1.67,
-        "z": 5.3
+        "z": 5.105
       },
       "rotation_deg": 0,
       "size_mm": {
@@ -1058,7 +1058,7 @@
       "position_m": {
         "x": 8.79,
         "y": 1.62,
-        "z": 5.65
+        "z": 5.455
       },
       "rotation_deg": 270,
       "size_mm": {
@@ -1076,7 +1076,7 @@
       "position_m": {
         "x": 8.79,
         "y": 2.0,
-        "z": 5.65
+        "z": 5.455
       },
       "rotation_deg": 270,
       "size_mm": {
@@ -1094,7 +1094,7 @@
       "position_m": {
         "x": 8.91,
         "y": 1.61,
-        "z": 5.65
+        "z": 5.455
       },
       "rotation_deg": 270,
       "size_mm": {
@@ -1420,22 +1420,22 @@
       "color_hex": "#d6cbb8"
     },
     {
-      "id": "plan-microwave-1",
+      "id": "plan-microwave-builtin",
       "layer": "kitchen_appliances",
-      "shopping_item_id": "plan-microwave-1",
+      "shopping_item_id": "etna-cm225zt",
       "room": "01 woonkamer",
       "position_m": {
-        "x": 8.625,
-        "y": 0.91,
-        "z": 4.62
+        "x": 8.55,
+        "y": 1.125,
+        "z": 4.54
       },
       "rotation_deg": 270,
       "size_mm": {
-        "w": 517,
-        "d": 475,
-        "h": 310
+        "w": 595,
+        "d": 470,
+        "h": 460
       },
-      "color_hex": "#f2f3f5"
+      "color_hex": "#1b1c1d"
     },
     {
       "id": "plan-kallax-lamp",
@@ -1485,7 +1485,7 @@
       "position_m": {
         "x": 8.78,
         "y": 2.05,
-        "z": 5.98
+        "z": 5.785
       },
       "rotation_deg": 270,
       "size_mm": {
@@ -1503,7 +1503,7 @@
       "position_m": {
         "x": 8.9,
         "y": 1.2,
-        "z": 5.65
+        "z": 5.455
       },
       "rotation_deg": 270,
       "size_mm": {
@@ -1896,6 +1896,24 @@
       "color_hex": "#b98d45"
     },
     {
+      "id": "plan-tall-cabinet",
+      "layer": "furniture",
+      "shopping_item_id": "tall-cabinet-secondhand",
+      "room": "01 woonkamer",
+      "position_m": {
+        "x": 8.625,
+        "y": 0,
+        "z": 4.54
+      },
+      "rotation_deg": 270,
+      "size_mm": {
+        "w": 600,
+        "d": 600,
+        "h": 2635
+      },
+      "color_hex": "#404346"
+    },
+    {
       "id": "plan-knoxhult-120",
       "layer": "furniture",
       "shopping_item_id": "ikea-knoxhult-120",
@@ -1903,47 +1921,11 @@
       "position_m": {
         "x": 8.615,
         "y": 0,
-        "z": 4.845
+        "z": 5.455
       },
       "rotation_deg": 270,
       "size_mm": {
         "w": 1220,
-        "d": 610,
-        "h": 910
-      },
-      "color_hex": "#404346"
-    },
-    {
-      "id": "plan-knoxhult-40-a",
-      "layer": "furniture",
-      "shopping_item_id": "ikea-knoxhult-40",
-      "room": "01 woonkamer",
-      "position_m": {
-        "x": 8.615,
-        "y": 0,
-        "z": 5.665
-      },
-      "rotation_deg": 270,
-      "size_mm": {
-        "w": 420,
-        "d": 610,
-        "h": 910
-      },
-      "color_hex": "#404346"
-    },
-    {
-      "id": "plan-knoxhult-40-b",
-      "layer": "furniture",
-      "shopping_item_id": "ikea-knoxhult-40-2",
-      "room": "01 woonkamer",
-      "position_m": {
-        "x": 8.615,
-        "y": 0,
-        "z": 6.085
-      },
-      "rotation_deg": 270,
-      "size_mm": {
-        "w": 420,
         "d": 610,
         "h": 910
       },
@@ -2029,11 +2011,11 @@
       "position_m": {
         "x": 8.9165,
         "y": 0.905,
-        "z": 5.265
+        "z": 5.455
       },
       "rotation_deg": 270,
       "size_mm": {
-        "w": 2060,
+        "w": 1220,
         "d": 5,
         "h": 660
       },
