@@ -164,6 +164,7 @@ async function init() {
   let interiorView = false;
   let panelOpen = false;
 
+  let interiorFov = 50;
   function updateLens() {
     const w = window.innerWidth;
     const h = window.innerHeight;
@@ -176,7 +177,7 @@ async function init() {
       else cam.clearViewOffset();
     }
     perspCam.aspect = a;
-    perspCam.fov = interiorView && a < 1 ? 80 : 50;
+    perspCam.fov = interiorView && a < 1 ? 80 : interiorFov;
     perspCam.updateProjectionMatrix();
     const halfHeight = Math.max(orthoSize, 5.6 / a);
     orthoCam.left = -halfHeight * a;
@@ -1560,6 +1561,21 @@ async function init() {
     updateLens();
     perspCam.position.set(7.25, 1.45, 4.65);
     controls.target.set(7.25, 1.15, 7.90);
+    controls.update();
+  } else if (urlPreset === 'lounge' || urlPreset === 'tv') {
+    controller.setCameraMode('dollhouse');
+    controller.setCutaway(false);
+    controller.setHideCeiling(false);
+    interiorView = true;
+    interiorFov = 72;
+    updateLens();
+    if (urlPreset === 'lounge') {
+      perspCam.position.set(5.6, 1.8, 3.6);
+      controls.target.set(7.72, 0.78, 1.72);
+    } else {
+      perspCam.position.set(8.6, 1.6, 2.6);
+      controls.target.set(5.7, 1.18, 1.7);
+    }
     controls.update();
   } else if (urlPreset === 'plan') {
     controller.setCameraMode('plan');

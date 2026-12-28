@@ -18,6 +18,7 @@
   - [app/additions-builder.js](app/additions-builder.js) — `View New` layer renderer (`flooring`, `wall_paint`, `kitchen_appliances`, `furniture`) with procedural 3D models (used as fallback by the PBR renderer).
   - [app/coeussss-additions-builder.js](app/coeussss-additions-builder.js) — PBR `View New` renderer with detailed procedural models; used by `plan-v1` and `plan-v2` (falls back to `additions-builder.js` for unknown items).
   - [app/materials.js](app/materials.js) — Procedural PBR texture/material factory (wood, fabric, plaster, metal, …) and PMREM environment; textures are seeded, tileable, cached and shared across rebuilds.
+  - [app/lounge-models.js](app/lounge-models.js) — Models of the v4 living room: recliner, tyre table, stepped table, plants, stripe stickers and framed posters (pictures in [posters/](posters/); the Nordschleife outline is © OpenStreetMap contributors).
   - [app/interaction-tools.js](app/interaction-tools.js) — Spatial tools: `Raster & Kompas` (`G`), `Prik punt` (`P` / `Shift+Click`), and `Verplaatsen` (`M`) with `90°` rotation (`R`) and arrow-key nudging.
   - [app/lamp-light.js](app/lamp-light.js) — Evening light. The `Avondlicht` button (`L`) swaps daylight for the lamps; `Lampen dimmen` (`[` / `]`, or `?licht=40` for 40%) dims them all. Dimmed lamps turn warmer and the exposure adapts like eyes do.
     - A small light map, baked on the CPU, holds what each lamp can see past walls and ajar doors, plus the light bounced around each room. It is rebuilt only when a lamp moves; dimming just scales it.
@@ -34,7 +35,8 @@
   - [scenes/new-starter.json](scenes/new-starter.json) — Starter `View New` preset (oak laminate flooring, appliances, furniture).
   - [scenes/plan-v1.json](scenes/plan-v1.json) — `Mijn Plan v1 (Feng Shui, Ronde Eettafel)`: feng-shui layout (review in [docs/FENG_SHUI_REVIEW.md](docs/FENG_SHUI_REVIEW.md)) with a round LISABO dining table, plus the gaming lab in `03 slaapkamer` (sim rig with 34" ultrawide in the north-east corner facing the door, 160 cm desk, L-shaped electronics bench).
   - [scenes/plan-v2.json](scenes/plan-v2.json) — `Mijn Plan v2 (Feng Shui, Keukeneiland)`: same as v1 but with the VADHOLMA kitchen island and bar stools instead of the round table.
-  - [scenes/plan-v3.json](scenes/plan-v3.json) — `Mijn Plan v3 (Ronde Vormen)`: **default version**, same as v1 with rounded chairs, a rattan pendant, a second worktop beside the microwave, mood lamps, green accents and an arched mirror.
+  - [scenes/plan-v3.json](scenes/plan-v3.json) — `Mijn Plan v3 (Ronde Vormen)`: same as v1 with rounded chairs, a rattan pendant, a second worktop beside the microwave, mood lamps, green accents and an arched mirror.
+  - [scenes/plan-v4.json](scenes/plan-v4.json) — `Mijn Plan v4 (Groen & Racestrepen)`: **default version**, same as v3 with a new living room (green poster wall, near-black TV wall with racing stripe stickers, recliner, race tyre table). Optional fields: `evening_off` on an item keeps that lamp off in the evening view; `replaces` on a `version_id` product in `shopping_list.json` hides the shared products it takes the place of.
 - **[dimensions.json](dimensions.json)** — Machine-readable room areas, official millimeter dimensions, field measurements, and constraints.
 - **[electrical.json](electrical.json)** — Electrical points with position, source and accuracy. The builder's plans show none, so they come from a photo and the walkthrough video.
 - **[shopping_list.json](shopping_list.json)** & **[SHOPPING_LIST.md](SHOPPING_LIST.md)** — Structured product specs, EUR prices, fit statuses, and budget summary.
@@ -77,6 +79,7 @@
   - `?preset=kitchen&mode=base&ui=0` (straight-on kitchen close-up, HUD hidden)
   - `?preset=dollhouse&mode=new` (3D dollhouse in `View New`)
   - `?preset=plan` (2D top-down plan)
+  - `?preset=lounge` / `?preset=tv` (living room towards the couch / the TV wall)
   - `?elektra=1` (electrical layer on; combines with the others)
   - `?licht=40` (evening view with the lamps at 40%; combines with the others)
 - **Interactive Spatial Tools & Hotkeys:**
@@ -88,6 +91,6 @@
 - **Live Browser Inspection:** Enable Chrome remote debugging at `chrome://inspect/#remote-debugging` so browser agents can inspect `http://localhost:8080/` interactively.
 - **Quick Validation Commands:**
   ```powershell
-  node --check app/main.js; node --check app/apartment-builder.js; node --check app/additions-builder.js; node --check app/coeussss-additions-builder.js; node --check app/materials.js; node --check app/interaction-tools.js; node --check app/electrical-overlay.js; node --check app/lamp-light.js; node --check app/ui.js
+  node --check app/main.js; node --check app/apartment-builder.js; node --check app/additions-builder.js; node --check app/coeussss-additions-builder.js; node --check app/materials.js; node --check app/interaction-tools.js; node --check app/electrical-overlay.js; node --check app/lamp-light.js; node --check app/lounge-models.js; node --check app/ui.js
   python -c "import json; m=json.load(open('scenes/manifest.json')); s=json.load(open('shopping_list.json')); ids={i['id'] for i in s['items']}; bad=[(f, i['shopping_item_id']) for f in ['scenes/new-starter.json'] + [v['file'] for v in m['versions'] if v.get('file')] for i in json.load(open(f))['items'] if i['shopping_item_id'] not in ids]; assert not bad, bad; print('OK', len(m.get('versions', [])), 'versions')"
   ```

@@ -11,6 +11,7 @@ import {
 } from './materials.js';
 import { createProceduralItemGroup as createLegacyItemGroup } from './additions-builder.js';
 import { dimmerFlux, warmDim } from './lamp-light.js';
+import { addLoungeModel } from './lounge-models.js';
 
 // ---------------------------------------------------------------------------
 // Deterministic PRNG & Geometry / Canvas Helpers
@@ -3279,7 +3280,7 @@ function addMoodLight(parent, ctx, role, x, y, z, range) {
 function addMoodLedStrip(parent, w, ctx, idLower) {
   addBox(parent, w, 0.006, 0.01, 0, 0, 0.012, createWarmLedMaterial(ctx, 'led'), false);
   if (idLower.includes('cabinets')) return; // the kitchen's own under-cabinet light covers this one
-  const up = idLower.includes('headboard');
+  const up = idLower.includes('headboard') || idLower.includes('sofa');
   const halo = new THREE.Mesh(new THREE.PlaneGeometry(w * 1.7, up ? 1.0 : 0.7), createHaloMaterial(ctx, 0.32));
   halo.position.set(0, up ? 0.2 : -0.2, 0.004);
   parent.add(halo);
@@ -3454,10 +3455,19 @@ function createProceduralItemGroup(item, shop, ctx) {
   // -------------------------------------------------------------------------
   // 0. ROUND SHAPES (v3) — curved chairs, rattan pendant, round rug, tray, vase, globe lamps
   // -------------------------------------------------------------------------
-  if (idLower.includes('round-chair')) {
+  if (addLoungeModel(grp, idLower, { w, h, color, ctx })) {
+    // Plan v4 living room, see lounge-models.js
+  } else if (idLower.includes('round-chair')) {
     addRoundShellChair(grp, w, d, h, color);
   } else if (idLower.includes('trailing-greens')) {
     addTrailingPlant(grp, w, h, color, idLower.length);
+    if (idLower.includes('window')) {
+      const cord = 2.64 - (item.position_m?.y || 0);
+      const cordMat = new THREE.MeshStandardMaterial({ color: 0xcbb58d, roughness: 0.9 });
+      const line = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, cord, 6), cordMat);
+      line.position.y = cord / 2;
+      grp.add(line);
+    }
   } else if (idLower.includes('hook-rail')) {
     addHookRail(grp, w, h, color);
   } else if (idLower.includes('green-cushion')) {
@@ -8442,6 +8452,14 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
     const from = [practicalLights.length, emissiveAccents.length, localTextures.length];
     const itemGrp = createProceduralItemGroup(item, shop, buildCtx);
     mergeStaticMeshes(itemGrp);
+    if (item.evening_off) {
+      // A lamp that stays off in the evening, so the smaller lamps set the mood.
+      practicalLights.slice(from[0]).forEach((l) => { l.role = 'off'; });
+      emissiveAccents.slice(from[1]).forEach((a) => {
+        if (a.role === 'halo') a.baseOpacity = 0;
+        else a.role = 'off';
+      });
+    }
     if (shop.included === false) itemGrp.visible = false;
     layerGroups[layerName].add(itemGrp);
     if (item.id) itemMeshes.set(item.id, itemGrp);
@@ -8574,6 +8592,7 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
   const LIGHTING_PRESETS = {
     day: {
       lights: {
+        off: { intensity: 0, color: 0xffd699 },
         'reading-lamp': { intensity: 0.12, color: 0xffd292 },
         'tv-bias': { intensity: 0.05, color: 0xffc67d },
         island: { intensity: 0.14, color: 0xffd699 },
@@ -8588,6 +8607,7 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
         pendant: { intensity: 0.12, color: 0xffd699 },
       },
       emissives: {
+        off: { intensity: 0, color: 0xffd292 },
         led: { intensity: 0.12, color: 0xffcf88 },
         'led-subtle': { intensity: 0.08, color: 0xffc97e },
         shade: { intensity: 0.12, color: 0xffd292 },
@@ -8600,6 +8620,7 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
     },
     evening: {
       lights: {
+        off: { intensity: 0, color: 0xffd699 },
         'reading-lamp': { intensity: 1.85, color: 0xffb45a },
         'tv-bias': { intensity: 1.22, color: 0xffaa4e },
         island: { intensity: 1.75, color: 0xffb760 },
@@ -8614,6 +8635,7 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
         pendant: { intensity: 1.65, color: 0xffb65e },
       },
       emissives: {
+        off: { intensity: 0, color: 0xffd292 },
         led: { intensity: 1.38, color: 0xffb45a },
         'led-subtle': { intensity: 1.12, color: 0xffae52 },
         shade: { intensity: 1.18, color: 0xffb864 },

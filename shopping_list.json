@@ -3921,6 +3921,248 @@
       },
       "fit_status": "fits",
       "fit_notes": "in de vrijgekomen noordwesthoek naast het raam (genoeg licht), naast de instap naar de sim rig. [Gemiddelde schatting] plant ~€25 + pot ~€15."
+    },
+    {
+      "id": "ikea-rullerum-grijsbruin",
+      "name": "IKEA RULLERUM Relaxfauteuil elektrisch (Tornarp donker grijsbruin)",
+      "store": "IKEA",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 449,
+      "dimensions_mm": {
+        "w": 970,
+        "d": 940,
+        "h": 980
+      },
+      "color_hex": "#6d6158",
+      "fit_status": "fits",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/rullerum-relaxfauteuil-elektrisch-tornarp-donker-grijsbruin-60635536/",
+      "fit_notes": "Leesstoel met uitklapbare voetensteun. Achterover 157 cm lang; heeft 10 cm ruimte achter de stoel nodig. Elektrisch: op de tekening staat geen stopcontact dicht bij deze hoek."
+    },
+    {
+      "id": "goodyear-bandtafel-portimao",
+      "name": "Goodyear Eagle racebandtafel \"ELMS Portimão\" (zonder onderstel)",
+      "store": "Goodyear Store",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 150,
+      "dimensions_mm": {
+        "w": 700,
+        "d": 700,
+        "h": 350
+      },
+      "color_hex": "#3b3b3c",
+      "fit_status": "fits",
+      "is_sample": false,
+      "url": "https://goodyearstores.eu/products/goodyear-eagle-tire-table-elms-portimao",
+      "fit_notes": "Echte gebruikte raceband met certificaat en zwart glazen blad van 50 cm. Aanbieding (normaal €200), excl. verzending. Gewicht 18–23 kg."
+    },
+    {
+      "id": "ikea-holmerud-donkerbruin",
+      "name": "IKEA HOLMERUD Salontafel (Donkerbruin, 90×55 cm)",
+      "store": "IKEA",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 59.99,
+      "dimensions_mm": {
+        "w": 900,
+        "d": 550,
+        "h": 400
+      },
+      "color_hex": "#472b19",
+      "fit_status": "fits",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/holmerud-salontafel-donkerbruin-00541418/",
+      "fit_notes": "Twee hoogtes; staat schuin, evenwijdig aan de leesstoel."
+    },
+    {
+      "id": "wall-art-retro-strepen",
+      "name": "Retro strepen muurstickers (2× recht 52×120 cm + kwartcirkel 56×56 cm)",
+      "store": "wall-art.nl",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 152.87,
+      "dimensions_mm": {
+        "w": 3600,
+        "d": 2,
+        "h": 2640
+      },
+      "color_hex": "#cf4a2c",
+      "fit_status": "fits",
+      "is_sample": false,
+      "url": "https://www.wall-art.nl/muursticker-retro-strepen-regenboogkleuren-5210a1/",
+      "fit_notes": "2× €53,99 + €38,99 + verzending vanaf €5,90. Kwartcirkel: kies versie B (rood-groen), https://www.wall-art.nl/muursticker-retro-kwartcirkel-regenboogkleuren-5209a2/. Knippen: stuk 1 = 94 cm + 26 cm, stuk 2 = 47 cm + 73 cm. Vraag de winkel eerst of de strepen van beide stickers precies aansluiten. Gladde, droge muur nodig."
+    },
+    {
+      "id": "ikea-sansevieria-2",
+      "name": "2× IKEA SANSEVIERIA Vrouwentong",
+      "store": "IKEA",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 15.98,
+      "dimensions_mm": {
+        "w": 260,
+        "d": 260,
+        "h": 1060
+      },
+      "color_hex": "#b5613c",
+      "fit_status": "fits",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/sansevieria-trifasciata-plant-sanserveria-00421029/",
+      "fit_notes": "€7,99 per stuk, excl. sierpot. Heeft weinig licht en water nodig; het raam ligt op het noorden. Jonge planten zijn lager dan in 3D."
+    },
+    {
+      "id": "praxis-zamioculcas",
+      "name": "Zamioculcas ZZ-plant (50–60 cm, pot 17 cm)",
+      "store": "Praxis",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 27.99,
+      "dimensions_mm": {
+        "w": 170,
+        "d": 170,
+        "h": 560
+      },
+      "color_hex": "#2f6238",
+      "fit_status": "fits",
+      "is_sample": false,
+      "url": "https://www.praxis.nl/tuin-terras-buitenleven/planten-bloemen-bomen/kamerplanten/groene-kamerplanten/zamioculcas-zamiifolia-kamerpalm-zeer-gemakkelijk-in-onderhoud-hoogte-50-60-cm-pot-17-cm/10197281",
+      "fit_notes": "Zeer weinig onderhoud. Sierpot apart."
+    },
+    {
+      "id": "ikea-fejka-scindapsus-raam-4",
+      "name": "4× IKEA FEJKA Hangende Kunstplant bij het Raam (Scindapsus)",
+      "store": "IKEA",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 27.96,
+      "dimensions_mm": {
+        "w": 300,
+        "d": 300,
+        "h": 450
+      },
+      "color_hex": "#4f6b3c",
+      "fit_status": "fits",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/fejka-kunstplant-binnen-buiten-scindapsus-hangend-40615271/",
+      "fit_notes": "€6,99 per stuk; pot, koord en plafondhaak apart. Een echte scindapsus kan hier ook."
+    },
+    {
+      "id": "ikea-majgull-beige",
+      "name": "IKEA MAJGULL Gordijnen (Beige-geel, 1 paar 145×300 cm)",
+      "store": "IKEA",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 39.99,
+      "dimensions_mm": {
+        "w": 2600,
+        "d": 140,
+        "h": 2580
+      },
+      "color_hex": "#e4d8c2",
+      "fit_status": "fits",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/majgull-deels-verduisterende-gordijnen-1pr-beige-geel-met-plooiband-70586026/",
+      "fit_notes": "Deels verduisterend. Hangt aan de bestaande rails van oom; dicht zitten er weinig plooien in, voor meer plooien zijn 2 paar nodig. Bij IKEA \"Laatste kans\" (28-12-2026). Gratis alternatief: de donkerblauwe gordijnen van oom.",
+      "alternative_group": "living-curtains"
+    },
+    {
+      "id": "posterwand-7-lijsten",
+      "name": "Posterwand: 7 lijsten (IKEA FISKBO)",
+      "store": "IKEA",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 83.93,
+      "color_hex": "#1b1b1c",
+      "fit_status": "estimate",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/fiskbo-fotolijst-zwart-50297961/",
+      "fit_notes": "Schatting: 7× €11,99 (prijs van 50×70 cm). De echte maten en kleuren verschillen per poster; het drukken van de posters heeft nog geen prijs.",
+      "price_is_average": true
+    },
+    {
+      "id": "ikea-kabbleka-bank",
+      "name": "IKEA KABBLEKA Led-strip achter Hoekbank",
+      "store": "IKEA",
+      "category": "lighting",
+      "layer": "lighting",
+      "room": "01 woonkamer",
+      "price_eur": 7.99,
+      "dimensions_mm": {
+        "w": 2000,
+        "d": 10,
+        "h": 10
+      },
+      "color_hex": "#ffb15a",
+      "fit_status": "fits",
+      "is_sample": false,
+      "url": "https://www.ikea.com/nl/nl/p/kabbleka-led-strip-met-usb-dimbaar-70594601/",
+      "fit_notes": "2700K, dimbaar, 3 m, USB-A 5V. USB-adapter niet inbegrepen."
+    },
+    {
+      "id": "paint-gamma-ral-6028-v4",
+      "name": "GAMMA Mengbare muurverf mat — op kleur gemengd, RAL 6028 dennengroen (2× 2,5 L)",
+      "store": "GAMMA",
+      "category": "wall_paint",
+      "layer": "wall_paint",
+      "room": "01 woonkamer",
+      "price_eur": 83.98,
+      "color_hex": "#2c5546",
+      "fit_status": "estimate",
+      "is_sample": false,
+      "url": "https://www.gamma.nl/assortiment/gamma-mengbare-muurverf-mat-2-5-liter/p/B272535",
+      "fit_notes": "Posterwand (oostmuur woonkamer, ~20 m², 2 lagen). €41,99 per 2,5 L. Vraag in de winkel of deze verf in RAL 6028 gemengd kan worden en test eerst een proefvlak. Gemengde verf kan meestal niet terug.",
+      "custom": true,
+      "version_id": "plan-v4"
+    },
+    {
+      "id": "paint-flexa-antraciet-v4",
+      "name": "Flexa Strak op de Muur mat — Antraciet (2,5 L)",
+      "store": "GAMMA",
+      "category": "wall_paint",
+      "layer": "wall_paint",
+      "room": "01 woonkamer",
+      "price_eur": 53.99,
+      "color_hex": "#2f3234",
+      "fit_status": "fits",
+      "is_sample": false,
+      "url": "https://www.gamma.nl/assortiment/flexa-strak-op-de-muur-muurverf-mat-antraciet-2-5-liter/p/B373822",
+      "fit_notes": "Tv-wand (~9,5 m², 2 lagen à 10 m² per liter). Op 28-12-2026 €37,79 met GAMMA Voordeelpas. Goed laten drogen voor de stickers erop gaan.",
+      "custom": true,
+      "version_id": "plan-v4"
+    },
+    {
+      "id": "paint-flexa-lush-savanna-v4",
+      "name": "Flexa Pure Extra Mat — Lush Savanna (5 L + 1 L)",
+      "store": "De Verfzaak",
+      "category": "wall_paint",
+      "layer": "wall_paint",
+      "room": "01 woonkamer",
+      "price_eur": 123.51,
+      "color_hex": "#a47541",
+      "fit_status": "fits",
+      "is_sample": false,
+      "url": "https://www.deverfzaak.nl/flexa-pure-muurverf-extra-mat-lush-savanna.html",
+      "fit_notes": "Alleen nog de accentmuren van 02 en 03 (~22 m², 2 lagen à 8 m² per liter = 5,4 L). 5 L kost €97,27 en 1 L €26,24.",
+      "paint_schemes": [
+        "cognac-9010",
+        "cognac-9001"
+      ],
+      "replaces": [
+        "paint-flexa-lush-savanna"
+      ],
+      "custom": true,
+      "version_id": "plan-v4"
     }
   ]
 }

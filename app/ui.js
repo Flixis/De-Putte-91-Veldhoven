@@ -11,6 +11,7 @@ const I18N = {
       'plan-v1': 'v1: Ronde Eettafel',
       'plan-v2': 'v2: Keukeneiland',
       'plan-v3': 'v3: Ronde Vormen',
+      'plan-v4': 'v4: Groen & Racestrepen',
     },
     cameraModes: {
       dollhouse: '3D Overzicht',
@@ -162,6 +163,7 @@ const I18N = {
       'plan-v1': 'v1: Round Dining Table',
       'plan-v2': 'v2: Kitchen Island',
       'plan-v3': 'v3: Round Shapes',
+      'plan-v4': 'v4: Green & Racing Stripes',
     },
     cameraModes: {
       dollhouse: '3D Overview',
@@ -386,9 +388,15 @@ function getActiveShoppingItems(state) {
     }
   });
 
+  // A product made for this plan can take the place of one shared by the other plans.
+  const replacedIds = new Set(
+    allItems.filter((it) => it.version_id === state.activeVersionId).flatMap((it) => it.replaces || [])
+  );
+
   const standaloneGroupsPicked = new Set();
   const layers = state?.layers || {};
   return allItems.filter((item) => {
+    if (replacedIds.has(item.id)) return false;
     // Paint that belongs to colour schemes only counts while one of those schemes is on.
     if (item.paint_schemes && !item.paint_schemes.includes(state.paintSchemeId)) return false;
     const isReferenced = referencedIds.has(item.id);

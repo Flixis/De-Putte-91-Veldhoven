@@ -1,6 +1,6 @@
 # Shopping List — De Putte 91, Veldhoven (Type G1)
 
-Item details below are kept in `shopping_list.json`; there are two plans: `scenes/plan-v1.json` (**Mijn Plan v1 (Feng Shui, Ronde Eettafel)**) and `scenes/plan-v2.json` (**Mijn Plan v2 (Feng Shui, Keukeneiland)**, default). They differ only in the kitchen/dining zone. Selectable alternatives (`alternative_group`) can be switched directly in the 3D app's **Boodschappen & Budget** drawer.
+Item details below are kept in `shopping_list.json`; there are four plans, compared under [3D-app Versies](#3d-app-versies-vergelijking); `scenes/plan-v4.json` (**Mijn Plan v4 (Groen & Racestrepen)**) is the default. Selectable alternatives (`alternative_group`) can be switched directly in the 3D app's **Boodschappen & Budget** drawer.
 
 > **Link- & prijscontrole uitgevoerd op 9 december 2026** via live browsercontrole op IKEA NL, Coolblue, HORNBACH, Howat en Sim-Lab. Prijzen gemarkeerd met **`~` *(gemiddelde)*** zijn Nederlandse online gemiddelden / schattingen (zie ook de [Controlelijst onderaan](#controlelijst-eigen-bezit-000--gemiddelde-schattingen)).
 
@@ -34,7 +34,7 @@ Item details below are kept in `shopping_list.json`; there are two plans: `scene
 | PROFIMUR Lijm voor glasweefsel en renovatievlies (6 pakken van 500 g) | idem, ca. 25 m² per pak | €71.70 | `fits` | [HORNBACH](https://www.hornbach.nl/p/profimur-behanglijm-voor-glasweefsel-en-renovatievlies-500-g/10609827/) |
 | Schildersbenodigdheden Compleet (stucloper/afdekfolie, Frogtape, rollers + steel, kwasten, verfbakjes) | Hele appartement | ~€120.00 *(gemiddelde)* | `estimate` | [HORNBACH](https://www.hornbach.nl/c/behang-verf-wandbekleding/behang-verfbenodigdheden/verfgereedschap/S28767/) |
 
-De tabel hierboven is het standaardschema *Cognac + RAL 9010*. *Cognac + RAL 9001* kost evenveel (dezelfde verf in crèmewit). De accentverf kost altijd €220.78.
+De tabel hierboven is het standaardschema *Cognac + RAL 9010*. *Cognac + RAL 9001* kost evenveel (dezelfde verf in crèmewit). De accentverf kost €220.78 in v1–v3; v4 heeft een eigen verfkeuze voor `01 woonkamer` ([zie v4](#groene-woonkamer-met-racestrepen-v4)).
 
 | Schema | Accentmuren | Overige muren |
 | :--- | :--- | :--- |
@@ -259,13 +259,41 @@ Gebruik deze lijst om te controleren of (A) alle €0-items inderdaad mee verhui
 
 ## 3D-app Versies (Vergelijking)
 
-In de 3D-app kun je linksboven schakelen tussen **Basis (Opgeleverd)**, **Mijn Plan v1**, **v2** en **v3**:
+In de 3D-app kun je linksboven schakelen tussen **Basis (Opgeleverd)**, **Mijn Plan v1**, **v2**, **v3** en **v4**:
 
 | Versie | Bestand | Vloer | Muurverf | Apparatuur | Meubels & Verlichting | **Totaal (€)** | Belangrijkste indeling & keuzes |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
 | **Mijn Plan v1 (Feng Shui, Ronde Eettafel)** | `scenes/plan-v1.json` | €1,601.84 | €963.88 | €2,587.00 | €5,963.50 *(incl. sim rig €799 en 34" monitor €274)* | **€11,116.22** *(app-totaal incl. muurverf)* | **Feng Shui-indeling** (zie [docs/FENG_SHUI_REVIEW.md](docs/FENG_SHUI_REVIEW.md)): HOVET-spiegel naar de hal, schilderij tegenover het bed, dichte TRONES-schoenenkasten + KÄRRNOCKA halverlichting, LISTERBY salontafel; ronde IKEA LISABO Ø105 eettafel + 4 KARLJAN stoelen + ronde linnen hanglamp; `03 slaapkamer` als gaming-lab: sim rig in de noordoosthoek richting deur met Samsung Odyssey G5 34" ultrawide, 160 cm bureau met 2 ALEX-blokken (27" + 24" verticaal), plant in de noordwesthoek, L-vormige eiken lab-werkbank met SKÅDIS-gaatjesbord, ESD-mat en dampafzuiger |
 | **Mijn Plan v2 (Feng Shui, Keukeneiland)** | `scenes/plan-v2.json` | €1,601.84 | €963.88 | €2,587.00 | €6,633.50 *(incl. sim rig €799 en 34" monitor €274)* | **€11,786.22** *(app-totaal incl. muurverf)* | **Als v1, maar** IKEA VADHOLMA-keukeneiland + 4 ROSENTORP barkrukken + lineaire hanglamp i.p.v. de ronde eettafel |
-| **Mijn Plan v3 (Ronde Vormen)** *(standaard)* | `scenes/plan-v3.json` | €1,601.84 | €963.88 | €2,587.00 | €6,410.32 | **€11,563.04** *(app-totaal incl. muurverf)* | **Als v1, maar** met ronde vormen: KRYLBO-stoelen, rotan hanglamp, rond dienblad, vaas, bollampen, een tweede werkblad (164 cm) naast de magnetron, extra sfeerlampen, een boogspiegel in de hal en de hoekbank in lichtgrijs, met groene accenten (hangplanten, kussens) en een rail met haken boven het werkblad |
+| **Mijn Plan v3 (Ronde Vormen)** | `scenes/plan-v3.json` | €1,601.84 | €963.88 | €2,587.00 | €6,410.32 | **€11,563.04** *(app-totaal incl. muurverf)* | **Als v1, maar** met ronde vormen: KRYLBO-stoelen, rotan hanglamp, rond dienblad, vaas, bollampen, een tweede werkblad (164 cm) naast de magnetron, extra sfeerlampen, een boogspiegel in de hal en de hoekbank in lichtgrijs, met groene accenten (hangplanten, kussens) en een rail met haken boven het werkblad |
+| **Mijn Plan v4 (Groen & Racestrepen)** *(standaard)* | `scenes/plan-v4.json` | €1,601.84 | €1,004.58 | €2,587.00 | €6,834.05 *(incl. sim rig €799)* | **€12,027.47** *(app-totaal incl. muurverf)* | **Als v3, maar** met een donkergroene posterwand, een zwarte tv-wand met racestrepen, een relaxfauteuil, een racebandtafel met planten in de raamhoek en een donkerbruine salontafel |
+
+---
+
+## Groene woonkamer met racestrepen (v4)
+
+Zelfde als v3, maar met een nieuwe woonkamer. Vervallen: de oude leesstoel, bijzettafel, salontafel, grote plant en het schilderij. De beslissingen en redenen staan in [issue #8](https://github.com/Flixis/De-Putte-91-Veldhoven/issues/8).
+
+| Item | Dimensions (W × D × H mm) | Cost (€) | Fit Status | Store |
+| :--- | :--- | ---: | :--- | :--- |
+| IKEA RULLERUM Relaxfauteuil elektrisch (Tornarp donker grijsbruin) | 970 × 940 × 980 | €449.00 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/rullerum-relaxfauteuil-elektrisch-tornarp-donker-grijsbruin-60635536/) |
+| Goodyear Eagle racebandtafel "ELMS Portimão" (zonder onderstel) | 700 × 700 × 350 | €150.00 | `fits` | [Goodyear Store](https://goodyearstores.eu/products/goodyear-eagle-tire-table-elms-portimao) |
+| IKEA HOLMERUD Salontafel (Donkerbruin, 90×55 cm) | 900 × 550 × 400 | €59.99 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/holmerud-salontafel-donkerbruin-00541418/) |
+| Retro strepen muurstickers (2× recht 52×120 cm + kwartcirkel 56×56 cm) | 3600 × 2 × 2640 | €152.87 | `fits` | [wall-art.nl](https://www.wall-art.nl/muursticker-retro-strepen-regenboogkleuren-5210a1/) |
+| 2× IKEA SANSEVIERIA Vrouwentong | 260 × 260 × 1060 | €15.98 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/sansevieria-trifasciata-plant-sanserveria-00421029/) |
+| Zamioculcas ZZ-plant (50–60 cm, pot 17 cm) | 170 × 170 × 560 | €27.99 | `fits` | [Praxis](https://www.praxis.nl/tuin-terras-buitenleven/planten-bloemen-bomen/kamerplanten/groene-kamerplanten/zamioculcas-zamiifolia-kamerpalm-zeer-gemakkelijk-in-onderhoud-hoogte-50-60-cm-pot-17-cm/10197281) |
+| 4× IKEA FEJKA Hangende Kunstplant bij het Raam (Scindapsus) | 300 × 300 × 450 | €27.96 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/fejka-kunstplant-binnen-buiten-scindapsus-hangend-40615271/) |
+| IKEA MAJGULL Gordijnen (Beige-geel, 1 paar 145×300 cm) | 2600 × 140 × 2580 | €39.99 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/majgull-deels-verduisterende-gordijnen-1pr-beige-geel-met-plooiband-70586026/) |
+| IKEA KABBLEKA Led-strip achter Hoekbank | 2000 × 10 × 10 | €7.99 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/kabbleka-led-strip-met-usb-dimbaar-70594601/) |
+| Posterwand: 7 lijsten (IKEA FISKBO) | – | €83.93 | `estimate` | [IKEA](https://www.ikea.com/nl/nl/p/fiskbo-fotolijst-zwart-50297961/) |
+| GAMMA Mengbare muurverf mat — op kleur gemengd, RAL 6028 dennengroen (2× 2,5 L) | – | €83.98 | `estimate` | [GAMMA](https://www.gamma.nl/assortiment/gamma-mengbare-muurverf-mat-2-5-liter/p/B272535) |
+| Flexa Strak op de Muur mat — Antraciet (2,5 L) | – | €53.99 | `fits` | [GAMMA](https://www.gamma.nl/assortiment/flexa-strak-op-de-muur-muurverf-mat-antraciet-2-5-liter/p/B373822) |
+| Flexa Pure Extra Mat — Lush Savanna (5 L + 1 L) | – | €123.51 | `fits` | [De Verfzaak](https://www.deverfzaak.nl/flexa-pure-muurverf-extra-mat-lush-savanna.html) |
+
+- **Voorlopig niet kopen:** sim rig (€799) en kokendwaterkraan (€529). Ze blijven in 3D en in het totaal staan om te laten zien dat ze passen. Zonder deze twee is v4 €10,699.47.
+- **Stickers:** 2× recht 52×120 cm (€53,99) + 1× kwartcirkel 56×56 cm versie B (€38,99) + verzending vanaf €5,90. Eerst navragen of de strepen van beide stickers precies aansluiten.
+- **Groene verf:** nog niet bevestigd dat GAMMA deze verf in RAL 6028 mengt. Eerst een proefvlak maken.
+- **Niet meegerekend:** drukken van de posters, verzending van de bandtafel, sierpotten, koord en haken, USB-adapter.
 
 ---
 
