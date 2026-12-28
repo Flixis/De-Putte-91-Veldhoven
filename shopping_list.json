@@ -452,7 +452,7 @@
       },
       "color_hex": "#1d1f21",
       "fit_status": "tight",
-      "fit_notes": "Groter alternatief: 338 L, energielabel C, 35 dB. 595 mm breed laat maar 10 mm lucht per zijde in de 615 mm nis en de kast steekt ~100 mm uit voor het werkblad. De fabrikant adviseert 100 mm rondom. bol: 4,6/5 (51 reviews).",
+      "fit_notes": "Actieve koelkast: 338 L (216 L koelen + 122 L vriezen), energielabel C, 35 dB, No Frost, 5 jaar garantie. bol: 4,6/5 (51 reviews). 595 mm breed laat maar 10 mm lucht per zijde in de 615 mm nis; de handleiding adviseert 100 mm rondom, dus vraag vóór aankoop bij Inventum na of dit mag. Steekt ~100 mm uit voor het werkblad. Keer de deur om naar scharnier links (aanrechtzijde) zodat hij niet bij 90° tegen de westmuur botst en de lades vrij opengaan (omkeren met 2 personen i.v.m. displaykabel).",
       "is_sample": false,
       "store": "bol",
       "url": "https://www.bol.com/nl/nl/p/inventum-kv1850b-vrijstaande-koel-vriescombinatie-no-frost-338-liter-zwart/9300000170962035/",
@@ -561,6 +561,27 @@
       "alternative_group": "cooktop"
     },
     {
+      "id": "inventum-akb6005zwa",
+      "name": "Inventum AKB6005ZWA Wandschouw Afzuigkap + KB62 Koolstoffilters (Zwart, 60 cm, recirculatie)",
+      "brand": "Inventum",
+      "category": "kitchen_appliances",
+      "layer": "kitchen_appliances",
+      "room": "01 woonkamer",
+      "price_eur": 241.99,
+      "dimensions_mm": {
+        "w": 600,
+        "d": 500,
+        "h": 960
+      },
+      "color_hex": "#1c1d1e",
+      "fit_status": "fits",
+      "fit_notes": "Platte matzwarte blokschouw, past in het 785 mm muurvak boven de kookplaat. Recirculatie met 2× Inventum KB62 koolstoffilter (€28,99 inbegrepen in de totaalprijs van €241,99; afzuigkap €213,00). 630 m³/u, energielabel A, 51–69 dB, 5 jaar garantie. bol: 3,8/5 (18 reviews). Schachthoogte 500–960 mm, randhoogte 40 mm. Controleer minimale hoogte boven inductie in de handleiding.",
+      "is_sample": false,
+      "store": "bol",
+      "url": "https://www.bol.com/nl/nl/p/akb6005zwa-inventum-schouwkap-60-cm-breed/9300000113326248/",
+      "alternative_group": "extractor-hood"
+    },
+    {
       "id": "ciarra-cbcb6201",
       "name": "CIARRA CBCB6201 Afzuigkap met Koolstoffilters (Zwart, 60 cm, recirculatie)",
       "brand": "CIARRA",
@@ -578,7 +599,8 @@
       "fit_notes": "Recirculatie: filtert de kooklucht en blaast die terug, geen afvoer nodig (de woning heeft er geen). Koolstoffilters en stekker inbegrepen; stopcontact zit er al, op 198 cm hoogte. Muurvak 785 mm breed. Hoogte instelbaar 573–940 mm. Hier 65 cm boven de kookplaat: controleer de minimale afstand in de handleiding. 54–62 dB.",
       "is_sample": false,
       "store": "bol",
-      "url": "https://www.bol.com/nl/nl/p/ciarra-cbcb6201-afzuigkap-wandschouw-60cm-zwart-inclusief-set-koolstoffilters-energieklasse-a/9300000150562728/"
+      "url": "https://www.bol.com/nl/nl/p/ciarra-cbcb6201-afzuigkap-wandschouw-60cm-zwart-inclusief-set-koolstoffilters-energieklasse-a/9300000150562728/",
+      "alternative_group": "extractor-hood"
     },
     {
       "id": "plan-boiling-water-tap",
@@ -4109,6 +4131,27 @@
       },
       "fit_status": "fits",
       "fit_notes": "in de vrijgekomen noordwesthoek naast het raam (genoeg licht), naast de instap naar de sim rig. [Gemiddelde schatting] plant ~€25 + pot ~€15."
+    },
+    {
+      "id": "homcom-839-334-lichtgrijs",
+      "name": "HOMCOM Dikke Relaxfauteuil met Voetensteun (Lichtgrijs, 84 cm, handmatig)",
+      "brand": "HOMCOM",
+      "store": "Aosom",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 386.9,
+      "dimensions_mm": {
+        "w": 840,
+        "d": 920,
+        "h": 1000
+      },
+      "color_hex": "#a3a8ac",
+      "fit_status": "fits",
+      "is_sample": false,
+      "url": "https://www.aosom.nl/item/homcom-relaxfauteuil-met-ligfunctie-en-voetensteun-verstelbaar-tot-120-kg-stalen-frame-84-x-92-x-100-cm-grijs~298258901LO00.html",
+      "fit_notes": "Dikke handmatige relaxfauteuil met uitklapbare voetensteun (geen stroom nodig). Zitting 52 × 54 cm, zithoogte 46 cm, tot 120 kg, uitgeklapt 163 cm lang. Geen reviews op Aosom NL (vergelijkbare donkergrijze versie scoort 4,7/5 uit 7 reviews op Aosom DE). Kleur oogt op sommige foto's iets blauwgrijs.",
+      "alternative_group": "reading-chair"
     },
     {
       "id": "homcom-83b-256-lichtgrijs",

@@ -202,36 +202,40 @@ function addBuiltInMicrowave(grp, w, d, h, color) {
   }
 }
 
-/** CIARRA CBCB6201: black wall hood with a sloping canopy and a two-part chimney. Front faces +Z, back on the wall. */
+/** Inventum AKB6005ZWA: flat matte-black block hood with a two-part rectangular chimney. Front faces +Z, back on the wall. */
 function addExtractorHood(grp, w, d, h, color) {
-  const black = plain(color, 0.45, 0.25);
+  const black = plain(color, 0.5, 0.2);
   const back = -d / 2;
-  const rim = 0.032;
-  const canopy = 0.16;
-  const cw = 0.18;
-  const cd = 0.17;
+  const rim = 0.04;
+  const cw = Math.min(0.324, w * 0.56);
+  const cd = Math.min(0.265, d * 0.56);
+  // Flat horizontal canopy rim, flush to the back wall.
   add(grp, flat(w, rim, d), black, 0, rim / 2, 0);
-  add(grp, flat(w - 0.05, 0.004, d - 0.06), plain('#a9adb0', 0.4, 0.7), 0, -0.001, 0);
-  // Canopy: from the rim to the foot of the chimney, both flush with the wall.
-  const low = [[-w / 2, back], [w / 2, back], [w / 2, d / 2], [-w / 2, d / 2]].map(([x, z]) => [x, rim, z]);
-  const high = [[-cw / 2, back], [cw / 2, back], [cw / 2, back + cd], [-cw / 2, back + cd]].map(([x, z]) => [x, canopy, z]);
-  const points = [];
-  for (const side of [0, 1, 2, 3]) {
-    const next = (side + 1) % 4;
-    points.push(...low[side], ...high[side], ...low[next], ...low[next], ...high[side], ...high[next]);
+  // Underside: two aluminum grease-filter cassettes.
+  const filterMat = plain('#a9adb0', 0.4, 0.7);
+  const cassetteW = (w - 0.09) / 2;
+  for (const sx of [-1, 1]) {
+    add(grp, flat(cassetteW, 0.004, d - 0.14), filterMat, sx * (cassetteW / 2 + 0.01), -0.001, -0.03);
   }
-  const slope = new THREE.BufferGeometry();
-  slope.setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
-  slope.computeVertexNormals();
-  add(grp, slope, black);
-  const joint = canopy + (h - canopy) * 0.62;
-  add(grp, flat(cw, joint - canopy, cd), black, 0, (joint + canopy) / 2, back + cd / 2);
-  add(grp, flat(cw - 0.012, h - joint, cd - 0.006), black, 0, (h + joint) / 2, back + (cd - 0.006) / 2);
-  // The filtered air leaves through slots at the top of the chimney.
+  // Underside: two small warm LED spots near front-left and front-right.
+  const ledMat = plain('#fff3d6', 0.3);
+  ledMat.emissive = new THREE.Color(0xffd28a);
+  ledMat.emissiveIntensity = 0.45;
+  for (const sx of [-1, 1]) {
+    add(grp, cylinder(0.022, 0.022, 0.004, 18), ledMat, sx * (w / 2 - 0.09), -0.002, d / 2 - 0.055);
+  }
+  // Two-part telescoping rectangular chimney shaft, flush to the wall.
+  const joint = rim + (h - rim) * 0.56;
+  add(grp, flat(cw, joint - rim, cd), black, 0, (joint + rim) / 2, back + cd / 2);
+  add(grp, flat(cw - 0.008, h - joint, cd - 0.004), black, 0, (h + joint) / 2, back + (cd - 0.004) / 2);
+  // Filtered recirculation air leaves through slots near the top of both chimney sides.
   const slot = plain('#050505', 0.9);
   for (const side of [-1, 1]) {
-    for (let i = 0; i < 7; i++) add(grp, flat(0.002, 0.045, 0.006), slot, side * (cw / 2 - 0.006), h - 0.055, back + 0.04 + i * 0.014);
+    for (let i = 0; i < 8; i++) {
+      add(grp, flat(0.002, 0.05, 0.007), slot, side * (cw / 2 - 0.004), h - 0.06, back + 0.05 + i * 0.018);
+    }
   }
+  // Five push buttons on the front right of the 4 cm rim.
   const button = plain('#c9ccd0', 0.3, 0.8);
   for (let i = 0; i < 5; i++) {
     add(grp, cylinder(0.006, 0.006, 0.006, 14), button, 0.13 + i * 0.026, rim / 2, d / 2 + 0.002).rotation.x = Math.PI / 2;

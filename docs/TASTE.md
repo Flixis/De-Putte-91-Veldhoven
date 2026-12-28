@@ -21,8 +21,8 @@ A dark, warm, personal room: deep green and near-black walls, dark wood, plants,
 | Posters of their own interests | Settled | Racing, WEC, F1, Honda CBR600R, The Witcher 3, Apex Legends, League of Legends; has also played Overwatch |
 | The Nordschleife | Settled | The track to use when a track is needed |
 | A real reading chair | Settled | Thick and soft, leans back, footrest folds out far. RULLERUM had the right look, but they did not know it is electric |
-| A reading chair that works by hand | Settled | The thick HOMCOM chair in beige "looks comfy"; it was their favourite of four |
-| Reading chair in light gray, to match the couch | Settled | Gray is fine, light gray is better. The light gray HOMCOM in the plan is our pick, they have not reacted to it yet |
+| A reading chair that works by hand | Settled | Thick 84 cm light-gray HOMCOM recliner chosen over the slimmer 69 cm and 76 cm versions; thick and comfy matters more than saving a bit of width |
+| Reading chair in light gray, to match the couch | Settled | Gray is fine, light gray is better (matches the couch) |
 | Hanging plants, and more plants in general | Settled | Four at the window. Low maintenance only: snake plant, ZZ plant, pothos |
 | Mood lighting | Settled | Several small warm lamps, ceiling lamp off |
 | Rounded shapes | Settled | A kitchen of only squares bothered them; this led to the round shapes (round table, curved chairs, arched mirror) |
@@ -65,6 +65,7 @@ A dark, warm, personal room: deep green and near-black walls, dark wood, plants,
 | Petrol blue dining chairs | Settled | Kitchen rounds 4 and 5, no reason given |
 | Brown-ochre walls (Flexa Lush Savanna) | Settled for the dining wall | Looked bad by day and clashed with the green wall. Wants it out of the bedroom and office too. They judged it from pictures that were darker than the real paint |
 | Pictures of things that are not for sale | Settled | No point in showing them |
+| Cheap-looking extractor hoods | Settled | The €97.95 CIARRA hood felt dodgy/too cheap; replaced by Inventum AKB6005ZWA |
 | The beige kitchen runner with end stripes | Leaning | Asked to swap it for something different, no reason given |
 | Empty white walls | Settled | Feels unfinished |
 | Made-up products | Settled | They want to be able to buy what they see |
@@ -110,7 +111,7 @@ A dark, warm, personal room: deep green and near-black walls, dark wood, plants,
 - One shop, preferably Hornbach, but the cheapest price wins.
 - Nice-to-haves can wait. The sim rig and boiling water tap are postponed, but stay in the 3D plan to show that they fit.
 - No dryer and no extra freezer for now: nice to have, not required.
-- Appliances: they want one brand for the whole kitchen if possible, with good reviews. Not Samsung: they heard bad things about it. They like ETNA but expect it to be expensive; Inventum is fine as long as the reviews are good.
+- Appliances: they want one brand for the whole kitchen if possible, with good reviews. Not Samsung: they heard bad things about it. They chose **Inventum** for all 5 appliances (including the big KV1850B fridge for the larger freezer and the flat black AKB6005ZWA hood). A fridge sticking out past the worktop is fine.
 
 ## How to work with them
 

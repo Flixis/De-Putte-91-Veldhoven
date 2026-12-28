@@ -53,22 +53,22 @@ De tabel hierboven is het standaardschema *Groen + RAL 9001*. *Groen + RAL 9010*
 | Item | Dimensions (W × D × H mm) | Cost (€) | Fit Status | Store |
 | :--- | :--- | ---: | :--- | :--- |
 | Inventum IMC6125FZWA Inbouw Combimagnetron (Zwart, 25L, nis 45 cm) | 595 × 460 × 460 | €219.00 | `estimate` | [bol](https://www.bol.com/nl/nl/p/inventum-imc6125fzwa-inbouw-combimagnetron-25l-900w-45cm-hetelucht-en-grillfunctie-zwart/9300000341156289/) |
-| Inventum KV1808B Koel-Vriescombinatie (Zwart, 180 cm, 270 L) | 545 × 625 × 1800 | €398.00 | `tight` | [bol](https://www.bol.com/nl/nl/p/inventum-kv1808b-koel-vriescombinatie-270-liter-zwart/9300000140816769/) |
+| Inventum KV1850B Koel-Vriescombinatie (Zwart, 185 cm, 338 L) | 595 × 700 × 1850 | €539.00 | `tight` | [bol](https://www.bol.com/nl/nl/p/inventum-kv1850b-vrijstaande-koel-vriescombinatie-no-frost-338-liter-zwart/9300000170962035/) |
 | Inventum VVW6036AB Vaatwasser (Zwart, 14 couverts, 44 dB) | 598 × 600 × ~820 *(845 met bovenpaneel)* | €379.00 | `fits` | [bol](https://www.bol.com/nl/nl/p/inventum-vvw6036ab-vaatwasser-vrijstaand-zwart/9300000156713233/) |
 | Inventum IKI6035 Inductiekookplaat 60 cm (Zwart, bridgefunctie) | 590 × 520 × 56 | €259.00 | `fits` | [bol](https://www.bol.com/nl/nl/p/inventum-iki6035-inbouw-inductie-kookplaat-zwart/9200000132979552/) |
-| CIARRA CBCB6201 Afzuigkap met Koolstoffilters (Zwart, recirculatie) | 600 × 432 × 800 *(573–940)* | €97.95 | `fits` | [bol](https://www.bol.com/nl/nl/p/ciarra-cbcb6201-afzuigkap-wandschouw-60cm-zwart-inclusief-set-koolstoffilters-energieklasse-a/9300000150562728/) |
+| Inventum AKB6005ZWA Wandschouw Afzuigkap + KB62 Koolstoffilters (Zwart, recirculatie) | 600 × 500 × 960 *(500–960)* | €241.99 | `fits` | [bol](https://www.bol.com/nl/nl/p/akb6005zwa-inventum-schouwkap-60-cm-breed/9300000113326248/) |
 | HOTTO Quadro 3-in-1 Kokendwaterkraan Chroom + 5L Solo Boiler | 220 × 220 × 370 | €529.00 | `fits` | [HORNBACH](https://www.hornbach.nl/p/hotto-kokendwaterkraan-quadro-3-in-1-chroom-met-5-l-solo-boiler/10153234/) |
 
 - **Alternatief Kokendwaterkraan (`boiling-water-tap`):** [Howat 3-in-1 Kokendwaterkraan (Mat Zwart) + 2,4L Boiler](https://howat.nl/product/3-in-1-kokend-water-kraan-zwart/) — **€409.00** (`200 × 200 × 270 mm`, `fits`, €120 goedkoper dan HOTTO).
 
 - **Alternatieven inbouw-combimagnetron (`builtin-microwave`):** [Inventum IMC6032FZWA](https://www.bol.com/nl/nl/p/inventum-imc6032fzwa-inbouw-combimagnetron-32l-1000w-38cm-hetelucht-en-grillfunctie-zwart/9300000338529384/) — €229.00, voor een nis van 38 cm · [ETNA CM225ZT](https://www.bol.com/nl/nl/p/etna-cm225zt-combi-magnetron-45cm-matzwart-draaideur-inhoud-25-liter-turbo-hetelucht-timer-draaiplateau/9300000179590385/) — €294.00, nis 45 cm. Prijzen van 28 december 2026.
 
-- **Eén merk:** koelkast, vaatwasser, kookplaat en magnetron zijn van Inventum (samen €1,255.00), elk met 5 jaar garantie. Beoordelingen op bol (28 december 2026): koelkast 4,5/5 (142), vaatwasser 4,3/5 (47), kookplaat 4,6/5 (41), magnetron 4,2/5 (19). De afzuigkap blijft CIARRA; een zwarte van Inventum kost minstens €167.
-- **Alternatieven:** koelkast [Inventum KV1850B](https://www.bol.com/nl/nl/p/inventum-kv1850b-vrijstaande-koel-vriescombinatie-no-frost-338-liter-zwart/9300000170962035/) (338 L, €539.00, maar 10 mm lucht per zijde) of [Samsung RB34C605CS9/EF](https://www.coolblue.nl/product/927235/samsung-rb34c605cs9-ef.html) (€579.00) · vaatwasser [Beko BDFN26440MG](https://www.coolblue.nl/product/980568/beko-bdfn26440mg.html) (€439.00) · kookplaat [ETNA KIF360ZT](https://www.coolblue.nl/product/954480/etna-kif360zt.html) (€296.00).
-- **Let op bij de koelkast:** de handleiding vraagt 10 cm ruimte rondom; in de nis van 61,5 cm blijft ~3,5 cm per zijde over. Vraag Inventum of dat genoeg is.
+- **Eén merk:** alle 5 keukenapparaten (koelkast, vaatwasser, kookplaat, afzuigkap incl. KB62 filters en magnetron) zijn van Inventum (samen €1,637.99), elk met 5 jaar garantie. Beoordelingen op bol (28 december 2026): koelkast 4,6/5 (51), vaatwasser 4,3/5 (47), kookplaat 4,6/5 (41), magnetron 4,2/5 (19), afzuigkap 3,8/5 (18). Afzuigkap = €213,00 + €28,99 voor 2× KB62 koolstoffilter.
+- **Alternatieven:** koelkast [Inventum KV1808B](https://www.bol.com/nl/nl/p/inventum-kv1808b-koel-vriescombinatie-270-liter-zwart/9300000140816769/) (270 L, €398.00, 35 mm lucht per zijde) of [Samsung RB34C605CS9/EF](https://www.coolblue.nl/product/927235/samsung-rb34c605cs9-ef.html) (€579.00) · afzuigkap [CIARRA CBCB6201](https://www.bol.com/nl/nl/p/ciarra-cbcb6201-afzuigkap-wandschouw-60cm-zwart-inclusief-set-koolstoffilters-energieklasse-a/9300000150562728/) (€97.95, incl. filters) · vaatwasser [Beko BDFN26440MG](https://www.coolblue.nl/product/980568/beko-bdfn26440mg.html) (€439.00) · kookplaat [ETNA KIF360ZT](https://www.coolblue.nl/product/954480/etna-kif360zt.html) (€296.00).
+- **Let op bij de koelkast:** de handleiding adviseert 10 cm ruimte rondom; de 59,5 cm brede KV1850B laat maar 1 cm per zijde in de 61,5 cm nis en steekt ~10 cm voor het werkblad uit. Vraag vóór aankoop bij Inventum na of dat veilig is voor koeling en garantie. **Deur omkeren naar scharnier links (aanrechtzijde)** zodat hij niet bij 90° tegen de westmuur botst en de lades vrij opengaan (met 2 personen i.v.m. displaykabel).
 - **Let op bij de kookplaat:** perilexstekker niet meegeleverd en er zijn ventilatieopeningen onder het werkblad nodig (min. 100 cm²).
 
-**Kitchen Appliances Subtotal:** €1,881.95 *(€1,761.95 met Howat Mat Zwart)*
+**Kitchen Appliances Subtotal:** €2,166.99 *(€2,046.99 met Howat Mat Zwart)*
 
 ---
 
@@ -270,8 +270,8 @@ In de 3D-app kun je linksboven schakelen tussen **Basis (Opgeleverd)**, **Mijn P
 
 | Versie | Bestand | Vloer | Muurverf | Apparatuur | Meubels & Verlichting | **Totaal (€)** | Belangrijkste indeling & keuzes |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| **Mijn Plan v1 (Ronde Eettafel)** *(standaard)* | `scenes/plan-v1.json` | €1,601.84 | €944.08 | €2,430.95 | €5,772.80 *(incl. sim rig €799)* | **€10,749.67** *(app-totaal incl. muurverf)* | Donkergrijze keuken, donkere ronde eettafel met 4 groene stoelen, groene accentmuren in `01`, `02` en `03`, crèmewitte muren (RAL 9001), zwarte tv-wand met racestrepen, relaxfauteuil en gaming-lab in `03` |
-| **Mijn Plan v2 (Keukeneiland)** | `scenes/plan-v2.json` | €1,601.84 | €944.08 | €2,430.95 | €6,292.97 *(incl. sim rig €799)* | **€11,269.84** *(app-totaal incl. muurverf)* | **Als v1, maar** met het IKEA VADHOLMA-keukeneiland, 2 zwarte ROSENTORP-barkrukken en 2 SKURUP-hanglampen in plaats van de eettafel, 4 stoelen en 1 hanglamp |
+| **Mijn Plan v1 (Ronde Eettafel)** *(standaard)* | `scenes/plan-v1.json` | €1,601.84 | €944.08 | €2,715.99 | €5,934.80 *(incl. sim rig €799)* | **€11,196.71** *(app-totaal incl. muurverf)* | Donkergrijze keuken, donkere ronde eettafel met 4 groene stoelen, groene accentmuren in `01`, `02` en `03`, crèmewitte muren (RAL 9001), zwarte tv-wand met racestrepen, relaxfauteuil en gaming-lab in `03` |
+| **Mijn Plan v2 (Keukeneiland)** | `scenes/plan-v2.json` | €1,601.84 | €944.08 | €2,715.99 | €6,454.97 *(incl. sim rig €799)* | **€11,716.88** *(app-totaal incl. muurverf)* | **Als v1, maar** met het IKEA VADHOLMA-keukeneiland, 2 zwarte ROSENTORP-barkrukken en 2 SKURUP-hanglampen in plaats van de eettafel, 4 stoelen en 1 hanglamp |
 
 ---
 
@@ -299,7 +299,7 @@ In v1 en v2. De tabel toont v1; v2 heeft een [keukeneiland](#keukeneiland-v2) in
 | GAMMA Mengbare muurverf mat — op kleur gemengd, RAL 6028 dennengroen (10 L + 2,5 L) | – | €146.99 | `estimate` | [GAMMA](https://www.gamma.nl/assortiment/gamma-mengbare-muurverf-mat-10-liter/p/B272632) |
 | Flexa Strak op de Muur mat — Antraciet (2,5 L) | – | €53.99 | `fits` | [GAMMA](https://www.gamma.nl/assortiment/flexa-strak-op-de-muur-muurverf-mat-antraciet-2-5-liter/p/B373822) |
 
-- **Keuken en eethoek:** €850.77 (tabel zonder verf). Met koelkast, vaatwasser, kookplaat, afzuigkap en magnetron (€1,352.95) is dat €2,203.72.
+- **Keuken en eethoek:** €850.77 (tabel zonder verf). Met alle 5 Inventum-apparaten (koelkast, vaatwasser, kookplaat, afzuigkap incl. KB62 filters en magnetron: €1,637.99) is dat €2,488.76.
 - **Afzuigkap:** filtert de lucht en blaast die terug de kamer in; een afvoer naar buiten is er niet. De koolstoffilters moeten af en toe worden vervangen (niet meegerekend).
 - **Hoge kast eerst opmeten:** breedte (tot ongeveer 80 cm past), hoogte, diepte en de nis voor de magnetron. De gekozen magnetron vraagt een nis van 45 cm hoog, 56 cm breed en 55 cm diep; bij een nis van 38 cm past de Inventum IMC6032FZWA (€229).
 - **Hoge kast plaatsen:** uit één stuk kan een kast van 60 cm diep alleen rechtop worden gezet als hij lager is dan ongeveer 257 cm. Zet hem vast aan de muur.
@@ -333,7 +333,7 @@ In v1 en v2. De beslissingen en redenen staan in [issue #8](https://github.com/F
 
 | Item | Dimensions (W × D × H mm) | Cost (€) | Fit Status | Store |
 | :--- | :--- | ---: | :--- | :--- |
-| HOMCOM Relaxstoel met Voetensteun (Lichtgrijs, handmatig) | 690 × 915 × 1030 | €224.90 | `fits` | [Aosom](https://www.aosom.nl/item/homcom-relaxstoel-ontspanningsstoel-met-verstelbare-rugleuning-voetensteun-gepolsterde-stoel-voor-woonkamer-grijs~1SSRH5VNPP001.html) |
+| HOMCOM Dikke Relaxfauteuil met Voetensteun (Lichtgrijs, 84 cm, handmatig) | 840 × 920 × 1000 | €386.90 | `fits` | [Aosom](https://www.aosom.nl/item/homcom-relaxfauteuil-met-ligfunctie-en-voetensteun-verstelbaar-tot-120-kg-stalen-frame-84-x-92-x-100-cm-grijs~298258901LO00.html) |
 | Goodyear Eagle racebandtafel "ELMS Portimão" (zonder onderstel) | 700 × 700 × 350 | €150.00 | `fits` | [Goodyear Store](https://goodyearstores.eu/products/goodyear-eagle-tire-table-elms-portimao) |
 | IKEA HOLMERUD Salontafel (Donkerbruin, 90×55 cm) | 900 × 550 × 400 | €59.99 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/holmerud-salontafel-donkerbruin-00541418/) |
 | Retro strepen muurstickers (2× recht 52×120 cm + kwartcirkel 56×56 cm) | 3600 × 2 × 2640 | €152.87 | `fits` | [wall-art.nl](https://www.wall-art.nl/muursticker-retro-strepen-regenboogkleuren-5210a1/) |
@@ -344,8 +344,8 @@ In v1 en v2. De beslissingen en redenen staan in [issue #8](https://github.com/F
 | IKEA KABBLEKA Led-strip achter Hoekbank | 2000 × 10 × 10 | €7.99 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/kabbleka-led-strip-met-usb-dimbaar-70594601/) |
 | Posterwand: 7 lijsten (IKEA FISKBO) | – | €83.93 | `estimate` | [IKEA](https://www.ikea.com/nl/nl/p/fiskbo-fotolijst-zwart-50297961/) |
 
-- **Voorlopig niet kopen:** sim rig (€799), de monitor voor de rig (€274) en kokendwaterkraan (€529). Ze blijven in 3D en in het totaal staan om te laten zien dat ze passen. Zonder deze drie is v1 €9,147.67 en v2 €9,667.84.
-- **Leesstoel:** werkt met de hand, 160 cm lang als hij ligt. 4,6/5 bij de Duitse winkel, maar van slechts 5 kopers; één vond de rugleuning niet zo stevig. 30 dagen retour. Alternatieven: [HOMCOM beige](https://www.bol.com/nl/nl/p/homcom-sofa-recliner-polyester-93l-x-58b-x-105h-cm-beige/9300000266206253/) (dikker, €287.90, 4,8/5 van 11) · [HOMCOM middengrijs](https://www.aosom.nl/item/homcom-relaxstoel-met-ligfunctie-uitschuifbaar-voeteneind-pocketvering-tot-150-kg-grijs~1S8NPR48PO800.html) (strakker, €289.90, 4,8/5 van 15) · [IKEA RULLERUM](https://www.ikea.com/nl/nl/p/rullerum-relaxfauteuil-elektrisch-tornarp-donker-grijsbruin-60635536/) (elektrisch, €449.00).
+- **Voorlopig niet kopen:** sim rig (€799), de monitor voor de rig (€274) en kokendwaterkraan (€529). Ze blijven in 3D en in het totaal staan om te laten zien dat ze passen. Zonder deze drie is v1 €9,594.71 en v2 €10,114.88.
+- **Leesstoel:** dik model, werkt met de hand, zitting 52 × 54 cm (zithoogte 46 cm), tot 120 kg, 163 cm lang als hij ligt. Geen reviews op Aosom NL (vergelijkbare donkergrijze versie scoort 4,7/5 uit 7 reviews op Aosom DE); kleur oogt op sommige foto's iets blauwgrijs. Alternatieven: [HOMCOM lichtgrijs 69 cm](https://www.aosom.nl/item/homcom-relaxstoel-ontspanningsstoel-met-verstelbare-rugleuning-voetensteun-gepolsterde-stoel-voor-woonkamer-grijs~1SSRH5VNPP001.html) (€224.90) · [HOMCOM beige](https://www.bol.com/nl/nl/p/homcom-sofa-recliner-polyester-93l-x-58b-x-105h-cm-beige/9300000266206253/) (€287.90, 4,8/5 van 11) · [HOMCOM middengrijs](https://www.aosom.nl/item/homcom-relaxstoel-met-ligfunctie-uitschuifbaar-voeteneind-pocketvering-tot-150-kg-grijs~1S8NPR48PO800.html) (€289.90, 4,8/5 van 15) · [IKEA RULLERUM](https://www.ikea.com/nl/nl/p/rullerum-relaxfauteuil-elektrisch-tornarp-donker-grijsbruin-60635536/) (elektrisch, €449.00).
 - **Stickers:** 2× recht 52×120 cm (€53,99) + 1× kwartcirkel 56×56 cm versie B (€38,99) + verzending vanaf €5,90. Eerst navragen of de strepen van beide stickers precies aansluiten.
 - **Niet meegerekend:** drukken van de posters, verzending van de bandtafel, sierpotten, koord en haken, USB-adapter.
 

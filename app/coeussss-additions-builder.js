@@ -2016,7 +2016,7 @@ function createRearMicrowaveVentsTexture(ctxRegistry) {
 }
 
 /**
- * Small wordmark for the top of the Inventum KV1808B door. The thermostat sits inside the fridge.
+ * Small wordmark for the top of the Inventum fridge door. The thermostat sits inside the fridge.
  */
 function createFridgeLogoTexture(ctxRegistry) {
   const canvas = document.createElement('canvas');
@@ -3437,7 +3437,7 @@ function createProceduralItemGroup(item, shop, ctx) {
   // -------------------------------------------------------------------------
   if (addKitchenModel(grp, idLower, { w, d, h, color, ctx }, { registerEmissive, addMoodLight })) {
     // Kitchen, see kitchen-models.js
-  } else if (addLoungeModel(grp, idLower, { w, h, color, ctx })) {
+  } else if (addLoungeModel(grp, idLower, { w, d, h, color, ctx })) {
     // Living room, see lounge-models.js
   } else if (idLower.includes('round-chair')) {
     addRoundShellChair(grp, w, d, h, color);
