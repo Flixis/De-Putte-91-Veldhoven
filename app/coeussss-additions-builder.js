@@ -1771,7 +1771,7 @@ function normalizePlanarUVs(geo, minX, maxX, minY, maxY) {
 }
 
 /**
- * High-res 512x512 transparent silkscreen graphic overlay for ETNA KIF360ZT 60 cm induction cooktop.
+ * High-res 512x512 transparent silkscreen graphic overlay for Inventum IKI6035 60 cm induction cooktop.
  */
 function createCooktopGraphicTexture(ctxRegistry) {
   const canvas = document.createElement('canvas');
@@ -1880,12 +1880,12 @@ function createCooktopGraphicTexture(ctxRegistry) {
     ctx.fill();
   });
 
-  // Crisp ETNA wordmark near front bezel
+  // Crisp Inventum wordmark near front bezel
   ctx.fillStyle = 'rgba(226, 232, 240, 0.72)';
   ctx.font = '700 18px system-ui, -apple-system, sans-serif';
   ctx.letterSpacing = '4px';
   ctx.textAlign = 'center';
-  ctx.fillText('E T N A', 256, 492);
+  ctx.fillText('INVENTUM', 256, 492);
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -2016,39 +2016,18 @@ function createRearMicrowaveVentsTexture(ctxRegistry) {
 }
 
 /**
- * Crisp Samsung RB34C605CS9/EF upper door LED temperature display texture.
+ * Small wordmark for the top of the Inventum KV1808B door. The thermostat sits inside the fridge.
  */
-function createFridgeDisplayTexture(ctxRegistry) {
+function createFridgeLogoTexture(ctxRegistry) {
   const canvas = document.createElement('canvas');
   canvas.width = 256;
-  canvas.height = 96;
+  canvas.height = 48;
   const ctx = canvas.getContext('2d');
-
-  ctx.fillStyle = '#141820';
-  ctx.beginPath();
-  ctx.roundRect(8, 22, 240, 66, 8);
-  ctx.fill();
-  ctx.strokeStyle = 'rgba(203, 213, 225, 0.25)';
-  ctx.lineWidth = 2;
-  ctx.stroke();
-
-  // Subtle brushed SAMSUNG text above display
-  ctx.fillStyle = 'rgba(215, 222, 230, 0.85)';
-  ctx.font = '700 13px system-ui, sans-serif';
+  ctx.fillStyle = 'rgba(215, 222, 230, 0.9)';
+  ctx.font = '700 34px system-ui, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('S A M S U N G', 128, 15);
-
-  // Ice-blue temperature readouts: 3°C | -18°C
-  ctx.shadowColor = '#38bdf8';
-  ctx.shadowBlur = 8;
-  ctx.fillStyle = '#7dd3fc';
-  ctx.font = '700 28px "Courier New", monospace';
-  ctx.fillText('3°', 78, 63);
-  ctx.fillText('-18°', 176, 63);
-  ctx.shadowBlur = 0;
-
-  ctx.fillStyle = 'rgba(148, 163, 184, 0.65)';
-  ctx.fillRect(126, 36, 2, 38);
+  ctx.textBaseline = 'middle';
+  ctx.fillText('INVENTUM', 128, 25);
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -2056,7 +2035,7 @@ function createFridgeDisplayTexture(ctxRegistry) {
 }
 
 /**
- * Crisp Beko BDFN26440MG Manhattan Grey dishwasher fascia texture.
+ * Crisp Inventum VVW6036AB black dishwasher fascia texture.
  */
 function createDishwasherFasciaTexture(ctxRegistry) {
   const canvas = document.createElement('canvas');
@@ -2067,11 +2046,11 @@ function createDishwasherFasciaTexture(ctxRegistry) {
   ctx.fillStyle = '#252a32';
   ctx.fillRect(0, 0, 512, 96);
 
-  // Left Beko wordmark + power button
+  // Left Inventum wordmark
   ctx.fillStyle = '#cbd5e1';
-  ctx.font = '700 22px system-ui, sans-serif';
+  ctx.font = '700 12px system-ui, sans-serif';
   ctx.textAlign = 'left';
-  ctx.fillText('beko', 22, 56);
+  ctx.fillText('INVENTUM', 14, 51);
 
   // Subtle program buttons left of center pocket handle
   ctx.strokeStyle = 'rgba(203, 213, 225, 0.55)';
@@ -3619,22 +3598,18 @@ function createProceduralItemGroup(item, shop, ctx) {
     // Subtle top hinge cap
     addRoundedBox(grp, 0.055, 0.018, 0.055, w / 2 - 0.036, h + 0.005, d / 2 - 0.042, darkMat, 0.004, 2, false);
 
-    // Slim dark LED temperature display (3° / -18°) on upper fridge door
-    const dispTex = createFridgeDisplayTexture(ctx);
-    const dispMat = new THREE.MeshStandardMaterial({
-      map: dispTex,
-      roughness: 0.14,
-      metalness: 0.12,
-      emissive: new THREE.Color(0x1e3a5f),
-      emissiveMap: dispTex,
-      emissiveIntensity: 0.45,
+    // Small wordmark at the top of the fridge door
+    const logoMat = new THREE.MeshStandardMaterial({
+      map: createFridgeLogoTexture(ctx),
+      transparent: true,
+      roughness: 0.4,
     });
-    const dispMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.125, 0.048), dispMat);
-    dispMesh.position.set(0, plinthH + bodyH * 0.77, d / 2 + 0.0012);
-    grp.add(dispMesh);
+    const logo = new THREE.Mesh(new THREE.PlaneGeometry(0.07, 0.013), logoMat);
+    logo.position.set(0, h - 0.045, d / 2 + 0.0012);
+    grp.add(logo);
 
   // -------------------------------------------------------------------------
-  // 2. DISHWASHER — Beko BDFN26440MG Manhattan Grey
+  // 2. DISHWASHER — Inventum VVW6036AB, black
   // -------------------------------------------------------------------------
   } else if (idLower.includes('dishwasher')) {
     const bodyMat = createBrushedMetalMaterial(color, { metalness: 0.65, roughness: 0.34 });
@@ -3650,7 +3625,7 @@ function createProceduralItemGroup(item, shop, ctx) {
     // Main carcass
     addBox(grp, w - 0.006, doorH - 0.004, d - 0.036, 0, plinthH + doorH / 2, -0.018, bodyMat);
 
-    // Beveled Manhattan Grey steel lower door panel
+    // Beveled lower door panel
     addRoundedBox(
       grp,
       w - 0.004,
@@ -3690,7 +3665,7 @@ function createProceduralItemGroup(item, shop, ctx) {
     addRoundedBox(grp, 0.172, 0.008, 0.012, 0, fasciaY - 0.028, d / 2 + 0.004, brushedSteelMat, 0.002, 2, false);
 
   // -------------------------------------------------------------------------
-  // 3. COOKTOP — ETNA KIF360ZT 60 cm Black Glass Induction
+  // 3. COOKTOP — Inventum IKI6035 60 cm Black Glass Induction
   // -------------------------------------------------------------------------
   } else if (idLower.includes('washing-machine') || idLower.includes('wasmachine')) {
     // Front-loading washing machine (slightly oversize shell by 4-6 mm to cleanly cover Base wm placeholder without z-fighting)
@@ -3922,7 +3897,7 @@ function createProceduralItemGroup(item, shop, ctx) {
     });
     addRoundedBox(grp, w, glassH, d, 0, glassH / 2 + 0.001, 0, glassTopMat, 0.003, 2, false);
 
-    // High-res 512x512 transparent silkscreen graphics (4 zones, Flexzone bridges, ETNA, slider)
+    // High-res 512x512 transparent silkscreen graphics (4 zones, bridge on the left, Inventum, slider)
     const hobTex = createCooktopGraphicTexture(ctx);
     const hobGraphicMat = new THREE.MeshBasicMaterial({
       map: hobTex,

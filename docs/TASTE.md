@@ -20,8 +20,9 @@ A dark, warm, personal room: deep green and near-black walls, dark wood, plants,
 | Real objects with a story | Settled | A used Goodyear race tyre as a table |
 | Posters of their own interests | Settled | Racing, WEC, F1, Honda CBR600R, The Witcher 3, Apex Legends, League of Legends; has also played Overwatch |
 | The Nordschleife | Settled | The track to use when a track is needed |
-| A real reading chair | Settled | Thick and soft, leans back, footrest folds out: RULLERUM in dark gray-brown |
-| A reading chair that works by hand | Leaning | They did not know RULLERUM is electric and asked for a normal one with a footrest |
+| A real reading chair | Settled | Thick and soft, leans back, footrest folds out far. RULLERUM had the right look, but they did not know it is electric |
+| A reading chair that works by hand | Settled | The thick HOMCOM chair in beige "looks comfy"; it was their favourite of four |
+| Reading chair in light gray, to match the couch | Settled | Gray is fine, light gray is better. The light gray HOMCOM in the plan is our pick, they have not reacted to it yet |
 | Hanging plants, and more plants in general | Settled | Four at the window. Low maintenance only: snake plant, ZZ plant, pothos |
 | Mood lighting | Settled | Several small warm lamps, ceiling lamp off |
 | Rounded shapes | Settled | A kitchen of only squares bothered them; this led to the round shapes (round table, curved chairs, arched mirror) |
@@ -49,6 +50,7 @@ A dark, warm, personal room: deep green and near-black walls, dark wood, plants,
 | Zandvoort | Settled | Not a track they like |
 | Thin or light-looking chairs | Settled | The Volgere swivel chair was "not thick enough" |
 | Chairs without a footrest, for reading | Settled | Not a real reading chair |
+| IKEA EKOLSUND reading chair | Settled | "A big no": bulky, and the footrest does not come out far |
 | Tan leather | Leaning | Dark gray-brown looked better |
 | Sage with light oak | Settled | Rejected at first sight |
 | Seventies olive with teak | Settled | Rejected at first sight |
@@ -108,7 +110,7 @@ A dark, warm, personal room: deep green and near-black walls, dark wood, plants,
 - One shop, preferably Hornbach, but the cheapest price wins.
 - Nice-to-haves can wait. The sim rig and boiling water tap are postponed, but stay in the 3D plan to show that they fit.
 - No dryer and no extra freezer for now: nice to have, not required.
-- Appliances: the Samsung fridge is fine. One brand for everything would be nice, but not Samsung: they heard bad things about it.
+- Appliances: they want one brand for the whole kitchen if possible, with good reviews. Not Samsung: they heard bad things about it. They like ETNA but expect it to be expensive; Inventum is fine as long as the reviews are good.
 
 ## How to work with them
 

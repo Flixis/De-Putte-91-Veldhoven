@@ -24,20 +24,21 @@ function seeded(seed) {
   return () => (s = (s * 16807) % 2147483647) / 2147483647;
 }
 
-/** IKEA RULLERUM, 97 x 94 x 98 cm, seat at 48 cm, footrest folded in. */
+/** HOMCOM 83B-256V01GY, 69 x 91.5 x 103 cm, seat at 45 cm, footrest folded in. Front faces +Z. */
 function addRecliner(grp, color) {
   const fabric = createFabricMaterial(color, { repeat: [2, 2], sheen: 0.25 });
-  const leg = plain('#2a1c13', 0.55);
+  const foot = plain('#17181a', 0.5);
   for (const s of [-1, 1]) {
-    add(grp, soft(0.185, 0.5, 0.84, 0.05), fabric, s * 0.392, 0.38, 0.02);
-    for (const z of [-0.36, 0.36]) add(grp, cylinder(0.028, 0.017, 0.13, 16), leg, s * 0.4, 0.065, z);
+    add(grp, soft(0.1, 0.5, 0.74, 0.045), fabric, s * 0.29, 0.29, 0.045);
+    // Padded armrest, a little wider than the side panel, sloping down to the front.
+    add(grp, soft(0.135, 0.1, 0.56, 0.048), fabric, s * 0.2775, 0.57, 0.12, 0.06);
+    for (const z of [-0.24, 0.32]) add(grp, cylinder(0.02, 0.02, 0.05, 16), foot, s * 0.2, 0.025, z);
   }
-  add(grp, soft(0.6, 0.3, 0.72), fabric, 0, 0.28, -0.04);
-  add(grp, soft(0.6, 0.15, 0.62, 0.05), fabric, 0, 0.415, 0.08);
-  add(grp, soft(0.6, 0.5, 0.12), fabric, 0, 0.42, -0.38);
-  add(grp, soft(0.6, 0.3, 0.1, 0.045), fabric, 0, 0.27, 0.41);
-  add(grp, soft(0.6, 0.34, 0.19, 0.07), fabric, 0, 0.6, -0.26, -0.14);
-  add(grp, soft(0.6, 0.31, 0.15, 0.06), fabric, 0, 0.83, -0.33, -0.12);
+  add(grp, soft(0.49, 0.24, 0.72), fabric, 0, 0.19, 0.03);
+  add(grp, soft(0.49, 0.18, 0.58, 0.06), fabric, 0, 0.36, 0.13);
+  add(grp, soft(0.49, 0.22, 0.09, 0.04), fabric, 0, 0.19, 0.4);
+  add(grp, soft(0.54, 0.4, 0.2, 0.08), fabric, 0, 0.6, -0.22, -0.2);
+  add(grp, soft(0.54, 0.27, 0.2, 0.08), fabric, 0, 0.895, -0.3, -0.2);
 }
 
 function createTireLettering(ctx) {

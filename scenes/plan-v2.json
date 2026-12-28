@@ -111,25 +111,25 @@
     {
       "id": "plan-fridge-60",
       "layer": "kitchen_appliances",
-      "shopping_item_id": "plan-fridge-60",
+      "shopping_item_id": "inventum-kv1808b",
       "room": "01 woonkamer",
       "position_m": {
         "x": 6.03,
         "y": 0,
-        "z": 7.61
+        "z": 7.627
       },
       "rotation_deg": 180,
       "size_mm": {
-        "w": 595,
-        "d": 658,
-        "h": 1853
+        "w": 545,
+        "d": 625,
+        "h": 1800
       },
-      "color_hex": "#c8cdd3"
+      "color_hex": "#1d1f21"
     },
     {
       "id": "plan-dishwasher-60",
       "layer": "kitchen_appliances",
-      "shopping_item_id": "plan-dishwasher-60",
+      "shopping_item_id": "inventum-vvw6036ab",
       "room": "01 woonkamer",
       "position_m": {
         "x": 8.51,
@@ -142,12 +142,12 @@
         "d": 600,
         "h": 820
       },
-      "color_hex": "#525862"
+      "color_hex": "#1d1f21"
     },
     {
       "id": "plan-cooktop-60",
       "layer": "kitchen_appliances",
-      "shopping_item_id": "plan-cooktop-60",
+      "shopping_item_id": "inventum-iki6035",
       "room": "01 woonkamer",
       "position_m": {
         "x": 8.51,
@@ -158,7 +158,7 @@
       "size_mm": {
         "w": 590,
         "d": 520,
-        "h": 62
+        "h": 56
       },
       "color_hex": "#111317"
     },
@@ -1570,7 +1570,7 @@
     {
       "id": "plan-recliner",
       "layer": "furniture",
-      "shopping_item_id": "ikea-rullerum-grijsbruin",
+      "shopping_item_id": "homcom-83b-256-lichtgrijs",
       "room": "01 woonkamer",
       "position_m": {
         "x": 8.18,
@@ -1579,11 +1579,11 @@
       },
       "rotation_deg": -65,
       "size_mm": {
-        "w": 970,
-        "d": 940,
-        "h": 980
+        "w": 690,
+        "d": 915,
+        "h": 1030
       },
-      "color_hex": "#6d6158"
+      "color_hex": "#a8a8a6"
     },
     {
       "id": "plan-tire-table",

@@ -417,6 +417,90 @@
       "alternative_group": "builtin-microwave"
     },
     {
+      "id": "inventum-kv1808b",
+      "name": "Inventum KV1808B Koel-Vriescombinatie (Zwart, 180 cm, 270 L, No Frost)",
+      "brand": "Inventum",
+      "category": "kitchen_appliances",
+      "layer": "kitchen_appliances",
+      "room": "01 woonkamer",
+      "price_eur": 398,
+      "dimensions_mm": {
+        "w": 545,
+        "d": 625,
+        "h": 1800
+      },
+      "color_hex": "#1d1f21",
+      "fit_status": "tight",
+      "fit_notes": "545 mm breed in de 615 mm nis: ~35 mm lucht per zijde. De handleiding vraagt 100 mm rondom; dat haalt geen enkele koelkast van 55 of 60 cm breed in deze nis. Steekt ~25 mm uit voor het werkblad. 199 L koelen + 71 L vriezen, energielabel D, 38 dB, deur omkeerbaar, 5 jaar garantie. bol: 4,5/5 (142 reviews).",
+      "is_sample": false,
+      "store": "bol",
+      "url": "https://www.bol.com/nl/nl/p/inventum-kv1808b-koel-vriescombinatie-270-liter-zwart/9300000140816769/",
+      "alternative_group": "fridge"
+    },
+    {
+      "id": "inventum-kv1850b",
+      "name": "Inventum KV1850B Koel-Vriescombinatie (Zwart, 185 cm, 338 L, No Frost)",
+      "brand": "Inventum",
+      "category": "kitchen_appliances",
+      "layer": "kitchen_appliances",
+      "room": "01 woonkamer",
+      "price_eur": 539,
+      "dimensions_mm": {
+        "w": 595,
+        "d": 700,
+        "h": 1850
+      },
+      "color_hex": "#1d1f21",
+      "fit_status": "tight",
+      "fit_notes": "Groter alternatief: 338 L, energielabel C, 35 dB. 595 mm breed laat maar 10 mm lucht per zijde in de 615 mm nis en de kast steekt ~100 mm uit voor het werkblad. De fabrikant adviseert 100 mm rondom. bol: 4,6/5 (51 reviews).",
+      "is_sample": false,
+      "store": "bol",
+      "url": "https://www.bol.com/nl/nl/p/inventum-kv1850b-vrijstaande-koel-vriescombinatie-no-frost-338-liter-zwart/9300000170962035/",
+      "alternative_group": "fridge"
+    },
+    {
+      "id": "inventum-vvw6036ab",
+      "name": "Inventum VVW6036AB Vaatwasser (Zwart, 14 couverts, 44 dB)",
+      "brand": "Inventum",
+      "category": "kitchen_appliances",
+      "layer": "kitchen_appliances",
+      "room": "01 woonkamer",
+      "price_eur": 379,
+      "dimensions_mm": {
+        "w": 598,
+        "d": 600,
+        "h": 820
+      },
+      "color_hex": "#1d1f21",
+      "fit_status": "fits",
+      "fit_notes": "845 mm hoog met bovenpaneel; volgens de handleiding moet dat paneel eraf voor plaatsing onder een werkblad. De ~820 mm zonder paneel is een schatting. Past in de 750 × 850 × 600 mm oostnis onder de kookplaat. Energielabel C, 5 jaar garantie. bol: 4,3/5 (47 reviews).",
+      "is_sample": false,
+      "store": "bol",
+      "url": "https://www.bol.com/nl/nl/p/inventum-vvw6036ab-vaatwasser-vrijstaand-zwart/9300000156713233/",
+      "alternative_group": "dishwasher"
+    },
+    {
+      "id": "inventum-iki6035",
+      "name": "Inventum IKI6035 Inductiekookplaat 60 cm (Zwart, 4 zones, bridgefunctie)",
+      "brand": "Inventum",
+      "category": "kitchen_appliances",
+      "layer": "kitchen_appliances",
+      "room": "01 woonkamer",
+      "price_eur": 259,
+      "dimensions_mm": {
+        "w": 590,
+        "d": 520,
+        "h": 56
+      },
+      "color_hex": "#111317",
+      "fit_status": "fits",
+      "fit_notes": "Inbouwmaat 560 × 490 mm. Mag volgens de fabrikant boven een vaatwasser. Standaard voor 2 × 230 V met perilexstekker (niet meegeleverd), max. 7,0 kW. Vraagt ventilatieopeningen (min. 100 cm²) onder het werkblad. 5 jaar garantie. bol: 4,6/5 (41 reviews).",
+      "is_sample": false,
+      "store": "bol",
+      "url": "https://www.bol.com/nl/nl/p/inventum-iki6035-inbouw-inductie-kookplaat-zwart/9200000132979552/",
+      "alternative_group": "cooktop"
+    },
+    {
       "id": "plan-fridge-60",
       "name": "Samsung RB34C605CS9/EF Koel-Vriescombinatie (Zilver, 185,3 cm, 35 dB, NoFrost)",
       "brand": "Samsung",
@@ -433,7 +517,8 @@
       "fit_notes": "615 mm nisbreedte laat 10 mm speling per zijde (controleer scharnierruimte/draairichting); 658 mm diepte steekt ~58 mm uit voor het 600 mm werkblad. Energielabel C, 35 dB, NoFrost.",
       "is_sample": false,
       "store": "Coolblue",
-      "url": "https://www.coolblue.nl/product/927235/samsung-rb34c605cs9-ef.html"
+      "url": "https://www.coolblue.nl/product/927235/samsung-rb34c605cs9-ef.html",
+      "alternative_group": "fridge"
     },
     {
       "id": "plan-dishwasher-60",
@@ -452,7 +537,8 @@
       "fit_notes": "Vrijstaand met afneembaar bovenblad (850 → ~820 mm) voor de 750 × 850 × 600 mm oostnis onder de kookplaat; laat ~20 mm ventilatieruimte bovenop na klik-PVC. Energielabel C, 44 dB.",
       "is_sample": false,
       "store": "Coolblue",
-      "url": "https://www.coolblue.nl/product/980568/beko-bdfn26440mg.html"
+      "url": "https://www.coolblue.nl/product/980568/beko-bdfn26440mg.html",
+      "alternative_group": "dishwasher"
     },
     {
       "id": "plan-cooktop-60",
@@ -471,7 +557,8 @@
       "fit_notes": "Inbouw (nisbreedte 560 mm) in grijs-eiken werkblad boven de vaatwasser; 4 zones met 1 flexibele kookzone.",
       "is_sample": false,
       "store": "Coolblue",
-      "url": "https://www.coolblue.nl/product/954480/etna-kif360zt.html"
+      "url": "https://www.coolblue.nl/product/954480/etna-kif360zt.html",
+      "alternative_group": "cooktop"
     },
     {
       "id": "ciarra-cbcb6201",
@@ -4024,6 +4111,69 @@
       "fit_notes": "in de vrijgekomen noordwesthoek naast het raam (genoeg licht), naast de instap naar de sim rig. [Gemiddelde schatting] plant ~€25 + pot ~€15."
     },
     {
+      "id": "homcom-83b-256-lichtgrijs",
+      "name": "HOMCOM Relaxstoel met Voetensteun (Lichtgrijs, handmatig)",
+      "brand": "HOMCOM",
+      "store": "Aosom",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 224.9,
+      "dimensions_mm": {
+        "w": 690,
+        "d": 915,
+        "h": 1030
+      },
+      "color_hex": "#a8a8a6",
+      "fit_status": "fits",
+      "is_sample": false,
+      "url": "https://www.aosom.nl/item/homcom-relaxstoel-ontspanningsstoel-met-verstelbare-rugleuning-voetensteun-gepolsterde-stoel-voor-woonkamer-grijs~1SSRH5VNPP001.html",
+      "fit_notes": "Werkt met de hand, geen stroom nodig. Achterover 160 cm lang, voetensteun klapt uit. Zitting 49 cm breed, tot 150 kg, lengte 140–200 cm. Duitse Aosom-winkel: 4,6/5 (5 reviews); één klant vond de rugleuning niet zo stevig en de voetensteun zwaar terug te duwen. 30 dagen retour.",
+      "alternative_group": "reading-chair"
+    },
+    {
+      "id": "homcom-833-852-beige",
+      "name": "HOMCOM Relaxfauteuil met Voetensteun (Beige, handmatig)",
+      "brand": "HOMCOM",
+      "store": "bol",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 287.9,
+      "dimensions_mm": {
+        "w": 850,
+        "d": 930,
+        "h": 1050
+      },
+      "color_hex": "#b39c86",
+      "fit_status": "fits",
+      "is_sample": false,
+      "url": "https://www.bol.com/nl/nl/p/homcom-sofa-recliner-polyester-93l-x-58b-x-105h-cm-beige/9300000266206253/",
+      "fit_notes": "De dikkere stoel, alleen in beige en bruin. Werkt met de hand. Achterover 163 cm lang, 15 cm ruimte achter de stoel, zitting 50 cm breed, tot 120 kg. Aosom: 4,8/5 (11 reviews).",
+      "alternative_group": "reading-chair"
+    },
+    {
+      "id": "homcom-839-863-grijs",
+      "name": "HOMCOM Relaxstoel met Voetensteun (Middengrijs, handmatig)",
+      "brand": "HOMCOM",
+      "store": "Aosom",
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "01 woonkamer",
+      "price_eur": 289.9,
+      "dimensions_mm": {
+        "w": 670,
+        "d": 870,
+        "h": 980
+      },
+      "color_hex": "#74797b",
+      "fit_status": "fits",
+      "is_sample": false,
+      "url": "https://www.aosom.nl/item/homcom-relaxstoel-met-ligfunctie-uitschuifbaar-voeteneind-pocketvering-tot-150-kg-grijs~1S8NPR48PO800.html",
+      "fit_notes": "Strakker model in donkerder grijs. Werkt met de hand. Achterover 158 cm lang, zitting 52 cm breed, tot 150 kg. Aosom: 4,8/5 (15 reviews).",
+      "alternative_group": "reading-chair"
+    },
+    {
       "id": "ikea-rullerum-grijsbruin",
       "name": "IKEA RULLERUM Relaxfauteuil elektrisch (Tornarp donker grijsbruin)",
       "store": "IKEA",
@@ -4040,7 +4190,8 @@
       "fit_status": "fits",
       "is_sample": false,
       "url": "https://www.ikea.com/nl/nl/p/rullerum-relaxfauteuil-elektrisch-tornarp-donker-grijsbruin-60635536/",
-      "fit_notes": "Leesstoel met uitklapbare voetensteun. Achterover 157 cm lang; heeft 10 cm ruimte achter de stoel nodig. Elektrisch: op de tekening staat geen stopcontact dicht bij deze hoek."
+      "fit_notes": "Leesstoel met uitklapbare voetensteun. Achterover 157 cm lang; heeft 10 cm ruimte achter de stoel nodig. Elektrisch: op de tekening staat geen stopcontact dicht bij deze hoek.",
+      "alternative_group": "reading-chair"
     },
     {
       "id": "goodyear-bandtafel-portimao",
