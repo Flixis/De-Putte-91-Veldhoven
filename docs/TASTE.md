@@ -1,0 +1,99 @@
+# Personal taste
+
+What the owner of this apartment likes and dislikes, with examples from pictures they reacted to. Read it before you propose furniture, colours, decoration or a layout, and update it when they react to something new.
+
+This file holds the current state. The history and reasons are in the `**Decision**` comments on GitHub (living room: [issue #8](https://github.com/Flixis/De-Putte-91-Veldhoven/issues/8)).
+
+**How sure is it?** *Settled* = they said so clearly. *Leaning* = they liked it but were unsure, or said it once. Everything else is a guess: ask, or show a picture.
+
+## In short
+
+A dark, warm, personal room: deep green and near-black walls, dark wood, plants, and things that show their own interests. It should not look like everyone else's home. Everything must be real, buyable, easy to put up and not too expensive.
+
+## Likes
+
+| What | How sure | Example |
+| :--- | :--- | :--- |
+| Dark green with dark wood | Settled | Poster wall `#2c5546` with the dark brown HOLMERUD table |
+| Near-black wall behind the TV | Settled | `#2f3234`; also because a white wall is unpleasant when watching TV |
+| Bold retro racing stripes | Settled | Red, orange, yellow and two greens, running past the TV and **up** to the ceiling |
+| Real objects with a story | Settled | A used Goodyear race tyre as a table |
+| Posters of their own interests | Settled | Racing, WEC, F1, Honda CBR600R, The Witcher 3, Apex Legends, League of Legends; has also played Overwatch |
+| The Nordschleife | Settled | The track to use when a track is needed |
+| A real reading chair | Settled | Thick and soft, leans back, footrest folds out: RULLERUM in dark gray-brown |
+| Hanging plants, and more plants in general | Settled | Four at the window. Low maintenance only: snake plant, ZZ plant, pothos |
+| Mood lighting | Settled | Several small warm lamps, ceiling lamp off |
+| Rounded shapes | Settled | A kitchen of only squares bothered them; this led to plan v3 (round table, curved chairs, arched mirror) |
+| Furniture placed at an angle | Leaning | Recliner turned inward, coffee table angled along with it |
+| Caroline Winkler (interior design YouTuber) | Settled | See [her approach](#caroline-winklers-approach) |
+
+## Dislikes
+
+| What | How sure | Why |
+| :--- | :--- | :--- |
+| Wood paneling | Settled | Looks good, but everyone has it |
+| Zandvoort | Settled | Not a track they like |
+| Thin or light-looking chairs | Settled | The Volgere swivel chair was "not thick enough" |
+| Chairs without a footrest, for reading | Settled | Not a real reading chair |
+| Tan leather | Leaning | Dark gray-brown looked better |
+| Sage with light oak | Settled | Rejected at first sight |
+| Seventies olive with teak | Settled | Rejected at first sight |
+| Empty white walls | Settled | Feels unfinished |
+| Made-up products | Settled | They want to be able to buy what they see |
+| Big DIY jobs | Settled | Painting stripes by hand is too much work |
+
+## Examples
+
+### Yes
+
+| Picture | What works |
+| :--- | :--- |
+| ![Dark green wall with posters, recliner and angled dark table in the evening](taste/yes-couch-and-posters.jpg) | The approved couch side: green wall, own posters, hanging plants, recliner turned inward, angled dark table with the lamp in the middle of the upper top, warm light. |
+| ![Black TV wall with stripes going up to the ceiling, evening](taste/yes-tv-wall-evening.jpg) | The approved TV wall in the evening. |
+| ![The same TV wall by day](taste/yes-tv-wall-day.jpg) | The same by day. Stripes go up; the tyre with plants stands right in the corner and fills the empty spot. |
+| ![Gray-brown recliner with the tyre as coffee table](taste/yes-recliner-gray-brown.jpg) | The recliner colour they picked. They also liked the wood top on the tyre, but the tyre later moved to the corner. |
+
+### Fine, but not special enough
+
+| Picture | Why |
+| :--- | :--- |
+| ![Plain cognac TV wall](taste/ok-plain-cognac-wall.jpg) | Already much better than white. Black with stripes won. |
+
+### No
+
+| Picture | Why |
+| :--- | :--- |
+| ![Wooden lounge chair with cognac cushions](taste/no-chair-without-footrest.jpg) | The chair: not for reading, no footrest. The posters were liked. |
+| ![Slim brown swivel chair](taste/no-thin-swivel-chair.jpg) | The chair: too thin, looks odd. |
+| ![Tan recliner](taste/no-recliner-tan.jpg) | The tan colour. Same chair in gray-brown is a yes. |
+| ![Dark blue chair with two organic walnut tables](taste/no-blue-chair-organic-tables.jpg) | A definite no to the whole combination. They gave no reason, so do not blame one item. |
+| ![Zandvoort outline around the TV](taste/no-zandvoort-track-wall.jpg) | Wrong track. The idea of a track on the wall was liked. |
+| ![Stripes curving down to the tyre](taste/no-stripes-running-down.jpg) | Stripes must go up. The tyre was also pulled out of the corner to meet them, which was wrong. |
+
+## Buying and budget
+
+- Only real products, with a link and a price you checked. Say it clearly when something is an estimate.
+- Ready-made over DIY: stickers instead of painted stripes.
+- Keep the total down and point out where to save. A cheaper version is welcome when it still looks good: HOLMERUD replaced a more expensive walnut table, and they liked it.
+- Nice-to-haves can wait. The sim rig and boiling water tap are postponed, but stay in the 3D plan to show that they fit.
+
+## How to work with them
+
+- **Show pictures.** They decide by reacting to a rendered picture, not a description. Show a few clearly different options, numbered, and say what differs.
+- **Keep what they liked** when you change something else. A no to a chair is not a no to the room.
+- **Look for the idea behind a no.** Zandvoort was wrong, a track was not.
+- **Show it locally first.** Liking a picture is not permission to publish. The live page changes only when they say so.
+
+## Caroline Winkler's approach
+
+From [a 2022 interview with her](https://abttown.com/articles/caroline-winkler/), summarized:
+
+- Decide how a room should feel before buying anything.
+- Use lamps instead of the ceiling light.
+- Split the budget: things you can take along when you move, and things you cannot, such as paint.
+- One special piece makes the rest look better. Here that could be the race tyre or the stripe wall (our reading, not hers).
+
+## Not known yet
+
+- Taste for the bedrooms, hallway and bathroom beyond the current plan. The cognac accent walls there were not discussed again when the living room turned green.
+- Curtain colour: beige is in the approved pictures, but they never chose it themselves. The navy ones they can get for free are the alternative.

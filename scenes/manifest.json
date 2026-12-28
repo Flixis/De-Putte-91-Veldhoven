@@ -1,5 +1,5 @@
 {
-  "default_version": "plan-v3",
+  "default_version": "plan-v4",
   "versions": [
     {
       "id": "base",
@@ -21,6 +21,11 @@
       "id": "plan-v3",
       "name": "Mijn Plan v3 (Ronde Vormen)",
       "file": "./scenes/plan-v3.json"
+    },
+    {
+      "id": "plan-v4",
+      "name": "Mijn Plan v4 (Groen & Racestrepen)",
+      "file": "./scenes/plan-v4.json"
     }
   ]
 }

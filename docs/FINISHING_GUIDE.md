@@ -21,6 +21,8 @@ Applies to `01 woonkamer`, `02 slaapkamer`, `03 slaapkamer` and `04 hal`. Items 
 | Wall lining | MODULAN 1030 Renovlies | 6 rolls of 25 m² (~131 m² + 10%) |
 | Lining paste | [PROFIMUR paste for glass fabric and renovation fleece](https://www.hornbach.nl/p/profimur-behanglijm-voor-glasweefsel-en-renovatievlies-500-g/10609827/) | 6 packs of 500 g (about 25 m² each) |
 
+Plan v4 differs in `01 woonkamer`: a green poster wall and a near-black TV wall instead of Lush Savanna, which then needs 5 L + 1 L for `02` and `03` only. See the v4 section of [SHOPPING_LIST.md](../SHOPPING_LIST.md).
+
 `07 techniek` and `08 berging` keep their bare concrete floor (5,8 m²) in this plan, but their walls are included in the white paint and primer.
 
 ## Working order

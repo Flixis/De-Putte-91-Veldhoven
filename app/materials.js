@@ -230,6 +230,11 @@ export function onTextureReady(fn) {
   onReady = fn;
 }
 
+/** For pictures loaded elsewhere: draw again now that one is there. */
+export function notifyTextureReady() {
+  onReady?.();
+}
+
 function fillNext() {
   const start = performance.now();
   while (pendingSets.size && performance.now() - start < 12) fillOne();
