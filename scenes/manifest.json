@@ -1,5 +1,5 @@
 {
-  "default_version": "plan-v5",
+  "default_version": "plan-v1",
   "versions": [
     {
       "id": "base",
@@ -9,28 +9,13 @@
     },
     {
       "id": "plan-v1",
-      "name": "Mijn Plan v1 (Feng Shui, Ronde Eettafel)",
+      "name": "Mijn Plan v1 (Ronde Eettafel)",
       "file": "./scenes/plan-v1.json"
     },
     {
       "id": "plan-v2",
-      "name": "Mijn Plan v2 (Feng Shui, Keukeneiland)",
+      "name": "Mijn Plan v2 (Keukeneiland)",
       "file": "./scenes/plan-v2.json"
-    },
-    {
-      "id": "plan-v3",
-      "name": "Mijn Plan v3 (Ronde Vormen)",
-      "file": "./scenes/plan-v3.json"
-    },
-    {
-      "id": "plan-v4",
-      "name": "Mijn Plan v4 (Groen & Racestrepen)",
-      "file": "./scenes/plan-v4.json"
-    },
-    {
-      "id": "plan-v5",
-      "name": "Mijn Plan v5 (Donkere Keuken & Groen)",
-      "file": "./scenes/plan-v5.json"
     }
   ]
 }

@@ -16,14 +16,13 @@ Applies to `01 woonkamer`, `02 slaapkamer`, `03 slaapkamer` and `04 hal`. Items 
 | Floor | HORNBACH PVC Klik 5,0 Botella, brown oak | 35 packs (55,3 m² + 10% waste) |
 | Underlay | Firstfloor Hardbase for click PVC, 10 dB | 6 packs of 10 m² |
 | Primer | HORNBACH Diepgrond plus | 3 × 10 L (~156 m²) |
-| All other walls | De Muurverffabriek Supreme-dek, **RAL 9010** | 3 × 10 L (~114 m², 2 coats) |
-| Accent walls | Flexa Pure Extra Mat, **Lush Savanna** (`#A47541`) | 2 × 5 L + 1 L (~42 m², 2 coats) |
+| All other walls | De Muurverffabriek Supreme-dek, **RAL 9001** | 3 × 10 L (~114 m², 2 coats) |
+| Accent walls | GAMMA mixed matt, green **RAL 6028** (`#2C5546`) | 10 L + 2.5 L (~45 m², 2 coats) |
+| TV wall | Flexa Strak op de Muur mat, anthracite | 2.5 L |
 | Wall lining | MODULAN 1030 Renovlies | 6 rolls of 25 m² (~131 m² + 10%) |
 | Lining paste | [PROFIMUR paste for glass fabric and renovation fleece](https://www.hornbach.nl/p/profimur-behanglijm-voor-glasweefsel-en-renovatievlies-500-g/10609827/) | 6 packs of 500 g (about 25 m² each) |
 
-Plan v4 differs in `01 woonkamer`: a green poster wall and a near-black TV wall instead of Lush Savanna, which then needs 5 L + 1 L for `02` and `03` only. See the v4 section of [SHOPPING_LIST.md](../SHOPPING_LIST.md).
-
-**Plan v5 (default)** needs no Lush Savanna at all: all accent walls in `01`, `02` and `03` plus the strip above the kitchen cabinets are green **RAL 6028** (GAMMA mixed matt, 10 L + 2,5 L, ~45 m², 2 coats). The TV wall stays anthracite and all other walls are cream **RAL 9001** (same price as RAL 9010).
+The accent walls are the poster wall and the strip above the kitchen cabinets in `01`, the bed wall in `02` and the east wall in `03`. All other walls are cream **RAL 9001** (same price as RAL 9010).
 
 `07 techniek` and `08 berging` keep their bare concrete floor (5,8 m²) in this plan, but their walls are included in the white paint and primer.
 
@@ -42,7 +41,7 @@ Plan v4 differs in `01 woonkamer`: a green poster wall and a near-black TV wall 
 
 ## Check before buying
 
-- **Colour schemes:** the table lists the default scheme, *Cognac + RAL 9010*. The app's *Muurkleuren* switch also has *Cognac + RAL 9001*; paints and prices are in [SHOPPING_LIST.md](../SHOPPING_LIST.md). The builder's documents do not give the ceiling's RAL colour (RAL 9010 or 9001 is expected), so hold a sample against it first.
+- **Colour schemes:** the table lists the default scheme, *Groen + RAL 9001*. The app's *Muurkleuren* switch also has *Groen + RAL 9010*; paints and prices are in [SHOPPING_LIST.md](../SHOPPING_LIST.md). The builder's documents do not give the ceiling's RAL colour (RAL 9010 or 9001 is expected), so hold a sample against it first.
 - **Colour:** the app uses the colour values Flexa publishes, but shows them in warm, dimmed light, so walls look darker on screen than the paint in daylight. Judge the colour with a tester: Flexa sells a tester of each colour (€2,99). Mixed paint usually cannot be returned. The floor colour in 3D is an approximation, so get a sample.
 - **Cooling:** the floor's product page confirms warm-water underfloor heating but does not mention cooling. Ask HORNBACH.
 - **Underlay heat resistance:** not confirmed. The floor is 0,032 m²K/W; floor and underlay together should stay under 0,15 m²K/W, and lower is better.
@@ -54,5 +53,5 @@ Plan v4 differs in `01 woonkamer`: a green poster wall and a near-black TV wall 
 - Landlord: [floor instruction](Instructie%20aanbrengen%20vloerafwerking%20ivm%20geluid.pdf), [brochure](Djept-verhuurbrochure.pdf) p. 22–23.
 - `Behangklaar` vs `sausklaar`: [Radar](https://radar.avrotros.nl/artikel/het-verschil-tussen-behang-en-sausklaar-dit-is-waar-je-op-moet-letten-52229).
 - Underlay advice: [Praxis](https://www.praxis.nl/productadvies/ondervloeren).
-- Official accent colour: Flexa Lush Savanna. RAL colours on screen use the values Flexa publishes for RAL 9010 and 9001.
-- Paint, available on 27 December 2026: De Verfzaak [Lush Savanna](https://www.deverfzaak.nl/flexa-pure-muurverf-extra-mat-lush-savanna.html) (5 L to order), HORNBACH [RAL 9010](https://www.hornbach.nl/p/de-muurverffabriek-supreme-dek-muurverf-ral-9010-10-l/4610009/), [RAL 9001](https://www.hornbach.nl/p/de-muurverffabriek-supreme-dek-muurverf-ral-9001-10-l/4610010/).
+- RAL colours on screen use the values Flexa publishes for RAL 9010 and 9001.
+- Paint, available on 27 December 2026: HORNBACH [RAL 9010](https://www.hornbach.nl/p/de-muurverffabriek-supreme-dek-muurverf-ral-9010-10-l/4610009/), [RAL 9001](https://www.hornbach.nl/p/de-muurverffabriek-supreme-dek-muurverf-ral-9001-10-l/4610010/).

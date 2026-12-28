@@ -23,16 +23,17 @@ A dark, warm, personal room: deep green and near-black walls, dark wood, plants,
 | A real reading chair | Settled | Thick and soft, leans back, footrest folds out: RULLERUM in dark gray-brown |
 | Hanging plants, and more plants in general | Settled | Four at the window. Low maintenance only: snake plant, ZZ plant, pothos |
 | Mood lighting | Settled | Several small warm lamps, ceiling lamp off |
-| Rounded shapes | Settled | A kitchen of only squares bothered them; this led to plan v3 (round table, curved chairs, arched mirror) |
+| Rounded shapes | Settled | A kitchen of only squares bothered them; this led to the round shapes (round table, curved chairs, arched mirror) |
 | Furniture placed at an angle | Leaning | Recliner turned inward, coffee table angled along with it |
 | Dark wall behind the worktops, so stains do not show | Settled | Dark slate stickers with a black IKEA panel at the hob, chosen in kitchen round 3. A pattern should not run on across the wall in between |
 | Stickers and panels that come off easily | Settled | No real tiling work |
+| The whole plan with the dark kitchen and green accent walls (now v1) | Settled | Walked through it in the planner: "looking like a finished product". Wants the same look with a kitchen island as v2 |
 | Dark, simple kitchen: dark wood round table, black lamp, dark shelves | Settled | Approved in kitchen round 7 with dark grey cabinets, slate wall and green chairs |
 | Dark grey kitchen cabinets | Leaning | "Gray is better" than black, with a little doubt. The dishwasher should not stand out next to them |
 | The round IKEA KRYLBO dining chair, in dark red | Settled | "Those look good", even though they cost more. IKEA does not sell it in green |
 | Green dining chairs at a decent price | Settled | Prefers green over dark red. The green velvet Skagen chair is in the approved kitchen, but they are not sure yet how good it is |
 | Cream walls (RAL 9001) around the dining table | Settled | "Looking good" next to the green chairs |
-| The same dark green in the bedroom | Settled | Seen in a picture and liked. The office got it too, but they have not reacted to that yet |
+| The same dark green in the bedroom and the office | Settled | Seen in a picture and liked |
 | Terracotta wall at the dining table | Leaning | "Pretty bomb", but too much work to paint for now; the light wall is fine |
 | Wooden table top | Settled | A black table was a no: "keep the wood" |
 | Plants on top of the kitchen cabinets | Settled | Trailing plants along the ceiling |

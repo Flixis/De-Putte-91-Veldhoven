@@ -41,8 +41,8 @@ Official plan for building a 1:1 scale, browser-based **3D Home Builder** for **
 │   ├── manifest.json         # Version registry for View New presets
 │   ├── base.json             # Immutable as-delivered specification
 │   ├── new-starter.json      # Starter "View New" preset
-│   ├── plan-v1.json          # "Mijn Plan v1 (Feng Shui, Ronde Eettafel)"
-│   └── plan-v2.json          # "Mijn Plan v2 (Feng Shui, Keukeneiland)" — default version
+│   ├── plan-v1.json          # "Mijn Plan v1 (Ronde Eettafel)" — default version
+│   └── plan-v2.json          # "Mijn Plan v2 (Keukeneiland)"
 ├── electrical.json           # Electrical points with source and accuracy (photo / video / builder)
 ├── shopping_list.json        # Structured product specs, prices, and fit status
 └── SHOPPING_LIST.md          # Human-readable shopping, cost & fit summary

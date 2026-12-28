@@ -3454,12 +3454,12 @@ function createProceduralItemGroup(item, shop, ctx) {
   }
 
   // -------------------------------------------------------------------------
-  // 0. ROUND SHAPES (v3) — curved chairs, rattan pendant, round rug, tray, vase, globe lamps
+  // 0. ROUND SHAPES — curved chairs, rattan pendant, round rug, tray, vase, globe lamps
   // -------------------------------------------------------------------------
   if (addKitchenModel(grp, idLower, { w, d, h, color, ctx }, { registerEmissive, addMoodLight })) {
-    // Plan v5 kitchen, see kitchen-models.js
+    // Kitchen, see kitchen-models.js
   } else if (addLoungeModel(grp, idLower, { w, h, color, ctx })) {
-    // Plan v4 living room, see lounge-models.js
+    // Living room, see lounge-models.js
   } else if (idLower.includes('round-chair')) {
     addRoundShellChair(grp, w, d, h, color);
   } else if (idLower.includes('trailing-greens')) {
@@ -8288,6 +8288,9 @@ function mergeStaticMeshes(root) {
   }
 }
 
+/** Emissive roles that do not follow the lamps: monitors and the racing dash. */
+const NOT_DIMMED = new Set(['screen', 'rpm']);
+
 export function buildAdditions(sceneData = null, shoppingData = null, baseData = null) {
   const group = new THREE.Group();
   group.name = 'AdditionsNew';
@@ -8455,14 +8458,6 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
     const from = [practicalLights.length, emissiveAccents.length, localTextures.length];
     const itemGrp = createProceduralItemGroup(item, shop, buildCtx);
     mergeStaticMeshes(itemGrp);
-    if (item.evening_off) {
-      // A lamp that stays off in the evening, so the smaller lamps set the mood.
-      practicalLights.slice(from[0]).forEach((l) => { l.role = 'off'; });
-      emissiveAccents.slice(from[1]).forEach((a) => {
-        if (a.role === 'halo') a.baseOpacity = 0;
-        else a.role = 'off';
-      });
-    }
     if (shop.included === false) itemGrp.visible = false;
     layerGroups[layerName].add(itemGrp);
     if (item.id) itemMeshes.set(item.id, itemGrp);
@@ -8470,13 +8465,40 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
       registerShoppingMesh(item.shopping_item_id, itemGrp);
       if (!itemMeshes.has(item.shopping_item_id)) itemMeshes.set(item.shopping_item_id, itemGrp);
     }
-    placed.set(item.id || itemGrp.uuid, {
+    const entry = {
       key: itemKey(item, shop),
       grp: itemGrp,
       lights: practicalLights.slice(from[0]),
       accents: emissiveAccents.slice(from[1]),
       textures: localTextures.slice(from[2]),
-    });
+    };
+    placed.set(item.id || itemGrp.uuid, entry);
+    if (item.id && (item.lamp_label || entry.lights.length)) {
+      const name = shop.name || item.id;
+      addLamp(item.id, item.room, item.lamp_label || { nl: name, en: name }, !item.evening_off, entry);
+    }
+  }
+
+  // Lamps that can be switched. `evening_off` on an item makes it start switched off, so the
+  // smaller lamps set the mood. Screens are not lamps: they always stay on.
+  const lamps = new Map();
+  function addLamp(id, room, label, defaultOn, { lights, accents }) {
+    lamps.set(id, { id, room, label, defaultOn, on: true, parts: [...lights, ...accents.filter((a) => !NOT_DIMMED.has(a.role))] });
+    switchLamp(id, defaultOn);
+  }
+  function switchLamp(id, on) {
+    const lamp = lamps.get(id);
+    lamp.on = on;
+    lamp.parts.forEach((p) => { p.off = !on; });
+  }
+  /** Applies the visitor's choices ({ id: on }); lamps without a choice get their default. */
+  function setLamps(choices) {
+    for (const { id, defaultOn } of lamps.values()) switchLamp(id, choices[id] ?? defaultOn);
+  }
+  function getLamps() {
+    return [...lamps.values()]
+      .filter(({ id }) => placed.get(id)?.grp.visible !== false)
+      .map(({ id, room, label, on }) => ({ id, room, label, on }));
   }
 
   function dropFrom(list, gone) {
@@ -8503,6 +8525,7 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
     });
     textures.forEach((t) => t.dispose());
     placed.delete(id);
+    lamps.delete(id);
   }
 
   /** Rebuilds only the items that changed. Returns false when floor or walls changed (full build needed). */
@@ -8534,6 +8557,7 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
 
   // 2b. Warm 2700K Under-Cabinet & Recessed Toe-Kick Plinth Kitchen LED Strips
   if (layerGroups.kitchen_appliances) {
+    const from = [practicalLights.length, emissiveAccents.length];
     const kitchenLights = new THREE.Group();
     kitchenLights.name = 'KitchenUnderCabinetLED';
 
@@ -8587,6 +8611,11 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
     });
 
     layerGroups.kitchen_appliances.add(kitchenLights);
+    // Same label as the strip in the plan, so both share one switch.
+    addLamp('kitchen-cabinet-light', '01 woonkamer', { nl: 'Ledstrip keukenkasten', en: 'Kitchen cabinet strip' }, true, {
+      lights: practicalLights.slice(from[0]),
+      accents: emissiveAccents.slice(from[1]),
+    });
   }
 
   // -------------------------------------------------------------------------
@@ -8662,7 +8691,6 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
     }
   }
 
-  const NOT_DIMMED = new Set(['screen', 'rpm']);
   const dayColor = new THREE.Color();
   const lampColor = new THREE.Color();
   /**
@@ -8676,7 +8704,8 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
     const glow = Math.pow(flux, 0.6);
     const blend = (a, b) => a + (b - a) * mix;
     const blendColor = (a, b) => dayColor.setHex(a).lerp(warmDim(lampColor.setHex(b), level), mix);
-    for (const { role, light } of practicalLights) {
+    for (const { role: lampRole, off, light } of practicalLights) {
+      const role = off ? 'off' : lampRole;
       const from = day.lights[role] || day.lights.lamp;
       const to = evening.lights[role] || evening.lights.lamp;
       light.intensity = blend(from.intensity, to.intensity * flux);
@@ -8684,11 +8713,12 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
       light.userData.role = role;
       light.userData.full = to.intensity;
     }
-    for (const { mat, role, baseOpacity } of emissiveAccents) {
+    for (const { mat, role: accentRole, baseOpacity, off } of emissiveAccents) {
+      const role = off && accentRole !== 'halo' ? 'off' : accentRole;
       const from = day.emissives[role] || day.emissives.led;
       const to = evening.emissives[role] || evening.emissives.led;
       if (role === 'halo') {
-        mat.opacity = baseOpacity * blend(from.opacity, to.opacity * flux);
+        mat.opacity = off ? 0 : baseOpacity * blend(from.opacity, to.opacity * flux);
         mat.visible = mat.opacity > 0.002;
       } else {
         const color = from.color === undefined ? null : blendColor(from.color, to.color);
@@ -8786,6 +8816,8 @@ export function buildAdditions(sceneData = null, shoppingData = null, baseData =
     setItemVisible,
     highlightItem,
     setLighting,
+    getLamps,
+    setLamps,
     sync,
     dispose,
   };

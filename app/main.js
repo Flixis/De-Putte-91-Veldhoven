@@ -3,7 +3,9 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const assetVersion = new URL(import.meta.url).search;
 const SHOPPING_STORAGE_KEY = 'deputte91_shopping_list_v1';
+const LAMP_STORAGE_KEY = 'deputte91_lamps';
 const MIN_DIM = 0.05; // lowest dimmer position
+const CUTAWAY_HEIGHT = 0.92; // walls in the "Muren verlagen" view
 
 const ROOMS = [
   { id: '01 woonkamer', label: '01 woonkamer', center: [7.20, 1.20, 3.60], cam: [6.00, 2.20, 1.20] },
@@ -72,10 +74,10 @@ async function init() {
     fetchJSON('./dimensions.json', {}),
     fetchJSON('./scenes/base.json', {}),
     fetchJSON('./scenes/manifest.json', {
-      default_version: 'plan-v2',
+      default_version: 'plan-v1',
       versions: [
         { id: 'base', name: 'Basis (Opgeleverd)', file: null, is_base: true },
-        { id: 'plan-v2', name: 'Mijn Plan v2 (Feng Shui, Keukeneiland)', file: './scenes/plan-v2.json' },
+        { id: 'plan-v1', name: 'Mijn Plan v1 (Ronde Eettafel)', file: './scenes/plan-v1.json' },
       ],
     }),
     fetchJSON('./shopping_list.json', { items: [] }),
@@ -353,6 +355,11 @@ async function init() {
   // Built versions are kept (not disposed). On every use they are synced with the current
   // data, which rebuilds only the items that changed.
   const additionsCache = new Map();
+  // Lamps the visitor switched on or off themselves, by lamp id. Kept in the browser.
+  let lampChoices = {};
+  try {
+    lampChoices = JSON.parse(localStorage.getItem(LAMP_STORAGE_KEY)) || {};
+  } catch {}
   function getOrBuildAdditions(verId) {
     const data = verId === 'base' ? null : versionScenes[verId];
     let built = additionsCache.get(verId);
@@ -373,7 +380,7 @@ async function init() {
     return built;
   }
 
-  const defaultVerId = manifest.default_version || 'plan-v2';
+  const defaultVerId = manifest.default_version || 'plan-v1';
   // Show the bare apartment first; furniture follows once its shaders are ready.
   let furnitureReady = false;
   selectPaintSchemes(defaultVerId);
@@ -384,6 +391,7 @@ async function init() {
   await new Promise((r) => setTimeout(r, 30));
   additions = getOrBuildAdditions(defaultVerId);
   scene.add(additions.group);
+  applyLampChoices();
 
   const gridOverlay = buildGridAndCompassOverlay();
   scene.add(gridOverlay.group);
@@ -421,7 +429,7 @@ async function init() {
     lang: initialLang,
     mode: defaultVerId === 'base' ? 'base' : 'new',
     activeVersionId: defaultVerId,
-    lastNonBaseVersionId: defaultVerId === 'base' ? 'plan-v2' : defaultVerId,
+    lastNonBaseVersionId: defaultVerId === 'base' ? 'plan-v1' : defaultVerId,
     versions: manifest.versions || [],
     paintSchemes,
     paintSchemeId: paintScheme?.id || null,
@@ -557,7 +565,7 @@ async function init() {
     }
     additions.group.visible = furnitureReady && verId !== 'base';
     tintShell(verId);
-    applyLighting();
+    applyLampChoices();
     additions.highlightItem(null);
     Object.entries(state.layers).forEach(([k, v]) => additions.setLayerVisible(k, v));
     // Shopping "included" toggles may have happened while this version was cached.
@@ -565,6 +573,12 @@ async function init() {
       if (!s.id || (additions.shoppingItemMeshes && !additions.shoppingItemMeshes.has(s.id))) return;
       additions.setItemVisible(s.id, s.included !== false);
     });
+  }
+
+  function applyLampChoices() {
+    additions.setLamps?.(lampChoices);
+    lampLight.setLamps(lampChoices);
+    applyLighting();
   }
 
   // Scene / shopping data changed: update the items that differ.
@@ -777,7 +791,7 @@ async function init() {
       if (mode === 'base') {
         controller.setVersion('base');
       } else {
-        controller.setVersion(state.lastNonBaseVersionId || 'plan-v2');
+        controller.setVersion(state.lastNonBaseVersionId || 'plan-v1');
       }
     },
     toggleMode() {
@@ -823,11 +837,18 @@ async function init() {
     },
     setCutaway(bool) {
       state.cutaway = Boolean(bool);
+      // Cut every wall piece at one height. The pieces above doors and windows start higher up:
+      // they are hidden instead, and stay at their own height when the walls are full again.
       apartment.cutawayWalls.forEach((w) => {
-        w.scale.y = state.cutaway ? 0.35 : 1.0;
-        w.position.y = state.cutaway
-          ? (w.geometry.parameters.height * 0.35) * 0.5
-          : w.geometry.parameters.height * 0.5;
+        const { bottom, top } = (w.userData.span ||= {
+          bottom: w.position.y - w.geometry.parameters.height / 2,
+          top: w.position.y + w.geometry.parameters.height / 2,
+        });
+        const cut = state.cutaway ? Math.min(top, CUTAWAY_HEIGHT) : top;
+        w.visible = cut > bottom;
+        if (!w.visible) return;
+        w.scale.y = (cut - bottom) / (top - bottom);
+        w.position.y = (cut + bottom) / 2;
       });
       emit('statechange', controller.getState());
     },
@@ -851,6 +872,28 @@ async function init() {
     },
     setEvening(bool) {
       state.evening = Boolean(bool);
+      emit('statechange', controller.getState());
+    },
+    /** Lamps in the evening view, one entry per switch: { ids, room, label, on }. */
+    getLamps() {
+      const plan = state.activeVersionId === 'base' ? [] : additions.getLamps?.() || [];
+      const switches = new Map();
+      for (const { id, room, label, on } of [...plan, ...lampLight.getLamps(additions.group)]) {
+        const key = `${room}|${label.nl}`;
+        const known = switches.get(key);
+        if (known) known.ids.push(id);
+        else switches.set(key, { ids: [id], room, label, on });
+      }
+      return [...switches.values()];
+    },
+    /** Switches lamps on or off; without arguments every lamp goes back to its default. */
+    setLamps(ids, on) {
+      if (ids) ids.forEach((id) => { lampChoices[id] = Boolean(on); });
+      else lampChoices = {};
+      try {
+        localStorage.setItem(LAMP_STORAGE_KEY, JSON.stringify(lampChoices));
+      } catch {}
+      applyLampChoices();
       emit('statechange', controller.getState());
     },
     /** Dimmer position 0.05..1. Turns the evening view on when needed. */

@@ -73,6 +73,7 @@ body {
   gap: 12px;
   padding: 8px 12px;
   flex-wrap: wrap;
+  z-index: 22; /* its menu opens over the drawer */
 }
 
 .hud-brand {
@@ -133,6 +134,10 @@ body {
   background: rgba(255, 255, 255, 0.06);
 }
 
+.hud-btn.is-hidden {
+  display: none;
+}
+
 .hud-btn:focus-visible {
   outline: 2px solid var(--hud-accent);
   outline-offset: 1px;
@@ -167,6 +172,55 @@ body {
   padding: 2px 7px;
   border-radius: 999px;
   font-size: 11px;
+}
+
+/* Menu in the top bar: view options and tools */
+.hud-dropdown {
+  position: relative;
+}
+
+.hud-caret {
+  width: 6px;
+  height: 6px;
+  margin: -3px 2px 0;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.hud-view-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 14px);
+  right: 0;
+  min-width: 230px;
+  padding: 10px 8px 8px;
+  background: rgba(20, 24, 30, 0.97);
+}
+
+.hud-dropdown.is-open .hud-view-menu {
+  display: grid;
+  gap: 2px;
+}
+
+.hud-view-menu .hud-section-title {
+  padding: 0 8px 4px;
+}
+
+.hud-view-menu .hud-btn ~ .hud-section-title {
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--hud-border);
+}
+
+.hud-view-menu .hud-btn {
+  padding: 8px;
+  gap: 8px;
+  color: var(--hud-text);
+}
+
+.hud-view-menu .hud-kbd {
+  margin-left: auto;
 }
 
 /* Left / Bottom Room Jump & Layer Bar */
@@ -289,6 +343,21 @@ body {
 .hud-paint-panel.is-hidden,
 .hud-layers-panel.is-hidden {
   display: none;
+}
+
+/* Laptop screens: keep the top bar on one row */
+@media (max-width: 1450px) {
+  .hud-topbar .hud-segmented .hud-kbd,
+  .hud-evening-btn .hud-kbd,
+  .hud-topbar .hud-live-pill {
+    display: none;
+  }
+}
+
+@media (max-width: 1240px) {
+  .hud-topbar .hud-title {
+    display: none;
+  }
 }
 
 /* Small laptop screens: keep the left panels clear of the top bar */
@@ -1269,6 +1338,8 @@ body {
 
   .hud-menu .hud-topbar,
   .hud-menu .hud-controls-group,
+  .hud-menu .hud-dropdown,
+  .hud-menu .hud-view-menu,
   .hud-menu .hud-left-rail {
     display: contents;
   }
@@ -1303,6 +1374,8 @@ body {
   .hud-menu .hud-camera-switch,
   .hud-menu [data-action='toggle-drawer'],
   .hud-menu .hud-btn.is-hidden,
+  .hud-menu .hud-dropdown-toggle,
+  .hud-menu .hud-view-menu .hud-section-title,
   .hud-menu .hud-kbd {
     display: none;
   }
@@ -1324,8 +1397,20 @@ body {
     -webkit-backdrop-filter: none;
   }
 
-  .hud-menu .hud-controls-group > .hud-btn {
+  .hud-menu .hud-controls-group .hud-btn {
     order: 2;
+    background: rgba(255, 255, 255, 0.04);
+    border-color: var(--hud-border);
+  }
+
+  .hud-menu .hud-controls-group .hud-btn.is-active {
+    background: var(--hud-accent-bg);
+    border-color: rgba(56, 189, 248, 0.35);
+  }
+
+  .hud-menu .hud-controls-group .hud-evening-btn {
+    order: 0;
+    grid-column: 1 / -1;
   }
 
   .hud-menu .hud-layers-panel {
@@ -1730,7 +1815,7 @@ body {
   color: #fff;
 }
 
-/* Lamp dimmer, shown in the evening view */
+/* Lamp dimmer and lamp switches, shown in the evening view */
 .hud-dimmer {
   display: none;
 }
@@ -1740,19 +1825,125 @@ body {
   left: 50%;
   bottom: 16px;
   transform: translateX(-50%);
-  width: min(340px, calc(100vw - 24px));
+  width: min(420px, calc(100vw - 24px));
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 8px 14px;
+  padding: 8px 8px 8px 14px;
   z-index: 16;
   font-size: 12px;
   font-weight: 600;
   color: var(--hud-text);
 }
 
+.hud-dimmer-control {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hud-lamps {
+  position: fixed;
+  right: 12px;
+  bottom: 92px; /* above the compass */
+  width: 300px;
+  max-height: calc(100vh - 220px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 14px 12px;
+  background: rgba(20, 24, 30, 0.94);
+  z-index: 17;
+}
+
+.hud-lamps.is-hidden {
+  display: none;
+}
+
+.hud-lamps-head,
+.hud-lamps-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hud-lamps-head {
+  justify-content: space-between;
+}
+
+.hud-lamps .hud-menu-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.hud-lamps-actions .hud-btn {
+  flex: 1;
+  justify-content: center;
+}
+
+.hud-lamps-list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+  margin: 0 -8px 0 0;
+  padding: 0 8px 0 2px;
+}
+
+.hud-lamps-list .hud-section-title {
+  margin: 12px 0 2px;
+}
+
+.hud-lamps-list .hud-section-title:first-child {
+  margin-top: 0;
+}
+
+.hud-lamp {
+  appearance: none;
+  width: 100%;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--hud-text-muted);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.hud-lamp[aria-checked='true'] {
+  color: var(--hud-text);
+}
+
+.hud-lamp:focus-visible {
+  outline: 2px solid var(--hud-accent);
+  outline-offset: 1px;
+  border-radius: 4px;
+}
+
+/* The switch: a track with a knob */
+.hud-lamp::after {
+  content: '';
+  flex: none;
+  width: 38px;
+  height: 22px;
+  border-radius: 11px;
+  background: radial-gradient(circle at 11px 50%, #aab2bd 7px, transparent 7.5px) rgba(255, 255, 255, 0.14);
+}
+
+.hud-lamp[aria-checked='true']::after {
+  background: radial-gradient(circle at 27px 50%, #fff3df 7px, transparent 7.5px) #d98534;
+}
+
 .is-evening .hud-inspector {
-  bottom: 70px;
+  bottom: 74px;
 }
 
 .hud-dimmer-label {
@@ -1814,17 +2005,28 @@ body {
   border-radius: 6px;
 }
 
-/* Phones: a strip on top of the bottom bar; sheets and the walk pad move up with --bar-space */
+/* Phones: a row inside the bottom bar; sheets and the walk pad move up with --bar-space */
 @media (max-width: 768px), (max-height: 500px) {
   :root.is-evening {
-    --bar-space: calc(124px + var(--safe-bottom));
+    --bar-space: calc(118px + var(--safe-bottom));
+  }
+
+  .is-evening .hud-mobile-bar {
+    flex-wrap: wrap;
   }
 
   .is-evening .hud-dimmer {
-    bottom: calc(68px + var(--safe-bottom));
-    width: min(440px, calc(100vw - 12px));
-    min-height: 50px;
-    padding: 3px 14px;
+    position: static;
+    transform: none;
+    flex: 1 0 100%;
+    min-width: 0;
+    padding: 0 0 0 9px;
+    gap: 10px;
+    border: 0;
+    box-shadow: none;
+    background: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     font-size: 13px;
   }
 
@@ -1843,31 +2045,45 @@ body {
     height: 26px;
   }
 
+  .hud-lamps {
+    left: 50%;
+    right: auto;
+    bottom: var(--bar-space);
+    transform: translateX(-50%);
+    width: min(440px, calc(100vw - 12px));
+    max-height: min(58vh, calc(100vh - var(--bar-space) - 12px));
+    z-index: 23;
+  }
+
+  .hud-lamp {
+    min-height: 44px;
+    font-size: 14px;
+  }
+
   .is-evening .hud-inspector {
     bottom: var(--bar-space);
   }
 }
 
-/* Sideways phone: next to the bottom bar, which leaves the height for the picture */
+/* Upright phones: no room for the text next to the slider */
+@media (max-width: 420px) {
+  .hud-dimmer-label {
+    display: none;
+  }
+}
+
+/* Sideways phone: everything on one row, which leaves the height for the picture */
 @media (max-height: 500px) and (min-width: 700px) {
   :root.is-evening {
     --bar-space: calc(66px + var(--safe-bottom));
   }
 
-  .hud-mobile-bar {
-    max-width: 380px;
-  }
-
   .is-evening .hud-mobile-bar {
-    left: auto;
-    right: 6px;
-    transform: none;
+    flex-wrap: nowrap;
+    width: min(760px, calc(100vw - 12px));
   }
 
   .is-evening .hud-dimmer {
-    left: calc(6px + env(safe-area-inset-left, 0px));
-    bottom: calc(6px + var(--safe-bottom));
-    transform: none;
-    width: min(300px, calc(100vw - 404px));
+    flex: 1 1 0;
   }
 }

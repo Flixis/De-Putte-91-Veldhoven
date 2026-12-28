@@ -1,4 +1,4 @@
-// Models of the plan v5 kitchen: real products, built from their listed sizes and shop photos.
+// Models of the dark kitchen (v1 and v2): real products, built from their listed sizes and shop photos.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { createWoodFurnitureMaterial } from './materials.js';
@@ -157,6 +157,87 @@ function addKnoxhult(grp, w, d, h, color) {
   door(width / 2, 0.76, 1, width);
 }
 
+/** Second-hand tall cabinet in film, floor to ceiling, with an opening for the built-in microwave. Fronts face +Z. */
+const NICHE = { bottom: 1.13, top: 1.58 };
+function addTallCabinet(grp, w, d, h, color) {
+  const body = plain(color, 0.6);
+  const front = plain(color, 0.55);
+  const inside = plain('#151617', 0.8);
+  const handle = blackMetal();
+  const plinth = 0.12;
+  const depth = d - 0.022;
+  const z = -0.011;
+  add(grp, flat(w - 0.004, plinth, d - 0.09), body, 0, plinth / 2, -0.035);
+  for (const [from, to] of [[plinth, NICHE.bottom], [NICHE.top, h]]) {
+    add(grp, flat(w, to - from, depth), body, 0, (from + to) / 2, z);
+  }
+  for (const side of [-1, 1]) {
+    add(grp, flat(0.018, NICHE.top - NICHE.bottom, depth), body, side * (w / 2 - 0.009), (NICHE.top + NICHE.bottom) / 2, z);
+  }
+  add(grp, flat(w - 0.036, NICHE.top - NICHE.bottom, 0.01), inside, 0, (NICHE.top + NICHE.bottom) / 2, -d / 2 + 0.006);
+  // Doors, with a filler strip against the ceiling. Handles sit on the side of the worktop.
+  const doors = [[plinth, NICHE.bottom, 0.2], [NICHE.top, 2.08, -0.2], [2.08, h - 0.05, -0.17]];
+  for (const [from, to, grip] of doors) {
+    add(grp, rounded(w - 0.006, to - from - 0.005, 0.02), front, 0, (from + to) / 2, d / 2 - 0.01);
+    const y = grip > 0 ? to - grip : from - grip;
+    add(grp, rounded(0.011, 0.143, 0.012), handle, w / 2 - 0.05, y, d / 2 + 0.024);
+  }
+  add(grp, flat(w, 0.045, 0.018), front, 0, h - 0.0225, d / 2 - 0.012);
+}
+
+/** ETNA CM225ZT: matt black built-in frame, door with a window and the controls on the right. Front faces +Z. */
+function addBuiltInMicrowave(grp, w, d, h, color) {
+  const frame = plain(color, 0.6);
+  const door = plain('#121314', 0.35);
+  const glass = plain('#07080a', 0.12, 0.1);
+  const front = d / 2;
+  add(grp, flat(0.53, 0.4, d - 0.03), frame, 0, h / 2, -0.015);
+  add(grp, rounded(w, h, 0.018, 0.003), frame, 0, h / 2, front - 0.009);
+  add(grp, rounded(0.5, 0.3, 0.014, 0.003), door, 0, h / 2, front + 0.004);
+  add(grp, rounded(0.27, 0.2, 0.004, 0.002), glass, -0.075, h / 2, front + 0.012);
+  add(grp, rounded(0.085, 0.024, 0.003, 0.001), plain('#0b2a33', 0.3), 0.18, h / 2 + 0.105, front + 0.012);
+  for (const y of [0.035, -0.075]) {
+    const knob = add(grp, cylinder(0.019, 0.021, 0.018, 24), blackMetal(), 0.18, h / 2 + y, front + 0.019);
+    knob.rotation.x = Math.PI / 2;
+  }
+}
+
+/** CIARRA CBCB6201: black wall hood with a sloping canopy and a two-part chimney. Front faces +Z, back on the wall. */
+function addExtractorHood(grp, w, d, h, color) {
+  const black = plain(color, 0.45, 0.25);
+  const back = -d / 2;
+  const rim = 0.032;
+  const canopy = 0.16;
+  const cw = 0.18;
+  const cd = 0.17;
+  add(grp, flat(w, rim, d), black, 0, rim / 2, 0);
+  add(grp, flat(w - 0.05, 0.004, d - 0.06), plain('#a9adb0', 0.4, 0.7), 0, -0.001, 0);
+  // Canopy: from the rim to the foot of the chimney, both flush with the wall.
+  const low = [[-w / 2, back], [w / 2, back], [w / 2, d / 2], [-w / 2, d / 2]].map(([x, z]) => [x, rim, z]);
+  const high = [[-cw / 2, back], [cw / 2, back], [cw / 2, back + cd], [-cw / 2, back + cd]].map(([x, z]) => [x, canopy, z]);
+  const points = [];
+  for (const side of [0, 1, 2, 3]) {
+    const next = (side + 1) % 4;
+    points.push(...low[side], ...high[side], ...low[next], ...low[next], ...high[side], ...high[next]);
+  }
+  const slope = new THREE.BufferGeometry();
+  slope.setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
+  slope.computeVertexNormals();
+  add(grp, slope, black);
+  const joint = canopy + (h - canopy) * 0.62;
+  add(grp, flat(cw, joint - canopy, cd), black, 0, (joint + canopy) / 2, back + cd / 2);
+  add(grp, flat(cw - 0.012, h - joint, cd - 0.006), black, 0, (h + joint) / 2, back + (cd - 0.006) / 2);
+  // The filtered air leaves through slots at the top of the chimney.
+  const slot = plain('#050505', 0.9);
+  for (const side of [-1, 1]) {
+    for (let i = 0; i < 7; i++) add(grp, flat(0.002, 0.045, 0.006), slot, side * (cw / 2 - 0.006), h - 0.055, back + 0.04 + i * 0.014);
+  }
+  const button = plain('#c9ccd0', 0.3, 0.8);
+  for (let i = 0; i < 5; i++) {
+    add(grp, cylinder(0.006, 0.006, 0.006, 14), button, 0.13 + i * 0.026, rim / 2, d / 2 + 0.002).rotation.x = Math.PI / 2;
+  }
+}
+
 /** IKEA NÄSINGE, round 120 cm: wooden apron and tapered legs. */
 function addDiningTable(grp, r, h, color) {
   const wood = createWoodFurnitureMaterial(color, { repeat: [1.6, 1.6], roughness: 0.45 });
@@ -169,6 +250,54 @@ function addDiningTable(grp, r, h, color) {
     const at = (radius, y) => [Math.cos(a) * r * radius, y, Math.sin(a) * r * radius];
     addLeg(grp, wood, at(0.86, 0), at(0.82, under), 0.017, 0.028);
   }
+}
+
+/** IKEA VADHOLMA island: thick oak top, open slatted shelves at local +Z, room for knees behind the panel. */
+function addIsland(grp, w, d, h) {
+  const black = plain('#1d1e1f', 0.55);
+  const oak = createWoodFurnitureMaterial('#9c6d3e', { repeat: [3, 2], roughness: 0.5 });
+  const topH = 0.07;
+  const under = h - topH;
+  const post = 0.05;
+  const x = w / 2 - 0.045;
+  const z = d / 2 - 0.045;
+  const panelZ = -d / 2 + 0.29;
+  add(grp, rounded(w, topH, d, 0.006), oak, 0, h - topH / 2, 0);
+  for (const sx of [-1, 1]) {
+    for (const sz of [-1, 1]) add(grp, rounded(post, under, post), black, sx * x, under / 2, sz * z);
+    for (const y of [0.16, 0.5, under - 0.03]) add(grp, flat(0.03, 0.05, 2 * z), black, sx * x, y, 0);
+  }
+  for (const sz of [-1, 1]) add(grp, flat(2 * x, 0.05, 0.03), black, 0, under - 0.03, sz * z);
+  add(grp, flat(2 * x, under - 0.14, 0.02), black, 0, 0.14 + (under - 0.14) / 2, panelZ);
+  const depth = z - panelZ;
+  for (const y of [0.16, 0.5]) {
+    add(grp, flat(2 * x, 0.05, 0.03), black, 0, y, z);
+    const slats = 15;
+    for (let i = 0; i < slats; i++) {
+      add(grp, flat(0.055, 0.016, depth), black, (i / (slats - 1) - 0.5) * (2 * x - 0.1), y + 0.02, panelZ + depth / 2);
+    }
+  }
+}
+
+/** IKEA ROSENTORP bar stool: straight legs, footrests and a crossed back. Back at local -Z. */
+function addBarStool(grp, w, d, h, color) {
+  const paint = plain(color, 0.45);
+  const seatY = 0.63;
+  const x = w / 2 - 0.03;
+  const front = d / 2 - 0.05;
+  const back = -d / 2 + 0.06;
+  add(grp, rounded(w, 0.022, 0.38, 0.01), paint, 0, seatY - 0.011, front - 0.15);
+  for (const sx of [-1, 1]) {
+    addLeg(grp, paint, [sx * x, 0, front + 0.02], [sx * (x - 0.012), seatY - 0.02, front], 0.017, 0.021);
+    addLeg(grp, paint, [sx * x, 0, back - 0.03], [sx * (x - 0.012), seatY, back], 0.017, 0.021);
+    addLeg(grp, paint, [sx * (x - 0.012), seatY - 0.02, back], [sx * (x - 0.012), h - 0.03, back - 0.05], 0.02, 0.016);
+    add(grp, flat(0.02, 0.03, front - back), paint, sx * x, 0.26, (front + back) / 2);
+    addLeg(grp, paint, [sx * (x - 0.03), seatY + 0.04, back - 0.006], [-sx * (x - 0.03), h - 0.09, back - 0.042], 0.011, 0.011);
+  }
+  add(grp, flat(2 * x, 0.035, 0.03), paint, 0, 0.2, front + 0.014);
+  add(grp, flat(2 * x, 0.03, 0.02), paint, 0, 0.3, back - 0.016);
+  add(grp, flat(2 * x, 0.05, 0.02), paint, 0, seatY - 0.045, front);
+  add(grp, rounded(w, 0.075, 0.022, 0.008), paint, 0, h - 0.0375, back - 0.05);
 }
 
 /** Skagen chair: round padded seat, arched padded back around it, thin black legs. Back at local -Z. */
@@ -281,9 +410,14 @@ function addWovenMat(grp, w, d, color, ctx) {
 export function addKitchenModel(grp, id, { w, d, h, color, ctx }, lights) {
   if (id.includes('kitchen-film')) addCabinetFilm(grp, color);
   else if (id.includes('splashback')) addSplashback(grp, id, w, h, color, ctx);
+  else if (id.includes('extractor-hood')) addExtractorHood(grp, w, d, h, color);
+  else if (id.includes('tall-cabinet')) addTallCabinet(grp, w, d, h, color);
+  else if (id.includes('microwave-builtin')) addBuiltInMicrowave(grp, w, d, h, color);
   else if (id.includes('knoxhult')) addKnoxhult(grp, w, d, h, color);
   else if (id.includes('nasinge')) addDiningTable(grp, w / 2, h, color);
   else if (id.includes('skagen-chair')) addSkagenChair(grp, w, d, h, color);
+  else if (id.includes('vadholma')) addIsland(grp, w, d, h);
+  else if (id.includes('rosentorp')) addBarStool(grp, w, d, h, color);
   else if (id.includes('skurup')) addDomePendant(grp, w, h, color, ctx, lights);
   else if (id.includes('kitchen-mat')) addWovenMat(grp, w, d, color, ctx);
   else return false;

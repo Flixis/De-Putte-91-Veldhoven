@@ -419,7 +419,6 @@ export function createLampLight({ scene, apartment, rooms, electricalPoints, sha
   bulbGroup.name = 'BareBulbs';
   bulbGroup.visible = false;
   scene.add(bulbGroup);
-  const bulbMat = new THREE.MeshStandardMaterial({ color: 0xfff3d6, emissive: 0xffc272, emissiveIntensity: 0 });
   const socketMat = new THREE.MeshStandardMaterial({ color: 0x2a2a2a, roughness: 0.6 });
   const bulbGeo = new THREE.SphereGeometry(0.035, 18, 14);
   const socketGeo = new THREE.CylinderGeometry(0.016, 0.02, 0.05, 14);
@@ -434,21 +433,23 @@ export function createLampLight({ scene, apartment, rooms, electricalPoints, sha
     const grp = new THREE.Group();
     const light = new THREE.PointLight(0xffc27a, 0, 5, 1.7);
     light.userData.role = 'service';
-    light.userData.full = p.mirror ? 1.0 : 1.3;
+    const full = p.mirror ? 1.0 : 1.3;
+    light.userData.full = full;
+    const mat = new THREE.MeshStandardMaterial({ color: 0xfff3d6, emissive: 0xffc272, emissiveIntensity: 0 });
     grp.position.set(p.x, p.y, p.z);
     if (!p.mirror) {
       const cord = new THREE.Mesh(cordGeo, socketMat);
       cord.position.y = -0.07;
       const socket = new THREE.Mesh(socketGeo, socketMat);
       socket.position.y = -0.165;
-      const bulb = new THREE.Mesh(bulbGeo, bulbMat);
+      const bulb = new THREE.Mesh(bulbGeo, mat);
       bulb.position.y = -0.22;
       light.position.y = -0.22;
       grp.add(cord, socket, bulb);
     }
     grp.add(light);
     bulbGroup.add(grp);
-    return { grp, light, room: p.room };
+    return { grp, light, mat, full, on: true, mirror: Boolean(p.mirror), room: p.room };
   });
 
   const roomAt = (x, z) =>
@@ -483,6 +484,12 @@ export function createLampLight({ scene, apartment, rooms, electricalPoints, sha
     return found;
   }
 
+  const roomsOf = (lights) =>
+    new Set(lights.map((l) => {
+      l.getWorldPosition(world);
+      return roomAt(world.x, world.z);
+    }));
+
   /** Something in the scene changed: look at the lamps again before the next frame. */
   function markDirty() {
     dirty = true;
@@ -512,10 +519,7 @@ export function createLampLight({ scene, apartment, rooms, electricalPoints, sha
     if (!dirty) return false;
     dirty = false;
     const placed = additionsGroup?.visible ? visibleLamps(additionsGroup) : [];
-    const litRooms = new Set(placed.map((l) => {
-      l.getWorldPosition(world);
-      return roomAt(world.x, world.z);
-    }));
+    const litRooms = roomsOf(placed);
     bulbs.forEach((b) => { b.grp.visible = !litRooms.has(b.room); });
     const lamps = [...placed, ...(bulbGroup.visible ? visibleLamps(bulbGroup) : [])];
     // More lamps than fit: keep the first ones, the rest only glow.
@@ -612,10 +616,33 @@ export function createLampLight({ scene, apartment, rooms, electricalPoints, sha
       b.light.intensity = b.light.userData.full * flux;
       b.light.color.copy(tint);
     }
-    bulbMat.emissive.copy(tint);
-    bulbMat.emissiveIntensity = 1.6 * Math.pow(flux, 0.6);
-    apartment.mirrorLight.emissiveIntensity = THREE.MathUtils.lerp(0.75, 1.2 * Math.pow(dimmerFlux(level), 0.6), mix);
+    for (const { mat, on, mirror } of bulbs) {
+      mat.emissive.copy(tint);
+      mat.emissiveIntensity = on ? 1.6 * Math.pow(flux, 0.6) : 0;
+      if (!mirror) continue;
+      const glow = on ? 1.2 * Math.pow(dimmerFlux(level), 0.6) : 0;
+      apartment.mirrorLight.emissiveIntensity = THREE.MathUtils.lerp(0.75, glow, mix);
+    }
   }
 
-  return { update, prebake, markDirty, setLevel, stats };
+  /** The bulbs in rooms without a lamp, for the list of switches. */
+  function getLamps(additionsGroup) {
+    const litRooms = roomsOf(additionsGroup?.visible ? visibleLamps(additionsGroup) : []);
+    return bulbs
+      .filter((b) => !litRooms.has(b.room))
+      .map(({ room, mirror, on }) => ({
+        id: `bulb:${room}`,
+        room,
+        label: mirror ? { nl: 'Spiegelverlichting', en: 'Mirror light' } : { nl: 'Plafondlamp', en: 'Ceiling light' },
+        on,
+      }));
+  }
+  function setLamps(choices) {
+    for (const b of bulbs) {
+      b.on = choices[`bulb:${b.room}`] ?? true;
+      b.light.userData.full = b.on ? b.full : 0;
+    }
+  }
+
+  return { update, prebake, markDirty, setLevel, getLamps, setLamps, stats };
 }

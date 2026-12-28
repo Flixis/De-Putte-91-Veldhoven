@@ -7,12 +7,9 @@ const I18N = {
   nl: {
     liveTitle: 'Automatisch bijwerken bij wijzigingen op localhost',
     versions: {
-      base: 'Basis (Opgeleverd)',
-      'plan-v1': 'v1: Ronde Eettafel',
+      base: 'Basis',
+      'plan-v1': 'v1: Eettafel',
       'plan-v2': 'v2: Keukeneiland',
-      'plan-v3': 'v3: Ronde Vormen',
-      'plan-v4': 'v4: Groen & Racestrepen',
-      'plan-v5': 'v5: Donkere Keuken & Groen',
     },
     cameraModes: {
       dollhouse: '3D Overzicht',
@@ -33,6 +30,11 @@ const I18N = {
       eveningTitle: 'Bekijk het huis in de avond, met alleen de lampen aan',
       dimmer: 'Lampen dimmen',
       dimmerTitle: 'Dim alle lampen (toetsen [ en ])',
+      lamps: 'Lampen',
+      lampsTitle: 'Kies welke lampen aan zijn',
+      viewMenu: 'Weergave',
+      viewGroup: 'Weergave',
+      toolsGroup: 'Gereedschap',
       showGrid: 'Raster & Kompas',
       showGridTitle: 'Toon/verberg vloerraster (A-I, 1-8) en kompas',
       pinMode: 'Prik punt',
@@ -49,6 +51,7 @@ const I18N = {
       copyJson: 'Kopieer JSON',
       shoppingBtn: 'Boodschappen & Budget',
     },
+    lamps: { title: 'Lampen aan/uit', all: 'Alles aan', none: 'Alles uit', reset: 'Standaard', close: 'Sluit lampen' },
     roomsTitle: 'Ruimtes',
     noRooms: 'Geen ruimtes',
     rooms: {
@@ -160,12 +163,9 @@ const I18N = {
   en: {
     liveTitle: 'Auto-refresh on localhost changes',
     versions: {
-      base: 'Base (As-Delivered)',
-      'plan-v1': 'v1: Round Dining Table',
+      base: 'Base',
+      'plan-v1': 'v1: Dining Table',
       'plan-v2': 'v2: Kitchen Island',
-      'plan-v3': 'v3: Round Shapes',
-      'plan-v4': 'v4: Green & Racing Stripes',
-      'plan-v5': 'v5: Dark Kitchen & Green',
     },
     cameraModes: {
       dollhouse: '3D Overview',
@@ -186,6 +186,11 @@ const I18N = {
       eveningTitle: 'See the home in the evening, with only the lamps on',
       dimmer: 'Dim lamps',
       dimmerTitle: 'Dim all lamps (keys [ and ])',
+      lamps: 'Lamps',
+      lampsTitle: 'Choose which lamps are on',
+      viewMenu: 'View',
+      viewGroup: 'View',
+      toolsGroup: 'Tools',
       showGrid: 'Grid & Compass',
       showGridTitle: 'Toggle floor grid (A-I, 1-8) and compass',
       pinMode: 'Drop Pin',
@@ -202,6 +207,7 @@ const I18N = {
       copyJson: 'Copy JSON',
       shoppingBtn: 'Shopping & Budget',
     },
+    lamps: { title: 'Lamps on/off', all: 'All on', none: 'All off', reset: 'Default', close: 'Close lamps' },
     roomsTitle: 'Rooms',
     noRooms: 'No rooms',
     rooms: {
@@ -487,31 +493,22 @@ export function initUI(controller) {
           ).join('')}
         </div>
 
-        <button type="button" class="hud-btn hud-btn-outline" data-toggle="cutaway" aria-pressed="false">
-          Muren verlagen
-        </button>
-        <button type="button" class="hud-btn hud-btn-outline" data-toggle="hideCeiling" aria-pressed="false">
-          Plafond verbergen
-        </button>
-        <button type="button" class="hud-btn hud-btn-outline" data-toggle="showDimensions" aria-pressed="false">
-          Afmetingen
-        </button>
-        <button type="button" class="hud-btn hud-btn-outline" data-toggle="evening" aria-pressed="false"></button>
-        <button type="button" class="hud-btn hud-btn-outline" data-toggle="showElectrical" aria-pressed="false">
-          Elektra <kbd class="hud-kbd">E</kbd>
-        </button>
-        <button type="button" class="hud-btn hud-btn-outline" data-toggle="showGrid" aria-pressed="true" title="Toon/verberg vloerraster (A-I, 1-8) en kompas">
-          Raster &amp; Kompas <kbd class="hud-kbd">G</kbd>
-        </button>
-        <button type="button" class="hud-btn hud-btn-outline" data-toggle="pinMode" aria-pressed="false" title="Klik of Shift+Klik op de vloer om een locatie te kopiëren">
-          Prik punt <kbd class="hud-kbd">P</kbd>
-        </button>
-        <button type="button" class="hud-btn hud-btn-outline" data-toggle="itemMarkers" aria-pressed="true">
-          Items: Cirkel
-        </button>
-        <button type="button" class="hud-btn hud-btn-outline" data-toggle="moveMode" aria-pressed="false" title="Sleep meubels over de vloer of druk op R om te draaien">
-          Verplaatsen <kbd class="hud-kbd">M</kbd>
-        </button>
+        <button type="button" class="hud-btn hud-btn-outline hud-evening-btn" data-toggle="evening" aria-pressed="false"></button>
+        <div class="hud-dropdown" data-el="view-menu">
+          <button type="button" class="hud-btn hud-btn-outline hud-dropdown-toggle" data-action="toggle-view-menu" aria-expanded="false" aria-controls="hud-view-menu"></button>
+          <div class="hud-panel hud-view-menu" id="hud-view-menu">
+            <h2 class="hud-section-title" data-el="view-group-title"></h2>
+            <button type="button" class="hud-btn" data-toggle="cutaway" aria-pressed="false"></button>
+            <button type="button" class="hud-btn" data-toggle="hideCeiling" aria-pressed="false"></button>
+            <button type="button" class="hud-btn" data-toggle="showDimensions" aria-pressed="false"></button>
+            <button type="button" class="hud-btn" data-toggle="showElectrical" aria-pressed="false"></button>
+            <button type="button" class="hud-btn" data-toggle="showGrid" aria-pressed="false"></button>
+            <button type="button" class="hud-btn" data-toggle="itemMarkers" aria-pressed="false"></button>
+            <h2 class="hud-section-title" data-el="tools-group-title"></h2>
+            <button type="button" class="hud-btn" data-toggle="pinMode" aria-pressed="false"></button>
+            <button type="button" class="hud-btn" data-toggle="moveMode" aria-pressed="false"></button>
+          </div>
+        </div>
         <button type="button" class="hud-btn hud-btn-outline is-hidden" data-action="save-scene">
           Opslaan
         </button>
@@ -618,11 +615,27 @@ export function initUI(controller) {
     <div class="hud-panel hud-pin-bar is-hidden" data-el="pin-bar" aria-label="Geprikte punten"></div>
     <div class="hud-toast is-hidden" data-el="toast" role="status" aria-live="polite"></div>
 
-    <label class="hud-panel hud-dimmer" data-el="dimmer">
-      <span class="hud-dimmer-label" data-el="dimmer-label"></span>
-      <input type="range" min="5" max="100" step="1" data-el="dimmer-input" />
-      <output class="hud-dimmer-value" data-el="dimmer-value"></output>
-    </label>
+    <div class="hud-panel hud-dimmer" data-el="dimmer">
+      <label class="hud-dimmer-control">
+        <span class="hud-dimmer-label" data-el="dimmer-label"></span>
+        <input type="range" min="5" max="100" step="1" data-el="dimmer-input" />
+        <output class="hud-dimmer-value" data-el="dimmer-value"></output>
+      </label>
+      <button type="button" class="hud-btn hud-btn-outline" data-action="toggle-lamps" aria-expanded="false" aria-controls="hud-lamps"></button>
+    </div>
+
+    <section class="hud-panel hud-lamps is-hidden" id="hud-lamps" data-el="lamps" aria-labelledby="hud-lamps-title">
+      <div class="hud-lamps-head">
+        <h2 class="hud-menu-title" id="hud-lamps-title" data-el="lamps-title"></h2>
+        <button type="button" class="hud-close-btn" data-action="close-lamps">&times;</button>
+      </div>
+      <div class="hud-lamps-actions">
+        <button type="button" class="hud-btn hud-btn-outline" data-lamps="all"></button>
+        <button type="button" class="hud-btn hud-btn-outline" data-lamps="none"></button>
+        <button type="button" class="hud-btn hud-btn-outline" data-lamps="reset"></button>
+      </div>
+      <div class="hud-lamps-list" data-el="lamps-list"></div>
+    </section>
 
     <div class="hud-panel hud-compass" data-el="compass" aria-label="Kompas" title="Noord = Balkonzijde">
       <div class="hud-compass-dial" data-el="compass-dial">
@@ -643,6 +656,16 @@ export function initUI(controller) {
     dimsBtn: root.querySelector('[data-toggle="showDimensions"]'),
     electricalBtn: root.querySelector('[data-toggle="showElectrical"]'),
     eveningBtn: root.querySelector('[data-toggle="evening"]'),
+    viewMenu: root.querySelector('[data-el="view-menu"]'),
+    viewMenuBtn: root.querySelector('[data-action="toggle-view-menu"]'),
+    viewGroupTitle: root.querySelector('[data-el="view-group-title"]'),
+    toolsGroupTitle: root.querySelector('[data-el="tools-group-title"]'),
+    mobileBar: root.querySelector('[data-el="mobile-bar"]'),
+    lamps: root.querySelector('[data-el="lamps"]'),
+    lampsBtn: root.querySelector('[data-action="toggle-lamps"]'),
+    lampsTitle: root.querySelector('[data-el="lamps-title"]'),
+    lampsCloseBtn: root.querySelector('[data-action="close-lamps"]'),
+    lampsList: root.querySelector('[data-el="lamps-list"]'),
     dimmer: root.querySelector('[data-el="dimmer"]'),
     dimmerLabel: root.querySelector('[data-el="dimmer-label"]'),
     dimmerInput: root.querySelector('[data-el="dimmer-input"]'),
@@ -712,13 +735,85 @@ export function initUI(controller) {
     el.menuToggleBtn.setAttribute('aria-expanded', String(open));
     if (open) {
       setDrawerOpen(false);
+      setLampsOpen(false);
       if (currentSelection) controller.clearSelection();
     }
   }
 
+  // Phones: the dimmer sits inside the bottom bar, so it is always where the bar is.
+  const compactScreen = window.matchMedia('(max-width: 768px), (max-height: 500px)');
+  function placeDimmer() {
+    if (compactScreen.matches) el.mobileBar.prepend(el.dimmer);
+    else root.insertBefore(el.dimmer, el.lamps);
+  }
+  placeDimmer();
+  compactScreen.addEventListener('change', placeDimmer);
+
+  function setViewMenuOpen(open) {
+    el.viewMenu.classList.toggle('is-open', open);
+    el.viewMenuBtn.setAttribute('aria-expanded', String(open));
+  }
+  el.viewMenuBtn.addEventListener('click', () => setViewMenuOpen(!el.viewMenu.classList.contains('is-open')));
+  document.addEventListener('pointerdown', (e) => {
+    if (!el.viewMenu.contains(e.target)) setViewMenuOpen(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (el.viewMenu.classList.contains('is-open')) {
+      setViewMenuOpen(false);
+      el.viewMenuBtn.focus();
+    } else if (!el.lamps.classList.contains('is-hidden')) {
+      setLampsOpen(false);
+      el.lampsBtn.focus();
+    }
+  });
+
+  // List of lamps in the evening view, per room, each with a switch
+  function setLampsOpen(open) {
+    el.lamps.classList.toggle('is-hidden', !open);
+    el.lampsBtn.setAttribute('aria-expanded', String(open));
+    el.lampsBtn.classList.toggle('is-active', open);
+    if (!open) return;
+    setMenuOpen(false);
+    setDrawerOpen(false);
+    if (compactScreen.matches && currentSelection) controller.clearSelection();
+    renderLamps();
+  }
+  let lampSwitches = [];
+  let lampListKey = '';
+  function renderLamps() {
+    if (el.lamps.classList.contains('is-hidden')) return;
+    const { lang } = controller.getState();
+    const t = getDict(lang);
+    lampSwitches = controller.getLamps().sort((a, b) => a.room.localeCompare(b.room));
+    const key = JSON.stringify([lang, lampSwitches.map(({ ids, room, label }) => [ids, room, label])]);
+    if (key !== lampListKey) {
+      lampListKey = key;
+      el.lampsList.innerHTML = lampSwitches
+        .map(({ room, label }, i) => {
+          const heading = room === lampSwitches[i - 1]?.room ? '' : `<h3 class="hud-section-title">${escapeHtml(t.rooms[room] || room)}</h3>`;
+          return `${heading}<button type="button" class="hud-lamp" role="switch" data-lamp="${i}"><span>${escapeHtml(label[lang] || label.nl)}</span></button>`;
+        })
+        .join('');
+    }
+    el.lampsList.querySelectorAll('[data-lamp]').forEach((btn) => {
+      btn.setAttribute('aria-checked', String(lampSwitches[btn.dataset.lamp].on));
+    });
+  }
+  el.lampsBtn.addEventListener('click', () => setLampsOpen(el.lamps.classList.contains('is-hidden')));
+  el.lamps.addEventListener('click', (e) => {
+    if (e.target.closest('[data-action="close-lamps"]')) return setLampsOpen(false);
+    const lamp = lampSwitches[e.target.closest('[data-lamp]')?.dataset.lamp];
+    if (lamp) return controller.setLamps(lamp.ids, !lamp.on);
+    const action = e.target.closest('[data-lamps]')?.dataset.lamps;
+    if (action === 'reset') controller.setLamps();
+    else if (action) controller.setLamps(lampSwitches.flatMap((l) => l.ids), action === 'all');
+  });
+
   function setDrawerOpen(open) {
     drawerOpen = open;
     if (open) setMenuOpen(false);
+    if (open) setLampsOpen(false);
     el.mobileDrawerBtn.classList.toggle('is-active', open);
     el.mobileDrawerBtn.setAttribute('aria-expanded', String(open));
     el.drawer.classList.toggle('is-collapsed', !drawerOpen);
@@ -1425,8 +1520,21 @@ export function initUI(controller) {
     }
     document.documentElement.classList.toggle('is-evening', Boolean(state.evening));
     el.dimmerLabel.textContent = t.toggles.dimmer;
+    el.dimmerInput.setAttribute('aria-label', t.toggles.dimmer);
     el.dimmer.title = t.toggles.dimmerTitle;
     renderDimmer(state.dimLevel);
+    el.viewMenuBtn.innerHTML = `${escapeHtml(t.toggles.viewMenu)} <span class="hud-caret" aria-hidden="true"></span>`;
+    // Pinning and moving change what a click does, so show it when one is on.
+    el.viewMenuBtn.classList.toggle('is-active', Boolean(state.pinMode || state.moveMode));
+    el.viewGroupTitle.textContent = t.toggles.viewGroup;
+    el.toolsGroupTitle.textContent = t.toggles.toolsGroup;
+    el.lampsBtn.textContent = t.toggles.lamps;
+    el.lampsBtn.title = t.toggles.lampsTitle;
+    el.lampsTitle.textContent = t.lamps.title;
+    el.lampsCloseBtn.setAttribute('aria-label', t.lamps.close);
+    el.lamps.querySelectorAll('[data-lamps]').forEach((btn) => { btn.textContent = t.lamps[btn.dataset.lamps]; });
+    if (!state.evening) setLampsOpen(false);
+    renderLamps();
 
     if (el.gridBtn) {
       el.gridBtn.innerHTML = `${escapeHtml(t.toggles.showGrid)} <kbd class="hud-kbd">G</kbd>`;
@@ -1558,6 +1666,7 @@ export function initUI(controller) {
   if (el.eveningBtn) {
     el.eveningBtn.addEventListener('click', () => {
       controller.setEvening(!controller.getState().evening);
+      setMenuOpen(false); // phones: show the evening and its dimmer
     });
   }
 
