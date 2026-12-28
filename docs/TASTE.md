@@ -29,6 +29,8 @@ A dark, warm, personal room: deep green and near-black walls, dark wood, plants,
 | Stickers and panels that come off easily | Settled | No real tiling work |
 | Dark, simple kitchen: dark wood round table, black lamp, dark shelves | Leaning | Kitchen round 1, "not bad"; the starting point for [issue #10](https://github.com/Flixis/De-Putte-91-Veldhoven/issues/10) |
 | Dark grey kitchen cabinets | Leaning | "Gray is better" than black, with a little doubt. The dishwasher should not stand out next to them |
+| Dark red or green dining chairs | Leaning | Kitchen round 4: dark red "pretty good", green at least as good. Blue is probably a no |
+| Terracotta wall at the dining table | Leaning | "Pretty bomb", but too much work to paint for now; the light wall is fine |
 | Wooden table top | Settled | A black table was a no: "keep the wood" |
 | Plants on top of the kitchen cabinets | Settled | Trailing plants along the ceiling |
 | Tiles or another washable surface where food is prepared | Settled | Covering the tiles with vinyl is fine, as long as it stays easy to clean |
