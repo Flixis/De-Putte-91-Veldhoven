@@ -42,6 +42,7 @@
 - **[shopping_list.json](shopping_list.json)** & **[SHOPPING_LIST.md](SHOPPING_LIST.md)** — Structured product specs, EUR prices, fit statuses, and budget summary.
 - **[docs/](docs/)** — Specifications, Plans & Official PDFs:
   - [docs/APARTMENT_SPEC.md](docs/APARTMENT_SPEC.md) — Master specification combining official floor plan, technical/flooring rules, field measurements, and 3D modeling notes.
+  - [docs/TASTE.md](docs/TASTE.md) — The owner's personal taste, with example pictures of what they liked and rejected.
   - [docs/FINISHING_GUIDE.md](docs/FINISHING_GUIDE.md) — Floor and wall paint: products, quantities and working order.
   - [docs/HOME_BUILDER_PLAN.md](docs/HOME_BUILDER_PLAN.md) — Architecture, roadmap, schemas, and agent handoff notes.
   - [docs/Djept-verhuurbrochure.pdf](docs/Djept-verhuurbrochure.pdf)

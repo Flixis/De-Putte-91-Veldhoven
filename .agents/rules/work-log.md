@@ -69,7 +69,7 @@ Each comment starts with its type in bold, then short bullets written for a read
 When the work is done (or the user abandons it):
 1. Post a final `**Verification**` comment, and a `**Follow-up**` comment if anything is left open.
 2. Update the issue body: **Status** `Done` (or `Abandoned` with the reason).
-3. Mark the PR ready (`gh pr ready <n>`). Merging it closes the issue through `Closes #<n>`. Do not merge unless the user asks; merging to `main` updates the live page.
+3. Mark the PR ready (`gh pr ready <n>`). Merging it closes the issue through `Closes #<n>`. **Never merge until the user clearly says to put it live.** Merging to `main` updates the live page. Liking a picture or saying it belongs in the live version is not enough: show it on the local server first, then ask. Never use an admin override without a clear yes.
 4. If abandoned: close the issue with `gh issue close <n> --reason "not planned" --comment "<why>"` and close the draft PR.
 
 If a task is continued later, open a new issue that links the old one instead of reopening it.
@@ -81,5 +81,16 @@ Before changing something whose reason is unclear, or when the user asks why som
 - **From a topic:** `gh issue list --state all --search "<words>"` and `gh pr list --state all --search "<words>"`.
 - **Read the log:** `gh issue view <n> --comments`. Look for `**Decision**` comments first, then `**Adjustment**` and `**Follow-up**`.
 - Decisions about the living room from before this rule existed are collected in issue #8.
+
+## 7. Personal taste
+[`docs/TASTE.md`](../../docs/TASTE.md) describes what the user likes and dislikes, with example pictures.
+
+- **Read it** before proposing furniture, colours, decoration or a layout.
+- **Update it** in the same task when the user reacts to something: add what it was, yes or no, their reason if they gave one, and how sure it is. Never fill in a reason they did not give.
+- **Add a picture** to `docs/taste/` when a render made the difference: JPG, 700 px wide, under 100 KB, named `yes-`, `ok-` or `no-` plus what it shows. Look at it before you describe it.
+- **When taste changes,** change the entry and log the change as a `**Decision**` comment. The file holds what is true now; the issues hold the history.
+- The file is public, so the privacy rule in section 3 applies. Taste only, nothing about their life.
+
+---
 
 If a decision you need is not recorded anywhere, ask the user, and record the answer as a `**Decision**` comment on your task's issue.
