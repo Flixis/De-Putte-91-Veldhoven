@@ -1513,6 +1513,25 @@
       "alternative_group": "bedroom-wardrobe"
     },
     {
+      "id": "wardrobe-secondhand",
+      "name": "Kledingkast van een Tweedehands Keukenkast (ongeveer 200 cm breed)",
+      "store": "Tweedehands",
+      "price_eur": 0,
+      "color_hex": "#f2f2ef",
+      "dimensions_mm": {
+        "w": 2000,
+        "d": 660,
+        "h": 2360
+      },
+      "category": "furniture",
+      "layer": "furniture",
+      "room": "02 slaapkamer",
+      "fit_status": "estimate",
+      "fit_notes": "Gratis over te nemen keukenkast die als kledingkast dienst doet, in plaats van de IKEA PAX (€500). Maten nog niet opgemeten: de maten van de PAX zijn aangehouden en het 3D-model is een stand-in. Controleer ook of er een kledingstang in past (ongeveer 55 cm diepte nodig).",
+      "is_sample": false,
+      "alternative_group": "bedroom-wardrobe"
+    },
+    {
       "id": "plan-nest-hub",
       "name": "Google Nest Hub (2e generatie, 7\" scherm, Eigen bezit)",
       "brand": "Google",

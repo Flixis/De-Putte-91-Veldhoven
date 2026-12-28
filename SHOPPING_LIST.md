@@ -108,7 +108,7 @@ De tabel hierboven is het standaardschema *Groen + RAL 9001*. *Groen + RAL 9010*
 | Tweepersoonsbed 160 × 200 cm (Eigen bezit) | 1700 × 2100 × 950 | €0.00 | `fits` | Eigen bezit |
 | IKEA STORKLINTA Nachtkastje Noord (2 lades, Donkerbruin eikenpatroon) | 400 × 500 × 530 | €49.99 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/storklinta-ladekast-2-lades-donkerbruin-eikenpatroon-60631411/) |
 | IKEA STORKLINTA Nachtkastje Zuid (2 lades, Donkerbruin eikenpatroon) | 400 × 500 × 530 | €49.99 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/storklinta-ladekast-2-lades-donkerbruin-eikenpatroon-60631411/) |
-| IKEA PAX / HASVIK Schuifdeurkast (Wit, 200 × 66 × 236 cm) | 2000 × 660 × 2360 | €500.00 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/pax-hasvik-kledingkast-wit-wit-s19503162/) |
+| Kledingkast van een tweedehands keukenkast (ongeveer 200 cm breed) | ongeveer 2000 × 660 × 2360 *(nog opmeten)* | €0.00 | `estimate` | Tweedehands |
 | IKEA STOENSE Vloerkleed Laagpolig (Ecru, 170 × 240 cm) | 1700 × 2400 × 15 | €89.99 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/stoense-vloerkleed-laagpolig-ecru-50425529/) |
 | Google Nest Hub (2e generatie, 7" scherm, Eigen bezit) | 177 × 70 × 120 | €0.00 | `fits` | [Eigen bezit](https://store.google.com/nl/product/nest_hub_2nd_gen) |
 | Smartphone + Draadloze Oplader (Eigen bezit) | 95 × 165 × 18 | €0.00 | `fits` | Eigen bezit |
@@ -119,11 +119,11 @@ De tabel hierboven is het standaardschema *Groen + RAL 9001*. *Groen + RAL 9010*
 
 - **Alternatieven `02 slaapkamer`:**
   - **Nachtkastjes (`bedroom-nightstand-north` / `south`):** [IKEA VIKHAMMER Zwart](https://www.ikea.com/nl/nl/p/vikhammer-nachtkastje-zwart-20388972/) (€59.99 p.st.)
-  - **Kledingkast (`bedroom-wardrobe`):** [IKEA PAX / FORSAND Wit (PAX-planner)](https://www.ikea.com/nl/nl/cat/pax-systeem-19086/) (~€699.00 gemiddelde) · [IKEA PAX / FORSAND Wit gelazuurd eiken incl. KOMPLEMENT](https://www.ikea.com/nl/nl/p/pax-forsand-kledingkastcombinatie-wit-gelazuurd-eikeneffect-wit-gelazuurd-eikeneffect-s79502621/) (€865.00)
+  - **Kledingkast (`bedroom-wardrobe`):** [IKEA PAX / HASVIK Schuifdeurkast Wit 200 × 66 × 236 cm](https://www.ikea.com/nl/nl/p/pax-hasvik-kledingkast-wit-wit-s19503162/) (€500.00, als de tweedehands kast niet past) · [IKEA PAX / FORSAND Wit (PAX-planner)](https://www.ikea.com/nl/nl/cat/pax-systeem-19086/) (~€699.00 gemiddelde) · [IKEA PAX / FORSAND Wit gelazuurd eiken incl. KOMPLEMENT](https://www.ikea.com/nl/nl/p/pax-forsand-kledingkastcombinatie-wit-gelazuurd-eikeneffect-wit-gelazuurd-eikeneffect-s79502621/) (€865.00)
   - **Vloerkleed (`bedroom-rug`):** [IKEA STOENSE Beige 170 × 240 cm](https://www.ikea.com/nl/nl/p/stoense-vloerkleed-laagpolig-beige-10607668/) (€89.99)
   - **Passpiegel (`bedroom-mirror`):** [IKEA HOVET Passpiegel Aluminium 78 × 196 cm](https://www.ikea.com/nl/nl/p/hovet-spiegel-aluminium-50038213/) (€149.00) · [IKEA NISSEDAL Spiegel Zwart 65 × 150 cm](https://www.ikea.com/nl/nl/p/nissedal-spiegel-zwart-70320319/) (€49.99)
 
-**Master Bedroom Subtotal:** €902.91
+**Master Bedroom Subtotal:** €402.91
 
 ---
 
@@ -265,8 +265,8 @@ In de 3D-app kun je linksboven schakelen tussen **Basis (Opgeleverd)**, **Mijn P
 
 | Versie | Bestand | Vloer | Muurverf | Apparatuur | Meubels & Verlichting | **Totaal (€)** | Belangrijkste indeling & keuzes |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| **Mijn Plan v1 (Ronde Eettafel)** *(standaard)* | `scenes/plan-v1.json` | €1,601.84 | €944.08 | €2,708.95 | €6,496.90 *(incl. sim rig €799)* | **€11,751.77** *(app-totaal incl. muurverf)* | Donkergrijze keuken, donkere ronde eettafel met 4 groene stoelen, groene accentmuren in `01`, `02` en `03`, crèmewitte muren (RAL 9001), zwarte tv-wand met racestrepen, relaxfauteuil en gaming-lab in `03` |
-| **Mijn Plan v2 (Keukeneiland)** | `scenes/plan-v2.json` | €1,601.84 | €944.08 | €2,708.95 | €7,017.07 *(incl. sim rig €799)* | **€12,271.94** *(app-totaal incl. muurverf)* | **Als v1, maar** met het IKEA VADHOLMA-keukeneiland, 2 zwarte ROSENTORP-barkrukken en 2 SKURUP-hanglampen in plaats van de eettafel, 4 stoelen en 1 hanglamp |
+| **Mijn Plan v1 (Ronde Eettafel)** *(standaard)* | `scenes/plan-v1.json` | €1,601.84 | €944.08 | €2,708.95 | €5,996.90 *(incl. sim rig €799)* | **€11,251.77** *(app-totaal incl. muurverf)* | Donkergrijze keuken, donkere ronde eettafel met 4 groene stoelen, groene accentmuren in `01`, `02` en `03`, crèmewitte muren (RAL 9001), zwarte tv-wand met racestrepen, relaxfauteuil en gaming-lab in `03` |
+| **Mijn Plan v2 (Keukeneiland)** | `scenes/plan-v2.json` | €1,601.84 | €944.08 | €2,708.95 | €6,517.07 *(incl. sim rig €799)* | **€11,771.94** *(app-totaal incl. muurverf)* | **Als v1, maar** met het IKEA VADHOLMA-keukeneiland, 2 zwarte ROSENTORP-barkrukken en 2 SKURUP-hanglampen in plaats van de eettafel, 4 stoelen en 1 hanglamp |
 
 ---
 
@@ -339,7 +339,7 @@ In v1 en v2. De beslissingen en redenen staan in [issue #8](https://github.com/F
 | IKEA KABBLEKA Led-strip achter Hoekbank | 2000 × 10 × 10 | €7.99 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/kabbleka-led-strip-met-usb-dimbaar-70594601/) |
 | Posterwand: 7 lijsten (IKEA FISKBO) | – | €83.93 | `estimate` | [IKEA](https://www.ikea.com/nl/nl/p/fiskbo-fotolijst-zwart-50297961/) |
 
-- **Voorlopig niet kopen:** sim rig (€799) en kokendwaterkraan (€529). Ze blijven in 3D en in het totaal staan om te laten zien dat ze passen. Zonder deze twee is v1 €10,423.77.
+- **Voorlopig niet kopen:** sim rig (€799), de monitor voor de rig (€274) en kokendwaterkraan (€529). Ze blijven in 3D en in het totaal staan om te laten zien dat ze passen. Zonder deze drie is v1 €9,649.77 en v2 €10,169.94.
 - **Stickers:** 2× recht 52×120 cm (€53,99) + 1× kwartcirkel 56×56 cm versie B (€38,99) + verzending vanaf €5,90. Eerst navragen of de strepen van beide stickers precies aansluiten.
 - **Niet meegerekend:** drukken van de posters, verzending van de bandtafel, sierpotten, koord en haken, USB-adapter.
 
