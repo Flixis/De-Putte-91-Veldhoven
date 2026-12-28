@@ -29,7 +29,7 @@ A dark, warm, personal room: deep green and near-black walls, dark wood, plants,
 | Stickers and panels that come off easily | Settled | No real tiling work |
 | Dark, simple kitchen: dark wood round table, black lamp, dark shelves | Leaning | Kitchen round 1, "not bad"; the starting point for [issue #10](https://github.com/Flixis/De-Putte-91-Veldhoven/issues/10) |
 | Dark grey kitchen cabinets | Leaning | "Gray is better" than black, with a little doubt. The dishwasher should not stand out next to them |
-| Dark red or green dining chairs | Leaning | Kitchen round 4: dark red "pretty good", green at least as good. Blue is probably a no |
+| The round IKEA KRYLBO dining chair, in dark red | Settled | "Those look good", even though they cost more. Also wants to see it in dark green, but IKEA does not sell that |
 | Terracotta wall at the dining table | Leaning | "Pretty bomb", but too much work to paint for now; the light wall is fine |
 | Wooden table top | Settled | A black table was a no: "keep the wood" |
 | Plants on top of the kitchen cabinets | Settled | Trailing plants along the ceiling |
@@ -54,6 +54,8 @@ A dark, warm, personal room: deep green and near-black walls, dark wood, plants,
 | Bench at the dining table | Settled | A big no, no reason given |
 | Hanging plants in the kitchen | Settled | The ones at the living room window are a yes |
 | Cabinets that are only partly covered | Settled | They noticed a side that was still white straight away |
+| Bright red plastic dining chairs (IKEA SKÅLSTA) | Settled | "Ugly" |
+| Petrol blue dining chairs | Settled | Kitchen rounds 4 and 5, no reason given |
 | The beige kitchen runner with end stripes | Leaning | Asked to swap it for something different, no reason given |
 | Empty white walls | Settled | Feels unfinished |
 | Made-up products | Settled | They want to be able to buy what they see |
