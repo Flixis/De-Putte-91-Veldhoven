@@ -25,10 +25,10 @@ A dark, warm, personal room: deep green and near-black walls, dark wood, plants,
 | Mood lighting | Settled | Several small warm lamps, ceiling lamp off |
 | Rounded shapes | Settled | A kitchen of only squares bothered them; this led to plan v3 (round table, curved chairs, arched mirror) |
 | Furniture placed at an angle | Leaning | Recliner turned inward, coffee table angled along with it |
-| Dark wall behind the worktops, so stains do not show | Leaning | The black hexagon wall "looks pretty good"; a pattern should not run on across the wall in between |
+| Dark wall behind the worktops, so stains do not show | Settled | Dark slate stickers with a black IKEA panel at the hob, chosen in kitchen round 3. A pattern should not run on across the wall in between |
 | Stickers and panels that come off easily | Settled | No real tiling work |
 | Dark, simple kitchen: dark wood round table, black lamp, dark shelves | Leaning | Kitchen round 1, "not bad"; the starting point for [issue #10](https://github.com/Flixis/De-Putte-91-Veldhoven/issues/10) |
-| Black (or similarly dark) kitchen cabinets | Leaning | They asked for a black wrap themselves; not approved in a picture yet |
+| Dark grey kitchen cabinets | Leaning | "Gray is better" than black, with a little doubt. The dishwasher should not stand out next to them |
 | Wooden table top | Settled | A black table was a no: "keep the wood" |
 | Plants on top of the kitchen cabinets | Settled | Trailing plants along the ceiling |
 | Tiles or another washable surface where food is prepared | Settled | Covering the tiles with vinyl is fine, as long as it stays easy to clean |
@@ -52,6 +52,7 @@ A dark, warm, personal room: deep green and near-black walls, dark wood, plants,
 | Bench at the dining table | Settled | A big no, no reason given |
 | Hanging plants in the kitchen | Settled | The ones at the living room window are a yes |
 | Cabinets that are only partly covered | Settled | They noticed a side that was still white straight away |
+| The beige kitchen runner with end stripes | Leaning | Asked to swap it for something different, no reason given |
 | Empty white walls | Settled | Feels unfinished |
 | Made-up products | Settled | They want to be able to buy what they see |
 | Big DIY jobs | Settled | Painting stripes by hand is too much work |
