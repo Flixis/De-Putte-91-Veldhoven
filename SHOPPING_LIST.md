@@ -56,11 +56,12 @@ De tabel hierboven is het standaardschema *Groen + RAL 9001*. *Groen + RAL 9010*
 | Samsung RB34C605CS9/EF Koel-Vriescombinatie (Zilver, 185,3 cm) | 595 × 658 × 1853 | €579.00 | `tight` | [Coolblue](https://www.coolblue.nl/product/927235/samsung-rb34c605cs9-ef.html) |
 | Beko BDFN26440MG Vaatwasser (Manhattan Grey, 44 dB) | 598 × 600 × 820 | €439.00 | `fits` | [Coolblue](https://www.coolblue.nl/product/980568/beko-bdfn26440mg.html) |
 | ETNA KIF360ZT Inductiekookplaat 60 cm (Zwart Glas, Flexzone) | 590 × 520 × 62 | €296.00 | `fits` | [Coolblue](https://www.coolblue.nl/product/954480/etna-kif360zt.html) |
+| CIARRA CBCB6201 Afzuigkap met Koolstoffilters (Zwart, recirculatie) | 600 × 432 × 800 *(573–940)* | €97.95 | `fits` | [bol](https://www.bol.com/nl/nl/p/ciarra-cbcb6201-afzuigkap-wandschouw-60cm-zwart-inclusief-set-koolstoffilters-energieklasse-a/9300000150562728/) |
 | HOTTO Quadro 3-in-1 Kokendwaterkraan Chroom + 5L Solo Boiler | 220 × 220 × 370 | €529.00 | `fits` | [HORNBACH](https://www.hornbach.nl/p/hotto-kokendwaterkraan-quadro-3-in-1-chroom-met-5-l-solo-boiler/10153234/) |
 
 - **Alternatief Kokendwaterkraan (`boiling-water-tap`):** [Howat 3-in-1 Kokendwaterkraan (Mat Zwart) + 2,4L Boiler](https://howat.nl/product/3-in-1-kokend-water-kraan-zwart/) — **€409.00** (`200 × 200 × 270 mm`, `fits`, €120 goedkoper dan HOTTO).
 
-**Kitchen Appliances Subtotal:** €2,137.00 *(€2,017.00 met Howat Mat Zwart)*
+**Kitchen Appliances Subtotal:** €2,234.95 *(€2,114.95 met Howat Mat Zwart)*
 
 ---
 
@@ -262,8 +263,8 @@ In de 3D-app kun je linksboven schakelen tussen **Basis (Opgeleverd)**, **Mijn P
 
 | Versie | Bestand | Vloer | Muurverf | Apparatuur | Meubels & Verlichting | **Totaal (€)** | Belangrijkste indeling & keuzes |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| **Mijn Plan v1 (Ronde Eettafel)** *(standaard)* | `scenes/plan-v1.json` | €1,601.84 | €944.08 | €2,686.00 | €6,496.90 *(incl. sim rig €799)* | **€11,728.82** *(app-totaal incl. muurverf)* | Donkergrijze keuken, donkere ronde eettafel met 4 groene stoelen, groene accentmuren in `01`, `02` en `03`, crèmewitte muren (RAL 9001), zwarte tv-wand met racestrepen, relaxfauteuil en gaming-lab in `03` |
-| **Mijn Plan v2 (Keukeneiland)** | `scenes/plan-v2.json` | €1,601.84 | €944.08 | €2,686.00 | €7,017.07 *(incl. sim rig €799)* | **€12,248.99** *(app-totaal incl. muurverf)* | **Als v1, maar** met het IKEA VADHOLMA-keukeneiland, 2 zwarte ROSENTORP-barkrukken en 2 SKURUP-hanglampen in plaats van de eettafel, 4 stoelen en 1 hanglamp |
+| **Mijn Plan v1 (Ronde Eettafel)** *(standaard)* | `scenes/plan-v1.json` | €1,601.84 | €944.08 | €2,783.95 | €6,496.90 *(incl. sim rig €799)* | **€11,826.77** *(app-totaal incl. muurverf)* | Donkergrijze keuken, donkere ronde eettafel met 4 groene stoelen, groene accentmuren in `01`, `02` en `03`, crèmewitte muren (RAL 9001), zwarte tv-wand met racestrepen, relaxfauteuil en gaming-lab in `03` |
+| **Mijn Plan v2 (Keukeneiland)** | `scenes/plan-v2.json` | €1,601.84 | €944.08 | €2,783.95 | €7,017.07 *(incl. sim rig €799)* | **€12,346.94** *(app-totaal incl. muurverf)* | **Als v1, maar** met het IKEA VADHOLMA-keukeneiland, 2 zwarte ROSENTORP-barkrukken en 2 SKURUP-hanglampen in plaats van de eettafel, 4 stoelen en 1 hanglamp |
 
 ---
 
@@ -291,7 +292,8 @@ In v1 en v2. De tabel toont v1; v2 heeft een [keukeneiland](#keukeneiland-v2) in
 | GAMMA Mengbare muurverf mat — op kleur gemengd, RAL 6028 dennengroen (10 L + 2,5 L) | – | €146.99 | `estimate` | [GAMMA](https://www.gamma.nl/assortiment/gamma-mengbare-muurverf-mat-10-liter/p/B272632) |
 | Flexa Strak op de Muur mat — Antraciet (2,5 L) | – | €53.99 | `fits` | [GAMMA](https://www.gamma.nl/assortiment/flexa-strak-op-de-muur-muurverf-mat-antraciet-2-5-liter/p/B373822) |
 
-- **Keuken en eethoek:** €850.77 (tabel zonder verf). Met koelkast, vaatwasser, kookplaat en magnetron (€1,608.00) is dat €2,458.77.
+- **Keuken en eethoek:** €850.77 (tabel zonder verf). Met koelkast, vaatwasser, kookplaat, afzuigkap en magnetron (€1,705.95) is dat €2,556.72.
+- **Afzuigkap:** filtert de lucht en blaast die terug de kamer in; een afvoer naar buiten is er niet. De koolstoffilters moeten af en toe worden vervangen (niet meegerekend).
 - **Hoge kast eerst opmeten:** breedte (tot ongeveer 80 cm past), hoogte, diepte en de nis voor de magnetron. De gekozen magnetron vraagt een nis van 45 cm hoog, 56 cm breed en 55 cm diep; bij een nis van 38 cm is een ander model nodig.
 - **Hoge kast plaatsen:** uit één stuk kan een kast van 60 cm diep alleen rechtop worden gezet als hij lager is dan ongeveer 257 cm. Zet hem vast aan de muur.
 - **Lichte muren:** Supreme-dek RAL 9001 van HORNBACH, €110.85 voor 30 L ([zie muurverf](#wall-prep--paint-muurverf--voorbereiding--hele-appartement-160-m²)).
@@ -335,7 +337,7 @@ In v1 en v2. De beslissingen en redenen staan in [issue #8](https://github.com/F
 | IKEA KABBLEKA Led-strip achter Hoekbank | 2000 × 10 × 10 | €7.99 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/kabbleka-led-strip-met-usb-dimbaar-70594601/) |
 | Posterwand: 7 lijsten (IKEA FISKBO) | – | €83.93 | `estimate` | [IKEA](https://www.ikea.com/nl/nl/p/fiskbo-fotolijst-zwart-50297961/) |
 
-- **Voorlopig niet kopen:** sim rig (€799) en kokendwaterkraan (€529). Ze blijven in 3D en in het totaal staan om te laten zien dat ze passen. Zonder deze twee is v1 €10,400.82.
+- **Voorlopig niet kopen:** sim rig (€799) en kokendwaterkraan (€529). Ze blijven in 3D en in het totaal staan om te laten zien dat ze passen. Zonder deze twee is v1 €10,498.77.
 - **Stickers:** 2× recht 52×120 cm (€53,99) + 1× kwartcirkel 56×56 cm versie B (€38,99) + verzending vanaf €5,90. Eerst navragen of de strepen van beide stickers precies aansluiten.
 - **Niet meegerekend:** drukken van de posters, verzending van de bandtafel, sierpotten, koord en haken, USB-adapter.
 

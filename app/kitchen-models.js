@@ -202,6 +202,42 @@ function addBuiltInMicrowave(grp, w, d, h, color) {
   }
 }
 
+/** CIARRA CBCB6201: black wall hood with a sloping canopy and a two-part chimney. Front faces +Z, back on the wall. */
+function addExtractorHood(grp, w, d, h, color) {
+  const black = plain(color, 0.45, 0.25);
+  const back = -d / 2;
+  const rim = 0.032;
+  const canopy = 0.16;
+  const cw = 0.18;
+  const cd = 0.17;
+  add(grp, flat(w, rim, d), black, 0, rim / 2, 0);
+  add(grp, flat(w - 0.05, 0.004, d - 0.06), plain('#a9adb0', 0.4, 0.7), 0, -0.001, 0);
+  // Canopy: from the rim to the foot of the chimney, both flush with the wall.
+  const low = [[-w / 2, back], [w / 2, back], [w / 2, d / 2], [-w / 2, d / 2]].map(([x, z]) => [x, rim, z]);
+  const high = [[-cw / 2, back], [cw / 2, back], [cw / 2, back + cd], [-cw / 2, back + cd]].map(([x, z]) => [x, canopy, z]);
+  const points = [];
+  for (const side of [0, 1, 2, 3]) {
+    const next = (side + 1) % 4;
+    points.push(...low[side], ...high[side], ...low[next], ...low[next], ...high[side], ...high[next]);
+  }
+  const slope = new THREE.BufferGeometry();
+  slope.setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
+  slope.computeVertexNormals();
+  add(grp, slope, black);
+  const joint = canopy + (h - canopy) * 0.62;
+  add(grp, flat(cw, joint - canopy, cd), black, 0, (joint + canopy) / 2, back + cd / 2);
+  add(grp, flat(cw - 0.012, h - joint, cd - 0.006), black, 0, (h + joint) / 2, back + (cd - 0.006) / 2);
+  // The filtered air leaves through slots at the top of the chimney.
+  const slot = plain('#050505', 0.9);
+  for (const side of [-1, 1]) {
+    for (let i = 0; i < 7; i++) add(grp, flat(0.002, 0.045, 0.006), slot, side * (cw / 2 - 0.006), h - 0.055, back + 0.04 + i * 0.014);
+  }
+  const button = plain('#c9ccd0', 0.3, 0.8);
+  for (let i = 0; i < 5; i++) {
+    add(grp, cylinder(0.006, 0.006, 0.006, 14), button, 0.13 + i * 0.026, rim / 2, d / 2 + 0.002).rotation.x = Math.PI / 2;
+  }
+}
+
 /** IKEA NÄSINGE, round 120 cm: wooden apron and tapered legs. */
 function addDiningTable(grp, r, h, color) {
   const wood = createWoodFurnitureMaterial(color, { repeat: [1.6, 1.6], roughness: 0.45 });
@@ -374,6 +410,7 @@ function addWovenMat(grp, w, d, color, ctx) {
 export function addKitchenModel(grp, id, { w, d, h, color, ctx }, lights) {
   if (id.includes('kitchen-film')) addCabinetFilm(grp, color);
   else if (id.includes('splashback')) addSplashback(grp, id, w, h, color, ctx);
+  else if (id.includes('extractor-hood')) addExtractorHood(grp, w, d, h, color);
   else if (id.includes('tall-cabinet')) addTallCabinet(grp, w, d, h, color);
   else if (id.includes('microwave-builtin')) addBuiltInMicrowave(grp, w, d, h, color);
   else if (id.includes('knoxhult')) addKnoxhult(grp, w, d, h, color);

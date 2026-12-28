@@ -163,6 +163,24 @@
       "color_hex": "#111317"
     },
     {
+      "id": "plan-extractor-hood",
+      "layer": "kitchen_appliances",
+      "shopping_item_id": "ciarra-cbcb6201",
+      "room": "01 woonkamer",
+      "position_m": {
+        "x": 8.51,
+        "y": 1.55,
+        "z": 7.714
+      },
+      "rotation_deg": 180,
+      "size_mm": {
+        "w": 600,
+        "d": 432,
+        "h": 800
+      },
+      "color_hex": "#1c1d1e"
+    },
+    {
       "id": "plan-boiling-water-tap",
       "layer": "kitchen_appliances",
       "shopping_item_id": "plan-boiling-water-tap",
