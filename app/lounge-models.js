@@ -1,4 +1,4 @@
-// Models of the plan v4 living room: real products, built from their listed sizes and shop photos.
+// Models of the living room: real products, built from their listed sizes and shop photos.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { createFabricMaterial, createWoodFurnitureMaterial, notifyTextureReady } from './materials.js';

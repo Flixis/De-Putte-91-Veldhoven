@@ -1,4 +1,4 @@
-// Models of the plan v5 kitchen: real products, built from their listed sizes and shop photos.
+// Models of the dark kitchen (v1 and v2): real products, built from their listed sizes and shop photos.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { createWoodFurnitureMaterial } from './materials.js';
@@ -171,6 +171,54 @@ function addDiningTable(grp, r, h, color) {
   }
 }
 
+/** IKEA VADHOLMA island: thick oak top, open slatted shelves at local +Z, room for knees behind the panel. */
+function addIsland(grp, w, d, h) {
+  const black = plain('#1d1e1f', 0.55);
+  const oak = createWoodFurnitureMaterial('#9c6d3e', { repeat: [3, 2], roughness: 0.5 });
+  const topH = 0.07;
+  const under = h - topH;
+  const post = 0.05;
+  const x = w / 2 - 0.045;
+  const z = d / 2 - 0.045;
+  const panelZ = -d / 2 + 0.29;
+  add(grp, rounded(w, topH, d, 0.006), oak, 0, h - topH / 2, 0);
+  for (const sx of [-1, 1]) {
+    for (const sz of [-1, 1]) add(grp, rounded(post, under, post), black, sx * x, under / 2, sz * z);
+    for (const y of [0.16, 0.5, under - 0.03]) add(grp, flat(0.03, 0.05, 2 * z), black, sx * x, y, 0);
+  }
+  for (const sz of [-1, 1]) add(grp, flat(2 * x, 0.05, 0.03), black, 0, under - 0.03, sz * z);
+  add(grp, flat(2 * x, under - 0.14, 0.02), black, 0, 0.14 + (under - 0.14) / 2, panelZ);
+  const depth = z - panelZ;
+  for (const y of [0.16, 0.5]) {
+    add(grp, flat(2 * x, 0.05, 0.03), black, 0, y, z);
+    const slats = 15;
+    for (let i = 0; i < slats; i++) {
+      add(grp, flat(0.055, 0.016, depth), black, (i / (slats - 1) - 0.5) * (2 * x - 0.1), y + 0.02, panelZ + depth / 2);
+    }
+  }
+}
+
+/** IKEA ROSENTORP bar stool: straight legs, footrests and a crossed back. Back at local -Z. */
+function addBarStool(grp, w, d, h, color) {
+  const paint = plain(color, 0.45);
+  const seatY = 0.63;
+  const x = w / 2 - 0.03;
+  const front = d / 2 - 0.05;
+  const back = -d / 2 + 0.06;
+  add(grp, rounded(w, 0.022, 0.38, 0.01), paint, 0, seatY - 0.011, front - 0.15);
+  for (const sx of [-1, 1]) {
+    addLeg(grp, paint, [sx * x, 0, front + 0.02], [sx * (x - 0.012), seatY - 0.02, front], 0.017, 0.021);
+    addLeg(grp, paint, [sx * x, 0, back - 0.03], [sx * (x - 0.012), seatY, back], 0.017, 0.021);
+    addLeg(grp, paint, [sx * (x - 0.012), seatY - 0.02, back], [sx * (x - 0.012), h - 0.03, back - 0.05], 0.02, 0.016);
+    add(grp, flat(0.02, 0.03, front - back), paint, sx * x, 0.26, (front + back) / 2);
+    addLeg(grp, paint, [sx * (x - 0.03), seatY + 0.04, back - 0.006], [-sx * (x - 0.03), h - 0.09, back - 0.042], 0.011, 0.011);
+  }
+  add(grp, flat(2 * x, 0.035, 0.03), paint, 0, 0.2, front + 0.014);
+  add(grp, flat(2 * x, 0.03, 0.02), paint, 0, 0.3, back - 0.016);
+  add(grp, flat(2 * x, 0.05, 0.02), paint, 0, seatY - 0.045, front);
+  add(grp, rounded(w, 0.075, 0.022, 0.008), paint, 0, h - 0.0375, back - 0.05);
+}
+
 /** Skagen chair: round padded seat, arched padded back around it, thin black legs. Back at local -Z. */
 function addSkagenChair(grp, w, d, h, color) {
   const velvet = new THREE.MeshStandardMaterial({ color, roughness: 0.85, side: THREE.DoubleSide });
@@ -284,6 +332,8 @@ export function addKitchenModel(grp, id, { w, d, h, color, ctx }, lights) {
   else if (id.includes('knoxhult')) addKnoxhult(grp, w, d, h, color);
   else if (id.includes('nasinge')) addDiningTable(grp, w / 2, h, color);
   else if (id.includes('skagen-chair')) addSkagenChair(grp, w, d, h, color);
+  else if (id.includes('vadholma')) addIsland(grp, w, d, h);
+  else if (id.includes('rosentorp')) addBarStool(grp, w, d, h, color);
   else if (id.includes('skurup')) addDomePendant(grp, w, h, color, ctx, lights);
   else if (id.includes('kitchen-mat')) addWovenMat(grp, w, d, color, ctx);
   else return false;

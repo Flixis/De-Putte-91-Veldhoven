@@ -73,10 +73,10 @@ async function init() {
     fetchJSON('./dimensions.json', {}),
     fetchJSON('./scenes/base.json', {}),
     fetchJSON('./scenes/manifest.json', {
-      default_version: 'plan-v2',
+      default_version: 'plan-v1',
       versions: [
         { id: 'base', name: 'Basis (Opgeleverd)', file: null, is_base: true },
-        { id: 'plan-v2', name: 'Mijn Plan v2 (Feng Shui, Keukeneiland)', file: './scenes/plan-v2.json' },
+        { id: 'plan-v1', name: 'Mijn Plan v1 (Ronde Eettafel)', file: './scenes/plan-v1.json' },
       ],
     }),
     fetchJSON('./shopping_list.json', { items: [] }),
@@ -374,7 +374,7 @@ async function init() {
     return built;
   }
 
-  const defaultVerId = manifest.default_version || 'plan-v2';
+  const defaultVerId = manifest.default_version || 'plan-v1';
   // Show the bare apartment first; furniture follows once its shaders are ready.
   let furnitureReady = false;
   selectPaintSchemes(defaultVerId);
@@ -422,7 +422,7 @@ async function init() {
     lang: initialLang,
     mode: defaultVerId === 'base' ? 'base' : 'new',
     activeVersionId: defaultVerId,
-    lastNonBaseVersionId: defaultVerId === 'base' ? 'plan-v2' : defaultVerId,
+    lastNonBaseVersionId: defaultVerId === 'base' ? 'plan-v1' : defaultVerId,
     versions: manifest.versions || [],
     paintSchemes,
     paintSchemeId: paintScheme?.id || null,
@@ -778,7 +778,7 @@ async function init() {
       if (mode === 'base') {
         controller.setVersion('base');
       } else {
-        controller.setVersion(state.lastNonBaseVersionId || 'plan-v2');
+        controller.setVersion(state.lastNonBaseVersionId || 'plan-v1');
       }
     },
     toggleMode() {

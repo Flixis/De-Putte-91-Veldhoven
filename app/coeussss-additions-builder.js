@@ -3454,12 +3454,12 @@ function createProceduralItemGroup(item, shop, ctx) {
   }
 
   // -------------------------------------------------------------------------
-  // 0. ROUND SHAPES (v3) — curved chairs, rattan pendant, round rug, tray, vase, globe lamps
+  // 0. ROUND SHAPES — curved chairs, rattan pendant, round rug, tray, vase, globe lamps
   // -------------------------------------------------------------------------
   if (addKitchenModel(grp, idLower, { w, d, h, color, ctx }, { registerEmissive, addMoodLight })) {
-    // Plan v5 kitchen, see kitchen-models.js
+    // Kitchen, see kitchen-models.js
   } else if (addLoungeModel(grp, idLower, { w, h, color, ctx })) {
-    // Plan v4 living room, see lounge-models.js
+    // Living room, see lounge-models.js
   } else if (idLower.includes('round-chair')) {
     addRoundShellChair(grp, w, d, h, color);
   } else if (idLower.includes('trailing-greens')) {
