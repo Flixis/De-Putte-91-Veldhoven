@@ -4,6 +4,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 const assetVersion = new URL(import.meta.url).search;
 const SHOPPING_STORAGE_KEY = 'deputte91_shopping_list_v1';
 const MIN_DIM = 0.05; // lowest dimmer position
+const CUTAWAY_HEIGHT = 0.92; // walls in the "Muren verlagen" view
 
 const ROOMS = [
   { id: '01 woonkamer', label: '01 woonkamer', center: [7.20, 1.20, 3.60], cam: [6.00, 2.20, 1.20] },
@@ -823,11 +824,18 @@ async function init() {
     },
     setCutaway(bool) {
       state.cutaway = Boolean(bool);
+      // Cut every wall piece at one height. The pieces above doors and windows start higher up:
+      // they are hidden instead, and stay at their own height when the walls are full again.
       apartment.cutawayWalls.forEach((w) => {
-        w.scale.y = state.cutaway ? 0.35 : 1.0;
-        w.position.y = state.cutaway
-          ? (w.geometry.parameters.height * 0.35) * 0.5
-          : w.geometry.parameters.height * 0.5;
+        const { bottom, top } = (w.userData.span ||= {
+          bottom: w.position.y - w.geometry.parameters.height / 2,
+          top: w.position.y + w.geometry.parameters.height / 2,
+        });
+        const cut = state.cutaway ? Math.min(top, CUTAWAY_HEIGHT) : top;
+        w.visible = cut > bottom;
+        if (!w.visible) return;
+        w.scale.y = (cut - bottom) / (top - bottom);
+        w.position.y = (cut + bottom) / 2;
       });
       emit('statechange', controller.getState());
     },
