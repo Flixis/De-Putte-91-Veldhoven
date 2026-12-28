@@ -790,7 +790,11 @@
         "d": 20,
         "h": 640
       },
-      "color_hex": "#ffb15a"
+      "color_hex": "#ffb15a",
+      "lamp_label": {
+        "nl": "Ledstrip achter de tv",
+        "en": "Strip behind the TV"
+      }
     },
     {
       "id": "plan-plant-uplight",
@@ -808,7 +812,11 @@
         "d": 110,
         "h": 180
       },
-      "color_hex": "#1e2024"
+      "color_hex": "#1e2024",
+      "lamp_label": {
+        "nl": "Plantenspot",
+        "en": "Plant spotlight"
+      }
     },
     {
       "id": "plan-art-hallway",
@@ -916,7 +924,11 @@
         "d": 370,
         "h": 130
       },
-      "color_hex": "#f5efe4"
+      "color_hex": "#f5efe4",
+      "lamp_label": {
+        "nl": "Plafondlamp entree",
+        "en": "Entrance ceiling light"
+      }
     },
     {
       "id": "plan-ceiling-hall-gang",
@@ -934,7 +946,11 @@
         "d": 370,
         "h": 130
       },
-      "color_hex": "#f5efe4"
+      "color_hex": "#f5efe4",
+      "lamp_label": {
+        "nl": "Plafondlamp gang",
+        "en": "Hallway ceiling light"
+      }
     },
     {
       "id": "plan-walnut-tray",
@@ -988,7 +1004,11 @@
         "d": 250,
         "h": 240
       },
-      "color_hex": "#f6f1e6"
+      "color_hex": "#f6f1e6",
+      "lamp_label": {
+        "nl": "Nachtlamp raamkant",
+        "en": "Bedside lamp, window side"
+      }
     },
     {
       "id": "plan-globe-lamp-south",
@@ -1006,7 +1026,11 @@
         "d": 250,
         "h": 240
       },
-      "color_hex": "#f6f1e6"
+      "color_hex": "#f6f1e6",
+      "lamp_label": {
+        "nl": "Nachtlamp deurkant",
+        "en": "Bedside lamp, door side"
+      }
     },
     {
       "id": "plan-hall-arch-mirror",
@@ -1078,7 +1102,11 @@
         "d": 10,
         "h": 10
       },
-      "color_hex": "#ffb15a"
+      "color_hex": "#ffb15a",
+      "lamp_label": {
+        "nl": "Ledstrip wandplank",
+        "en": "Shelf strip"
+      }
     },
     {
       "id": "plan-led-mood-cabinets",
@@ -1096,7 +1124,11 @@
         "d": 10,
         "h": 10
       },
-      "color_hex": "#ffb15a"
+      "color_hex": "#ffb15a",
+      "lamp_label": {
+        "nl": "Ledstrip keukenkasten",
+        "en": "Kitchen cabinet strip"
+      }
     },
     {
       "id": "plan-led-mood-headboard",
@@ -1114,7 +1146,11 @@
         "d": 10,
         "h": 10
       },
-      "color_hex": "#ffb15a"
+      "color_hex": "#ffb15a",
+      "lamp_label": {
+        "nl": "Ledstrip hoofdbord",
+        "en": "Headboard strip"
+      }
     },
     {
       "id": "plan-donut-lamp",
@@ -1132,7 +1168,11 @@
         "d": 110,
         "h": 300
       },
-      "color_hex": "#c8621f"
+      "color_hex": "#c8621f",
+      "lamp_label": {
+        "nl": "Oranje ringlamp",
+        "en": "Orange ring lamp"
+      }
     },
     {
       "id": "plan-portable-lamp-dining",
@@ -1150,7 +1190,11 @@
         "d": 120,
         "h": 320
       },
-      "color_hex": "#c9a45c"
+      "color_hex": "#c9a45c",
+      "lamp_label": {
+        "nl": "Tafellampje",
+        "en": "Small table lamp"
+      }
     },
     {
       "id": "plan-portable-lamp-hall",
@@ -1168,7 +1212,11 @@
         "d": 120,
         "h": 320
       },
-      "color_hex": "#c9a45c"
+      "color_hex": "#c9a45c",
+      "lamp_label": {
+        "nl": "Lampje op de schoenenkast",
+        "en": "Lamp on the shoe cabinet"
+      }
     },
     {
       "id": "plan-candle-lamp-lounge",
@@ -1186,7 +1234,11 @@
         "d": 150,
         "h": 250
       },
-      "color_hex": "#cdbfa8"
+      "color_hex": "#cdbfa8",
+      "lamp_label": {
+        "nl": "Lampje op de salontafel",
+        "en": "Coffee table lamp"
+      }
     },
     {
       "id": "plan-corner-couch",
@@ -1276,7 +1328,11 @@
         "d": 480,
         "h": 1580
       },
-      "color_hex": "#23262b"
+      "color_hex": "#23262b",
+      "lamp_label": {
+        "nl": "Leeslamp",
+        "en": "Reading lamp"
+      }
     },
     {
       "id": "plan-ceiling-lounge",
@@ -1295,7 +1351,11 @@
         "h": 240
       },
       "color_hex": "#f3e6d0",
-      "evening_off": true
+      "evening_off": true,
+      "lamp_label": {
+        "nl": "Plafondlamp woonkamer",
+        "en": "Living room ceiling light"
+      }
     },
     {
       "id": "plan-ceiling-bedroom",
@@ -1313,7 +1373,11 @@
         "d": 480,
         "h": 220
       },
-      "color_hex": "#f3e6d0"
+      "color_hex": "#f3e6d0",
+      "lamp_label": {
+        "nl": "Plafondlamp",
+        "en": "Ceiling light"
+      }
     },
     {
       "id": "plan-ceiling-office",
@@ -1331,7 +1395,11 @@
         "d": 460,
         "h": 180
       },
-      "color_hex": "#f3e6d0"
+      "color_hex": "#f3e6d0",
+      "lamp_label": {
+        "nl": "Plafondlamp",
+        "en": "Ceiling light"
+      }
     },
     {
       "id": "plan-hallway-runner",
@@ -1385,7 +1453,11 @@
         "d": 240,
         "h": 340
       },
-      "color_hex": "#d6c7b4"
+      "color_hex": "#d6c7b4",
+      "lamp_label": {
+        "nl": "Lamp op de boekenkast",
+        "en": "Bookcase lamp"
+      }
     },
     {
       "id": "plan-trailing-greens-bookcase",
@@ -1619,7 +1691,11 @@
         "d": 10,
         "h": 10
       },
-      "color_hex": "#ffb15a"
+      "color_hex": "#ffb15a",
+      "lamp_label": {
+        "nl": "Ledstrip achter de bank",
+        "en": "Strip behind the couch"
+      }
     },
     {
       "id": "plan-trailing-greens-window-w1",
@@ -1925,7 +2001,11 @@
         "d": 380,
         "h": 1090
       },
-      "color_hex": "#1c1c1d"
+      "color_hex": "#1c1c1d",
+      "lamp_label": {
+        "nl": "Hanglamp eettafel",
+        "en": "Dining table pendant"
+      }
     },
     {
       "id": "plan-trailing-greens-top1",

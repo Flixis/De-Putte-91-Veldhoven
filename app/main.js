@@ -3,6 +3,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const assetVersion = new URL(import.meta.url).search;
 const SHOPPING_STORAGE_KEY = 'deputte91_shopping_list_v1';
+const LAMP_STORAGE_KEY = 'deputte91_lamps';
 const MIN_DIM = 0.05; // lowest dimmer position
 const CUTAWAY_HEIGHT = 0.92; // walls in the "Muren verlagen" view
 
@@ -354,6 +355,11 @@ async function init() {
   // Built versions are kept (not disposed). On every use they are synced with the current
   // data, which rebuilds only the items that changed.
   const additionsCache = new Map();
+  // Lamps the visitor switched on or off themselves, by lamp id. Kept in the browser.
+  let lampChoices = {};
+  try {
+    lampChoices = JSON.parse(localStorage.getItem(LAMP_STORAGE_KEY)) || {};
+  } catch {}
   function getOrBuildAdditions(verId) {
     const data = verId === 'base' ? null : versionScenes[verId];
     let built = additionsCache.get(verId);
@@ -385,6 +391,7 @@ async function init() {
   await new Promise((r) => setTimeout(r, 30));
   additions = getOrBuildAdditions(defaultVerId);
   scene.add(additions.group);
+  applyLampChoices();
 
   const gridOverlay = buildGridAndCompassOverlay();
   scene.add(gridOverlay.group);
@@ -558,7 +565,7 @@ async function init() {
     }
     additions.group.visible = furnitureReady && verId !== 'base';
     tintShell(verId);
-    applyLighting();
+    applyLampChoices();
     additions.highlightItem(null);
     Object.entries(state.layers).forEach(([k, v]) => additions.setLayerVisible(k, v));
     // Shopping "included" toggles may have happened while this version was cached.
@@ -566,6 +573,12 @@ async function init() {
       if (!s.id || (additions.shoppingItemMeshes && !additions.shoppingItemMeshes.has(s.id))) return;
       additions.setItemVisible(s.id, s.included !== false);
     });
+  }
+
+  function applyLampChoices() {
+    additions.setLamps?.(lampChoices);
+    lampLight.setLamps(lampChoices);
+    applyLighting();
   }
 
   // Scene / shopping data changed: update the items that differ.
@@ -859,6 +872,28 @@ async function init() {
     },
     setEvening(bool) {
       state.evening = Boolean(bool);
+      emit('statechange', controller.getState());
+    },
+    /** Lamps in the evening view, one entry per switch: { ids, room, label, on }. */
+    getLamps() {
+      const plan = state.activeVersionId === 'base' ? [] : additions.getLamps?.() || [];
+      const switches = new Map();
+      for (const { id, room, label, on } of [...plan, ...lampLight.getLamps(additions.group)]) {
+        const key = `${room}|${label.nl}`;
+        const known = switches.get(key);
+        if (known) known.ids.push(id);
+        else switches.set(key, { ids: [id], room, label, on });
+      }
+      return [...switches.values()];
+    },
+    /** Switches lamps on or off; without arguments every lamp goes back to its default. */
+    setLamps(ids, on) {
+      if (ids) ids.forEach((id) => { lampChoices[id] = Boolean(on); });
+      else lampChoices = {};
+      try {
+        localStorage.setItem(LAMP_STORAGE_KEY, JSON.stringify(lampChoices));
+      } catch {}
+      applyLampChoices();
       emit('statechange', controller.getState());
     },
     /** Dimmer position 0.05..1. Turns the evening view on when needed. */
