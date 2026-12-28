@@ -25,6 +25,8 @@ A dark, warm, personal room: deep green and near-black walls, dark wood, plants,
 | Mood lighting | Settled | Several small warm lamps, ceiling lamp off |
 | Rounded shapes | Settled | A kitchen of only squares bothered them; this led to plan v3 (round table, curved chairs, arched mirror) |
 | Furniture placed at an angle | Leaning | Recliner turned inward, coffee table angled along with it |
+| Dark wall behind the worktops, so stains do not show | Leaning | The black hexagon wall "looks pretty good"; a pattern should not run on across the wall in between |
+| Stickers and panels that come off easily | Settled | No real tiling work |
 | Dark, simple kitchen: dark wood round table, black lamp, dark shelves | Leaning | Kitchen round 1, "not bad"; the starting point for [issue #10](https://github.com/Flixis/De-Putte-91-Veldhoven/issues/10) |
 | Black (or similarly dark) kitchen cabinets | Leaning | They asked for a black wrap themselves; not approved in a picture yet |
 | Wooden table top | Settled | A black table was a no: "keep the wood" |
@@ -43,6 +45,8 @@ A dark, warm, personal room: deep green and near-black walls, dark wood, plants,
 | Tan leather | Leaning | Dark gray-brown looked better |
 | Sage with light oak | Settled | Rejected at first sight |
 | Seventies olive with teak | Settled | Rejected at first sight |
+| White herringbone wall next to black cabinets | Settled | "Way too much contrast" |
+| Cabinets so black that the shape disappears | Leaning | Reaction to the extra cabinets in round 2; dark grey film from round 3 on |
 | Green kitchen cabinets | Settled | "Definitely not green". The green wall in the living room is still a yes |
 | Racing stripes in the dining area | Settled | A big no there; on the TV wall they are loved. One statement wall is enough (our reading) |
 | Bench at the dining table | Settled | A big no, no reason given |
