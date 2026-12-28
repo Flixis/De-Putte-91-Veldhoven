@@ -24,20 +24,36 @@ function seeded(seed) {
   return () => (s = (s * 16807) % 2147483647) / 2147483647;
 }
 
-/** IKEA RULLERUM, 97 x 94 x 98 cm, seat at 48 cm, footrest folded in. */
-function addRecliner(grp, color) {
+/** Manual HOMCOM recliner built from its listed size (default 84 x 92 x 100 cm plush model). Front faces +Z. */
+function addRecliner(grp, w, d, h, color) {
   const fabric = createFabricMaterial(color, { repeat: [2, 2], sheen: 0.25 });
-  const leg = plain('#2a1c13', 0.55);
+  const foot = plain('#17181a', 0.5);
+  const plush = w >= 0.78;
+  const armW = plush ? Math.min(0.17, w * 0.2) : Math.max(0.095, w * 0.145);
+  const seatW = Math.max(0.46, w - armW * 1.9);
+  const seatH = plush ? 0.46 : 0.45;
+  const armX = seatW / 2 + armW * 0.45;
+  const armTopW = plush ? armW * 1.22 : armW * 1.35;
+  const sideD = d * 0.82;
   for (const s of [-1, 1]) {
-    add(grp, soft(0.185, 0.5, 0.84, 0.05), fabric, s * 0.392, 0.38, 0.02);
-    for (const z of [-0.36, 0.36]) add(grp, cylinder(0.028, 0.017, 0.13, 16), leg, s * 0.4, 0.065, z);
+    add(grp, soft(armW, plush ? 0.54 : 0.5, sideD, plush ? 0.065 : 0.045), fabric, s * armX, plush ? 0.31 : 0.29, d * 0.045);
+    // Pillowy padded armrest overhanging the side panel slightly, sloping forward.
+    add(grp, soft(armTopW, plush ? 0.15 : 0.1, sideD * 0.78, plush ? 0.07 : 0.048), fabric, s * (armX + (plush ? 0.012 : -0.01)), plush ? 0.6 : 0.57, d * 0.12, 0.05);
+    for (const z of [-d * 0.26, d * 0.34]) add(grp, cylinder(0.022, 0.022, 0.045, 16), foot, s * (seatW * 0.44), 0.0225, z);
   }
-  add(grp, soft(0.6, 0.3, 0.72), fabric, 0, 0.28, -0.04);
-  add(grp, soft(0.6, 0.15, 0.62, 0.05), fabric, 0, 0.415, 0.08);
-  add(grp, soft(0.6, 0.5, 0.12), fabric, 0, 0.42, -0.38);
-  add(grp, soft(0.6, 0.3, 0.1, 0.045), fabric, 0, 0.27, 0.41);
-  add(grp, soft(0.6, 0.34, 0.19, 0.07), fabric, 0, 0.6, -0.26, -0.14);
-  add(grp, soft(0.6, 0.31, 0.15, 0.06), fabric, 0, 0.83, -0.33, -0.12);
+  // Base deck and thick seat cushion.
+  add(grp, soft(seatW, plush ? 0.25 : 0.24, sideD * 0.96, plush ? 0.05 : 0.04), fabric, 0, 0.185, d * 0.03);
+  add(grp, soft(seatW + (plush ? 0.02 : 0), plush ? 0.21 : 0.18, d * 0.63, plush ? 0.075 : 0.06), fabric, 0, seatH - (plush ? 0.1 : 0.09), d * 0.14);
+  // Folded footrest panel at the front.
+  add(grp, soft(seatW, plush ? 0.26 : 0.22, plush ? 0.11 : 0.09, plush ? 0.05 : 0.04), fabric, 0, plush ? 0.21 : 0.19, d * 0.43);
+  // Thick split-cushion high backrest (lumbar + upper headrest).
+  const backW = plush ? seatW + 0.09 : Math.max(seatW + 0.04, 0.54);
+  const backD = plush ? 0.26 : 0.2;
+  const backBaseY = seatH - 0.02;
+  const lowerH = (h - backBaseY) * 0.56;
+  const upperH = (h - backBaseY) * 0.5;
+  add(grp, soft(backW, lowerH, backD, plush ? 0.095 : 0.08), fabric, 0, backBaseY + lowerH * 0.42, -d * 0.23, -0.2);
+  add(grp, soft(backW, upperH, backD * 0.94, plush ? 0.095 : 0.08), fabric, 0, h - upperH * 0.47, -d * 0.31, -0.2);
 }
 
 function createTireLettering(ctx) {
@@ -207,9 +223,9 @@ function addPoster(grp, name, w, h, color, ctx) {
 }
 
 /** Builds the item when it belongs to this room. Returns false for everything else. */
-export function addLoungeModel(grp, id, { w, h, color, ctx }) {
+export function addLoungeModel(grp, id, { w, d, h, color, ctx }) {
   if (id.startsWith('plan-poster-')) addPoster(grp, id.slice('plan-poster-'.length), w, h, color, ctx);
-  else if (id.includes('recliner')) addRecliner(grp, color);
+  else if (id.includes('recliner')) addRecliner(grp, w, d, h, color);
   else if (id.includes('tire-table')) addTireTable(grp, ctx);
   else if (id.includes('stepped-table')) addSteppedTable(grp, color);
   else if (id.includes('snake-plant')) addSnakePlant(grp, w, h, color, id.includes('floor') ? 5 : 11);
