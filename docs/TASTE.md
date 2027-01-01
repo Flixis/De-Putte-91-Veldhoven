@@ -23,7 +23,7 @@ A dark, warm, personal room: deep green and near-black walls, dark wood, plants,
 | A real reading chair | Settled | Thick and soft, leans back, footrest folds out far. RULLERUM had the right look, but they did not know it is electric |
 | A reading chair that works by hand | Settled | Thick 84 cm light-gray HOMCOM recliner chosen over the slimmer 69 cm and 76 cm versions; thick and comfy matters more than saving a bit of width |
 | Reading chair in light gray, to match the couch | Settled | Gray is fine, light gray is better (matches the couch) |
-| A beanbag in the house, as an extra | Leaning | Likes the idea, but only next to the reading chair, not instead of it. Model, colour and place are our proposal (green corduroy Lounge Pug) |
+| A beanbag in the house, as an extra | Leaning | Likes the idea, but only next to the reading chair, not instead of it. Not between the tyre and the TV unit, and not in the bedroom. Model and colour are our proposal (green corduroy Lounge Pug) |
 | Hanging plants, and more plants in general | Settled | Four at the window. Low maintenance only: snake plant, ZZ plant, pothos |
 | Mood lighting | Settled | Several small warm lamps, ceiling lamp off |
 | Rounded shapes | Settled | A kitchen of only squares bothered them; this led to the round shapes (round table, curved chairs, arched mirror) |
@@ -70,6 +70,7 @@ A dark, warm, personal room: deep green and near-black walls, dark wood, plants,
 | The beige kitchen runner with end stripes | Leaning | Asked to swap it for something different, no reason given |
 | Empty white walls | Settled | Feels unfinished |
 | Made-up products | Settled | They want to be able to buy what they see |
+| Lounge seat or TV in the bedroom | Settled | The bedroom is only for sleeping |
 | Big DIY jobs | Settled | Painting stripes by hand is too much work |
 
 ## Examples
