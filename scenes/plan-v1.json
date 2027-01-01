@@ -1586,24 +1586,6 @@
       "color_hex": "#a3a8ac"
     },
     {
-      "id": "plan-beanbag",
-      "layer": "furniture",
-      "shopping_item_id": "bigbertha-lounge-pug-bosgroen",
-      "room": "01 woonkamer",
-      "position_m": {
-        "x": 5.97,
-        "y": 0,
-        "z": 1.3
-      },
-      "rotation_deg": 60,
-      "size_mm": {
-        "w": 850,
-        "d": 850,
-        "h": 800
-      },
-      "color_hex": "#566b35"
-    },
-    {
       "id": "plan-tire-table",
       "layer": "furniture",
       "shopping_item_id": "goodyear-bandtafel-portimao",

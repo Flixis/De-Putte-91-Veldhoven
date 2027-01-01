@@ -4133,26 +4133,6 @@
       "fit_notes": "in de vrijgekomen noordwesthoek naast het raam (genoeg licht), naast de instap naar de sim rig. [Gemiddelde schatting] plant ~€25 + pot ~€15."
     },
     {
-      "id": "bigbertha-lounge-pug-bosgroen",
-      "name": "Big Bertha Lounge Pug Zitzak (Corduroy Bosgroen)",
-      "brand": "Big Bertha Original",
-      "store": "Big Bertha Original",
-      "category": "furniture",
-      "layer": "furniture",
-      "room": "01 woonkamer",
-      "price_eur": 129.9,
-      "dimensions_mm": {
-        "w": 850,
-        "d": 850,
-        "h": 800
-      },
-      "color_hex": "#566b35",
-      "fit_status": "fits",
-      "is_sample": false,
-      "url": "https://www.bigberthaoriginal.nl/products/zitzak-gaming-stoel-corduroy-bosgroen",
-      "fit_notes": "Extra zitplek naast de relaxfauteuil, tussen de bandtafel en het tv-meubel (90 cm vrij). Hoogte en breedte volgens de winkel (indicatief); diepte niet vermeld, aangenomen 85 cm. Actieprijs van 1 januari 2027, zonder voetenbankje (+€34,90). Navulbaar."
-    },
-    {
       "id": "homcom-839-334-lichtgrijs",
       "name": "HOMCOM Dikke Relaxfauteuil met Voetensteun (Lichtgrijs, 84 cm, handmatig)",
       "brand": "HOMCOM",
