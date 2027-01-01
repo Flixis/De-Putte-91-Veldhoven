@@ -56,6 +56,54 @@ function addRecliner(grp, w, d, h, color) {
   add(grp, soft(backW, upperH, backD * 0.94, plush ? 0.095 : 0.08), fabric, 0, h - upperH * 0.47, -d * 0.31, -0.2);
 }
 
+function createCorduroy(color, ctx) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 64;
+  canvas.height = 4;
+  const g = canvas.getContext('2d');
+  const shade = g.createLinearGradient(0, 0, 64, 0);
+  const base = new THREE.Color(color);
+  const tone = (k) => `#${base.clone().multiplyScalar(k).getHexString()}`;
+  shade.addColorStop(0, tone(0.45));
+  shade.addColorStop(0.25, tone(0.95));
+  shade.addColorStop(0.5, tone(1.15));
+  shade.addColorStop(0.75, tone(0.95));
+  shade.addColorStop(1, tone(0.45));
+  g.fillStyle = shade;
+  g.fillRect(0, 0, 64, 4);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.repeat.set(72, 1);
+  tex.anisotropy = 8;
+  ctx?.localTextures?.push(tex);
+  return new THREE.MeshStandardMaterial({ map: tex, roughness: 0.95 });
+}
+
+/** Big Bertha Lounge Pug beanbag: wide round seat that runs up into a narrow high back. Front faces +Z. */
+function addBeanbag(grp, w, d, h, color, ctx) {
+  const profile = [
+    [0, 0], [0.36, 0], [0.46, 0.05], [0.5, 0.17], [0.49, 0.3], [0.43, 0.43],
+    [0.34, 0.57], [0.25, 0.72], [0.18, 0.87], [0.11, 0.97], [0, 1],
+  ].map(([r, y]) => new THREE.Vector2(r, y));
+  const smooth = new THREE.SplineCurve(profile).getPoints(48).map((p) => new THREE.Vector2(Math.max(0, p.x), Math.max(0, p.y)));
+  const geo = new THREE.LatheGeometry(smooth, 96);
+  const pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const [x, y, z] = [pos.getX(i), pos.getY(i), pos.getZ(i)];
+    const r = Math.hypot(x, z);
+    const lean = THREE.MathUtils.smoothstep(y, 0.25, 0.95);
+    // The front half sinks into a seat; the back half keeps its height as a backrest.
+    const facing = r > 1e-5 ? THREE.MathUtils.smoothstep(z / r, -0.35, 0.55) : 0;
+    const u = Math.max(0, (y - 0.43) / 0.57);
+    const seat = 0.43 - 0.05 * Math.sin(Math.PI * u) + 0.57 * u ** 5;
+    const top = y > 0.43 ? THREE.MathUtils.lerp(y, seat, facing) : y;
+    pos.setXYZ(i, x * w, top * h, (z - lean * 0.27) * d);
+  }
+  geo.computeVertexNormals();
+  add(grp, geo, createCorduroy(color, ctx));
+}
+
 function createTireLettering(ctx) {
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = 1024;
@@ -226,6 +274,7 @@ function addPoster(grp, name, w, h, color, ctx) {
 export function addLoungeModel(grp, id, { w, d, h, color, ctx }) {
   if (id.startsWith('plan-poster-')) addPoster(grp, id.slice('plan-poster-'.length), w, h, color, ctx);
   else if (id.includes('recliner')) addRecliner(grp, w, d, h, color);
+  else if (id.includes('beanbag')) addBeanbag(grp, w, d, h, color, ctx);
   else if (id.includes('tire-table')) addTireTable(grp, ctx);
   else if (id.includes('stepped-table')) addSteppedTable(grp, color);
   else if (id.includes('snake-plant')) addSnakePlant(grp, w, h, color, id.includes('floor') ? 5 : 11);

@@ -270,8 +270,8 @@ In de 3D-app kun je linksboven schakelen tussen **Basis (Opgeleverd)**, **Mijn P
 
 | Versie | Bestand | Vloer | Muurverf | Apparatuur | Meubels & Verlichting | **Totaal (€)** | Belangrijkste indeling & keuzes |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| **Mijn Plan v1 (Ronde Eettafel)** *(standaard)* | `scenes/plan-v1.json` | €1,601.84 | €944.08 | €2,715.99 | €5,934.80 *(incl. sim rig €799)* | **€11,196.71** *(app-totaal incl. muurverf)* | Donkergrijze keuken, donkere ronde eettafel met 4 groene stoelen, groene accentmuren in `01`, `02` en `03`, crèmewitte muren (RAL 9001), zwarte tv-wand met racestrepen, relaxfauteuil en gaming-lab in `03` |
-| **Mijn Plan v2 (Keukeneiland)** | `scenes/plan-v2.json` | €1,601.84 | €944.08 | €2,715.99 | €6,454.97 *(incl. sim rig €799)* | **€11,716.88** *(app-totaal incl. muurverf)* | **Als v1, maar** met het IKEA VADHOLMA-keukeneiland, 2 zwarte ROSENTORP-barkrukken en 2 SKURUP-hanglampen in plaats van de eettafel, 4 stoelen en 1 hanglamp |
+| **Mijn Plan v1 (Ronde Eettafel)** *(standaard)* | `scenes/plan-v1.json` | €1,601.84 | €944.08 | €2,715.99 | €6,064.70 *(incl. sim rig €799)* | **€11,326.61** *(app-totaal incl. muurverf)* | Donkergrijze keuken, donkere ronde eettafel met 4 groene stoelen, groene accentmuren in `01`, `02` en `03`, crèmewitte muren (RAL 9001), zwarte tv-wand met racestrepen, relaxfauteuil en gaming-lab in `03` |
+| **Mijn Plan v2 (Keukeneiland)** | `scenes/plan-v2.json` | €1,601.84 | €944.08 | €2,715.99 | €6,584.87 *(incl. sim rig €799)* | **€11,846.78** *(app-totaal incl. muurverf)* | **Als v1, maar** met het IKEA VADHOLMA-keukeneiland, 2 zwarte ROSENTORP-barkrukken en 2 SKURUP-hanglampen in plaats van de eettafel, 4 stoelen en 1 hanglamp |
 
 ---
 
@@ -334,6 +334,7 @@ In v1 en v2. De beslissingen en redenen staan in [issue #8](https://github.com/F
 | Item | Dimensions (W × D × H mm) | Cost (€) | Fit Status | Store |
 | :--- | :--- | ---: | :--- | :--- |
 | HOMCOM Dikke Relaxfauteuil met Voetensteun (Lichtgrijs, 84 cm, handmatig) | 840 × 920 × 1000 | €386.90 | `fits` | [Aosom](https://www.aosom.nl/item/homcom-relaxfauteuil-met-ligfunctie-en-voetensteun-verstelbaar-tot-120-kg-stalen-frame-84-x-92-x-100-cm-grijs~298258901LO00.html) |
+| Big Bertha Lounge Pug Zitzak (Corduroy Bosgroen) | 850 × 850 × 800 *(diepte aangenomen)* | €129.90 | `fits` | [Big Bertha Original](https://www.bigberthaoriginal.nl/products/zitzak-gaming-stoel-corduroy-bosgroen) |
 | Goodyear Eagle racebandtafel "ELMS Portimão" (zonder onderstel) | 700 × 700 × 350 | €150.00 | `fits` | [Goodyear Store](https://goodyearstores.eu/products/goodyear-eagle-tire-table-elms-portimao) |
 | IKEA HOLMERUD Salontafel (Donkerbruin, 90×55 cm) | 900 × 550 × 400 | €59.99 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/holmerud-salontafel-donkerbruin-00541418/) |
 | Retro strepen muurstickers (2× recht 52×120 cm + kwartcirkel 56×56 cm) | 3600 × 2 × 2640 | €152.87 | `fits` | [wall-art.nl](https://www.wall-art.nl/muursticker-retro-strepen-regenboogkleuren-5210a1/) |
@@ -344,8 +345,9 @@ In v1 en v2. De beslissingen en redenen staan in [issue #8](https://github.com/F
 | IKEA KABBLEKA Led-strip achter Hoekbank | 2000 × 10 × 10 | €7.99 | `fits` | [IKEA](https://www.ikea.com/nl/nl/p/kabbleka-led-strip-met-usb-dimbaar-70594601/) |
 | Posterwand: 7 lijsten (IKEA FISKBO) | – | €83.93 | `estimate` | [IKEA](https://www.ikea.com/nl/nl/p/fiskbo-fotolijst-zwart-50297961/) |
 
-- **Voorlopig niet kopen:** sim rig (€799), de monitor voor de rig (€274) en kokendwaterkraan (€529). Ze blijven in 3D en in het totaal staan om te laten zien dat ze passen. Zonder deze drie is v1 €9,594.71 en v2 €10,114.88.
+- **Voorlopig niet kopen:** sim rig (€799), de monitor voor de rig (€274) en kokendwaterkraan (€529). Ze blijven in 3D en in het totaal staan om te laten zien dat ze passen. Zonder deze drie is v1 €9,724.61 en v2 €10,244.78.
 - **Leesstoel:** dik model, werkt met de hand, zitting 52 × 54 cm (zithoogte 46 cm), tot 120 kg, 163 cm lang als hij ligt. Geen reviews op Aosom NL (vergelijkbare donkergrijze versie scoort 4,7/5 uit 7 reviews op Aosom DE); kleur oogt op sommige foto's iets blauwgrijs. Alternatieven: [HOMCOM lichtgrijs 69 cm](https://www.aosom.nl/item/homcom-relaxstoel-ontspanningsstoel-met-verstelbare-rugleuning-voetensteun-gepolsterde-stoel-voor-woonkamer-grijs~1SSRH5VNPP001.html) (€224.90) · [HOMCOM beige](https://www.bol.com/nl/nl/p/homcom-sofa-recliner-polyester-93l-x-58b-x-105h-cm-beige/9300000266206253/) (€287.90, 4,8/5 van 11) · [HOMCOM middengrijs](https://www.aosom.nl/item/homcom-relaxstoel-met-ligfunctie-uitschuifbaar-voeteneind-pocketvering-tot-150-kg-grijs~1S8NPR48PO800.html) (€289.90, 4,8/5 van 15) · [IKEA RULLERUM](https://www.ikea.com/nl/nl/p/rullerum-relaxfauteuil-elektrisch-tornarp-donker-grijsbruin-60635536/) (elektrisch, €449.00).
+- **Zitzak:** extra zitplek naast de leesstoel, tussen de bandtafel en het tv-meubel (90 cm vrij). Actieprijs van 1 januari 2027; voetenbankje (45 × 35 × 20 cm) +€34.90, niet meegerekend. De maten van de winkel zijn indicatief.
 - **Stickers:** 2× recht 52×120 cm (€53,99) + 1× kwartcirkel 56×56 cm versie B (€38,99) + verzending vanaf €5,90. Eerst navragen of de strepen van beide stickers precies aansluiten.
 - **Niet meegerekend:** drukken van de posters, verzending van de bandtafel, sierpotten, koord en haken, USB-adapter.
 
