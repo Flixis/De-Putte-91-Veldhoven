@@ -69,6 +69,8 @@ A dark, warm, personal room: deep green and near-black walls, dark wood, plants,
 | The beige kitchen runner with end stripes | Leaning | Asked to swap it for something different, no reason given |
 | Empty white walls | Settled | Feels unfinished |
 | Made-up products | Settled | They want to be able to buy what they see |
+| Lounge seat or TV in the bedroom | Settled | The bedroom is only for sleeping |
+| A beanbag | Settled for this home | Nice idea, but no place works: not in the living room, bedroom or gaming room. The reading chair stays |
 | Big DIY jobs | Settled | Painting stripes by hand is too much work |
 
 ## Examples
